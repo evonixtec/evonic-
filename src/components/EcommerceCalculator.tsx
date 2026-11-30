@@ -151,6 +151,39 @@ export default function EcommerceCalculator() {
           </div>
         </div>
 
+        {/* Cross-Tool Internal Links for Marketplace Sellers */}
+        <div className="apple-glass-box p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <p className="text-xs font-semibold text-[#C81E1E]">Cross-Border Marketplace Calculators</p>
+            <h3 className="text-sm font-bold text-[#1d1d1f]">
+              Selling on Temu, Shopify, or eBay too?
+            </h3>
+            <p className="text-xs text-[#86868b]">
+              Compare 2026–2027 commission tiers, fulfillment deductions, and net payouts across global channels.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a
+              href="/tools/temu-seller-calculator"
+              className="px-4 py-2 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white text-xs font-semibold transition-colors"
+            >
+              Temu Seller Fee Calculator &rarr;
+            </a>
+            <a
+              href="/tools/shopify-fee-calculator"
+              className="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-[#1d1d1f] text-xs font-semibold transition-colors"
+            >
+              Shopify Fee &amp; Profit Calculator
+            </a>
+            <a
+              href="/tools/ebay-fee-calculator"
+              className="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:border-slate-300 text-[#1d1d1f] text-xs font-semibold transition-colors"
+            >
+              eBay Fee &amp; Profit Calculator
+            </a>
+          </div>
+        </div>
+
         {/* Semantically Optimized Technical Article & High-Resolution Tool Preview */}
         <ToolArticleGuideSection toolId="ecommerce-calculator" />
       </div>

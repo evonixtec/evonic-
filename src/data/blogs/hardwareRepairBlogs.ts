@@ -30,6 +30,69 @@ The 5-Step Diagnostic Protocol
 4. SMD Component Desoldering: Use a temperature-regulated hot air station with specialized micro-tweezers to extract the faulty component.
 5. Pre-Power Verification: Verify that resistance to ground has returned to standard kilo-ohm ranges before applying mains power.
     `,
+    diagnosticTable: {
+      title: 'Symptom-to-Component Laptop Motherboard Diagnostic Matrix',
+      rows: [
+        {
+          symptom: 'Charger LED shuts off instantly when plugged in',
+          likelyComponent: 'Primary 19V/20V DC-in MOSFET or shorted ceramic capacitor (CLR / B+ rail)',
+          diagnosticCheck: 'Multimeter shows < 2 ohms to ground on current-sense resistor (PR)',
+          repairAction: 'Inject 1V @ 2A on B+ rail, locate hotspot via thermal camera, replace shorted MLCC or FET',
+        },
+        {
+          symptom: 'Dead board, 0.00A draw on DC bench supply',
+          likelyComponent: 'Open DC-in gate MOSFET, blown input fuse, or faulty USB-C PD controller IC',
+          diagnosticCheck: '19V stops at first input MOSFET gate; ACDET pin below 2.4V on charger IC',
+          repairAction: 'Replace faulty input protection MOSFET or reball/replace BQ24780S / USB-C PD IC',
+        },
+        {
+          symptom: 'Board draws 0.08A–0.35A before pressing power button',
+          likelyComponent: '3.3V / 5V Always-On (ALW) LDO regulator or Super I/O (EC) chip short',
+          diagnosticCheck: '3V3_ALW or 5V_ALW inductor measures near 0 ohms; EC chip warms up on thermal cam',
+          repairAction: 'Isolate coil load side, replace shorted 3V/5V PWM IC or flash and replace EC chip',
+        },
+        {
+          symptom: 'Power LED blinks once then turns off immediately',
+          likelyComponent: 'Secondary rail short (1.8V, 1.2V RAM, or 1.05V PCH rail)',
+          diagnosticCheck: 'Check resistance on all secondary buck inductors; one coil reads < 5 ohms',
+          repairAction: 'Lift phase coil to isolate load vs driver side; replace shorted tantalum/ceramic cap',
+        },
+        {
+          symptom: 'Fan spins at full speed, no display on internal or external screen',
+          likelyComponent: 'Missing CPU VCore phase, corrupted SPI BIOS firmware, or dead GPU buck MOSFET',
+          diagnosticCheck: '0V on CPU VCore coils while RAM 1.2V and PCH 1.05V are present',
+          repairAction: 'Reprogram clean ME-region SPI BIOS chip or replace faulty DrMOS VCore driver IC',
+        },
+        {
+          symptom: 'Battery refuses to charge despite working on AC adapter',
+          likelyComponent: 'Faulty battery charging IC (BQ/ISL series) or blown SMBus ESD diode',
+          diagnosticCheck: 'Missing 3.3V pull-up on SDA/SCL battery clock/data lines or low ACOK signal',
+          repairAction: 'Replace charging controller IC and damaged SMBus current-limiting resistors',
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Can a shorted laptop motherboard be repaired without replacing the whole board?',
+        answer: 'Yes. Over 80% of dead laptop motherboards fail due to a single shorted ceramic SMD capacitor, blown 19V input MOSFET, or damaged charging IC. Component-level micro-soldering restores the original board at a fraction of motherboard replacement cost.',
+      },
+      {
+        question: 'What voltage is safe to inject when finding a motherboard short circuit?',
+        answer: 'Always start at 1.0V with a 1.5A to 2.5A current limit on a regulated DC bench power supply, and never inject voltage above a rail’s rated operating voltage (especially on CPU/PCH rails near 0.8V–1.05V) to avoid destroying the processor.',
+      },
+      {
+        question: 'Why does my laptop charger light turn off as soon as I plug it into the laptop?',
+        answer: 'That indicates a hard short circuit on the primary 19V/20V B+ power rail. The charger’s built-in over-current protection trips immediately to prevent fire or trace burning.',
+      },
+      {
+        question: 'How do technicians pinpoint a tiny shorted SMD capacitor among hundreds on the board?',
+        answer: 'After confirming low resistance to ground with a digital multimeter, technicians inject controlled low voltage into the shorted rail and scan the PCB with a thermal imaging camera or rosin flux smoke—the shorted component heats up instantly.',
+      },
+      {
+        question: 'Is motherboard short circuit repair safe for my SSD data?',
+        answer: 'Yes. During chip-level motherboard diagnostics, technicians disconnect the NVMe/SATA storage drive and battery first so your files stay completely untouched throughout the repair.',
+      },
+    ],
   },
   {
     id: 'hr-02',

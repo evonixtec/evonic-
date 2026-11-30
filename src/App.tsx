@@ -1522,7 +1522,7 @@ export default function App() {
                     Free Seller Utility · 10 Global Markets
                   </p>
                   <h3 className="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
-                    eBay Marketplace Fee &amp; Profit Builder
+                    eBay Fee &amp; Profit Calculator
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-600 max-w-2xl leading-relaxed">
                     Calculate exact Final Value Fees (FVF), promoted listings, international tariffs, and 100x bulk order margins across USA, UK, Germany, and 7 other global hubs.
@@ -1530,14 +1530,14 @@ export default function App() {
                 </div>
                 <div className="flex flex-col sm:flex-row items-center gap-3 shrink-0">
                   <a
-                    href="/ebay-fee-calculator"
+                    href="/tools/ebay-fee-calculator"
                     onClick={(e) => {
                       e.preventDefault();
                       navigateToPage('ebay-fee-calculator');
                     }}
                     className="px-5 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
                   >
-                    <span>Open eBay Fee Calculator</span>
+                    <span>eBay Fee &amp; Profit Calculator</span>
                     <ArrowRight className="w-4 h-4" />
                   </a>
                   <a
@@ -1655,9 +1655,9 @@ export default function App() {
               <PageHeaderBanner
                 transparentBg
                 currentPage="about"
-                breadcrumbCurrent="About Us"
+                breadcrumbCurrent="About Evonix Technologies"
                 badgeText="20+ Years UAE Corporate Excellence"
-                title="About evonix & Our Dubai Heritage"
+                title="About Evonix Technologies"
                 subtitle="Two decades of international engineering experience managing mission-critical IT infrastructure in Dubai, now translated into a high-precision diagnostic lab and tech hub in Sialkot, Pakistan."
                 onNavigateHome={() => navigateToPage('home')}
                 onOpenQuote={() => handleOpenQuote('Corporate Partnership')}

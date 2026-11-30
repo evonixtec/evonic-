@@ -28,7 +28,7 @@ export const ORGANIZATION_SCHEMA = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': `${BASE_URL}/#organization`,
   name: 'Evonix Technologies',
-  alternateName: 'evonix technologies',
+  alternateName: ['Evonix', 'Evonix Tech', 'EvonixTec'],
   url: `${BASE_URL}/`,
   logo: OFFICIAL_SQUARE_LOGO,
   image: `${BASE_URL}/logo-192x192.png`,
@@ -644,12 +644,12 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
  */
 export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   home: {
-    title: 'Evonix Technologies | Software & POS',
+    title: 'Evonix Technologies | Custom Software, ERP/POS & Web Development Company',
     description:
-      'Evonix Technologies builds custom software, offline retail POS systems, and Sialkot export ERPs backed by 20+ years of UAE engineering standards.',
-    ogTitle: 'Evonix Technologies | Software & POS',
+      'Official site of Evonix Technologies. We build custom web & e-commerce platforms, Evonix Hisaab Pro ERP/POS, and AI business automation for UAE, UK, USA & Pakistan.',
+    ogTitle: 'Evonix Technologies | Custom Software, ERP/POS & Web Development Company',
     ogDescription:
-      'Custom software engineering, offline retail POS systems, and Sialkot export ERPs backed by 20+ years of UAE technology leadership.',
+      'Official site of Evonix Technologies. We build custom web & e-commerce platforms, Evonix Hisaab Pro ERP/POS, and AI business automation for UAE, UK, USA & Pakistan.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     canonicalUrl: `${BASE_URL}/`,
@@ -808,12 +808,12 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   invoice: {
-    title: 'Free Global Invoice Generator | Evonix',
+    title: 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools',
     description:
-      'Create multi-currency commercial invoices in your browser with automatic tax math, Code128 barcodes, and instant A4 PDF export with zero signup.',
-    ogTitle: 'Free Global Invoice Generator | Evonix',
+      'Create and download professional PDF invoices in seconds with custom tax, currency, and logo support. 100% free, no login required.',
+    ogTitle: 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools',
     ogDescription:
-      'Create commercial invoices locally in your browser with 150+ currencies, tax rules, and instant A4 PDF downloads.',
+      'Create and download professional PDF invoices in seconds with custom tax, currency, and logo support. 100% free, no login required.',
     ogType: 'website',
     ogImage: `${BASE_URL}/images/micro-invoice-generator-2026.png`,
     canonicalUrl: `${BASE_URL}/tools/invoice-generator`,
@@ -1047,13 +1047,13 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   'sialkot-export-erp': {
-    title: 'Sialkot Export ERP Software | Evonix',
+    title: 'Sialkot Export ERP Software | Surgical, Sports & Leather Factory Management — Evonix',
     description:
-      'Custom manufacturing ERP for Sialkot surgical, leather, and sportswear exporters featuring job-card tracking, packing lists, and WeBOC billing.',
+      'Offline-first ERP software built for Sialkot manufacturers & exporters. Manage raw material lots, WebOC/customs export docs, batch costing & accounting.',
     canonicalUrl: `${BASE_URL}/sialkot-export-erp`,
-    ogTitle: 'Sialkot Export ERP Software | Evonix',
+    ogTitle: 'Sialkot Export ERP Software | Surgical, Sports & Leather Factory Management — Evonix',
     ogDescription:
-      'Industrial export ERP built for Sialkot factories to manage raw materials, job cards, packing lists, and WeBOC compliance.',
+      'Offline-first ERP software built for Sialkot manufacturers & exporters. Manage raw material lots, WebOC/customs export docs, batch costing & accounting.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     keywords: [
@@ -1325,13 +1325,13 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   'installation-guide': {
-    title: 'Desktop Software Setup Guide | Evonix',
+    title: 'Evonix Hisaab Pro Installation & Setup Guide (Windows Offline ERP & POS)',
     description:
-      'Windows 10/11 and macOS setup instructions for Evonix desktop calculators, license key activation, and offline workstation prep.',
+      'Step-by-step installation, license activation, and 80mm thermal printer setup guide for Evonix Hisaab Pro desktop ERP & POS software.',
     canonicalUrl: `${BASE_URL}/installation-guide`,
-    ogTitle: 'Desktop Software Setup Guide | Evonix',
+    ogTitle: 'Evonix Hisaab Pro Installation & Setup Guide (Windows Offline ERP & POS)',
     ogDescription:
-      'Step-by-step installation and license activation instructions for Windows and macOS desktop tools.',
+      'Step-by-step installation, license activation, and 80mm thermal printer setup guide for Evonix Hisaab Pro desktop ERP & POS software.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     keywords: [

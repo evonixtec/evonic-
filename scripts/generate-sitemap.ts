@@ -11,6 +11,18 @@ const DOMAIN_STORE = 'https://store.evonixtec.com';
 // Current standardized UTC ISO timestamp for search engines
 const CURRENT_TIMESTAMP = new Date().toISOString();
 const TODAY = CURRENT_TIMESTAMP.split('T')[0];
+// Explicit 2026-12-01 lastmod for the 6 priority title-refreshed pages so Googlebot re-crawls immediately
+const PRIORITY_REFRESH_LASTMOD = TODAY >= '2026-12-01' ? TODAY : '2026-12-01';
+const PRIORITY_REFRESH_TOOL_SLUGS = new Set([
+  'shopify-fee-calculator',
+  'temu-seller-calculator',
+  'ebay-fee-calculator',
+  'invoice-generator',
+]);
+const PRIORITY_REFRESH_BLOG_SLUGS = new Set([
+  'automated-audit-trails-preventing-employee-theft',
+  'diagnosing-laptop-motherboard-short-circuits-chip-level',
+]);
 
 function buildSitemapXml(urls: { loc: string; lastmod?: string; changefreq: string; priority: string }[]): string {
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -37,7 +49,7 @@ ${urls
 // 100% 200-OK canonical URLs. Strictly NO 301 redirect URLs.
 // ==========================================
 const mainCoreRoutes = [
-  { loc: `${DOMAIN_MAIN}/`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/`, changefreq: 'daily', priority: '1.0', lastmod: PRIORITY_REFRESH_LASTMOD },
   { loc: `${DOMAIN_MAIN}/tools`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services/custom-software-development`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
@@ -50,23 +62,30 @@ const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/portfolio`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/portfolio/websites`, changefreq: 'monthly', priority: '0.80', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/portfolio/software`, changefreq: 'monthly', priority: '0.80', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/sialkot-export-erp`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/sialkot-export-erp`, changefreq: 'weekly', priority: '0.90', lastmod: PRIORITY_REFRESH_LASTMOD },
   { loc: `${DOMAIN_MAIN}/guides`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/about`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/about`, changefreq: 'weekly', priority: '0.85', lastmod: PRIORITY_REFRESH_LASTMOD },
   { loc: `${DOMAIN_MAIN}/contact`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/locations`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/locations/sialkot/pos-hardware`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/installation-guide`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/installation-guide`, changefreq: 'weekly', priority: '0.85', lastmod: PRIORITY_REFRESH_LASTMOD },
   { loc: `${DOMAIN_MAIN}/tools/micro-invoice-generator`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
   // All canonical tools hosted on www.evonixtec.com/tools/[slug]
-  // (Excludes Etsy tools whose single canonical host is tools.evonixtec.com)
+  // (Excludes Etsy tools whose single canonical host is tools.evonixtec.com, and sialkot-export-erp whose canonical URL is /sialkot-export-erp)
   ...Object.values(toolsRegistry)
-    .filter((tool) => tool.slug !== 'etsy-trend-finder' && tool.slug !== 'etsy-fee-calculator')
+    .filter(
+      (tool) =>
+        tool.slug !== 'etsy-trend-finder' &&
+        tool.slug !== 'etsy-fee-calculator' &&
+        tool.slug !== 'sialkot-export-erp'
+    )
     .map((tool) => ({
       loc: `${DOMAIN_MAIN}/tools/${tool.slug}`,
       changefreq: 'daily',
       priority: '0.95',
-      lastmod: CURRENT_TIMESTAMP,
+      lastmod: PRIORITY_REFRESH_TOOL_SLUGS.has(tool.slug)
+        ? PRIORITY_REFRESH_LASTMOD
+        : CURRENT_TIMESTAMP,
     })),
 ];
 
@@ -107,7 +126,9 @@ const policyRoutes = [
 // All technical blogs and field guides
 const mainBlogRoutes = B2B_BLOGS.map((blog) => ({
   loc: `${DOMAIN_MAIN}/blog/${blog.slug}`,
-  lastmod: CURRENT_TIMESTAMP,
+  lastmod: PRIORITY_REFRESH_BLOG_SLUGS.has(blog.slug)
+    ? PRIORITY_REFRESH_LASTMOD
+    : CURRENT_TIMESTAMP,
   changefreq: 'weekly',
   priority: '0.85',
 }));
@@ -145,7 +166,9 @@ const storeRoutes = [
   { loc: `${DOMAIN_STORE}/thermal-hotspot-inspector`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
   ...HARDWARE_STORE_BLOGS.map((blog) => ({
     loc: `${DOMAIN_STORE}/blog/${blog.slug}`,
-    lastmod: CURRENT_TIMESTAMP,
+    lastmod: PRIORITY_REFRESH_BLOG_SLUGS.has(blog.slug)
+      ? PRIORITY_REFRESH_LASTMOD
+      : CURRENT_TIMESTAMP,
     changefreq: 'weekly',
     priority: '0.80',
   })),

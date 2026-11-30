@@ -15,6 +15,25 @@ export interface BlogFAQ {
   answer: string;
 }
 
+export interface BlogDiagnosticRow {
+  symptom: string;
+  likelyComponent: string;
+  diagnosticCheck: string;
+  repairAction: string;
+}
+
+export interface BlogHighlightCta {
+  badge: string;
+  heading: string;
+  description: string;
+  primaryLabel: string;
+  primaryHref: string;
+  primarySection: string;
+  secondaryLabel: string;
+  secondaryHref: string;
+  secondarySection: string;
+}
+
 export interface BlogPost {
   id: string;
   slug: string;
@@ -37,4 +56,9 @@ export interface BlogPost {
   imageAlt?: string;
   content: string;
   faqs?: BlogFAQ[];
+  diagnosticTable?: {
+    title: string;
+    rows: BlogDiagnosticRow[];
+  };
+  highlightCta?: BlogHighlightCta;
 }

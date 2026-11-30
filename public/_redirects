@@ -21,6 +21,7 @@ https://www.evonixtec.com/etsy-fee-calculator/            https://tools.evonixte
 # Native 200 OK serving for Etsy tools & static assets on tools.evonixtec.com (exempt from wildcard redirect)
 https://tools.evonixtec.com/etsy-trend-finder             /etsy-trend-finder/index.html                      200
 https://tools.evonixtec.com/etsy-fee-calculator           /etsy-fee-calculator/index.html                    200
+https://tools.evonixtec.com/googlef7905f63d2db9f7f.html   /googlef7905f63d2db9f7f.html                        200
 https://tools.evonixtec.com/robots.txt                    /robots.txt                                        200
 https://tools.evonixtec.com/llms.txt                      /llms.txt                                          200
 https://tools.evonixtec.com/llms-full.txt                 /llms-full.txt                                     200
@@ -32,32 +33,33 @@ https://tools.evonixtec.com/hex-code-lookup               https://www.evonixtec.
 https://tools.evonixtec.com/*                             https://www.evonixtec.com/tools/:splat             301!
 https://tools.evonixtec.com/                              https://www.evonixtec.com/tools                    301!
 
-# 301 Permanent Redirects for all Legacy Root Calculator URLs -> /tools/[slug]
-/stripe-fee-calculator                 /tools/stripe-fee-calculator                 301!
-/amazon-fba-calculator                 /tools/amazon-fba-calculator                 301!
-/amazon-fba-fee-calculator             /tools/amazon-fba-calculator                 301!
-/ebay-fee-calculator                   /tools/ebay-fee-calculator                   301!
-/tiktok-shop-fee-calculator            /tools/tiktok-shop-fee-calculator            301!
-/shopify-fee-calculator                /tools/shopify-fee-calculator                301!
-/temu-seller-calculator                /tools/temu-seller-calculator                301!
-/amazon-fbm-calculator                 /tools/amazon-fbm-calculator                 301!
-/invoice                               /tools/invoice-generator                     301!
-/export-barcode-studio                 /tools/barcode-label-studio                  301!
-/cbm-calculator                        /tools/export-cbm-calculator                 301!
-/ecommerce-calculator                  /tools/ecommerce-margin-calculator           301!
-/developer-cost-calculator             /tools/developer-cost-calculator             301!
-/ai-visibility-checker                 /tools/ai-visibility-checker                 301!
-/uk-eu-vat-calculator                  /tools/uk-eu-vat-calculator                  301!
-/us-duty-nexus-estimator               /tools/us-duty-nexus-estimator               301!
-/ce-ukca-compliance-generator          /tools/ce-ukca-compliance-generator          301!
-/printer-diagnostics                   /tools/printer-diagnostics                   301!
-/factory-network-tester                /tools/factory-network-tester                301!
-/live-repair-tracker                   /tools/live-repair-tracker                   301!
-/hs-code-lookup                        /tools/hs-code-lookup                        301!
-/hex-code-lookup                       /tools/hs-code-lookup                        301!
-/tools/hex-code-lookup                 /tools/hs-code-lookup                        301!
-/schema-generator                      /tools/schema-generator                      301!
-/trend-intelligence-suite              /tools/trend-intelligence-suite              301!
+# 301 Permanent Redirects for all Legacy Root Calculator URLs -> https://www.evonixtec.com/tools/[slug]
+/stripe-fee-calculator                 https://www.evonixtec.com/tools/stripe-fee-calculator                 301!
+/amazon-fba-calculator                 https://www.evonixtec.com/tools/amazon-fba-calculator                 301!
+/amazon-fba-fee-calculator             https://www.evonixtec.com/tools/amazon-fba-calculator                 301!
+/ebay-fee-calculator                   https://www.evonixtec.com/tools/ebay-fee-calculator                   301!
+/tiktok-shop-fee-calculator            https://www.evonixtec.com/tools/tiktok-shop-fee-calculator            301!
+/shopify-fee-calculator                https://www.evonixtec.com/tools/shopify-fee-calculator                301!
+/temu-seller-calculator                https://www.evonixtec.com/tools/temu-seller-calculator                301!
+/amazon-fbm-calculator                 https://www.evonixtec.com/tools/amazon-fbm-calculator                 301!
+/invoice                               https://www.evonixtec.com/tools/invoice-generator                     301!
+/export-barcode-studio                 https://www.evonixtec.com/tools/barcode-label-studio                  301!
+/cbm-calculator                        https://www.evonixtec.com/tools/export-cbm-calculator                 301!
+/ecommerce-calculator                  https://www.evonixtec.com/tools/ecommerce-margin-calculator           301!
+/developer-cost-calculator             https://www.evonixtec.com/tools/developer-cost-calculator             301!
+/ai-visibility-checker                 https://www.evonixtec.com/tools/ai-visibility-checker                 301!
+/uk-eu-vat-calculator                  https://www.evonixtec.com/tools/uk-eu-vat-calculator                  301!
+/us-duty-nexus-estimator               https://www.evonixtec.com/tools/us-duty-nexus-estimator               301!
+/ce-ukca-compliance-generator          https://www.evonixtec.com/tools/ce-ukca-compliance-generator          301!
+/printer-diagnostics                   https://www.evonixtec.com/tools/printer-diagnostics                   301!
+/factory-network-tester                https://www.evonixtec.com/tools/factory-network-tester                301!
+/live-repair-tracker                   https://www.evonixtec.com/tools/live-repair-tracker                   301!
+/hs-code-lookup                        https://www.evonixtec.com/tools/hs-code-lookup                        301!
+/hex-code-lookup                       https://www.evonixtec.com/tools/hs-code-lookup                        301!
+/tools/hex-code-lookup                 https://www.evonixtec.com/tools/hs-code-lookup                        301!
+/schema-generator                      https://www.evonixtec.com/tools/schema-generator                      301!
+/trend-intelligence-suite              https://www.evonixtec.com/tools/trend-intelligence-suite              301!
+/tools/sialkot-export-erp              https://www.evonixtec.com/sialkot-export-erp                          301!
 
 # SPA Catch-all (serves existing pre-rendered static HTML files first, falls back to /index.html)
 /*    /index.html   200

@@ -530,14 +530,26 @@ We develop cross-platform iOS and Android mobile apps with full offline synchron
     metaDescription: 'How retail store owners detect billing manipulation, voided transaction tricks, and cash discrepancies with automated forensic logs.',
     targetKeywords: ['POS audit trail', 'prevent cashier theft', 'retail fraud detection', 'point of sale security'],
     internalLinks: [
-      { label: 'Secure POS Systems', targetSection: 'services', anchorText: 'Tamper-Proof POS Solutions' },
+      { label: 'Evonix Hisaab Pro ERP & POS', targetSection: 'erp-pos-software', anchorText: 'Evonix Hisaab Pro — Offline ERP & POS with Audit Trails' },
+      { label: 'Custom Audit-Trail Software', targetSection: 'custom-software-development', anchorText: 'Custom Payroll, Locker & Financial Audit Software' },
     ],
+    highlightCta: {
+      badge: 'Tamper-Proof Payroll, Locker & Financial Audit Software',
+      heading: 'Stop Cash Leakage & Unauthorized Edits with Immutable Audit Trails',
+      description: 'Need role-based cashier permissions, payroll approval logs, locker access tracking, or tamper-proof financial audit trails? Deploy Evonix Hisaab Pro offline ERP/POS out of the box, or commission custom audit-trail software built for your exact workflow.',
+      primaryLabel: 'View Evonix Hisaab Pro ERP/POS',
+      primaryHref: '/services/erp-pos-software',
+      primarySection: 'erp-pos-software',
+      secondaryLabel: 'Custom Software Development',
+      secondaryHref: '/services/custom-software-development',
+      secondarySection: 'custom-software-development',
+    },
     content: `
 Automated Audit Trails: Eliminating Cash Register Discrepancies
 Cash counter leakage and unauthorized discount overrides are persistent headaches for retail owners. When cash drawer totals fail to reconcile at closing time, identifying whether the error stemmed from cashier theft or honest mistake requires forensic audit logs.
 
 Cryptographic Event Ledger
-evonix POS records every single user interaction in an append-only, immutable audit ledger. Every drawer opening event, item deletion, receipt void, and price modification is permanently stamped with user ID, precise millisecond timestamp, and CCTV camera frame reference, completely eliminating mystery cash drawer variances.
+Evonix Hisaab Pro records every single user interaction in an append-only, immutable audit ledger. Every drawer opening event, item deletion, receipt void, payroll adjustment, locker access log, and price modification is permanently stamped with user ID, precise millisecond timestamp, and manager override reference, eliminating mystery variances across retail counters and finance desks.
     `,
   },
   {

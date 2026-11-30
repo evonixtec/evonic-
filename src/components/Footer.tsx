@@ -241,7 +241,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                   }}
                   className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                 >
-                  Export ERP
+                  Sialkot Export ERP Software
                 </a>
               </li>
               <li className="text-slate-200">
@@ -307,7 +307,43 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                   }}
                   className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                 >
-                  eBay Fee &amp; Profit Builder
+                  eBay Fee &amp; Profit Calculator
+                </a>
+              </li>
+              <li className="text-slate-200">
+                <a
+                  href="/tools/shopify-fee-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('shopify-fee-calculator');
+                  }}
+                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                >
+                  Shopify Fee &amp; Profit Calculator
+                </a>
+              </li>
+              <li className="text-slate-200">
+                <a
+                  href="/tools/temu-seller-calculator"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('temu-seller-calculator');
+                  }}
+                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                >
+                  Temu Seller Fee Calculator
+                </a>
+              </li>
+              <li className="text-slate-200">
+                <a
+                  href="/installation-guide"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('installation-guide');
+                  }}
+                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                >
+                  Evonix Hisaab Pro Installation &amp; Setup Guide
                 </a>
               </li>
               <li className="text-slate-200">
@@ -319,7 +355,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                   }}
                   className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                 >
-                  Micro-Invoice Generator
+                  Free Online Invoice Generator
                 </a>
               </li>
               <li className="text-slate-200">
@@ -687,7 +723,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              About
+              About Evonix Technologies
             </a>
             <span>·</span>
             <a
@@ -705,7 +741,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
-              Export ERP
+              Sialkot Export ERP Software
             </a>
             <span>·</span>
             <a

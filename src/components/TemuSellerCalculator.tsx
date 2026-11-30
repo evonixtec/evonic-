@@ -66,7 +66,8 @@ export default function TemuSellerCalculator() {
   const [licenseKeyInput, setLicenseKeyInput] = useState('');
   const [licenseError, setLicenseError] = useState('');
   const [licenseSuccess, setLicenseSuccess] = useState('');
-  const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [activeFaq, setActiveFaq] = useState<number | null>(0);
+  const [tableModel, setTableModel] = useState<'semi' | 'full'>('semi');
 
   const currentDeviceId = getHardwareDeviceId();
 
@@ -448,54 +449,145 @@ export default function TemuSellerCalculator() {
             </ul>
           </div>
 
-          <div className="space-y-3">
-            <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
-              Workflow
-            </h2>
-            <p className="text-xs sm:text-sm text-[#86868b] leading-relaxed">
-              Input bulk manufacturing cost, freight, category index, retail. temu fee calculator shows final payout.
+          {/* Interactive 2026–2027 Temu Seller Fee & Margin Breakdown Table */}
+          <div className="space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
+                  2026–2027 Temu Seller Fee &amp; Margin Breakdown
+                </h2>
+                <p className="text-xs sm:text-sm text-[#86868b] mt-1">
+                  Live comparison across all Temu categories using your current retail price (${sellingPrice.toFixed(2)}) and landed unit cost (${(factoryCogs + bulkFreightUnit + packagingQcCost).toFixed(2)}).
+                </p>
+              </div>
+              <div className="inline-flex p-1 bg-white rounded-xl border border-slate-200 shrink-0 self-start">
+                <button
+                  type="button"
+                  onClick={() => setTableModel('semi')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    tableModel === 'semi' ? 'bg-[#C81E1E] text-white' : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  Semi-Managed
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setTableModel('full')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer transition-colors ${
+                    tableModel === 'full' ? 'bg-[#C81E1E] text-white' : 'text-slate-700 hover:bg-slate-50'
+                  }`}
+                >
+                  Fully-Managed
+                </button>
+              </div>
+            </div>
+
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+              <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
+                    <th className="py-3 px-4 font-semibold">Category</th>
+                    <th className="py-3 px-3 font-semibold text-right">Commission</th>
+                    <th className="py-3 px-3 font-semibold text-right">Fulfillment / Tariff</th>
+                    <th className="py-3 px-3 font-semibold text-right">Net Profit / Unit</th>
+                    <th className="py-3 px-4 font-semibold text-right">Net Margin</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {TEMU_CATEGORIES.map((cat) => {
+                    const effectiveCommPct =
+                      tableModel === 'semi' ? cat.commissionRate : Math.max(2, cat.commissionRate - 3);
+                    const fulfillmentExtra = tableModel === 'semi' ? 2.4 : 0.9;
+                    const commCost = sellingPrice * (effectiveCommPct / 100);
+                    const tariffCost = sellingPrice * (customsTariffPercent / 100);
+                    const unitLanded = factoryCogs + bulkFreightUnit + packagingQcCost;
+                    const unitProfit = sellingPrice - commCost - tariffCost - fulfillmentExtra - unitLanded;
+                    const unitMarginPct = sellingPrice > 0 ? (unitProfit / sellingPrice) * 100 : 0;
+                    const isSelected = cat.id === categoryId;
+
+                    return (
+                      <tr
+                        key={cat.id}
+                        onClick={() => setCategoryId(cat.id)}
+                        className={`cursor-pointer transition-colors ${
+                          isSelected ? 'bg-red-50/70 font-semibold' : 'hover:bg-slate-50'
+                        }`}
+                      >
+                        <td className="py-3 px-4 text-[#1d1d1f]">
+                          {cat.name.replace(/\s*\(\d+%\)$/, '')}
+                          {isSelected && (
+                            <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded bg-[#C81E1E] text-white font-semibold">
+                              Active
+                            </span>
+                          )}
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono text-slate-700">
+                          {effectiveCommPct.toFixed(1)}% (${commCost.toFixed(2)})
+                        </td>
+                        <td className="py-3 px-3 text-right font-mono text-slate-700">
+                          ${(tariffCost + fulfillmentExtra).toFixed(2)}
+                        </td>
+                        <td className={`py-3 px-3 text-right font-mono font-bold ${unitProfit >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
+                          ${unitProfit.toFixed(2)}
+                        </td>
+                        <td className={`py-3 px-4 text-right font-mono font-bold ${unitMarginPct >= 20 ? 'text-emerald-700' : unitMarginPct >= 0 ? 'text-amber-700' : 'text-red-600'}`}>
+                          {unitMarginPct.toFixed(1)}%
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-[11px] text-slate-500">
+              Click any category row to apply it to the calculator above. Semi-Managed includes an estimated $2.40 local fulfillment buffer; Fully-Managed includes $0.90 inbound consolidation handling.
             </p>
           </div>
 
-          {/* FAQs */}
+          {/* 6 Visible FAQs (Synced with FAQPage JSON-LD in <head>) */}
           <div className="space-y-4">
             <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
-              FAQs
+              Temu Seller Fee &amp; Profit FAQs (2026–2027)
             </h2>
             <div className="space-y-2.5">
               {[
                 {
-                  q: 'How temu seller fee calculator processes commissions?',
-                  a: '5% to 15% per category, mapped automatically based on your product classification.'
+                  q: 'How much commission does Temu charge sellers in 2026–2027?',
+                  a: 'In 2026–2027, Temu charges 0% monthly subscription fees and typical semi-managed referral commissions between 2% and 10% depending on product category (such as electronics, home goods, apparel, and beauty) and fulfillment region.'
                 },
                 {
-                  q: 'Is cross-border via temu seller calculator profitable?',
-                  a: 'Yes if low-cost manufacturing + calculation are kept in strict alignment.'
+                  q: 'What is the difference between Temu Fully-Managed and Semi-Managed models?',
+                  a: 'Under Fully-Managed, you ship inventory to Temu consolidation warehouses and Temu sets retail pricing, runs ads, and ships globally. Under Semi-Managed, you fulfill from local US, UK, or EU warehouses, control retail pricing, and pay category commission plus local delivery.'
                 },
                 {
-                  q: 'Does temu commission calculator need monthly fee?',
-                  a: 'Currently no monthly fee, only per-transaction platform commissions.'
+                  q: 'How do you calculate Temu seller profit margin after ad spend (ROAS)?',
+                  a: 'Subtract your landed product cost (COGS + inbound freight + packaging), Temu category commission, local warehouse fulfillment fee, and ad cost (Sale Price / ROAS) from retail revenue. At a 4.0x ROAS, ad spend takes 25% of gross order value before net margin.'
                 },
                 {
-                  q: 'How optimize pricing via temu profit calculator?',
-                  a: 'Retail must cover COGS + Freight + Commission + Fulfillment to maintain healthy cash reserves.'
+                  q: 'How do Temu rolling reserves and quality return deductions work?',
+                  a: 'Temu typically holds a 10% to 15% rolling reserve during payout settlement windows and may apply refund or quality defect penalties if orders ship late or fail inspection.'
                 },
                 {
-                  q: 'Can temu seller margin calculator process multi-currency?',
-                  a: 'Yes, converts cross-border costs vs retail across USD, EUR, PKR, and AED.'
+                  q: 'What minimum profit margin should Temu semi-managed sellers target before scaling?',
+                  a: 'Target at least 35% to 45% pre-ad gross contribution margin so local shipping surcharges, return rate allowances (5%–10%), and reserve holdbacks still leave healthy net profit.'
+                },
+                {
+                  q: 'Does Temu charge a monthly seller account fee or listing fee?',
+                  a: 'No. Temu does not charge a monthly store subscription or per-listing insertion fee. Your primary deductions are category commissions, fulfillment/shipping fees, customs duties, and any optional promotional discounts.'
                 }
               ].map((item, idx) => (
                 <div key={idx} className="apple-result-box p-4">
                   <button
+                    type="button"
                     onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
                     className="w-full flex items-center justify-between text-left text-xs sm:text-sm font-bold text-[#1d1d1f] cursor-pointer"
                   >
                     <span>Q{idx + 1}: {item.q}</span>
-                    <ChevronDown className={`w-4 h-4 transition-transform ${activeFaq === idx ? 'rotate-180 text-[#0071e3]' : 'text-slate-400'}`} />
+                    <ChevronDown className={`w-4 h-4 transition-transform shrink-0 ml-2 ${activeFaq === idx ? 'rotate-180 text-[#0071e3]' : 'text-slate-400'}`} />
                   </button>
                   {activeFaq === idx && (
-                    <p className="mt-2 text-xs text-[#86868b] leading-relaxed pt-2 border-t border-black/6">
-                      A: {item.a}
+                    <p className="mt-2 text-xs text-[#6e6e73] leading-relaxed pt-2 border-t border-black/6">
+                      {item.a}
                     </p>
                   )}
                 </div>

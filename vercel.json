@@ -1,6 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "trailingSlash": false,
   "rewrites": [
     {
@@ -22,7 +22,55 @@
       "destination": "/etsy-fee-calculator/index.html"
     },
     {
-      "source": "/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|llms|og-image\\.jpg).*)",
+      "source": "/tools/shopify-fee-calculator",
+      "destination": "/tools/shopify-fee-calculator/index.html"
+    },
+    {
+      "source": "/tools/temu-seller-calculator",
+      "destination": "/tools/temu-seller-calculator/index.html"
+    },
+    {
+      "source": "/tools/ebay-fee-calculator",
+      "destination": "/tools/ebay-fee-calculator/index.html"
+    },
+    {
+      "source": "/sialkot-export-erp",
+      "destination": "/sialkot-export-erp/index.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about/index.html"
+    },
+    {
+      "source": "/installation-guide",
+      "destination": "/installation-guide/index.html"
+    },
+    {
+      "source": "/tools/stripe-fee-calculator",
+      "destination": "/tools/stripe-fee-calculator/index.html"
+    },
+    {
+      "source": "/tools/amazon-fba-calculator",
+      "destination": "/tools/amazon-fba-calculator/index.html"
+    },
+    {
+      "source": "/tools/invoice-generator",
+      "destination": "/tools/invoice-generator/index.html"
+    },
+    {
+      "source": "/tools/ai-visibility-checker",
+      "destination": "/tools/ai-visibility-checker/index.html"
+    },
+    {
+      "source": "/blog/automated-audit-trails-preventing-employee-theft",
+      "destination": "/blog/automated-audit-trails-preventing-employee-theft/index.html"
+    },
+    {
+      "source": "/blog/diagnosing-laptop-motherboard-short-circuits-chip-level",
+      "destination": "/blog/diagnosing-laptop-motherboard-short-circuits-chip-level/index.html"
+    },
+    {
+      "source": "/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
       "destination": "/index.html"
     }
   ],
@@ -79,6 +127,11 @@
       "source": "/etsy-fee-calculator",
       "has": [{ "type": "host", "value": "evonixtec.com" }],
       "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/sialkot-export-erp",
+      "destination": "/sialkot-export-erp",
       "permanent": true
     },
     {
@@ -153,62 +206,62 @@
     },
     {
       "source": "/amazon-fba-fee-calculator",
-      "destination": "/tools/amazon-fba-calculator",
+      "destination": "https://www.evonixtec.com/tools/amazon-fba-calculator",
       "permanent": true
     },
     {
       "source": "/amazon-fba-calculator",
-      "destination": "/tools/amazon-fba-calculator",
+      "destination": "https://www.evonixtec.com/tools/amazon-fba-calculator",
       "permanent": true
     },
     {
       "source": "/ebay-fee-calculator",
-      "destination": "/tools/ebay-fee-calculator",
+      "destination": "https://www.evonixtec.com/tools/ebay-fee-calculator",
       "permanent": true
     },
     {
       "source": "/shopify-fee-calculator",
-      "destination": "/tools/shopify-fee-calculator",
+      "destination": "https://www.evonixtec.com/tools/shopify-fee-calculator",
       "permanent": true
     },
     {
       "source": "/amazon-fbm-calculator",
-      "destination": "/tools/amazon-fbm-calculator",
+      "destination": "https://www.evonixtec.com/tools/amazon-fbm-calculator",
       "permanent": true
     },
     {
       "source": "/stripe-fee-calculator",
-      "destination": "/tools/stripe-fee-calculator",
+      "destination": "https://www.evonixtec.com/tools/stripe-fee-calculator",
       "permanent": true
     },
     {
       "source": "/temu-seller-calculator",
-      "destination": "/tools/temu-seller-calculator",
+      "destination": "https://www.evonixtec.com/tools/temu-seller-calculator",
       "permanent": true
     },
     {
       "source": "/ecommerce-calculator",
-      "destination": "/tools/ecommerce-margin-calculator",
+      "destination": "https://www.evonixtec.com/tools/ecommerce-margin-calculator",
       "permanent": true
     },
     {
       "source": "/cbm-calculator",
-      "destination": "/tools/export-cbm-calculator",
+      "destination": "https://www.evonixtec.com/tools/export-cbm-calculator",
       "permanent": true
     },
     {
       "source": "/developer-cost-calculator",
-      "destination": "/tools/developer-cost-calculator",
+      "destination": "https://www.evonixtec.com/tools/developer-cost-calculator",
       "permanent": true
     },
     {
       "source": "/ai-visibility-checker",
-      "destination": "/tools/ai-visibility-checker",
+      "destination": "https://www.evonixtec.com/tools/ai-visibility-checker",
       "permanent": true
     },
     {
       "source": "/invoice",
-      "destination": "/tools/invoice-generator",
+      "destination": "https://www.evonixtec.com/tools/invoice-generator",
       "permanent": true
     },
     {
@@ -359,7 +412,7 @@
       "permanent": true
     },
     {
-      "source": "/:slug((?!etsy-trend-finder$|etsy-fee-calculator$|sitemap\\.xml$|sitemap-tools\\.xml$|robots\\.txt$|llms\\.txt$|llms-full\\.txt$|api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|og-image\\.jpg).+)",
+      "source": "/:slug((?!etsy-trend-finder$|etsy-fee-calculator$|sitemap\\.xml$|sitemap-tools\\.xml$|robots\\.txt$|llms\\.txt$|llms-full\\.txt$|google[a-z0-9]+\\.html$|BingSiteAuth\\.xml$|pinterest-[a-z0-9_]+\\.html$|api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|og-image\\.jpg).+)",
       "has": [
         {
           "type": "host",

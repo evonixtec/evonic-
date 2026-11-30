@@ -288,7 +288,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </div>
                             <div>
                               <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                Sialkot Export ERP
+                                Sialkot Export ERP Software
                               </div>
                               <div className="text-[11px] text-slate-500 line-clamp-1">
                                 Factory Batch Control &amp; WeBOC Sync
@@ -343,7 +343,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
-                    Export ERP
+                    Sialkot Export ERP
                   </a>
 
                   {/* 4. Free Business Tools */}
@@ -506,10 +506,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <ArrowRight className="w-3.5 h-3.5 text-white" />
                     </button>
 
-                    {/* TOP FEATURED SPOTLIGHT: eBay Fee & Profit Builder */}
+                    {/* TOP FEATURED SPOTLIGHT: eBay Fee & Profit Calculator */}
                     <div className="bg-gradient-to-r from-blue-50/90 to-indigo-50/70 border border-blue-200/90 rounded-xl p-1 mb-1">
                       <a
-                        href="/ebay-fee-calculator"
+                        href="/tools/ebay-fee-calculator"
                         onClick={(e) => {
                           e.preventDefault();
                           handlePageSelect('ebay-fee-calculator');
@@ -523,7 +523,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           <div className={`text-xs font-bold truncate flex items-center gap-1.5 ${
                             currentPage === 'ebay-fee-calculator' ? 'text-white' : 'text-blue-900 group-hover:text-blue-700'
                           }`}>
-                            <span>eBay Fee &amp; Profit Builder</span>
+                            <span>eBay Fee &amp; Profit Calculator</span>
                             <span className={`text-[8px] px-1 py-0.2 rounded font-bold ${
                               currentPage === 'ebay-fee-calculator' ? 'bg-white text-blue-700' : 'bg-blue-600 text-white'
                             }`}>
@@ -625,7 +625,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="text-base flex items-center justify-center flex-shrink-0">🏭</span>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs font-bold text-slate-900 group-hover:text-blue-600 truncate">
-                          Sialkot Export ERP Suite
+                          Sialkot Export ERP Software
                         </div>
                         <div className="text-[10px] text-slate-500">WeBOC, export invoices & batch tracking</div>
                       </div>
@@ -653,7 +653,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </button>
 
                     <a
-                      href="/ebay-fee-calculator"
+                      href="/tools/ebay-fee-calculator"
                       onClick={(e) => {
                         e.preventDefault();
                         handlePageSelect('ebay-fee-calculator');
@@ -665,7 +665,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="text-base flex items-center justify-center flex-shrink-0">🏷️</span>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs font-bold text-slate-900 group-hover:text-blue-600 truncate flex items-center gap-1.5">
-                          <span>eBay Fee &amp; Profit Builder</span>
+                          <span>eBay Fee &amp; Profit Calculator</span>
                           <span className="text-[8px] bg-blue-100 text-blue-800 px-1 py-0.2 rounded font-bold">10 Markets</span>
                         </div>
                         <div className="text-[10px] text-slate-500">FVF, Promoted Ads &amp; Real-Time FX</div>
@@ -674,7 +674,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </a>
 
                     <a
-                      href="/tiktok-shop-fee-calculator"
+                      href="/tools/tiktok-shop-fee-calculator"
                       onClick={(e) => {
                         e.preventDefault();
                         handlePageSelect('tiktok-shop-fee-calculator');
@@ -694,7 +694,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </a>
 
                     <a
-                      href="/amazon-fba-calculator"
+                      href="/tools/amazon-fba-calculator"
                       onClick={(e) => {
                         e.preventDefault();
                         handlePageSelect('amazon-fba-calculator');
@@ -714,7 +714,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </a>
 
                     <a
-                      href="/shopify-fee-calculator"
+                      href="/tools/shopify-fee-calculator"
                       onClick={(e) => {
                         e.preventDefault();
                         handlePageSelect('shopify-fee-calculator');
@@ -726,7 +726,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="text-base flex items-center justify-center flex-shrink-0">🛍️</span>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs font-bold text-slate-900 group-hover:text-blue-600 truncate">
-                          Shopify Fee Calculator
+                          Shopify Fee &amp; Profit Calculator
                         </div>
                         <div className="text-[10px] text-slate-500">Plan tiers, gateway &amp; 3P transaction fees</div>
                       </div>
@@ -734,7 +734,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </a>
 
                     <a
-                      href="/stripe-fee-calculator"
+                      href="/tools/stripe-fee-calculator"
                       onClick={(e) => {
                         e.preventDefault();
                         handlePageSelect('stripe-fee-calculator');
@@ -754,7 +754,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </a>
 
                     <a
-                      href="/temu-seller-calculator"
+                      href="/tools/temu-seller-calculator"
                       onClick={(e) => {
                         e.preventDefault();
                         handlePageSelect('temu-seller-calculator');
@@ -766,7 +766,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="text-base flex items-center justify-center flex-shrink-0">🏷️</span>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs font-bold text-slate-900 group-hover:text-blue-600 truncate">
-                          Temu Seller Calculator
+                          Temu Seller Fee Calculator
                         </div>
                         <div className="text-[10px] text-slate-500">Temu margins, warehouse &amp; payouts</div>
                       </div>
@@ -786,15 +786,15 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="text-base flex items-center justify-center flex-shrink-0">💻</span>
                       <div className="flex-1 min-w-0">
                         <div className="text-xs font-bold text-slate-900 group-hover:text-blue-600 truncate">
-                          Desktop Setup &amp; Tools Guide
+                          Evonix Hisaab Pro Installation &amp; Setup Guide
                         </div>
-                        <div className="text-[10px] text-slate-500">Windows (.exe) &amp; Mac (.dmg) free setup</div>
+                        <div className="text-[10px] text-slate-500">Windows offline ERP/POS &amp; 80mm printer setup</div>
                       </div>
                       <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">Guide</span>
                     </a>
 
                     <a
-                      href="/trend-intelligence-suite"
+                      href="/tools/trend-intelligence-suite"
                       onClick={(e) => {
                         e.preventDefault();
                         handlePageSelect('trend-intelligence-suite');
@@ -987,7 +987,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       </div>
                       <div>
                         <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E]">
-                          About Us
+                          About Evonix Technologies
                         </div>
                         <div className="text-[11px] text-slate-500">20+ Years UAE Engineering</div>
                       </div>
@@ -1201,7 +1201,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     currentPage === 'sialkot-export-erp' ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
                   }`}
                 >
-                  <span>Sialkot Export ERP</span>
+                  <span>Sialkot Export ERP Software</span>
                 </a>
 
                 <a
@@ -1232,15 +1232,19 @@ export const Navbar: React.FC<NavbarProps> = ({
               </>
             )}
 
-            {/* About Us */}
-            <button
-              onClick={() => handlePageSelect('about')}
+            {/* About Evonix Technologies */}
+            <a
+              href="/about"
+              onClick={(e) => {
+                e.preventDefault();
+                handlePageSelect('about');
+              }}
               className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold flex items-center justify-between ${
                 currentPage === 'about' ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
               }`}
             >
-              <span>About Us (Dubai Heritage)</span>
-            </button>
+              <span>About Evonix Technologies</span>
+            </a>
 
             {/* Subdomain Bridges for Mobile (Agency Domain) */}
             {!isSubTools && !isSubStore && (
@@ -1352,7 +1356,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   >
                     <div className="flex items-center gap-2">
                       <span className="text-base">🏷️</span>
-                      <span className="font-bold">eBay Fee &amp; Profit Builder</span>
+                      <span className="font-bold">eBay Fee &amp; Profit Calculator</span>
                     </div>
                     <span className={`text-[9px] font-bold px-1.5 py-0.5 rounded ${
                       currentPage === 'ebay-fee-calculator' ? 'bg-blue-800 text-white' : 'bg-blue-600 text-white'
@@ -1408,7 +1412,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span>🏭 Sialkot Export ERP Suite</span>
+                      <span>🏭 Sialkot Export ERP Software</span>
                     </div>
                     <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-blue-100 text-blue-700">ERP</span>
                   </a>
@@ -1458,7 +1462,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
-                    href="/shopify-fee-calculator"
+                    href="/tools/shopify-fee-calculator"
                     onClick={(e) => {
                       e.preventDefault();
                       handlePageSelect('shopify-fee-calculator');
@@ -1468,13 +1472,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span>🛍️ Shopify Fee Calculator</span>
+                      <span>🛍️ Shopify Fee &amp; Profit Calculator</span>
                     </div>
                     <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Shopify</span>
                   </a>
 
                   <a
-                    href="/stripe-fee-calculator"
+                    href="/tools/stripe-fee-calculator"
                     onClick={(e) => {
                       e.preventDefault();
                       handlePageSelect('stripe-fee-calculator');
@@ -1490,7 +1494,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
-                    href="/temu-seller-calculator"
+                    href="/tools/temu-seller-calculator"
                     onClick={(e) => {
                       e.preventDefault();
                       handlePageSelect('temu-seller-calculator');
@@ -1500,7 +1504,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span>🏷️ Temu Seller Calculator</span>
+                      <span>🏷️ Temu Seller Fee Calculator</span>
                     </div>
                     <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-orange-100 text-orange-800">Temu</span>
                   </a>
@@ -1516,13 +1520,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                     }`}
                   >
                     <div className="flex items-center gap-2">
-                      <span>💻 Desktop Setup &amp; Tools Guide</span>
+                      <span>💻 Evonix Hisaab Pro Installation &amp; Setup Guide</span>
                     </div>
                     <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-200 text-slate-800">Guide</span>
                   </a>
 
                   <a
-                    href="/trend-intelligence-suite"
+                    href="/tools/trend-intelligence-suite"
                     onClick={(e) => {
                       e.preventDefault();
                       handlePageSelect('trend-intelligence-suite');

@@ -46,7 +46,8 @@
 
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
   RewriteCond %{REQUEST_URI} !^/(etsy-trend-finder|etsy-fee-calculator)$ [NC]
-  RewriteCond %{REQUEST_URI} !^/(sitemap\.xml|sitemap-tools\.xml|robots\.txt|llms\.txt|llms-full\.txt|manifest\.json|og-image\.jpg)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(sitemap\.xml|sitemap-tools\.xml|robots\.txt|llms\.txt|llms-full\.txt|manifest\.json|og-image\.jpg|BingSiteAuth\.xml)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(google[a-z0-9]+\.html|pinterest-[a-z0-9_]+\.html)$ [NC]
   RewriteCond %{REQUEST_URI} !^/(api|assets|images)/ [NC]
   RewriteCond %{REQUEST_URI} !^/(favicon|logo-|apple-touch-icon) [NC]
   RewriteRule ^(.+)$ https://www.evonixtec.com/tools/$1 [R=301,L]
@@ -80,6 +81,7 @@
   RewriteRule ^tools/hex-code-lookup/?$ https://www.evonixtec.com/tools/hs-code-lookup [R=301,L]
   RewriteRule ^schema-generator/?$ https://www.evonixtec.com/tools/schema-generator [R=301,L]
   RewriteRule ^trend-intelligence-suite/?$ https://www.evonixtec.com/tools/trend-intelligence-suite [R=301,L]
+  RewriteRule ^tools/sialkot-export-erp/?$ https://www.evonixtec.com/sialkot-export-erp [R=301,L]
 
   # Prevent Apache mod_dir from issuing a 301 trailing-slash redirect on pre-rendered folders
   DirectorySlash Off

@@ -50,10 +50,10 @@ export const InstallationGuidePage: React.FC<InstallationGuidePageProps> = ({ on
             <span>Official Desktop Deployment Guide</span>
           </div>
           <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-[#1d1d1f]">
-            Installation, HWID Lock &amp; License Activation Guide
+            Evonix Hisaab Pro Installation &amp; Setup Guide
           </h1>
           <p className="text-sm text-[#86868b] leading-relaxed max-w-3xl">
-            Clean 64-bit native builds for Windows 10/11 and macOS 12 to 15 (Apple Silicon M1/M2/M3 &amp; Intel). Once activated with your Single License Key, software runs 100% offline without internet.
+            Step-by-step installation, license key activation, and 80mm thermal printer setup for Evonix Hisaab Pro Windows offline ERP &amp; POS software and desktop utilities.
           </p>
 
           {/* HWID Card */}

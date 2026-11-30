@@ -49,7 +49,7 @@ export const SialkotExportErpPage: React.FC<SialkotExportErpPageProps> = ({
           </div>
 
           <h1 className="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
-            Sialkot Export ERP & WeBOC Cloud Billing Suite
+            Sialkot Export ERP Software
           </h1>
 
           <p className="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">

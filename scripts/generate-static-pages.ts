@@ -221,7 +221,7 @@ function buildSeoFooter(): string {
             <li><a href="/services/web-ecommerce-development" class="text-white font-medium hover:text-red-300">Web &amp; E-Commerce Development</a></li>
             <li><a href="/software-development-company-uae" class="text-white font-medium hover:text-red-300">Software Development UAE</a></li>
             <li><a href="/services/software-pos" class="text-slate-200 hover:text-white">POS Pricing</a></li>
-            <li><a href="/sialkot-export-erp" class="text-slate-200 hover:text-white">Export ERP</a></li>
+            <li><a href="/sialkot-export-erp" class="text-slate-200 hover:text-white">Sialkot Export ERP Software</a></li>
             <li><a href="/portfolio" class="text-slate-200 hover:text-white">Portfolio</a></li>
             <li><a href="https://store.evonixtec.com" class="text-slate-200 hover:text-white">Hardware Store</a></li>
           </ul>
@@ -235,7 +235,11 @@ function buildSeoFooter(): string {
             `).join('')}
             <li><a href="/locations" class="text-slate-200 hover:text-white">All Locations</a></li>
             <li><a href="/tools" class="text-slate-200 hover:text-white">Business Tools</a></li>
-            <li><a href="/tools/invoice-generator" class="text-slate-200 hover:text-white">Free Invoice Maker</a></li>
+            <li><a href="/tools/shopify-fee-calculator" class="text-slate-200 hover:text-white">Shopify Fee &amp; Profit Calculator</a></li>
+            <li><a href="/tools/temu-seller-calculator" class="text-slate-200 hover:text-white">Temu Seller Fee Calculator</a></li>
+            <li><a href="/tools/ebay-fee-calculator" class="text-slate-200 hover:text-white">eBay Fee &amp; Profit Calculator</a></li>
+            <li><a href="/installation-guide" class="text-slate-200 hover:text-white">Evonix Hisaab Pro Installation &amp; Setup Guide</a></li>
+            <li><a href="/tools/invoice-generator" class="text-slate-200 hover:text-white">Free Online Invoice Generator</a></li>
             <li><a href="/tools/export-cbm-calculator" class="text-slate-200 hover:text-white">Export CBM Calculator</a></li>
           </ul>
         </nav>
@@ -265,7 +269,7 @@ function buildSeoFooter(): string {
           <a href="/terms-and-conditions" class="text-slate-300 hover:text-white">Terms of Service</a>
           <a href="/disclaimer" class="text-slate-300 hover:text-white">Disclaimer</a>
           <a href="/warranty-policy" class="text-slate-300 hover:text-white">Warranty Policy</a>
-          <a href="/about" class="text-slate-300 hover:text-white">About Us</a>
+          <a href="/about" class="text-slate-300 hover:text-white">About Evonix Technologies</a>
           <a href="/contact" class="text-slate-300 hover:text-white">Contact Us</a>
         </nav>
       </div>
@@ -362,9 +366,9 @@ pages.push({
   title: 'About Evonix Technologies | Dubai Heritage',
   description: 'Evonix Technologies brings 20+ years of UAE IT consultancy, custom software engineering, and hardware lab testing to Sialkot businesses.',
   canonical: `${DOMAIN}/about`,
-  heading: 'About EVONIX Technologies',
+  heading: 'About Evonix Technologies',
   subheading: '20+ Years Dubai Corporate IT Experience, Now Serving Sialkot & Punjab',
-  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'About Us', url: '/about' }],
+  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'About Evonix Technologies', url: '/about' }],
   bodyHtml: `
     <div class="space-y-6 text-slate-300">
       <p class="text-base sm:text-lg leading-relaxed text-slate-200">
@@ -473,7 +477,7 @@ pages.push({
         <div class="flex flex-wrap gap-3">
           <a href="/services/web-development" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Web Development</a>
           <a href="/services/software-pos" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Software &amp; POS Systems</a>
-          <a href="/sialkot-export-erp" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Export Factory ERP</a>
+          <a href="/sialkot-export-erp" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Sialkot Export ERP Software</a>
         </div>
       </div>
 
@@ -1636,6 +1640,21 @@ pages.push({
 
 // All 25+ Consolidated Tools under /tools/[slug]
 Object.values(toolsRegistry).forEach((tool) => {
+  // Canonical Sialkot Export ERP lives at /sialkot-export-erp — avoid competing /tools/sialkot-export-erp duplicate
+  if (tool.slug === 'sialkot-export-erp') {
+    pages.push({
+      route: 'tools/sialkot-export-erp',
+      title: 'Sialkot Export ERP Software | Evonix',
+      description: 'Custom manufacturing ERP for Sialkot surgical, leather, and sportswear exporters featuring job-card tracking, packing lists, and WeBOC billing.',
+      canonical: `${DOMAIN}/sialkot-export-erp`,
+      heading: 'Sialkot Export ERP Software',
+      breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Sialkot Export ERP Software', url: '/sialkot-export-erp' }],
+      isRedirect: true,
+      redirectTo: 'sialkot-export-erp',
+      bodyHtml: `<p class="text-slate-300">Redirecting to canonical Sialkot Export ERP Software page...</p>`,
+    });
+    return;
+  }
   const isEtsyTrend = tool.slug === 'etsy-trend-finder';
   const isEtsyFee = tool.slug === 'etsy-fee-calculator';
   const isEtsySubdomainTool = isEtsyTrend || isEtsyFee;
@@ -1647,6 +1666,8 @@ Object.values(toolsRegistry).forEach((tool) => {
 
   const toolTitle = isEtsyTrend
     ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools'
+    : tool.slug === 'invoice-generator'
+    ? 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools'
     : formatConciseTitle(tool.metaTitle || tool.name);
 
   const toolSchemaJson = {
@@ -1823,6 +1844,41 @@ Object.values(toolsRegistry).forEach((tool) => {
         </div>
 
         ${isEtsyTrend || isEtsyFee ? buildStaticEtsyB2BBanner() : buildStaticB2BConversionBanner()}
+
+        ${
+          tool.slug === 'temu-seller-calculator'
+            ? `
+          <section class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 text-left">
+            <h2 class="text-xl font-bold text-white">2026–2027 Temu Seller Fee &amp; Margin Breakdown</h2>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Benchmark category referral commissions, local warehouse fulfillment allowances, and typical semi-managed vs. fully-managed profit margins for cross-border Temu sellers.
+            </p>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm text-slate-300">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-200">
+                    <th class="py-2.5 pr-4">Temu Product Category</th>
+                    <th class="py-2.5 px-3">Semi-Managed Commission</th>
+                    <th class="py-2.5 px-3">Fully-Managed Margin Cut</th>
+                    <th class="py-2.5 px-3">Monthly Fee</th>
+                    <th class="py-2.5 pl-3">Target Pre-Ad Margin</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800">
+                  <tr><td class="py-2.5 pr-4 font-semibold text-white">Apparel &amp; Fashion</td><td class="py-2.5 px-3">10.0%</td><td class="py-2.5 px-3">~7.0%</td><td class="py-2.5 px-3">$0</td><td class="py-2.5 pl-3">40%+</td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-white">Home &amp; Kitchen Essentials</td><td class="py-2.5 px-3">8.0%</td><td class="py-2.5 px-3">~5.0%</td><td class="py-2.5 px-3">$0</td><td class="py-2.5 pl-3">38%+</td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-white">Consumer Electronics</td><td class="py-2.5 px-3">6.0%</td><td class="py-2.5 px-3">~3.0%</td><td class="py-2.5 px-3">$0</td><td class="py-2.5 pl-3">35%+</td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-white">Beauty &amp; Personal Care</td><td class="py-2.5 px-3">10.0%</td><td class="py-2.5 px-3">~7.0%</td><td class="py-2.5 px-3">$0</td><td class="py-2.5 pl-3">45%+</td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-white">Toys &amp; Hobbies</td><td class="py-2.5 px-3">9.0%</td><td class="py-2.5 px-3">~6.0%</td><td class="py-2.5 px-3">$0</td><td class="py-2.5 pl-3">38%+</td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-white">Sports &amp; Outdoor Gear</td><td class="py-2.5 px-3">8.0%</td><td class="py-2.5 px-3">~5.0%</td><td class="py-2.5 px-3">$0</td><td class="py-2.5 pl-3">38%+</td></tr>
+                  <tr><td class="py-2.5 pr-4 font-semibold text-white">Medical &amp; Dental Supplies</td><td class="py-2.5 px-3">5.0%</td><td class="py-2.5 px-3">~2.0%</td><td class="py-2.5 px-3">$0</td><td class="py-2.5 pl-3">35%+</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `
+            : ''
+        }
 
         ${
           tool.editorialSections
@@ -2050,11 +2106,11 @@ Object.values(toolsRegistry).forEach((tool) => {
             </a>
             <a href="/tools/ebay-fee-calculator" class="p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-teal-500/40 text-left block">
               <span class="text-[10px] font-mono font-bold text-teal-400 block uppercase">FVF &amp; Store Rates</span>
-              <strong class="text-xs text-white block mt-1">eBay Fee Calculator</strong>
+              <strong class="text-xs text-white block mt-1">eBay Fee &amp; Profit Calculator</strong>
             </a>
             <a href="/tools/temu-seller-calculator" class="p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-teal-500/40 text-left block">
               <span class="text-[10px] font-mono font-bold text-teal-400 block uppercase">Cross-Border Margin</span>
-              <strong class="text-xs text-white block mt-1">Temu Seller Calculator</strong>
+              <strong class="text-xs text-white block mt-1">Temu Seller Fee Calculator</strong>
             </a>
           </div>
         </div>
@@ -2249,12 +2305,12 @@ pages.push({
 
 pages.push({
   route: 'sialkot-export-erp',
-  title: 'Sialkot Export ERP Software | Evonix',
-  description: 'Custom manufacturing ERP for Sialkot surgical, leather, and sportswear exporters featuring job-card tracking, packing lists, and WeBOC billing.',
+  title: 'Sialkot Export ERP Software | Surgical, Sports & Leather Factory Management — Evonix',
+  description: 'Offline-first ERP software built for Sialkot manufacturers & exporters. Manage raw material lots, WebOC/customs export docs, batch costing & accounting.',
   canonical: `${DOMAIN}/sialkot-export-erp`,
-  heading: 'Sialkot Export Factory ERP & WeBOC Cloud Billing Suite',
-  subheading: 'Engineered specifically for surgical forging, leather garment, and sports apparel exporters across Sialkot.',
-  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Export ERP', url: '/sialkot-export-erp' }],
+  heading: 'Sialkot Export ERP Software',
+  subheading: 'Offline-first ERP software built for Sialkot surgical, sports, and leather manufacturers & exporters.',
+  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Sialkot Export ERP Software', url: '/sialkot-export-erp' }],
   bodyHtml: `
     <div class="space-y-8 text-slate-300">
       <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
@@ -2714,15 +2770,15 @@ pages.push({
 
 pages.push({
   route: 'installation-guide',
-  title: 'PWA Offline App Setup Guide | Evonix',
-  description: 'How to install and run evonix enterprise web apps and offline tools natively on Windows, macOS, Android, and iOS without an app store.',
+  title: 'Evonix Hisaab Pro Installation & Setup Guide (Windows Offline ERP & POS)',
+  description: 'Step-by-step installation, license activation, and 80mm thermal printer setup guide for Evonix Hisaab Pro desktop ERP & POS software.',
   canonical: `${DOMAIN}/installation-guide`,
-  heading: 'Enterprise Web App & Offline Tool Installation Guide',
-  subheading: 'Native Desktop & Mobile Setup Without App Store Downloads',
+  heading: 'Evonix Hisaab Pro Installation & Setup Guide',
+  subheading: 'Windows Offline ERP & POS Setup, License Key Activation & 80mm Thermal Printer Configuration',
   breadcrumb: [
     { name: 'Home', url: '/' },
     { name: 'Guides', url: '/guides' },
-    { name: 'Installation Guide', url: '/installation-guide' }
+    { name: 'Evonix Hisaab Pro Installation & Setup Guide', url: '/installation-guide' }
   ],
   bodyHtml: `
     <article class="space-y-6 text-slate-300">
@@ -3159,11 +3215,63 @@ pages.push({
 // ==========================================
 ALL_BLOGS.forEach((blog) => {
   const contentHtml = formatMarkdownToHtml(blog.content);
+  const blogPostingNode = {
+    '@type': 'BlogPosting',
+    headline: blog.title,
+    description: blog.excerpt || blog.title,
+    datePublished: blog.publishedDate || '2026-10-01',
+    dateModified: '2026-12-01',
+    author: {
+      '@type': 'Person',
+      name: blog.author?.name || 'EVONIX Engineering Team'
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Evonix Technologies',
+      url: DOMAIN
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': `${DOMAIN}/blog/${blog.slug}`
+    }
+  };
+  const blogSchemaJson =
+    blog.faqs && blog.faqs.length > 0
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
+            blogPostingNode,
+            {
+              '@type': 'FAQPage',
+              mainEntity: blog.faqs.map((faq) => ({
+                '@type': 'Question',
+                name: faq.question,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: faq.answer,
+                },
+              })),
+            },
+          ],
+        }
+      : {
+          '@context': 'https://schema.org',
+          ...blogPostingNode,
+        };
+
+  const resolveBlogInternalHref = (target: string): string => {
+    if (target === 'erp-pos-software') return '/services/erp-pos-software';
+    if (target === 'custom-software-development') return '/services/custom-software-development';
+    if (target === 'web-ecommerce-development') return '/services/web-ecommerce-development';
+    if (target === 'software-pos') return '/services/software-pos';
+    if (target.startsWith('/')) return target;
+    return `/${target}`;
+  };
 
   pages.push({
     route: `blog/${blog.slug}`,
     title: formatConciseTitle(blog.title),
-    description: blog.excerpt || blog.title,
+    description: blog.metaDescription || blog.excerpt || blog.title,
     canonical: `${DOMAIN}/blog/${blog.slug}`,
     heading: blog.title,
     subheading: `${blog.categoryLabel || blog.category} &bull; ${blog.readTime || '6 min read'} &bull; Published ${blog.publishedDate || '2026-10-01'}`,
@@ -3173,27 +3281,7 @@ ALL_BLOGS.forEach((blog) => {
       { name: blog.title, url: `/blog/${blog.slug}` }
     ],
     schemaType: 'BlogPosting',
-    schemaJson: {
-      '@context': 'https://schema.org',
-      '@type': 'BlogPosting',
-      headline: blog.title,
-      description: blog.excerpt || blog.title,
-      datePublished: blog.publishedDate || '2026-10-01',
-      dateModified: blog.publishedDate || '2026-10-01',
-      author: {
-        '@type': 'Person',
-        name: blog.author?.name || 'EVONIX Engineering Team'
-      },
-      publisher: {
-        '@type': 'Organization',
-        name: 'EVONIX TECHNOLOGIES',
-        url: DOMAIN
-      },
-      mainEntityOfPage: {
-        '@type': 'WebPage',
-        '@id': `${DOMAIN}/blog/${blog.slug}`
-      }
-    },
+    schemaJson: blogSchemaJson,
     bodyHtml: `
       <div class="space-y-6">
         <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-slate-300 text-sm leading-relaxed">
@@ -3205,6 +3293,84 @@ ALL_BLOGS.forEach((blog) => {
           ${contentHtml}
         </div>
 
+        ${
+          blog.diagnosticTable && blog.diagnosticTable.rows.length > 0
+            ? `
+          <section class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 text-left">
+            <h2 class="text-xl font-bold text-white">${escapeHtml(blog.diagnosticTable.title)}</h2>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm text-slate-300">
+                <thead>
+                  <tr class="border-b border-slate-700 text-slate-200">
+                    <th class="py-2.5 pr-4">Observed Symptom</th>
+                    <th class="py-2.5 px-3">Likely Faulty Rail / Component</th>
+                    <th class="py-2.5 px-3">Bench Diagnostic Check</th>
+                    <th class="py-2.5 pl-3">Chip-Level Repair Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800">
+                  ${blog.diagnosticTable.rows
+                    .map(
+                      (row) => `
+                    <tr class="align-top">
+                      <td class="py-2.5 pr-4 font-semibold text-white">${escapeHtml(row.symptom)}</td>
+                      <td class="py-2.5 px-3">${escapeHtml(row.likelyComponent)}</td>
+                      <td class="py-2.5 px-3 font-mono text-xs">${escapeHtml(row.diagnosticCheck)}</td>
+                      <td class="py-2.5 pl-3">${escapeHtml(row.repairAction)}</td>
+                    </tr>
+                  `
+                    )
+                    .join('')}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        `
+            : ''
+        }
+
+        ${
+          blog.highlightCta
+            ? `
+          <section class="p-6 rounded-2xl bg-[#FAFAF9] border border-[#E5E7EB] space-y-4 text-left">
+            <p class="text-xs font-semibold text-[#C81E1E]">${escapeHtml(blog.highlightCta.badge)}</p>
+            <h2 class="text-xl font-bold text-slate-900">${escapeHtml(blog.highlightCta.heading)}</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">${escapeHtml(blog.highlightCta.description)}</p>
+            <div class="flex flex-wrap gap-3">
+              <a href="${blog.highlightCta.primaryHref}" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-[#C81E1E] text-white font-semibold text-xs sm:text-sm">
+                ${escapeHtml(blog.highlightCta.primaryLabel)} &rarr;
+              </a>
+              <a href="${blog.highlightCta.secondaryHref}" class="inline-flex items-center justify-center px-5 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-xs sm:text-sm">
+                ${escapeHtml(blog.highlightCta.secondaryLabel)} &rarr;
+              </a>
+            </div>
+          </section>
+        `
+            : ''
+        }
+
+        ${
+          blog.faqs && blog.faqs.length > 0
+            ? `
+          <section class="space-y-4 pt-4 border-t border-slate-800 text-left">
+            <h2 class="text-xl font-bold text-white">Frequently Asked Questions</h2>
+            <div class="space-y-3 text-sm text-slate-300">
+              ${blog.faqs
+                .map(
+                  (faq, fIdx) => `
+                <details ${fIdx === 0 ? 'open' : ''} class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
+                  <summary class="font-bold text-white cursor-pointer">${escapeHtml(faq.question)}</summary>
+                  <p class="text-slate-400 leading-relaxed pt-2">${escapeHtml(faq.answer)}</p>
+                </details>
+              `
+                )
+                .join('')}
+            </div>
+          </section>
+        `
+            : ''
+        }
+
         ${buildStaticB2BConversionBanner()}
 
         ${(blog.internalLinks && blog.internalLinks.length > 0) ? `
@@ -3212,7 +3378,7 @@ ALL_BLOGS.forEach((blog) => {
             <h3 class="text-base font-bold text-white mb-3">Related Services &amp; Tools</h3>
             <ul class="space-y-2 text-sm text-teal-400">
               ${blog.internalLinks.map(link => `
-                <li>&bull; <a href="/${link.toolPage || link.targetSection}" class="hover:underline">${escapeHtml(link.anchorText || link.label)}</a></li>
+                <li>&bull; <a href="${resolveBlogInternalHref(link.toolPage || link.targetSection)}" class="hover:underline">${escapeHtml(link.anchorText || link.label)}</a></li>
               `).join('')}
             </ul>
           </div>

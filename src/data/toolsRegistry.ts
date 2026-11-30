@@ -45,10 +45,10 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
   // 1. INVOICE GENERATOR
   'invoice-generator': {
     slug: 'invoice-generator',
-    name: 'Free POS Thermal Receipt & Invoice Generator',
-    h1: 'Online Thermal Receipt & POS Billing Generator',
-    metaTitle: 'Free Retail POS Invoice Generator | 80mm Slip Maker',
-    metaDescription: 'Generate instant retail billing invoices and thermal receipts online. Optimized for standard 80mm ESC/POS thermal printers with barcode output.',
+    name: 'Free Online Invoice Generator',
+    h1: 'Free Online Invoice Generator',
+    metaTitle: 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools',
+    metaDescription: 'Create and download professional PDF invoices in seconds with custom tax, currency, and logo support. 100% free, no login required.',
     category: 'Retail POS',
     targetAudience: 'Pakistani retailers, supermarkets, pharmacies, and distributors.',
     hardwareCta: {
@@ -381,8 +381,8 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
   'ebay-fee-calculator': {
     slug: 'ebay-fee-calculator',
     name: 'eBay Fee & Profit Calculator',
-    h1: 'eBay Seller Fee & Final Value Profit Calculator',
-    metaTitle: 'eBay Fee & Profit Calculator 2026 | evonix',
+    h1: 'eBay Fee & Profit Calculator',
+    metaTitle: 'eBay Fee & Profit Calculator | Evonix',
     metaDescription: 'Calculate eBay final value fees, promoted listings, international surcharges, and real-time profit margins across 10 global marketplaces.',
     category: 'Finance & Tax',
     targetAudience: 'Cross-border eBay sellers and commercial exporters.',
@@ -606,9 +606,9 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
   // 12. SHOPIFY FEE CALCULATOR
   'shopify-fee-calculator': {
     slug: 'shopify-fee-calculator',
-    name: 'Shopify Fee & Transaction Calculator',
-    h1: 'Shopify Plan & Third-Party Payment Fee Calculator',
-    metaTitle: 'Shopify Fee Calculator | Payment & Profit Tool',
+    name: 'Shopify Fee & Profit Calculator',
+    h1: 'Shopify Fee & Profit Calculator',
+    metaTitle: 'Shopify Fee & Profit Calculator | Evonix',
     metaDescription: 'Calculate platform plan expenses, payment processing fees, third-party payment gateway surcharges (2.0%, 1.0%, 0.5%), and net margins.',
     category: 'Finance & Tax',
     targetAudience: 'Shopify store owners, drop-shippers, and digital brands.',
@@ -742,9 +742,9 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
   // 14. TEMU SELLER CALCULATOR
   'temu-seller-calculator': {
     slug: 'temu-seller-calculator',
-    name: 'Temu Seller Fee & Margin Calculator',
-    h1: 'Temu Marketplace Commission & Fulfillment Calculator',
-    metaTitle: 'Temu Seller Calculator | Fee & Margin Calculator',
+    name: 'Temu Seller Fee Calculator',
+    h1: 'Temu Seller Fee Calculator',
+    metaTitle: 'Temu Seller Fee Calculator | Evonix',
     metaDescription: 'Calculate Temu platform commissions, semi-managed and fully-managed fulfillment expenses, and net profit yields for cross-border merchants.',
     category: 'Finance & Tax',
     targetAudience: 'Wholesale suppliers and cross-border e-commerce exporters.',
@@ -773,20 +773,28 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     ],
     faqs: [
       {
-        q: 'How do you calculate Temu seller profit margin after ad spend (ROAS)?',
-        a: 'Subtract your landed product cost, local warehouse shipping, semi-managed commission (2% to 5%), and customer acquisition cost (Sale Price / ROAS) from retail revenue. For example, at a 4.0x ROAS, paid ads consume 25% of gross order value before net margin.',
+        q: 'How much commission does Temu charge sellers in 2026–2027?',
+        a: 'In 2026–2027, Temu charges 0% monthly subscription fees and typical semi-managed referral commissions between 2% and 10% depending on product category (such as electronics, home goods, apparel, and beauty) and fulfillment region.',
       },
       {
-        q: 'What is the difference between Temu fully-managed and semi-managed in 2026/2027?',
-        a: 'Under fully-managed, Temu sets retail prices and handles marketing from central supply; under semi-managed, merchants fulfill from domestic or regional warehouses and pay a 2% to 5% platform commission.',
+        q: 'What is the difference between Temu Fully-Managed and Semi-Managed models?',
+        a: 'Under Fully-Managed, you ship inventory to Temu consolidation warehouses and Temu sets retail pricing, runs ads, and ships globally. Under Semi-Managed, you fulfill from local US, UK, or EU warehouses, control retail pricing, and pay category commission plus local delivery.',
+      },
+      {
+        q: 'How do you calculate Temu seller profit margin after ad spend (ROAS)?',
+        a: 'Subtract your landed product cost (COGS + inbound freight + packaging), Temu category commission, local warehouse fulfillment fee, and ad cost (Sale Price / ROAS) from retail revenue. At a 4.0x ROAS, ad spend takes 25% of gross order value before net margin.',
       },
       {
         q: 'How do Temu rolling reserves and quality return deductions work?',
-        a: 'Temu withholds a 10% to 15% rolling reserve during settlement windows and can issue dispute penalties up to multiple times item value for late shipment or verified quality defects.',
+        a: 'Temu typically holds a 10% to 15% rolling reserve during payout settlement windows and may apply refund or quality defect penalties if orders ship late or fail inspection.',
       },
       {
-        q: 'What minimum profit margin should Temu semi-managed sellers target before scaling ads?',
-        a: 'Aim for at least 35% to 45% pre-ad gross contribution margin so ad spend, return rate allowances, and reserve holdbacks leave healthy positive cash flow.',
+        q: 'What minimum profit margin should Temu semi-managed sellers target before scaling?',
+        a: 'Target at least 35% to 45% pre-ad gross contribution margin so local shipping surcharges, return rate allowances (5%–10%), and reserve holdbacks still leave healthy net profit.',
+      },
+      {
+        q: 'Does Temu charge a monthly seller account fee or listing fee?',
+        a: 'No. Temu does not charge a monthly store subscription or per-listing insertion fee. Your primary deductions are category commissions, fulfillment/shipping fees, customs duties, and any optional promotional discounts.',
       },
     ],
   },

@@ -60,6 +60,18 @@ async function startServer(): Promise<void> {
       return;
     }
 
+    // Serve Google Search Console HTML verification files directly (200 OK) on all hosts without redirecting
+    if (/^\/google[a-z0-9]+\.html$/i.test(req.path)) {
+      const staticRoot = IS_PROD
+        ? path.resolve(process.cwd(), 'dist')
+        : path.resolve(process.cwd(), 'public');
+      const verificationFile = path.resolve(staticRoot, req.path.slice(1));
+      if (verificationFile.startsWith(staticRoot + path.sep) && fs.existsSync(verificationFile)) {
+        res.status(200).type('text/html; charset=utf-8').sendFile(verificationFile);
+        return;
+      }
+    }
+
     const host = (req.headers.host || '').split(':')[0].toLowerCase();
     const rawQueryIndex = req.originalUrl.indexOf('?');
     const querySuffix = rawQueryIndex >= 0 ? req.originalUrl.slice(rawQueryIndex) : '';
@@ -91,6 +103,29 @@ async function startServer(): Promise<void> {
         res.redirect(301, `https://tools.evonixtec.com/etsy-fee-calculator${querySuffix}`);
         return;
       }
+    }
+
+    // 301 Permanent Redirects: Root calculator aliases -> canonical /tools/* URLs (eliminates cannibalization)
+    const cleanReqPath = req.path.replace(/\/+$/, '').toLowerCase();
+    const ROOT_TO_CANONICAL_301: Record<string, string> = {
+      '/stripe-fee-calculator': '/tools/stripe-fee-calculator',
+      '/amazon-fba-calculator': '/tools/amazon-fba-calculator',
+      '/amazon-fba-fee-calculator': '/tools/amazon-fba-calculator',
+      '/shopify-fee-calculator': '/tools/shopify-fee-calculator',
+      '/temu-seller-calculator': '/tools/temu-seller-calculator',
+      '/ebay-fee-calculator': '/tools/ebay-fee-calculator',
+      '/invoice': '/tools/invoice-generator',
+      '/ai-visibility-checker': '/tools/ai-visibility-checker',
+      '/tools/sialkot-export-erp': '/sialkot-export-erp',
+    };
+    if (ROOT_TO_CANONICAL_301[cleanReqPath]) {
+      const targetPath = ROOT_TO_CANONICAL_301[cleanReqPath];
+      const targetUrl =
+        host === 'www.evonixtec.com' || host === 'evonixtec.com' || host === 'tools.evonixtec.com'
+          ? `https://www.evonixtec.com${targetPath}${querySuffix}`
+          : `${targetPath}${querySuffix}`;
+      res.redirect(301, targetUrl);
+      return;
     }
 
     // Host-aware /sitemap.xml routing for subdomains

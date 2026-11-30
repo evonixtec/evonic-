@@ -15,7 +15,7 @@ const CORE_CALCULATOR_LINKS: {
 }[] = [
   {
     label: 'Etsy Fee & Profit Calculator',
-    href: '/tools/etsy-fee-calculator',
+    href: 'https://tools.evonixtec.com/etsy-fee-calculator',
     pageId: 'etsy-fee-calculator',
     category: 'Marketplace',
   },
@@ -26,7 +26,7 @@ const CORE_CALCULATOR_LINKS: {
     category: 'Marketplace',
   },
   {
-    label: 'eBay Fee & Profit Builder',
+    label: 'eBay Fee & Profit Calculator',
     href: '/tools/ebay-fee-calculator',
     pageId: 'ebay-fee-calculator',
     category: 'Marketplace',
@@ -44,7 +44,7 @@ const CORE_CALCULATOR_LINKS: {
     category: 'Fulfillment',
   },
   {
-    label: 'Shopify Fee Calculator',
+    label: 'Shopify Fee & Profit Calculator',
     href: '/tools/shopify-fee-calculator',
     pageId: 'shopify-fee-calculator',
     category: 'Storefront',
@@ -56,7 +56,7 @@ const CORE_CALCULATOR_LINKS: {
     category: 'Payments',
   },
   {
-    label: 'Temu Seller Margin Tool',
+    label: 'Temu Seller Fee Calculator',
     href: '/tools/temu-seller-calculator',
     pageId: 'temu-seller-calculator',
     category: 'Marketplace',
@@ -68,14 +68,14 @@ const CORE_CALCULATOR_LINKS: {
     category: 'Freight',
   },
   {
-    label: 'Global Invoice Generator',
+    label: 'Free Online Invoice Generator',
     href: '/tools/invoice-generator',
     pageId: 'invoice',
     category: 'Billing',
   },
   {
     label: 'Export Barcode Label Studio',
-    href: '/tools/export-barcode-studio',
+    href: '/tools/barcode-label-studio',
     pageId: 'export-barcode-studio',
     category: 'Factory',
   },
@@ -107,7 +107,7 @@ const HARDWARE_AND_ERP_LINKS: {
     pageId: 'sialkot-pos-hardware',
   },
   {
-    label: 'Sialkot Export Manufacturing ERP Suite',
+    label: 'Sialkot Export ERP Software',
     detail: '/sialkot-export-erp · Surgical, Sports & Leather Workflows',
     href: '/sialkot-export-erp',
     pageId: 'sialkot-export-erp',

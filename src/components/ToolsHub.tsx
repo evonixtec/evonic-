@@ -212,7 +212,7 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   {
     id: 'ebay-fee-calculator',
     navTarget: 'ebay-fee-calculator',
-    name: 'eBay Fee & Profit Builder',
+    name: 'eBay Fee & Profit Calculator',
     shortName: 'eBay Profit Calc',
     category: 'ecommerce-growth',
     categoryLabel: 'E-Commerce & Export',
@@ -272,7 +272,7 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   {
     id: 'shopify-fee-calculator',
     navTarget: 'shopify-fee-calculator',
-    name: 'Shopify Fee & Transaction Calculator',
+    name: 'Shopify Fee & Profit Calculator',
     shortName: 'Shopify Fee Calc',
     category: 'ecommerce-growth',
     categoryLabel: 'E-Commerce & Export',
@@ -312,7 +312,7 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   {
     id: 'temu-seller-calculator',
     navTarget: 'temu-seller-calculator',
-    name: 'Temu Seller Fee & Margin Calculator',
+    name: 'Temu Seller Fee Calculator',
     shortName: 'Temu Seller Calc',
     category: 'ecommerce-growth',
     categoryLabel: 'E-Commerce & Export',
@@ -393,7 +393,7 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   {
     id: 'sialkot-export-erp',
     navTarget: 'sialkot-export-erp',
-    name: 'Sialkot Export ERP & Production Tracker',
+    name: 'Sialkot Export ERP Software',
     shortName: 'Export ERP Suite',
     category: 'business-export',
     categoryLabel: 'Business & Export',
@@ -414,7 +414,7 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   {
     id: 'installation-guide',
     navTarget: 'installation-guide',
-    name: 'Desktop Hardware Key & Setup Guide',
+    name: 'Evonix Hisaab Pro Installation & Setup Guide',
     shortName: 'Hardware Setup',
     category: 'diagnostics-lab',
     categoryLabel: 'Diagnostics Lab',

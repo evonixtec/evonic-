@@ -37,6 +37,9 @@ const resolveSectionHref = (targetSection: string): string => {
     home: '/',
     services: '/services',
     'software-pos': '/services/software-pos',
+    'erp-pos-software': '/services/erp-pos-software',
+    'custom-software-development': '/services/custom-software-development',
+    'web-ecommerce-development': '/services/web-ecommerce-development',
     'sialkot-export-erp': '/sialkot-export-erp',
     portfolio: '/portfolio',
     tools: '/tools',
@@ -507,6 +510,80 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                       </p>
                     </div>
                   ))}
+                </div>
+              </div>
+            )}
+
+            {/* Structured Symptom-to-Component Diagnostic Table (when provided) */}
+            {blog.diagnosticTable && blog.diagnosticTable.rows.length > 0 && (
+              <div className="space-y-3 pt-2 text-left">
+                <h2 className="text-lg sm:text-xl font-extrabold text-[#1E1E1E] tracking-tight">
+                  {blog.diagnosticTable.title}
+                </h2>
+                <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
+                  <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                    <thead>
+                      <tr className="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-600">
+                        <th className="py-3 px-4 font-semibold">Observed Symptom</th>
+                        <th className="py-3 px-4 font-semibold">Likely Faulty Rail / Component</th>
+                        <th className="py-3 px-4 font-semibold">Bench Diagnostic Check</th>
+                        <th className="py-3 px-4 font-semibold">Chip-Level Repair Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {blog.diagnosticTable.rows.map((row, rIdx) => (
+                        <tr key={rIdx} className="hover:bg-slate-50/70 align-top">
+                          <td className="py-3 px-4 font-semibold text-slate-900">{row.symptom}</td>
+                          <td className="py-3 px-4 text-slate-700">{row.likelyComponent}</td>
+                          <td className="py-3 px-4 font-mono text-xs text-slate-600">{row.diagnosticCheck}</td>
+                          <td className="py-3 px-4 text-slate-700">{row.repairAction}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* Prominent Targeted B2B CTA Box (e.g., Audit Trail / Hisaab Pro / Custom Software) */}
+            {blog.highlightCta && (
+              <div className="p-6 rounded-[24px] bg-[#FAFAF9] border-2 border-[#C81E1E]/25 space-y-4 text-left">
+                <div className="space-y-1.5">
+                  <span className="text-xs font-semibold text-[#C81E1E] block">
+                    {blog.highlightCta.badge}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+                    {blog.highlightCta.heading}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {blog.highlightCta.description}
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-3">
+                  <a
+                    href={blog.highlightCta.primaryHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onClose();
+                      onNavigateSection(blog.highlightCta!.primarySection);
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2"
+                  >
+                    <span>{blog.highlightCta.primaryLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
+                  <a
+                    href={blog.highlightCta.secondaryHref}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onClose();
+                      onNavigateSection(blog.highlightCta!.secondarySection);
+                    }}
+                    className="px-5 py-2.5 rounded-xl bg-white hover:bg-slate-50 text-slate-900 border border-slate-300 font-semibold text-xs sm:text-sm transition-colors inline-flex items-center gap-2"
+                  >
+                    <span>{blog.highlightCta.secondaryLabel}</span>
+                    <ArrowRight className="w-4 h-4" />
+                  </a>
                 </div>
               </div>
             )}
