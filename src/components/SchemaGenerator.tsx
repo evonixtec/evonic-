@@ -50,7 +50,7 @@ export const SchemaGenerator: React.FC = () => {
   const [entityImage, setEntityImage] = useState<string>('https://evonixtec.com/images/hero_dubai_tech.jpg');
 
   // LocalBusiness Specific
-  const [telephone, setTelephone] = useState<string>('+923263244002');
+  const [telephone, setTelephone] = useState<string>('+923263240002');
   const [email, setEmail] = useState<string>('info@evonixtec.com');
   const [streetAddress, setStreetAddress] = useState<string>('Paris Road & Cantt');
   const [city, setCity] = useState<string>('Sialkot');
@@ -205,7 +205,7 @@ export const SchemaGenerator: React.FC = () => {
     setEntityDesc('Dubai-standard IT engineering lab and software solutions provider in Sialkot, Pakistan.');
     setEntityUrl('https://evonixtec.com');
     setEntityImage('https://evonixtec.com/images/hero_dubai_tech.jpg');
-    setTelephone('+923263244002');
+    setTelephone('+923263240002');
     setStreetAddress('Paris Road & Cantt');
     setCity('Sialkot');
     setRegion('Punjab');
@@ -761,7 +761,7 @@ export const SchemaGenerator: React.FC = () => {
                             type="text"
                             value={telephone}
                             onChange={(e) => setTelephone(e.target.value)}
-                            placeholder="+923263244002"
+                            placeholder="+923263240002"
                             className="w-full p-2.5 rounded-xl border border-slate-200 bg-slate-50 text-xs text-[#1E1E1E] focus:outline-none focus:border-red-500"
                           />
                         </div>

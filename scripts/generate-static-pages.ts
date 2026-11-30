@@ -24,6 +24,12 @@ interface StaticPageDef {
   ogImage?: string;
   ogImageWidth?: number;
   ogImageHeight?: number;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogSiteName?: string;
+  ogLocale?: string;
+  twitterTitle?: string;
+  twitterDescription?: string;
   robots?: string;
 }
 
@@ -53,7 +59,7 @@ function formatMarkdownToHtml(content: string): string {
       htmlParts.push(`<h2 class="text-2xl font-bold text-slate-100 mt-8 mb-4">${escapeHtml(line.slice(3))}</h2>`);
     } else if (line.startsWith('# ')) {
       if (inList) { htmlParts.push('</ul>'); inList = false; }
-      htmlParts.push(`<h1 class="text-3xl font-extrabold text-slate-100 mt-8 mb-4">${escapeHtml(line.slice(2))}</h1>`);
+      htmlParts.push(`<h2 class="text-2xl font-bold text-slate-900 mt-8 mb-4">${escapeHtml(line.slice(2))}</h2>`);
     } else if (line.startsWith('- ') || line.startsWith('* ')) {
       if (!inList) {
         htmlParts.push('<ul class="list-disc list-inside space-y-2 my-4 text-slate-300">');
@@ -107,6 +113,59 @@ function formatConciseTitle(rawTitle: string, suffix = ' | Evonix', maxTotal = 5
   return `${trimmed}${suffix}`;
 }
 
+// Shared B2B Conversion CTA Banner HTML for /tools/* and /blog/* pre-rendered pages
+function buildStaticB2BConversionBanner(): string {
+  return `
+    <section aria-label="Evonix Custom Software and ERP Solutions" class="my-8 rounded-xl border border-[#E5E7EB] bg-[#FAFAF9] p-6 sm:p-8 text-left">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs font-semibold text-[#C81E1E]">Evonix Technologies &middot; UAE, Saudi Arabia, UK, USA &amp; Pakistan</p>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
+            Need Custom Software, a Web Platform, or an ERP/POS System?
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Evonix Technologies builds high-performance web applications, e-commerce stores, AI tools, and offline-first ERP/POS software for businesses in the UAE, Saudi Arabia, UK, USA &amp; Pakistan.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <a href="/contact" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-xs sm:text-sm">
+            Get a Free Consultation &rarr;
+          </a>
+          <a href="/services/erp-pos-software" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-xs sm:text-sm">
+            View Evonix Hisaab Pro
+          </a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function buildStaticEtsyB2BBanner(): string {
+  return `
+    <section aria-label="Scaling Beyond Etsy with Evonix Technologies" class="my-8 rounded-xl border border-[#E5E7EB] bg-[#FAFAF9] p-6 sm:p-8 text-left">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs font-semibold text-[#C81E1E]">Evonix Technologies &middot; UAE, UK, USA &amp; Global E-Commerce</p>
+          <h2 class="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
+            Scaling Beyond Etsy? Launch Your Own Independent E-Commerce Store or Custom Automation
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            Evonix Technologies builds high-converting custom web stores, B2B/B2C e-commerce platforms, and inventory/ERP software for brands across the UAE, UK, USA &amp; globally.
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+          <a href="https://www.evonixtec.com/services/web-ecommerce-development" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-xs sm:text-sm">
+            View Web &amp; E-Commerce Services &rarr;
+          </a>
+          <a href="https://www.evonixtec.com/contact" class="inline-flex items-center justify-center px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-xs sm:text-sm">
+            Book Free Consultation
+          </a>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
 // Generate shared header for pre-rendered pages (matches Option A Clean Editorial Sitelinks)
 function buildSeoHeader(_currentRoute: string): string {
   return `
@@ -115,13 +174,13 @@ function buildSeoHeader(_currentRoute: string): string {
         <a href="/" class="flex items-center gap-2 text-slate-900 font-bold text-lg tracking-tight">
           <span class="text-[#C81E1E] font-extrabold">Evonix</span> Technologies
         </a>
-        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-slate-700 font-medium">
-          <a href="/services" class="hover:text-[#C81E1E]">Software Services</a>
-          <a href="/services/software-pos" class="hover:text-[#C81E1E]">POS Pricing</a>
-          <a href="/sialkot-export-erp" class="hover:text-[#C81E1E]">Export ERP</a>
+        <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm text-slate-700 font-medium">
+          <a href="/services/custom-software-development" class="hover:text-[#C81E1E]">Custom Software</a>
+          <a href="/services/erp-pos-software" class="hover:text-[#C81E1E]">ERP &amp; POS</a>
+          <a href="/services/web-ecommerce-development" class="hover:text-[#C81E1E]">Web &amp; E-Commerce</a>
+          <a href="/software-development-company-uae" class="hover:text-[#C81E1E]">UAE Solutions</a>
           <a href="/tools" class="hover:text-[#C81E1E]">Business Tools</a>
           <a href="/guides" class="hover:text-[#C81E1E]">Retail Guides</a>
-          <a href="/portfolio" class="hover:text-[#C81E1E]">Portfolio</a>
           <a href="/contact" class="px-3.5 py-1.5 rounded-lg bg-[#C81E1E] text-white font-semibold hover:bg-[#A6171E]">Get Quote</a>
         </nav>
       </div>
@@ -157,9 +216,12 @@ function buildSeoFooter(): string {
           <h3 class="text-white font-bold text-base mb-3">Core Solutions</h3>
           <ul class="space-y-2 text-xs text-slate-200">
             <li><a href="/services" class="text-slate-200 hover:text-white">Software Services</a></li>
+            <li><a href="/services/custom-software-development" class="text-white font-medium hover:text-red-300">Custom Software Development</a></li>
+            <li><a href="/services/erp-pos-software" class="text-white font-medium hover:text-red-300">ERP &amp; Offline POS Software</a></li>
+            <li><a href="/services/web-ecommerce-development" class="text-white font-medium hover:text-red-300">Web &amp; E-Commerce Development</a></li>
+            <li><a href="/software-development-company-uae" class="text-white font-medium hover:text-red-300">Software Development UAE</a></li>
             <li><a href="/services/software-pos" class="text-slate-200 hover:text-white">POS Pricing</a></li>
             <li><a href="/sialkot-export-erp" class="text-slate-200 hover:text-white">Export ERP</a></li>
-            <li><a href="/services/web-development" class="text-slate-200 hover:text-white">Web Development</a></li>
             <li><a href="/portfolio" class="text-slate-200 hover:text-white">Portfolio</a></li>
             <li><a href="https://store.evonixtec.com" class="text-slate-200 hover:text-white">Hardware Store</a></li>
           </ul>
@@ -215,7 +277,7 @@ function buildSeoFooter(): string {
 function buildBreadcrumbsHtml(crumbs: { name: string; url: string }[]): string {
   return `
     <nav aria-label="Breadcrumb" class="mb-6">
-      <ol itemscope itemtype="https://schema.org/BreadcrumbList" class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+      <ol itemscope itemtype="https://schema.org/BreadcrumbList" class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
         ${crumbs
           .filter((c) => c && c.name && c.name.trim().length > 0)
           .map((c, idx, arr) => {
@@ -229,7 +291,7 @@ function buildBreadcrumbsHtml(crumbs: { name: string; url: string }[]): string {
             if (isLast) {
               return `
                 <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class="flex items-center">
-                  <a itemprop="item" href="${cleanUrl}" aria-current="page" class="text-teal-400 font-semibold">
+                  <a itemprop="item" href="${cleanUrl}" aria-current="page" class="text-[#C81E1E] font-semibold">
                     <span itemprop="name">${escapeHtml(c.name)}</span>
                   </a>
                   <meta itemprop="position" content="${pos}" />
@@ -238,11 +300,11 @@ function buildBreadcrumbsHtml(crumbs: { name: string; url: string }[]): string {
             }
             return `
               <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class="flex items-center gap-2">
-                <a itemprop="item" href="${cleanUrl}" class="hover:text-slate-200 transition-colors">
+                <a itemprop="item" href="${cleanUrl}" class="hover:text-slate-900 transition-colors">
                   <span itemprop="name">${escapeHtml(c.name)}</span>
                 </a>
                 <meta itemprop="position" content="${pos}" />
-                <span class="mx-1 text-slate-600" aria-hidden="true">/</span>
+                <span class="mx-1 text-slate-400" aria-hidden="true">/</span>
               </li>
             `;
           })
@@ -250,6 +312,43 @@ function buildBreadcrumbsHtml(crumbs: { name: string; url: string }[]): string {
       </ol>
     </nav>
   `;
+}
+
+// Convert legacy dark static utility classes inside pre-rendered bodyHtml to Option A Clean Editorial Light
+function normalizeOptionALightBody(html: string): string {
+  return html.replace(/class="([^"]*)"/g, (_match, rawClasses: string) => {
+    const isSolidDarkOrBrandBtn =
+      rawClasses.includes('bg-[#C81E1E]') ||
+      rawClasses.includes('bg-[#111827]') ||
+      rawClasses.includes('bg-red-') ||
+      rawClasses.includes('bg-emerald-') ||
+      rawClasses.includes('bg-teal-600') ||
+      rawClasses.includes('bg-teal-500');
+
+    let updated = rawClasses
+      .replace(/\bbg-slate-950(?:\/\d+)?\b/g, 'bg-white')
+      .replace(/\bbg-slate-900(?:\/\d+)?\b/g, 'bg-[#FAFAF9]')
+      .replace(/\bbg-slate-800(?:\/\d+)?\b/g, 'bg-white border border-[#E5E7EB]')
+      .replace(/\bhover:bg-slate-700\b/g, 'hover:bg-slate-50')
+      .replace(/\bhover:bg-slate-900(?:\/\d+)?\b/g, 'hover:bg-slate-50')
+      .replace(/\bborder-slate-800(?:\/\d+)?\b/g, 'border-[#E5E7EB]')
+      .replace(/\bborder-slate-700(?:\/\d+)?\b/g, 'border-[#E5E7EB]')
+      .replace(/\bborder-teal-500(?:\/\d+)?\b/g, 'border-[#E5E7EB]')
+      .replace(/\bhover:border-teal-500(?:\/\d+)?\b/g, 'hover:border-[#C81E1E]')
+      .replace(/\bdivide-slate-800\b/g, 'divide-[#E5E7EB]')
+      .replace(/\btext-teal-400\b/g, 'text-[#C81E1E]')
+      .replace(/\btext-teal-300\b/g, 'text-[#C81E1E]')
+      .replace(/\btext-slate-300\b/g, 'text-slate-700')
+      .replace(/\btext-slate-400\b/g, 'text-slate-600')
+      .replace(/\btext-slate-100\b/g, 'text-slate-900')
+      .replace(/\btext-slate-200\b/g, 'text-slate-800');
+
+    if (!isSolidDarkOrBrandBtn) {
+      updated = updated.replace(/\btext-white\b/g, 'text-slate-900');
+    }
+
+    return `class="${updated}"`;
+  });
 }
 
 // Collect pages to render
@@ -309,7 +408,7 @@ pages.push({
 pages.push({
   route: 'contact',
   title: 'Contact Evonix | Sialkot IT Consultants',
-  description: 'Got a question? Call us at +92 326 324 4002. We reply in 2 hours with doorstep IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
+  description: 'Got a question? Call us at +92 326 324 0002. We reply in 2 hours with doorstep IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
   canonical: `${DOMAIN}/contact`,
   heading: 'Contact EVONIX Technologies',
   subheading: 'Got a question? Call us. We reply in 2 hours.',
@@ -398,6 +497,13 @@ pages.push({
           </a>
         </div>
       </div>
+      <div class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] my-8 space-y-3">
+        <p class="text-xs font-semibold text-[#C81E1E]">UAE Ministry of Finance &amp; FTA E-Invoicing 2027 Readiness</p>
+        <h2 class="text-xl font-bold text-slate-900">UAE E-Invoicing 2027 ERP &amp; PINT-AE XML Integration</h2>
+        <p class="text-sm text-slate-600 leading-relaxed">
+          Evonix engineers upgrade Dubai, Sharjah, and cross-border B2B ERPs for mandatory Peppol 5-corner PINT-AE structured XML e-invoicing: Phase 1 (AED 50M+, go-live Jan 1, 2027), Phase 2 SMEs (&lt;AED 50M, ASP by Mar 31, 2027, go-live Jul 1, 2027), and Government entities (Oct 1, 2027).
+        </p>
+      </div>
     </div>
   `
 });
@@ -462,6 +568,22 @@ const subServices = [
           acceptedAnswer: {
             '@type': 'Answer',
             text: 'Your sales, inventory, and Khata database stay saved safely on your machine with silent automated daily backups to a secondary local drive or USB flash drive.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Is Evonix Hisaab Pro ready for FBR 2026 Digital Invoicing QR codes and POS integration?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Yes. Evonix Hisaab Pro supports NTN/STRN tax rules, itemized GST summaries, and FBR Tier-1 POS fiscalization QR codes when connected. Your billing stays 100% offline during internet drops and queues fiscal receipts cleanly once online.'
+          }
+        },
+        {
+          '@type': 'Question',
+          name: 'Kya yeh dukaan ka hisaab software aur udhaar khata PC par bina internet chalta hai?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: 'Ji haan. Evonix Hisaab Pro 100% offline Windows desktop software hai jo bina internet ke aap ke computer ya shop LAN par tez chalta hai. Aap barcode billing, loose/carton stock, galla hisaab aur customer udhaar khata baghair monthly cloud fees ke chala sakte hain.'
           }
         }
       ]
@@ -603,6 +725,335 @@ subServices.forEach((ss: any) => {
   });
 });
 
+// ==========================================
+// 1B. International & Enterprise Commercial Landing Pages (4 New High-Intent Routes)
+// ==========================================
+const internationalLandingPages = [
+  {
+    route: 'services/custom-software-development',
+    title: 'Custom Software Development Company | UAE, UK, USA & Pakistan — Evonix Technologies',
+    description:
+      'Bespoke desktop, cloud, and AI-powered business software engineered by Evonix Technologies. Serving enterprises across Dubai, Sharjah, Saudi Arabia, UK, USA & Sialkot.',
+    heading: 'Custom Software Development for Growing Businesses Worldwide',
+    subheading: 'Bespoke Windows Desktop Apps, Cloud SaaS Platforms & AI Business Automation',
+    breadcrumb: [
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services' },
+      { name: 'Custom Software Development', url: '/services/custom-software-development' },
+    ],
+    serviceName: 'Custom Software Development',
+    serviceType: 'Custom Software Engineering, Windows Desktop Apps & Cloud SaaS',
+    areaServed: ['United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States', 'Pakistan'],
+    highlights: [
+      'Tailored business process automation replacing manual spreadsheets',
+      'Offline-first Windows desktop applications with LAN multi-user sync',
+      'Cloud SaaS platforms and B2B portals with clean REST APIs',
+      'Timezone-aligned collaboration for UAE, Saudi Arabia, UK & USA teams',
+    ],
+    industries: ['Retail & Multi-Branch Stores', 'Healthcare & Clinics', 'Wholesale & Distribution', 'Surgical & Manufacturing', 'Logistics & Supply Chain'],
+    faqs: [
+      {
+        q: 'Do we get full ownership of the custom software source code?',
+        a: 'Yes. Once your project milestones are completed, you receive full intellectual property and source code ownership with zero ongoing license lock-in.',
+      },
+      {
+        q: 'How do you handle timezone collaboration for UAE, Saudi Arabia, UK, and USA clients?',
+        a: 'Our engineering team overlaps full UAE and Saudi business hours (UTC+4 / UTC+3), UK morning-to-afternoon hours, and US East Coast mornings for live sprint reviews.',
+      },
+      {
+        q: 'Can you build software that works offline and syncs later?',
+        a: 'Yes. Offline-first architecture is our specialty so your counters, clinics, or factory terminals keep running at full speed during internet drops.',
+      },
+    ],
+  },
+  {
+    route: 'services/erp-pos-software',
+    title: 'ERP & Offline POS Software | Evonix Hisaab Pro by Evonix Technologies',
+    description:
+      'Fast, offline-first ERP and POS software for pharmacies, mobile shops, garments, auto spare parts, and retail chains. Barcode billing, batch/expiry, and multi-ledger accounting.',
+    heading: 'Evonix Hisaab Pro — Offline-First ERP & Point of Sale (POS) Software',
+    subheading: '100% Offline Windows POS · 7 Dedicated Industry Editions · Instant Thermal Printing',
+    breadcrumb: [
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services' },
+      { name: 'ERP & Offline POS Software', url: '/services/erp-pos-software' },
+    ],
+    serviceName: 'Evonix Hisaab Pro — Offline-First ERP & POS Software',
+    serviceType: 'Offline ERP & Point of Sale Software',
+    areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States'],
+    highlights: [
+      '100% offline Windows & local LAN operation with zero internet freeze',
+      'Instant 80mm thermal receipt and 4x6 barcode sticker printing',
+      'FEFO batch/expiry alerts for pharmacies & IMEI tracking for mobile shops',
+      'Automated daily backups and multi-ledger customer/supplier accounting',
+    ],
+    industries: ['Pharmacy & Medical Stores', 'Mobile & Electronics', 'Garments & Footwear', 'Auto Spare Parts', 'Computer & IT', 'Crockery', 'Surgical & Trade Link'],
+    faqs: [
+      {
+        q: 'Does Evonix Hisaab Pro require internet to bill customers?',
+        a: 'No. Evonix Hisaab Pro is 100% offline-first. Barcode scanning, thermal receipt printing, inventory updates, and customer khata run locally without internet.',
+      },
+      {
+        q: 'Can you import our existing product list from Excel or another POS?',
+        a: 'Yes. Our onboarding team imports your existing Excel sheets, barcodes, stock quantities, and opening customer/supplier balances before go-live.',
+      },
+      {
+        q: 'Is there a free trial before purchasing a license?',
+        a: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or lifetime license.',
+      },
+    ],
+  },
+  {
+    route: 'services/erp-pos-software/computer-it-printers',
+    title: 'Evonix Hisaab Pro — Computer & IT POS | Evonix',
+    description:
+      'Offline Windows POS & ERP for computer shops, laptop importers & printer repair centers. Serial/warranty tracking, container lot splitting, 80mm thermal billing & unified Khata.',
+    heading: 'Evonix Hisaab Pro — Computer, IT & Printer Services',
+    subheading: '100% Offline-First Windows Desktop POS & ERP · 15-Day Free Trial Available',
+    breadcrumb: [
+      { name: 'Home', url: '/' },
+      { name: 'ERP & Offline POS', url: '/services/erp-pos-software' },
+      { name: 'Computer, IT & Printer Services', url: '/services/erp-pos-software/computer-it-printers' },
+    ],
+    serviceName: 'Evonix Hisaab Pro — Computer, IT & Printer Services',
+    serviceType: 'Offline Windows Desktop POS & ERP Software',
+    areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States'],
+    highlights: [
+      '100% Offline-First Desktop Speed with zero internet dependency and automated daily local backups',
+      'Serial Number & Warranty Lifecycle tracking across supplier purchases, customer sales, and repair jobs',
+      'Bulk Container & Lot Disaggregation splitting imported laptop/printer lots with auto freight & unit-cost allocation',
+      'Instant 80mm / 58mm Thermal POS receipts & 1-click WhatsApp PDF sharing with Unified Customer & Supplier Khata',
+    ],
+    industries: ['Computer & Laptop Retail Shops', 'Printer Sales & Repair Workshops', 'IT Hardware Importers & Container Wholesalers', 'Toner & Spare Parts Dealers'],
+    faqs: [
+      {
+        q: 'Does Evonix Hisaab Pro Computer & IT edition work 100% offline?',
+        a: 'Yes. It runs natively on Windows 10 and 11 desktops with zero internet dependency at the counter and automated daily local backups.',
+      },
+      {
+        q: 'Can it track laptop and printer serial numbers with warranty status?',
+        a: 'Yes. You can instantly look up supplier purchase history, customer sale invoice, repair job cards, and warranty expiry by serial number.',
+      },
+      {
+        q: 'How do I get the 15-day free trial?',
+        a: 'Submit the mandatory trial request form on this page via Email or WhatsApp. Our team verifies your shop details and sends the trial setup link with installation support.',
+      },
+    ],
+  },
+  {
+    route: 'services/web-ecommerce-development',
+    title: 'Custom Web & E-Commerce Development Agency | Evonix Technologies',
+    description:
+      'High-converting, SEO-optimized business websites and e-commerce stores built for speed and Google Search visibility across the UAE, UK, USA, and Pakistan.',
+    heading: 'High-Converting Web & E-Commerce Development',
+    subheading: 'Core Web Vitals Speed · Technical SEO Architecture · B2B & B2C Online Stores',
+    breadcrumb: [
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services' },
+      { name: 'Web & E-Commerce Development', url: '/services/web-ecommerce-development' },
+    ],
+    serviceName: 'Custom Web & E-Commerce Development',
+    serviceType: 'Web Development, E-Commerce & Technical SEO',
+    areaServed: ['United Arab Emirates', 'United Kingdom', 'United States', 'Saudi Arabia', 'Pakistan'],
+    highlights: [
+      'Custom corporate websites and B2B/B2C e-commerce platforms',
+      'Technical SEO architecture with pre-rendered HTML and head-only Schema.org JSON-LD',
+      'Core Web Vitals speed optimization (95+ performance target)',
+      'Conversion-focused UI/UX with direct WhatsApp and ERP/POS inventory sync',
+    ],
+    industries: ['Export & Manufacturing Catalogs', 'D2C Online Stores', 'UAE & GCC Corporate Portals', 'Service Agencies & Clinics'],
+    faqs: [
+      {
+        q: 'Will my website be ready for Google Search indexing on day one?',
+        a: 'Yes. Every page ships with clean URLs, unique meta titles and descriptions, semantic headings, compressed images, XML sitemap support, and valid Schema.org JSON-LD.',
+      },
+      {
+        q: 'Can you connect my online store with offline POS inventory?',
+        a: 'Yes. We integrate your e-commerce store with Evonix Hisaab Pro or your existing ERP so stock levels and orders stay synced.',
+      },
+      {
+        q: 'What is the turnaround time for a business website or e-commerce store?',
+        a: 'Corporate websites typically launch in 2 to 3 weeks. Full custom e-commerce stores with payment gateways launch in 4 to 6 weeks.',
+      },
+    ],
+  },
+  {
+    route: 'software-development-company-uae',
+    title: 'Software & Web Development Company in Dubai & Sharjah, UAE | Evonix Technologies',
+    description:
+      'Looking for a reliable software, POS, or web development partner in Dubai, Sharjah, or Abu Dhabi? Evonix Technologies delivers custom ERP, e-commerce, and AI solutions.',
+    heading: 'Custom Software, ERP & Web Development Solutions for UAE Businesses',
+    subheading: 'Dedicated Support for Dubai, Sharjah, Ajman & Abu Dhabi · 20+ Years Dubai IT Heritage',
+    breadcrumb: [
+      { name: 'Home', url: '/' },
+      { name: 'UAE Software Development', url: '/software-development-company-uae' },
+    ],
+    serviceName: 'Software, ERP & Web Development in Dubai & Sharjah, UAE',
+    serviceType: 'Custom Software, ERP, Offline POS & Web Development in UAE',
+    areaServed: ['Dubai', 'Sharjah', 'Ajman', 'Abu Dhabi', 'United Arab Emirates'],
+    highlights: [
+      'Dedicated GST (UTC+4) timezone overlap for Dubai, Sharjah, Ajman & Abu Dhabi',
+      'UAE VAT 5% bilingual invoicing and 2027 PINT-AE E-Invoicing readiness',
+      'Industry software for UAE retail trading, auto spare parts, clinics & e-commerce',
+      'Direct WhatsApp & consultation call booking with senior engineers',
+    ],
+    industries: ['UAE Retail & General Trading', 'Auto Maintenance & Spare Parts', 'Clinics & Healthcare', 'UAE E-Commerce Brands'],
+    faqs: [
+      {
+        q: 'Do you support businesses in Dubai, Sharjah, Ajman, and Abu Dhabi directly?',
+        a: 'Yes. Our leadership brings 20+ years of Dubai corporate IT experience, operating in full GCC business hours with direct WhatsApp, phone, and Zoom consultations.',
+      },
+      {
+        q: 'Are your ERP and POS systems ready for UAE VAT 5% and 2027 E-Invoicing?',
+        a: 'Yes. Our billing engines generate UAE VAT 5% tax invoices with TRN fields and structured data exports engineered for the UAE Ministry of Finance 2027 PINT-AE rollout.',
+      },
+      {
+        q: 'Can you migrate our existing data from Tally, QuickBooks, or Excel?',
+        a: 'Yes. We handle structured data cleanup and migration for product catalogs, OEM part numbers, and opening balances before go-live.',
+      },
+    ],
+  },
+];
+
+internationalLandingPages.forEach((lp) => {
+  const canonicalUrl = `${DOMAIN}/${lp.route}`;
+  pages.push({
+    route: lp.route,
+    title: lp.title,
+    description: lp.description,
+    canonical: canonicalUrl,
+    heading: lp.heading,
+    subheading: lp.subheading,
+    breadcrumb: lp.breadcrumb,
+    schemaType: 'Service',
+    schemaJson: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${DOMAIN}/#organization`,
+          name: 'Evonix Technologies',
+          url: DOMAIN,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${DOMAIN}/icon-512.png`,
+            width: 512,
+            height: 512,
+          },
+          telephone: COMPANY_INFO.contact.phoneRaw,
+          email: COMPANY_INFO.contact.email,
+        },
+        {
+          '@type': 'Service',
+          '@id': `${canonicalUrl}#service`,
+          name: lp.serviceName,
+          serviceType: lp.serviceType,
+          provider: { '@id': `${DOMAIN}/#organization` },
+          url: canonicalUrl,
+          areaServed: lp.areaServed,
+          description: lp.description,
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: lp.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: f.a,
+            },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: lp.breadcrumb.map((b, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: b.name,
+            item: b.url === '/' ? `${DOMAIN}/` : `${DOMAIN}${b.url}`,
+          })),
+        },
+      ],
+    },
+    bodyHtml: `
+      <div class="space-y-8 text-slate-700">
+        <p class="text-base sm:text-lg leading-relaxed text-slate-700">
+          ${escapeHtml(lp.description)}
+        </p>
+
+        <section class="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-6 space-y-4">
+          <h2 class="text-xl font-semibold text-slate-900">Core Deliverables &amp; Advantages</h2>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-700">
+            ${lp.highlights
+              .map(
+                (h) => `
+              <li class="p-3.5 rounded-lg bg-white border border-[#E5E7EB] flex items-start gap-2.5">
+                <span class="text-[#C81E1E] font-bold">&check;</span>
+                <span>${escapeHtml(h)}</span>
+              </li>
+            `
+              )
+              .join('')}
+          </ul>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-slate-900">Industries &amp; Dedicated Tracks</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${lp.industries
+              .map(
+                (ind) => `
+              <div class="p-4 rounded-xl bg-white border border-[#E5E7EB] text-sm font-semibold text-slate-900">
+                ${escapeHtml(ind)}
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-slate-900">4-Step Engineering Process</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-sm">
+            <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">01. Scope &amp; Planning</strong><span class="text-xs text-slate-600">Clear specs, fixed milestones, and timeline.</span></div>
+            <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">02. UI/UX Design</strong><span class="text-xs text-slate-600">Clean, mobile-ready screens built for daily speed.</span></div>
+            <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">03. Agile Development</strong><span class="text-xs text-slate-600">Weekly working builds and QA in your timezone.</span></div>
+            <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">04. Deployment &amp; Support</strong><span class="text-xs text-slate-600">Onboarding, data migration &amp; 2-hour support desk.</span></div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-slate-900">Frequently Asked Questions</h2>
+          <div class="space-y-3">
+            ${lp.faqs
+              .map(
+                (f) => `
+              <div class="p-4 rounded-xl bg-white border border-[#E5E7EB] space-y-1.5">
+                <h3 class="text-sm font-semibold text-slate-900">${escapeHtml(f.q)}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${escapeHtml(f.a)}</p>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">Got a question? Call us. We reply in 2 hours.</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Direct WhatsApp &amp; consultation desk for UAE, Saudi Arabia, UK, USA &amp; Pakistan.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <a href="/contact" class="px-5 py-2.5 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get a Free Consultation &rarr;</a>
+            <a href="https://wa.me/${COMPANY_INFO.contact.whatsapp}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">WhatsApp Desk</a>
+          </div>
+        </section>
+      </div>
+    `,
+  });
+});
+
 // Sialkot IT Services Landing (Clean Redirect to /services)
 pages.push({
   route: 'sialkot-it-services',
@@ -728,7 +1179,7 @@ pages.push({
     description: 'Buy 80mm & 58mm thermal receipt printers, wireless barcode scanners, and touch POS systems in Sialkot. 1-year warranty, on-site testing, and instant COD.',
     image: 'https://www.evonixtec.com/og-image.jpg',
     url: `${DOMAIN}/locations/sialkot/pos-hardware`,
-    telephone: '+923263244002',
+    telephone: '+923263240002',
     priceRange: 'PKR 8,500 - 68,000',
     currenciesAccepted: 'PKR',
     paymentAccepted: 'Cash on Delivery, Bank Transfer, JazzCash, EasyPaisa',
@@ -1115,8 +1566,8 @@ pages.push({
           Visit our physical testing bench at <strong>Kotli Behram, Defense Road / Sialkot Bypass, Sialkot (51310)</strong> to hold the hardware, feel the grip in your hand, test print speeds, and verify compatibility with your software before purchasing.
         </p>
         <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-teal-400">
-          <span>Phone: +92 326 324 4002</span>
-          <span>WhatsApp: +92 326 324 4002</span>
+          <span>Phone: +92 326 324 0002</span>
+          <span>WhatsApp: +92 326 324 0002</span>
           <span>Hours: Mon–Sat 9:00 AM – 8:00 PM</span>
         </div>
       </div>
@@ -1183,85 +1634,166 @@ pages.push({
   bodyHtml: `<p class="text-slate-300">Redirecting to Free Tools Hub...</p>`
 });
 
-// All 24+ Consolidated Tools under /tools/[slug]
+// All 25+ Consolidated Tools under /tools/[slug]
 Object.values(toolsRegistry).forEach((tool) => {
-  pages.push({
+  const isEtsyTrend = tool.slug === 'etsy-trend-finder';
+  const isEtsyFee = tool.slug === 'etsy-fee-calculator';
+  const isEtsySubdomainTool = isEtsyTrend || isEtsyFee;
+  const toolCanonical = isEtsyTrend
+    ? 'https://tools.evonixtec.com/etsy-trend-finder'
+    : isEtsyFee
+    ? 'https://tools.evonixtec.com/etsy-fee-calculator'
+    : `${DOMAIN}/tools/${tool.slug}`;
+
+  const toolTitle = isEtsyTrend
+    ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools'
+    : formatConciseTitle(tool.metaTitle || tool.name);
+
+  const toolSchemaJson = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication',
+        name: isEtsyTrend
+          ? 'Evonix Etsy Trend & Keyword Finder'
+          : isEtsyFee
+          ? 'Evonix Etsy Fee & Profit Calculator'
+          : tool.name,
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: isEtsySubdomainTool ? 'Web Browser' : 'All',
+        url: toolCanonical,
+        description: isEtsyTrend
+          ? 'Free Etsy Trend and Keyword Finder combining live Google Trends momentum, Etsy buyer search autocomplete, Page-1 competition scores, and a 13-tag SEO generator.'
+          : tool.metaDescription,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+        ...(isEtsySubdomainTool
+          ? {
+              publisher: {
+                '@type': 'Organization',
+                name: 'Evonix Technologies',
+                url: 'https://www.evonixtec.com',
+              },
+            }
+          : {
+              browserRequirements: 'Requires JavaScript and modern web browser',
+              provider: {
+                '@type': 'Organization',
+                name: 'Evonix Technologies',
+                url: 'https://www.evonixtec.com',
+              },
+            }),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: isEtsySubdomainTool ? 'Evonix Tools' : 'Home',
+            item: isEtsySubdomainTool ? 'https://tools.evonixtec.com/' : DOMAIN,
+          },
+          ...(isEtsyTrend
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Etsy Trend & Keyword Finder',
+                  item: 'https://tools.evonixtec.com/etsy-trend-finder',
+                },
+              ]
+            : isEtsyFee
+            ? [
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Etsy Fee & Profit Calculator',
+                  item: 'https://tools.evonixtec.com/etsy-fee-calculator',
+                },
+              ]
+            : [
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Web Tools',
+                  item: `${DOMAIN}/tools`,
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: tool.name,
+                  item: `${DOMAIN}/tools/${tool.slug}`,
+                },
+              ]),
+        ],
+      },
+      ...(tool.faqs && tool.faqs.length > 0
+        ? [
+            {
+              '@type': 'FAQPage',
+              mainEntity: tool.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.a,
+                },
+              })),
+            },
+          ]
+        : []),
+    ],
+  };
+
+  const toolPageDef: StaticPageDef = {
     route: `tools/${tool.slug}`,
-    title: formatConciseTitle(tool.metaTitle || tool.name),
+    title: toolTitle,
     description: tool.metaDescription,
-    canonical: `${DOMAIN}/tools/${tool.slug}`,
+    canonical: toolCanonical,
+    robots: isEtsySubdomainTool
+      ? 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+      : undefined,
+    ogSiteName: isEtsySubdomainTool ? 'Evonix Tools' : undefined,
+    ogLocale: isEtsySubdomainTool ? 'en_US' : undefined,
+    ogTitle: isEtsyTrend
+      ? 'Free Etsy Trend & Keyword Finder (2026–2027) — Evonix Tools'
+      : undefined,
+    ogDescription: isEtsyTrend
+      ? 'Find high-demand, low-competition Etsy niches using live Google Trends momentum, Etsy buyer autocomplete, and instant 13-tag SEO generation.'
+      : undefined,
+    twitterTitle: isEtsyTrend
+      ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Evonix Tools'
+      : undefined,
+    twitterDescription: isEtsyTrend
+      ? 'Analyze Etsy search demand, Page-1 competition, and generate 13 SEO tags in seconds—no signup required.'
+      : undefined,
+    ogImage: isEtsyTrend
+      ? 'https://tools.evonixtec.com/images/etsy-trend-finder-og.jpg'
+      : undefined,
+    ogImageWidth: isEtsyTrend ? 1200 : undefined,
+    ogImageHeight: isEtsyTrend ? 675 : undefined,
     heading: tool.h1 || tool.name,
     subheading: `${tool.category} · ${tool.targetAudience}`,
-    breadcrumb: [
-      { name: 'Home', url: '/' },
-      { name: 'Web Tools', url: '/tools' },
-      { name: tool.name, url: `/tools/${tool.slug}` },
-    ],
+    breadcrumb: isEtsyTrend
+      ? [
+          { name: 'Evonix Tools', url: 'https://tools.evonixtec.com/' },
+          { name: 'Etsy Trend & Keyword Finder', url: 'https://tools.evonixtec.com/etsy-trend-finder' },
+        ]
+      : isEtsyFee
+      ? [
+          { name: 'Evonix Tools', url: 'https://tools.evonixtec.com/' },
+          { name: 'Etsy Fee & Profit Calculator', url: 'https://tools.evonixtec.com/etsy-fee-calculator' },
+        ]
+      : [
+          { name: 'Home', url: '/' },
+          { name: 'Web Tools', url: '/tools' },
+          { name: tool.name, url: `/tools/${tool.slug}` },
+        ],
     schemaType: 'SoftwareApplication',
-    schemaJson: {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'SoftwareApplication',
-          name: tool.name,
-          url: `${DOMAIN}/tools/${tool.slug}`,
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'All',
-          browserRequirements: 'Requires JavaScript and modern web browser',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-          },
-          description: tool.metaDescription,
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            reviewCount: '128',
-            bestRating: '5',
-            worstRating: '1',
-          },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: DOMAIN,
-            },
-            {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Web Tools',
-              item: `${DOMAIN}/tools`,
-            },
-            {
-              '@type': 'ListItem',
-              position: 3,
-              name: tool.name,
-              item: `${DOMAIN}/tools/${tool.slug}`,
-            },
-          ],
-        },
-        ...(tool.faqs && tool.faqs.length > 0
-          ? [
-              {
-                '@type': 'FAQPage',
-                mainEntity: tool.faqs.map((f) => ({
-                  '@type': 'Question',
-                  name: f.q,
-                  acceptedAnswer: {
-                    '@type': 'Answer',
-                    text: f.a,
-                  },
-                })),
-              },
-            ]
-          : []),
-      ],
-    },
+    schemaJson: toolSchemaJson,
     bodyHtml: `
       <div class="space-y-8 text-slate-300">
         <div class="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 space-y-4">
@@ -1270,14 +1802,27 @@ Object.values(toolsRegistry).forEach((tool) => {
             ${escapeHtml(tool.metaDescription)}
           </p>
           <p class="text-sm text-slate-400 leading-relaxed">
-            This utility is built for ${escapeHtml(tool.targetAudience)}. All calculations run directly in your web browser with zero remote database storage. Your financial margins, customer lists, and private trade numbers stay on your machine.
+            This utility is built for ${escapeHtml(tool.targetAudience)}. ${
+              isEtsyTrend
+                ? 'Research rising Etsy niches with live Google Trends momentum, Etsy buyer search autocomplete mining, Page-1 competition pricing estimates, a 60–90 day Holiday Radar, and one-click 13-tag Etsy SEO generation with zero login required.'
+                : 'All calculations run directly in your web browser with zero remote database storage. Your financial margins, customer lists, and private trade numbers stay on your machine.'
+            }
           </p>
+          ${
+            isEtsyTrend
+              ? `<div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+                  <a href="/etsy-fee-calculator" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-red-500">Companion Tool: Etsy Fee &amp; Profit Calculator (USD, GBP, EUR, AED) &rarr;</a>
+                </div>`
+              : ''
+          }
           <div class="flex flex-wrap gap-2 pt-2 text-xs font-semibold">
             <span class="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20">Category: ${escapeHtml(tool.category)}</span>
-            <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">100% Free &amp; Client-Side</span>
-            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Zero Cloud Logging</span>
+            <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">100% Free &amp; No Login</span>
+            <span class="px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700">Instant CSV Export</span>
           </div>
         </div>
+
+        ${isEtsyTrend || isEtsyFee ? buildStaticEtsyB2BBanner() : buildStaticB2BConversionBanner()}
 
         ${
           tool.editorialSections
@@ -1438,7 +1983,7 @@ Object.values(toolsRegistry).forEach((tool) => {
                   Visit Hardware Store &rarr;
                 </a>
                 <a
-                  href="https://wa.me/923263244002?text=Hello%20Evonix,%20I%20am%20interested%20in%20Thermal%20Label%20Printers%20and%20Scanners."
+                  href="https://wa.me/923263240002?text=Hello%20Evonix,%20I%20am%20interested%20in%20Thermal%20Label%20Printers%20and%20Scanners."
                   target="_blank"
                   rel="noopener noreferrer"
                   class="w-full sm:w-auto inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-800/80 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-slate-700 hover:border-slate-600 focus:outline-none focus:ring-2 focus:ring-slate-500"
@@ -1520,17 +2065,32 @@ Object.values(toolsRegistry).forEach((tool) => {
             Need a customized software module, thermal printer, or industrial barcode system for your business?
           </p>
           <div class="pt-2 flex flex-wrap gap-4 items-center">
-            <a href="tel:+923263244002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
-              Call +92 326 324 4002
+            <a href="tel:+923263240002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
+              Call +92 326 324 0002
             </a>
-            <a href="https://wa.me/923263244002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
+            <a href="https://wa.me/923263240002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
               WhatsApp Us
             </a>
           </div>
         </div>
       </div>
     `,
-  });
+  };
+
+  pages.push(toolPageDef);
+
+  if (isEtsyTrend) {
+    pages.push({
+      ...toolPageDef,
+      route: 'etsy-trend-finder',
+    });
+  }
+  if (isEtsyFee) {
+    pages.push({
+      ...toolPageDef,
+      route: 'etsy-fee-calculator',
+    });
+  }
 });
 
 // Micro Invoice Generator Canonical Page
@@ -1770,10 +2330,10 @@ pages.push({
           Book an on-site factory consultation with our senior systems engineer in Sialkot, Daska, or Sambrial.
         </p>
         <div class="pt-2 flex flex-wrap gap-4 items-center">
-          <a href="tel:+923263244002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
-            Call +92 326 324 4002
+          <a href="tel:+923263240002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
+            Call +92 326 324 0002
           </a>
-          <a href="https://wa.me/923263244002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
+          <a href="https://wa.me/923263240002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
             WhatsApp Us
           </a>
         </div>
@@ -1790,7 +2350,6 @@ const flatCalculatorRedirects: { route: string; targetSlug: string; title: strin
   { route: 'amazon-fba-calculator', targetSlug: 'amazon-fba-calculator', title: 'Free Amazon FBA Calculator (Updated 2026) - Instant Profit & Fee Estimator', desc: 'Calculate accurate Amazon FBA fulfillment fees, referral rates, storage costs, and net profit margins instantly. 100% free tool for Amazon sellers.' },
   { route: 'ebay-fee-calculator', targetSlug: 'ebay-fee-calculator', title: 'eBay Fee & Profit Calculator 2026 | EVONIX', desc: 'Calculate eBay final value fees and seller payout.' },
   { route: 'shopify-fee-calculator', targetSlug: 'shopify-fee-calculator', title: 'Shopify Fee Calculator 2026 | EVONIX', desc: 'Calculate Shopify Payments processing and store margins.' },
-  { route: 'etsy-fee-calculator', targetSlug: 'etsy-fee-calculator', title: 'Etsy Fee & Payoneer Profit Calculator 2026 | EVONIX', desc: 'Calculate Etsy transaction fees and Payoneer deductions.' },
   { route: 'amazon-fbm-calculator', targetSlug: 'amazon-fbm-calculator', title: 'Amazon FBM Fee Calculator 2026 | EVONIX', desc: 'Calculate Amazon FBM merchant shipping and referral fees.' },
   { route: 'stripe-fee-calculator', targetSlug: 'stripe-fee-calculator', title: 'Free Stripe Fee Calculator (2026 Rates) - Domestic & International Payouts', desc: 'Instant Stripe processing fee calculator. Accurately calculate standard 2.9% + $0.30 rates, international card fees, and reverse payout deductions.' },
   { route: 'temu-seller-calculator', targetSlug: 'temu-seller-calculator', title: 'Temu Seller Fee Calculator 2026 | EVONIX', desc: 'Calculate Temu seller margins and logistics costs.' },
@@ -2238,7 +2797,7 @@ pages.push({
         <div class="text-xs text-slate-400 font-mono space-y-1 pt-2 border-t border-slate-800">
           <p>Company: Evonix Technologies (SMC-Pvt Ltd)</p>
           <p>Operating Location: Kotli Behram, Sialkot 51310, Punjab, Pakistan</p>
-          <p>Privacy Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone: +92 326 324 4002</p>
+          <p>Privacy Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone: +92 326 324 0002</p>
           <p class="text-teal-400 font-bold">Got a question? Call us. We reply in 2 hours.</p>
         </div>
       </div>
@@ -2288,7 +2847,7 @@ pages.push({
         </p>
         <div class="text-xs text-slate-400 font-mono space-y-1 pt-2 border-t border-slate-800">
           <p>Evonix Technologies • Kotli Behram, Sialkot 51310, Punjab, Pakistan</p>
-          <p>Official Email: info@evonixtec.com • Support: support@evonixtec.com • Direct Phone / WhatsApp: +92 326 324 4002</p>
+          <p>Official Email: info@evonixtec.com • Support: support@evonixtec.com • Direct Phone / WhatsApp: +92 326 324 0002</p>
           <p class="text-teal-400 font-bold">Got a question? Call us. We reply in 2 hours.</p>
         </div>
       </div>
@@ -2463,10 +3022,10 @@ citySlugs.forEach((city) => {
             Direct field technician dispatch in ${escapeHtml(cityData.name)}. Zero callout fee for commercial diagnostics.
           </p>
           <div class="pt-2 flex flex-wrap gap-4 items-center">
-            <a href="tel:+923263244002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
-              Call +92 326 324 4002
+            <a href="tel:+923263240002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
+              Call +92 326 324 0002
             </a>
-            <a href="https://wa.me/923263244002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
+            <a href="https://wa.me/923263240002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
               WhatsApp Dispatch
             </a>
           </div>
@@ -2546,10 +3105,10 @@ citySlugs.forEach((city) => {
               Direct field technician dispatch in ${escapeHtml(cityData.name)}. Guaranteed arrival in ${escapeHtml(cityData.dispatchEtaMinutes)}.
             </p>
             <div class="pt-2 flex flex-wrap gap-4 items-center">
-              <a href="tel:+923263244002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
-                Call +92 326 324 4002
+              <a href="tel:+923263240002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
+                Call +92 326 324 0002
               </a>
-              <a href="https://wa.me/923263244002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
+              <a href="https://wa.me/923263240002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
                 WhatsApp Dispatch
               </a>
             </div>
@@ -2645,6 +3204,8 @@ ALL_BLOGS.forEach((blog) => {
         <div class="prose prose-invert max-w-none text-slate-300">
           ${contentHtml}
         </div>
+
+        ${buildStaticB2BConversionBanner()}
 
         ${(blog.internalLinks && blog.internalLinks.length > 0) ? `
           <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 my-8">
@@ -2817,18 +3378,43 @@ function generateStaticPages() {
       );
     }
 
-    // OpenGraph
+    // OpenGraph & Twitter Card
+    const resolvedOgTitle = (page.ogTitle || page.title).replace(/"/g, '&quot;');
+    const resolvedOgDesc = (page.ogDescription || page.description).replace(/"/g, '&quot;');
+    const resolvedTwitterTitle = (page.twitterTitle || page.ogTitle || page.title).replace(/"/g, '&quot;');
+    const resolvedTwitterDesc = (page.twitterDescription || page.ogDescription || page.description).replace(/"/g, '&quot;');
+
+    if (page.ogSiteName) {
+      modifiedHtml = modifiedHtml.replace(
+        /<meta\s+property="og:site_name"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:site_name" content="${page.ogSiteName.replace(/"/g, '&quot;')}" />`
+      );
+    }
+    if (page.ogLocale) {
+      modifiedHtml = modifiedHtml.replace(
+        /<meta\s+property="og:locale"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:locale" content="${page.ogLocale.replace(/"/g, '&quot;')}" />`
+      );
+    }
     modifiedHtml = modifiedHtml.replace(
       /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:title" content="${page.title.replace(/"/g, '&quot;')}" />`
+      `<meta property="og:title" content="${resolvedOgTitle}" />`
     );
     modifiedHtml = modifiedHtml.replace(
       /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
-      `<meta property="og:description" content="${page.description.replace(/"/g, '&quot;')}" />`
+      `<meta property="og:description" content="${resolvedOgDesc}" />`
     );
     modifiedHtml = modifiedHtml.replace(
       /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
       `<meta property="og:url" content="${page.canonical}" />`
+    );
+    modifiedHtml = modifiedHtml.replace(
+      /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i,
+      `<meta name="twitter:title" content="${resolvedTwitterTitle}" />`
+    );
+    modifiedHtml = modifiedHtml.replace(
+      /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
+      `<meta name="twitter:description" content="${resolvedTwitterDesc}" />`
     );
 
     if (page.ogImage) {
@@ -2841,6 +3427,12 @@ function generateStaticPages() {
         modifiedHtml = modifiedHtml.replace(
           '</head>',
           `  <meta property="og:image" content="${page.ogImage}" />\n</head>`
+        );
+      }
+      if (/<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i.test(modifiedHtml)) {
+        modifiedHtml = modifiedHtml.replace(
+          /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i,
+          `<meta name="twitter:image" content="${page.ogImage}" />`
         );
       }
       if (page.ogImage.endsWith('.png')) {
@@ -2905,37 +3497,40 @@ function generateStaticPages() {
     const breadcrumbHtml = buildBreadcrumbsHtml(page.breadcrumb);
     const footerHtml = buildSeoFooter();
 
+    const normalizedBodyHtml = normalizeOptionALightBody(page.bodyHtml);
+
     const prerenderHtml = `
       <div id="root">
-        <div class="min-h-screen bg-slate-950 text-slate-100 flex flex-col font-sans">
+        <div class="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
           ${headerHtml}
           <main class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
             ${breadcrumbHtml}
-            <header class="mb-8 border-b border-slate-800 pb-6">
-              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+            <header class="mb-8 border-b border-[#E5E7EB] pb-6">
+              <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
                 ${escapeHtml(page.heading)}
               </h1>
               ${page.subheading ? `
-                <p class="text-sm sm:text-base text-teal-400 font-semibold mt-2">
+                <p class="text-sm sm:text-base text-[#C81E1E] font-semibold mt-2">
                   ${escapeHtml(page.subheading)}
                 </p>
               ` : ''}
             </header>
-            <div class="seo-article-body">
-              ${page.bodyHtml}
+            <div class="seo-article-body text-slate-700">
+              ${normalizedBodyHtml}
             </div>
           </main>
           ${footerHtml}
         </div>
       </div>
       <noscript>
-        <div class="p-6 bg-slate-900 text-slate-200 border-b border-slate-700">
-          <p class="font-bold text-white">JavaScript is disabled.</p>
-          <p class="text-sm">This page was pre-rendered for search engines and accessibility. For interactive tools and live repair tracking, please enable JavaScript.</p>
+        <div class="p-6 bg-[#FAFAF9] text-slate-800 border-b border-[#E5E7EB]">
+          <p class="font-bold text-slate-900">JavaScript is disabled.</p>
+          <p class="text-sm text-slate-600">This page was pre-rendered for search engines and accessibility. For interactive tools and live repair tracking, please enable JavaScript.</p>
         </div>
       </noscript>
     `.trim();
 
+    modifiedHtml = modifiedHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
     modifiedHtml = modifiedHtml.replace('<div id="root"></div>', prerenderHtml);
 
     // Write file

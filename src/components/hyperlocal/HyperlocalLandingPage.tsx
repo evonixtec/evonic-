@@ -424,7 +424,7 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
                   </div>
                   <h4 className="font-extrabold text-sm text-slate-900">AL-SHIFA PHARMACY &amp; MEDICAL STORE</h4>
                   <p className="text-[10px] text-slate-600">Defense Road, Kotli Behram, Sialkot</p>
-                  <p className="text-[10px] text-slate-600">DRAP Lic: PB-SKT-4892 • Ph: +92 326 324 4002</p>
+                  <p className="text-[10px] text-slate-600">DRAP Lic: PB-SKT-4892 • Ph: +92 326 324 0002</p>
                   <div className="pt-1 text-[9px] text-slate-500 flex justify-between">
                     <span>Invoice #MED-8492</span>
                     <span>Date: {new Date().toLocaleDateString()}</span>

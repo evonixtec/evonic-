@@ -87,7 +87,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     hardwareCta: {
       headline: 'Need Industrial Thermal Shipping Label Printers?',
       subtext: 'Print standard 4x6 inch (100x150mm) outer carton barcode labels compliant with international freight forwarders.',
-      buttonText: 'Explore Shipping Label Printers',
+      buttonText: 'View Shipping Label Printers',
       targetUrl: 'https://store.evonixtec.com',
     },
     howToSteps: [
@@ -230,7 +230,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     hardwareCta: {
       headline: 'Fast High-Performance Web Architecture',
       subtext: 'Deploy high-speed Next.js and React enterprise websites that load in under 1 second with 95+ Core Web Vitals.',
-      buttonText: 'Explore Web Engineering',
+      buttonText: 'View Web Engineering',
       targetUrl: 'https://www.evonixtec.com/services',
     },
     howItWorks: {
@@ -266,19 +266,89 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     ],
   },
 
+  // 6B. ETSY TREND & NICHE FINDER
+  'etsy-trend-finder': {
+    slug: 'etsy-trend-finder',
+    name: 'Etsy Trend & Niche Finder',
+    h1: 'Free Etsy Trend & Niche Finder (2026–2027)',
+    metaTitle: 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools',
+    metaDescription: 'Discover rising Etsy trends, breakout buyer keywords, and low-competition niches in real time. Free Etsy Trend Finder with Google Trends data, Page-1 competition scores, and 13-tag SEO generator.',
+    ogTitle: 'Free Etsy Trend & Keyword Finder (2026–2027) — Evonix Tools',
+    ogDescription: 'Find high-demand, low-competition Etsy niches using live Google Trends momentum, Etsy buyer autocomplete, and instant 13-tag SEO generation.',
+    category: 'Export & B2B',
+    targetAudience: 'Etsy sellers across the US, UK, Canada, Australia, Europe, UAE, and global e-commerce brands.',
+    hardwareCta: {
+      headline: 'Scale Beyond Etsy with Custom E-Commerce & ERP',
+      subtext: 'Evonix Technologies builds independent web stores, multi-currency checkout platforms, and offline-first inventory/ERP systems for growing e-commerce brands.',
+      buttonText: 'View Web & E-Commerce Services',
+      targetUrl: 'https://www.evonixtec.com/services/web-ecommerce-development',
+    },
+    howItWorks: {
+      title: 'How the Evonix Etsy Trend & Niche Finder Works',
+      explanation: 'Every search combines live Google Trends momentum (90D, 12M, or 5Y), real Etsy buyer search autocomplete expansions (gift, custom, personalized, printable, and A–Z modifiers), and estimated Page-1 competition pricing signals into a single 0–100 Opportunity Score.',
+      formula: 'Opportunity Score (0–100) = Weighted Demand Velocity (Google Trends + Momentum Bonus) + Low-Competition Headroom - Page-1 Bestseller Density Penalty.',
+      rates: [
+        'Momentum Badges: Breakout (+200%+), Rising, Seasonal, Steady, or Declining based on recent vs. prior interest velocity.',
+        'Buyer Autocomplete Mining: Live long-tail phrases pulled from public Etsy suggestions and buyer intent modifiers.',
+        'Page-1 Competition Metrics: Estimated competing listings, Min / Median / Max USD market pricing, and Bestseller / Star Seller density.',
+        'One-Click 13-Tag SEO Kit: Generates 1 front-loaded Etsy title (<= 140 chars) and 13 unique multi-word tags (<= 20 chars each, zero duplicate root words).',
+      ],
+    },
+    howToSteps: [
+      'Enter any product seed keyword (for example: custom pet portrait, minimalist wall art, or digital budget planner) and pick your target market (US, UK, CA, AU, DE, or Global).',
+      'Toggle between 90D, 12M, and 5Y demand curves to separate steady evergreen niches from short-lived seasonal spikes.',
+      'Sort the mined buyer autocomplete table by Opportunity Score to spot High Demand / Low Competition long-tail phrases.',
+      'Click Generate 13-Tag Kit to create an Etsy SEO title and 13 unique tags under 20 characters, then export CSV or pass the median price directly to the Etsy Fee & Profit Calculator.',
+    ],
+    faqs: [
+      {
+        q: 'How does the Free Etsy Trend Finder work?',
+        a: 'Our tool combines live Google Trends interest-over-time data (0-100 score and breakout queries) with real-time Etsy buyer search autocomplete and Page-1 listing competition metrics to show you which niches are growing right now.',
+      },
+      {
+        q: 'Is this Etsy Trend Finder completely free to use?',
+        a: 'Yes. You can search product trends, view 90-day to 5-year demand charts, check Page-1 competition scores, and generate 13 Etsy SEO tags for free without creating an account.',
+      },
+      {
+        q: 'What is a good Opportunity Score on Etsy?',
+        a: 'An Opportunity Score between 70 and 100 indicates rising buyer demand paired with low-to-moderate competing listings, making it an ideal niche for new or growing Etsy shops to rank on Page 1.',
+      },
+      {
+        q: 'How many tags can I use on an Etsy listing in 2026-2027?',
+        a: 'Etsy allows up to 13 tags per listing, and each tag can be up to 20 characters long. Always use multi-word long-tail phrases rather than single words to match more buyer searches.',
+      },
+      {
+        q: 'How early should I list seasonal products on Etsy?',
+        a: "You should publish seasonal and holiday listings 6 to 8 weeks before the event date so Etsy's search algorithm can index your tags and build click-through signals before peak buyer traffic arrives.",
+      },
+      {
+        q: 'Which countries can I analyze with this Etsy keyword tool?',
+        a: "You can filter trend demand across Etsy's largest buyer markets including the United States (US), United Kingdom (UK), Canada (CA), Australia (AU), Germany (DE), and Worldwide.",
+      },
+      {
+        q: 'Does Etsy have an official keyword search volume tool?',
+        a: 'Etsy does not publicly release exact monthly search volume numbers. Instead, sellers rely on Google Trends momentum, Etsy search bar autocomplete suggestions, and Page-1 competition data, all combined inside this tool.',
+      },
+      {
+        q: 'Can Evonix Technologies build a custom e-commerce website or automation tool for my brand?',
+        a: 'Yes. Evonix Technologies builds custom e-commerce websites, B2B/B2C online stores, and offline or cloud ERP and inventory systems for growing brands in the UAE, UK, USA, Saudi Arabia, and worldwide.',
+      },
+    ],
+  },
+
   // 7. ETSY FEE CALCULATOR
   'etsy-fee-calculator': {
     slug: 'etsy-fee-calculator',
-    name: 'Etsy Fee & Payoneer Profit Calculator',
-    h1: 'Etsy Seller Fee & Payoneer Payout Calculator',
-    metaTitle: 'Etsy Fee & Payoneer Profit Calculator | EtsyFeePro',
-    metaDescription: 'Calculate Etsy $0.20 listing renewals, 6.5% transaction cut, payment processing, 15% offsite ads with $100 cap, and Payoneer deductions.',
+    name: 'Etsy Fee & Profit Calculator',
+    h1: 'Etsy Seller Fee & Profit Margin Calculator',
+    metaTitle: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix Tools',
+    metaDescription: 'Calculate Etsy $0.20 listing renewals, 6.5% transaction fee, payment processing, 15% or 12% Offsite Ads ($100 cap), and net profit margin in USD, GBP, EUR, AED, and Payoneer.',
     category: 'Finance & Tax',
-    targetAudience: 'Global Etsy sellers, Pakistani exporters, and craft makers.',
+    targetAudience: 'Global Etsy sellers across US, UK, EU, UAE, Canada, Australia, and cross-border exporters.',
     hardwareCta: {
       headline: 'Print Etsy Shipping Labels Instantly',
       subtext: 'Deploy 4x6 inch direct thermal label printers compatible with Etsy, DHL, FedEx, and Pakistan Post dispatches.',
-      buttonText: 'Explore Shipping Printers',
+      buttonText: 'View Shipping Printers',
       targetUrl: 'https://store.evonixtec.com',
     },
     howToSteps: [
@@ -473,7 +543,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
           desc: 'Avoid costly Low-Inventory-Level surcharges by planning steady replenishment shipments that never dip below 4 weeks of historical unit velocity.',
         },
         {
-          title: 'Leverage Multi-Location Inbound Placement Splits',
+          title: 'Use Multi-Location Inbound Placement Splits',
           desc: 'Select Amazon multi-warehouse split placement option to minimize or completely eliminate inbound inventory placement surcharges.',
         },
       ],
@@ -516,7 +586,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     hardwareCta: {
       headline: 'Courier Shipping Hardware',
       subtext: 'Industrial digital weighing scales, thermal printers, and barcode scanners for Amazon FBM dispatch desks.',
-      buttonText: 'Explore Hardware Store',
+      buttonText: 'View Hardware Store',
       targetUrl: 'https://store.evonixtec.com',
     },
     howToSteps: [
@@ -545,7 +615,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     hardwareCta: {
       headline: 'Deploy Shopify POS Hardware',
       subtext: 'All-in-one touch POS terminals and thermal receipt printers compatible with Shopify retail setups.',
-      buttonText: 'Explore POS Terminals',
+      buttonText: 'View POS Terminals',
       targetUrl: 'https://store.evonixtec.com',
     },
     howToSteps: [
@@ -575,7 +645,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     targetAudience: 'SaaS founders, freelancers, and global e-commerce merchants.',
     hardwareCta: {
       headline: 'Need Card Terminals for Retail?',
-      subtext: 'Discover integrated point-of-sale card readers and thermal receipt printers with local Sialkot warranty.',
+      subtext: 'Check integrated point-of-sale card readers and thermal receipt printers with local Sialkot warranty.',
       buttonText: 'View POS Equipment',
       targetUrl: 'https://store.evonixtec.com',
     },
@@ -626,7 +696,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       strategiesHeading: 'Section 3: Seller Cost-Reduction Strategies (Tips to Save Money)',
       strategies: [
         {
-          title: 'Leverage ACH Direct Debit for B2B Invoices',
+          title: 'Use ACH Direct Debit for B2B Invoices',
           desc: 'Encourage wholesale and enterprise B2B buyers to pay via ACH Direct Debit, which is capped at $5.00 per transfer regardless of invoice volume.',
         },
         {
@@ -811,7 +881,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     hardwareCta: {
       headline: 'Sterile Packaging & Barcoding Equipment',
       subtext: 'Laser and thermal barcode printers for medical device UDI (Unique Device Identifier) labels.',
-      buttonText: 'Explore Lab Hardware',
+      buttonText: 'View Lab Hardware',
       targetUrl: 'https://store.evonixtec.com',
     },
     howItWorks: {
@@ -917,7 +987,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     hardwareCta: {
       headline: 'Factory Network Infrastructure & Servers',
       subtext: 'Synology immutable NAS backup servers, managed Gigabit switches, and accounts workstations.',
-      buttonText: 'Explore Factory IT AMC',
+      buttonText: 'View Factory IT AMC',
       targetUrl: 'https://store.evonixtec.com',
     },
     howToSteps: [
@@ -1116,6 +1186,96 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       },
     ],
   },
+
+  // 26. UAE E-INVOICING 2027 READINESS CHECKER
+  'uae-einvoicing-2027-checker': {
+    slug: 'uae-einvoicing-2027-checker',
+    name: 'UAE E-Invoicing 2027 Readiness Checker',
+    h1: 'UAE E-Invoicing 2027 Readiness & PINT-AE Penalty Checker',
+    metaTitle: 'UAE E-Invoicing 2027 Checker | PINT-AE & Fines',
+    metaDescription:
+      'Check your UAE Ministry of Finance 2027 e-invoicing deadline (Phase 1 Jan 2027, Phase 2 SME Jul 2027), Peppol PINT-AE XML readiness, and AED 5,000/month penalty risk.',
+    category: 'Finance & Tax',
+    targetAudience: 'UAE companies, Dubai & Sharjah trading firms, clinics, and SME finance teams.',
+    howItWorks: {
+      title: 'UAE Ministry of Finance Electronic Invoicing Timeline (2026–2027)',
+      explanation:
+        'Under UAE Ministerial Decisions, unstructured PDFs and Word invoices are replaced by structured PINT-AE XML invoices exchanged through a decentralized 5-corner Peppol network using MoF Accredited Service Providers (ASPs).',
+      formula:
+        'Estimated Delay Penalty (AED) = AED 5,000 Base Fine + (AED 5,000 × Additional Delayed Months)',
+      rates: [
+        'Phase 1 (Annual Revenue >= AED 50M): ASP Cutoff Oct 30, 2026 · Mandatory Go-Live Jan 1, 2027.',
+        'Phase 2 (SMEs < AED 50M): Appoint ASP by March 31, 2027 · Mandatory Go-Live July 1, 2027.',
+        'Phase 3 (Government Entities B2G): Appoint ASP by March 31, 2027 · Go-Live October 1, 2027.',
+        'Scope: Mandatory for B2B and B2G transactions in UAE; standard B2C retail is currently excluded.',
+      ],
+    },
+    howToSteps: [
+      'Select your UAE business entity type and annual revenue tier (over or under AED 50M).',
+      'Choose whether you issue B2B/B2G invoices or walk-in B2C retail receipts only.',
+      'Select your current accounting or ERP setup (Excel/PDF, Tally/QuickBooks, or Custom ERP).',
+      'Review your mandatory go-live cutoff, readiness score, AED fine risk, and 4-step action checklist.',
+    ],
+    faqs: [
+      {
+        q: 'Are PDF tax invoices still valid under UAE E-Invoicing 2027?',
+        a: 'No. For mandatory B2B and B2G transactions, static PDFs, scans, or Word files do not qualify. Invoices must be generated as structured PINT-AE XML and routed via an Accredited Service Provider (ASP).',
+      },
+      {
+        q: 'What is the UAE e-invoicing deadline for SMEs under AED 50M revenue?',
+        a: 'Phase 2 SMEs must appoint a Ministry of Finance Accredited Service Provider (ASP) by March 31, 2027 and achieve mandatory live compliance by July 1, 2027.',
+      },
+      {
+        q: 'What is the penalty for late UAE e-invoicing compliance?',
+        a: 'Under UAE Cabinet decisions, failing to appoint an ASP or failing to issue structured PINT-AE invoices attracts a baseline AED 5,000 fine plus AED 5,000 for each month of continued delay.',
+      },
+    ],
+  },
+
+  // 27. PAKISTAN FBR TIER-1 POS ELIGIBILITY CHECKER
+  'fbr-tier1-pos-checker': {
+    slug: 'fbr-tier1-pos-checker',
+    name: 'Pakistan FBR Tier-1 POS Eligibility Checker',
+    h1: 'Pakistan FBR Tier-1 POS Integration & Penalty Checker',
+    metaTitle: 'FBR Tier-1 POS Checker Pakistan | Evonix',
+    metaDescription:
+      'Check in 30 seconds if your pharmacy, garments, kiryana, or retail shop qualifies as a Tier-1 Retailer under FBR Section 2(43A) rules (1,000 sq ft, Rs 1.2M electricity, plaza).',
+    category: 'Retail POS',
+    targetAudience: 'Pakistani pharmacies, medical stores, kiryana shops, garments outlets, and wholesalers.',
+    howItWorks: {
+      title: 'How FBR Tier-1 Retailer Classification Works (Sales Tax Act Section 2(43A))',
+      explanation:
+        'Pharmacies and retail shops are not exempt as a category. Meeting even one Tier-1 condition requires real-time FBR POS integration printing a unique FBR invoice number and scannable Tax Asaan QR code on every counter receipt.',
+      formula:
+        'Tier-1 Status = (Area >= 1,000 sq ft) OR (12-Month Electricity > Rs 1,200,000) OR (Mall/Plaza) OR (Chain/Franchise) OR (Wholesaler-cum-Retailer)',
+      rates: [
+        'Shop Area Limit: 1,000 square feet or more covered retail space.',
+        'Electricity Limit: More than Rs 1,200,000 cumulative electricity bill over the past 12 months.',
+        'Location & Brand: Any shop inside an air-conditioned shopping mall/plaza or national brand chain.',
+        'Non-Compliance Risk: PKR 50,000 to PKR 500,000 fine, 60% input tax disallowance, and premises sealing.',
+      ],
+    },
+    howToSteps: [
+      'Pick your shop category (Medical Store, Garments, Kiryana, Mobile Shop, Auto Parts, or Wholesale).',
+      'Set your shop covered floor area in square feet and your past 12-month electricity bill in PKR.',
+      'Check if your shop is in a mall/plaza, part of a chain, or a wholesaler-cum-retailer.',
+      'Get your instant FBR Tier-1 status, fine risk, and the best Evonix Hisaab Pro offline POS plan.',
+    ],
+    faqs: [
+      {
+        q: 'Is FBR POS integration mandatory for medical stores and pharmacies in Pakistan?',
+        a: 'Pharmacies must integrate with FBR POS if they meet any single Tier-1 rule—such as 1,000+ sq ft area, Rs 1.2M+ annual electricity bill, shopping plaza location, chain status, or wholesale-cum-retail supply.',
+      },
+      {
+        q: 'What if internet goes down at my counter during FBR POS billing?',
+        a: 'Compliant desktop POS systems like Evonix Hisaab Pro keep billing 100% offline during Wi-Fi outages and queue fiscal receipts automatically to sync with FBR once connection returns.',
+      },
+      {
+        q: 'Medical store ya kiryana shop ke liye offline POS software price kya hai?',
+        a: 'Non-Tier-1 dukaanon ke liye Evonix Hisaab Pro Starter Yearly Rs 15,000/year aur Business Lifetime sirf Rs 38,000 one-time key mein milta hai, 14-day free trial ke sath.',
+      },
+    ],
+  },
 };
 
 // Aliases mapping older short paths to canonical toolsRegistry keys
@@ -1133,6 +1293,11 @@ export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'ecommerce-calculator': 'ecommerce-margin-calculator',
   'ecom-calculator': 'ecommerce-margin-calculator',
   'ecommerce-margin': 'ecommerce-margin-calculator',
+  'etsy-trends': 'etsy-trend-finder',
+  'etsy-trend': 'etsy-trend-finder',
+  'etsy-keyword-finder': 'etsy-trend-finder',
+  'etsy-niche-finder': 'etsy-trend-finder',
+  'etsy-tag-generator': 'etsy-trend-finder',
   'etsy-calculator': 'etsy-fee-calculator',
   'etsyfeepro': 'etsy-fee-calculator',
   'etsy-fee-pro': 'etsy-fee-calculator',
@@ -1177,6 +1342,12 @@ export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'trend-intelligence': 'trend-intelligence-suite',
   'trip-planner': 'ai-trip-planner',
   'ai-travel-planner': 'ai-trip-planner',
+  'uae-einvoicing': 'uae-einvoicing-2027-checker',
+  'uae-einvoicing-checker': 'uae-einvoicing-2027-checker',
+  'pint-ae-checker': 'uae-einvoicing-2027-checker',
+  'fbr-pos-checker': 'fbr-tier1-pos-checker',
+  'fbr-tier1-checker': 'fbr-tier1-pos-checker',
+  'fbr-tier1': 'fbr-tier1-pos-checker',
 };
 
 export function resolveToolSlug(slugOrAlias: string): ToolMetadata | undefined {

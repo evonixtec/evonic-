@@ -49,8 +49,8 @@ interface HyperlocalHeroBannerSliderProps {
 export const HyperlocalHeroBannerSlider: React.FC<HyperlocalHeroBannerSliderProps> = ({
   onSelectProduct,
   onOpenReceiptDemo,
-  whatsappNumber = '923263244002',
-  contactPhone = '+923263244002',
+  whatsappNumber = '923263240002',
+  contactPhone = '+923263240002',
 }) => {
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);

@@ -64,7 +64,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
     },
     {
       name: 'WhatsApp',
-      url: COMPANY_INFO.contact.socials?.whatsapp || 'https://wa.me/923263244002',
+      url: COMPANY_INFO.contact.socials?.whatsapp || 'https://wa.me/923263240002',
       label: 'Direct WhatsApp Chat',
       icon: <MessageSquare className="w-4 h-4" />,
     },
@@ -174,24 +174,72 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               </li>
               <li className="text-white">
                 <a
+                  href="/services/custom-software-development"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('custom-software-development');
+                  }}
+                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                >
+                  Custom Software Dev
+                </a>
+              </li>
+              <li className="text-white">
+                <a
+                  href="/services/erp-pos-software"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('erp-pos-software');
+                  }}
+                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                >
+                  ERP &amp; Offline POS
+                </a>
+              </li>
+              <li className="text-white">
+                <a
+                  href="/services/web-ecommerce-development"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('web-ecommerce-development');
+                  }}
+                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                >
+                  Web &amp; E-Commerce
+                </a>
+              </li>
+              <li className="text-white">
+                <a
+                  href="/software-development-company-uae"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('software-development-company-uae');
+                  }}
+                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                >
+                  UAE Software Partner
+                </a>
+              </li>
+              <li className="text-slate-200">
+                <a
                   href="/services/software-pos"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('services', 'software-pos');
                   }}
-                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                 >
                   POS Pricing
                 </a>
               </li>
-              <li className="text-white">
+              <li className="text-slate-200">
                 <a
                   href="/sialkot-export-erp"
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate('sialkot-export-erp');
                   }}
-                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                 >
                   Export ERP
                 </a>

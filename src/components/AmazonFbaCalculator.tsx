@@ -1060,11 +1060,11 @@ Calculated via EVONIX Technologies: https://www.evonixtec.com/amazon-fba-fee-cal
                 <span className="text-xs text-blue-700">Doorstep IT consultancy &amp; cross-border seller assistance.</span>
               </div>
               <a
-                href="tel:+923263244002"
+                href="tel:+923263240002"
                 className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#0071e3] hover:bg-blue-600 text-white rounded-lg text-xs font-bold transition-colors cursor-pointer"
               >
                 <Phone className="w-3.5 h-3.5" />
-                <span>+92 326 324 4002</span>
+                <span>+92 326 324 0002</span>
               </a>
             </div>
           </section>

@@ -12,10 +12,39 @@ import {
   HardDrive,
 } from 'lucide-react';
 
+import { NavPageId } from '../../types';
+
 interface HomeServicesPreviewProps {
   onNavigateToServices: () => void;
+  onNavigatePage?: (page: NavPageId, subTarget?: string) => void;
   onOpenQuote: (serviceName?: string) => void;
 }
+
+const SERVICE_DEDICATED_ROUTES: Record<
+  string,
+  { pageId: NavPageId; href: string; anchorLabel: string }
+> = {
+  'web-development': {
+    pageId: 'web-ecommerce-development',
+    href: '/services/web-ecommerce-development',
+    anchorLabel: 'Web & E-Commerce Agency',
+  },
+  'software-pos': {
+    pageId: 'erp-pos-software',
+    href: '/services/erp-pos-software',
+    anchorLabel: 'Evonix Hisaab Pro ERP',
+  },
+  'ai-automation': {
+    pageId: 'custom-software-development',
+    href: '/services/custom-software-development',
+    anchorLabel: 'Custom Software & AI',
+  },
+  'cloud-architecture': {
+    pageId: 'software-development-company-uae',
+    href: '/software-development-company-uae',
+    anchorLabel: 'UAE Software Partner',
+  },
+};
 
 const BUSINESS_CATEGORIES_SUMMARY = [
   'Retail & Single-Counter Shops',
@@ -40,8 +69,16 @@ const TECHNICAL_SERVICES_SUMMARY = [
 
 export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
   onNavigateToServices,
+  onNavigatePage,
   onOpenQuote,
 }) => {
+  const handleDedicatedNav = (pageId: NavPageId, subTarget?: string) => {
+    if (onNavigatePage) {
+      onNavigatePage(pageId, subTarget);
+    } else {
+      onNavigateToServices();
+    }
+  };
   return (
     <section id="our-services-section" className="py-20 md:py-24 bg-white border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -127,15 +164,110 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
                 >
                   Request Scope
                 </button>
-                <button
-                  onClick={onNavigateToServices}
-                  className="text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1 transition-colors cursor-pointer"
-                >
-                  <span>Specs</span>
-                  <ArrowRight className="w-3 h-3" />
-                </button>
+                {(() => {
+                  const target = SERVICE_DEDICATED_ROUTES[service.id];
+                  if (!target) {
+                    return (
+                      <a
+                        href="/services"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigateToServices();
+                        }}
+                        className="text-xs font-medium text-slate-700 hover:text-[#C81E1E] flex items-center gap-1 transition-colors cursor-pointer"
+                      >
+                        <span>Software Services</span>
+                        <ArrowRight className="w-3 h-3" />
+                      </a>
+                    );
+                  }
+                  return (
+                    <a
+                      href={target.href}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handleDedicatedNav(target.pageId);
+                      }}
+                      className="text-xs font-medium text-slate-700 hover:text-[#C81E1E] flex items-center gap-1 transition-colors cursor-pointer"
+                    >
+                      <span>{target.anchorLabel}</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </a>
+                  );
+                })()}
               </div>
             </div>
+          ))}
+        </div>
+
+        {/* Why Local & International Businesses Choose Evonix Technologies */}
+        <div className="bg-[#FAFAF9] rounded-xl border border-[#E5E7EB] p-6 sm:p-8 mb-6 text-left space-y-3">
+          <p className="text-xs font-semibold text-[#C81E1E]">
+            Sialkot · Middle East · Europe · North America
+          </p>
+          <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
+            Why Local &amp; International Businesses Choose Evonix Technologies
+          </h3>
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-4xl">
+            From single retail outlets and pharmacies in Sialkot to growing enterprises across the Middle East, Europe, and North America, we bridge the gap between custom engineering and practical business usability. Whether you need an offline-first desktop ERP/POS system tailored to your industry or a high-converting web and e-commerce platform built to rank on Google, our team delivers fast, scalable, and user-friendly technology backed by responsive support.
+          </p>
+        </div>
+
+        {/* Dedicated International & Enterprise Solutions Strip (Direct SEO Anchor Links) */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 text-left">
+          {[
+            {
+              pageId: 'custom-software-development' as NavPageId,
+              href: '/services/custom-software-development',
+              kicker: 'Global Engineering',
+              title: 'Custom Software Development',
+              desc: 'Bespoke Windows desktop apps, cloud SaaS & automation for UAE, UK, USA & Pakistan.',
+            },
+            {
+              pageId: 'erp-pos-software' as NavPageId,
+              href: '/services/erp-pos-software',
+              kicker: 'Evonix Hisaab Pro',
+              title: 'ERP & Offline POS Software',
+              desc: '7 industry editions for pharmacies, mobile shops, garments, auto parts & retail chains.',
+            },
+            {
+              pageId: 'web-ecommerce-development' as NavPageId,
+              href: '/services/web-ecommerce-development',
+              kicker: 'Speed & SEO',
+              title: 'Web & E-Commerce Development',
+              desc: 'Core Web Vitals corporate sites and B2B/B2C stores built for Google visibility.',
+            },
+            {
+              pageId: 'software-development-company-uae' as NavPageId,
+              href: '/software-development-company-uae',
+              kicker: 'Dubai · Sharjah · Abu Dhabi',
+              title: 'Software Development in UAE',
+              desc: 'GCC-aligned custom ERP, VAT 5% POS & web solutions for UAE businesses.',
+            },
+          ].map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={(e) => {
+                e.preventDefault();
+                handleDedicatedNav(item.pageId);
+              }}
+              className="bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] rounded-xl p-5 flex flex-col justify-between gap-3 transition-colors group"
+            >
+              <div className="space-y-1.5">
+                <span className="font-mono text-[11px] text-[#C81E1E] font-semibold block">
+                  {item.kicker}
+                </span>
+                <h3 className="text-sm font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
+                  {item.title}
+                </h3>
+                <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+              </div>
+              <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 group-hover:text-[#C81E1E]">
+                <span>Open {item.title}</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
+            </a>
           ))}
         </div>
 

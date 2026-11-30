@@ -19,7 +19,8 @@ import {
   Wrench,
   Barcode,
   Clock,
-  ShoppingCart
+  ShoppingCart,
+  TrendingUp
 } from 'lucide-react';
 import { NavPageId } from '../types';
 import { incrementToolUsage } from '../lib/toolUsageTracker';
@@ -27,6 +28,7 @@ import { PAGE_TO_TOOL_SLUG } from '../App';
 
 import SpecialOfferBanner from './common/SpecialOfferBanner';
 import { ToolsHeroVideoBanner } from './tools/ToolsHeroVideoBanner';
+import { B2BConversionBanner } from './common/B2BConversionBanner';
 
 export interface WebToolDefinition {
   id: string;
@@ -166,6 +168,48 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   },
 
   {
+    id: 'uae-einvoicing-2027-checker',
+    navTarget: 'uae-einvoicing-2027-checker',
+    name: 'UAE E-Invoicing 2027 Readiness Checker',
+    shortName: 'UAE E-Invoice 2027',
+    category: 'international-compliance',
+    categoryLabel: 'UAE Compliance & Tax',
+    regionFocus: 'Global',
+    description:
+      'Check your UAE Ministry of Finance 2027 e-invoicing deadline (Phase 1 Jan 2027, SME Phase 2 Jul 2027), Peppol PINT-AE XML readiness, and AED 5,000/month penalty risk.',
+    highlights: [
+      'Phase 1 (AED 50M+), Phase 2 SME, and Phase 3 B2G cutoff dates',
+      'Instant AED 5,000/month late compliance fine estimator',
+      '4-step PINT-AE XML, Peppol ASP, and EmaraTax checklist',
+      'Direct UAE ERP upgrade audit booking with Dubai-heritage desk',
+    ],
+    techSpec: 'UAE MoF PINT-AE 2026/2027 · Peppol 5-Corner Rules · AED Fine Simulator',
+    icon: <Calculator className="w-6 h-6 text-red-600" />,
+    accentColor: 'border-red-200 hover:border-red-400 group-hover:bg-red-50/50',
+  },
+
+  {
+    id: 'fbr-tier1-pos-checker',
+    navTarget: 'fbr-tier1-pos-checker',
+    name: 'Pakistan FBR Tier-1 POS Eligibility Checker',
+    shortName: 'FBR Tier-1 Checker',
+    category: 'business-export',
+    categoryLabel: 'Pakistan Retail POS',
+    regionFocus: 'Global',
+    description:
+      'Verify in 30 seconds if your medical store, kiryana, garments, or mobile shop qualifies as an FBR Tier-1 Retailer under Section 2(43A) rules (1,000 sq ft, Rs 1.2M electricity, plaza).',
+    highlights: [
+      'Checks all 5 Section 2(43A) FBR Tier-1 triggers automatically',
+      'Estimates PKR 50K–500K penalty & 60% input tax disallowance risk',
+      'Matches your shop to Offline Lifetime POS or FBR Tier-1 ERP',
+      'Built for Sialkot, Punjab, and all-Pakistan pharmacies & shops',
+    ],
+    techSpec: 'FBR Section 2(43A) Rules · Pharmacy & Retail POS · Offline Queue Guide',
+    icon: <Calculator className="w-6 h-6 text-emerald-600" />,
+    accentColor: 'border-emerald-200 hover:border-emerald-400 group-hover:bg-emerald-50/50',
+  },
+
+  {
     id: 'ebay-fee-calculator',
     navTarget: 'ebay-fee-calculator',
     name: 'eBay Fee & Profit Builder',
@@ -286,21 +330,42 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   },
 
   {
+    id: 'etsy-trend-finder',
+    navTarget: 'etsy-trend-finder',
+    name: 'Etsy Trend & Niche Finder (2026–2027)',
+    shortName: 'Etsy Trend Finder',
+    category: 'ecommerce-growth',
+    categoryLabel: 'E-Commerce & Export',
+    regionFocus: 'Global',
+    description: 'Spot rising Etsy niches with live Google Trends curves, Etsy buyer autocomplete mining, Page-1 competition scores, and a 1-click 13-tag SEO kit.',
+    highlights: [
+      'Google Trends demand curves (90D, 12M, 5Y) with Breakout & Rising badges',
+      'Live Etsy buyer autocomplete miner with gift, custom & printable modifiers',
+      'Page-1 competition, median price & 0–100 Opportunity Score',
+      'One-click AI Etsy SEO title (<= 140 chars) + 13 unique tags + CSV export',
+    ],
+    techSpec: 'Live Demand Engine · Etsy Autocomplete · 13-Tag SEO Kit',
+    icon: <TrendingUp className="w-6 h-6 text-red-600" />,
+    accentColor: 'border-red-200 hover:border-red-400 group-hover:bg-red-50/50',
+    isPopular: true,
+  },
+
+  {
     id: 'etsy-fee-calculator',
     navTarget: 'etsy-fee-calculator',
-    name: 'Etsy Fee & Profit Calculator 2026',
+    name: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED)',
     shortName: 'Etsy Fee Calc',
     category: 'ecommerce-growth',
     categoryLabel: 'E-Commerce & Export',
     regionFocus: 'Global',
-    description: 'Calculate Etsy $0.20 listing renewal fees, 6.5% transaction cut, payment processing, Offsite Ads, and net profit margins.',
+    description: 'Calculate Etsy $0.20 listing renewal fees, 6.5% transaction cut, payment processing, Offsite Ads, and net profit margins in USD, GBP, EUR, AED & Payoneer.',
     highlights: [
       '$0.20 per item listing renewal fee schedule',
       '6.5% transaction cut on item sale price and shipping charged',
-      'Etsy Payments 3.0% + $0.25 processing fee calculations',
-      'Optional 15% / 12% Offsite Ads simulator and margin protector',
+      'Multi-currency Etsy Payments (USD, GBP, EUR, AED, CAD, AUD)',
+      'Optional 15% / 12% Offsite Ads ($100 cap) and Payoneer payout mode',
     ],
-    techSpec: 'Etsy 2026 Grid · Offsite Ads Algorithm · Net Margin Engine',
+    techSpec: 'Etsy 2026–2027 Grid · Multi-Currency · Net Margin Engine',
     icon: <Calculator className="w-6 h-6 text-orange-600" />,
     accentColor: 'border-orange-200 hover:border-orange-400 group-hover:bg-orange-50/50',
   },
@@ -658,6 +723,7 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
 
   const isEcommerceTool = (tool: WebToolDefinition) => {
     return (
+      tool.id === 'etsy-trend-finder' ||
       tool.id === 'etsy-fee-calculator' ||
       tool.id === 'ebay-fee-calculator' ||
       tool.id === 'tiktok-shop-fee-calculator' ||
@@ -677,7 +743,9 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
       tool.id === 'sialkot-export-erp' ||
       tool.id === 'cbm-calculator' ||
       tool.id === 'export-barcode-studio' ||
-      tool.id === 'developer-cost-calculator'
+      tool.id === 'developer-cost-calculator' ||
+      tool.id === 'uae-einvoicing-2027-checker' ||
+      tool.id === 'fbr-tier1-pos-checker'
     );
   };
 
@@ -1011,6 +1079,14 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
               ))}
             </motion.div>
           )}
+
+          {/* B2B Conversion CTA Banner */}
+          <B2BConversionBanner
+            variant="banner"
+            surface="light"
+            contextLabel="Business Tools Hub Consultation"
+            onNavigatePage={(page) => onLaunchTool(page)}
+          />
 
           {/* Privacy & Standard Assurance */}
           <div className="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 space-y-4">

@@ -165,7 +165,11 @@ export const Navbar: React.FC<NavbarProps> = ({
                         handlePageSelect('services');
                       }}
                       className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
-                        currentPage === 'services' && !isPosRoute
+                        (currentPage === 'services' && !isPosRoute) ||
+                        currentPage === 'custom-software-development' ||
+                        currentPage === 'erp-pos-software' ||
+                        currentPage === 'web-ecommerce-development' ||
+                        currentPage === 'software-development-company-uae'
                           ? 'text-[#C81E1E] font-semibold bg-slate-100/80'
                           : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                       }`}
@@ -180,39 +184,39 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </a>
 
                     {activeDropdown === 'services' && (
-                      <div className="absolute top-full left-0 w-80 pt-1.5 z-50">
+                      <div className="absolute top-full left-0 w-84 pt-1.5 z-50">
                         <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-2 space-y-1">
                           <div className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 flex items-center justify-between border-b border-slate-100 mb-1">
-                            <span>Core Engineering Services</span>
-                            <span className="text-[#C81E1E]">Dubai Standards</span>
+                            <span>Services &amp; Solutions</span>
+                            <span className="text-[#C81E1E]">UAE · UK · USA · PK</span>
                           </div>
 
                           <a
-                            href="/services#web-development"
+                            href="/services/custom-software-development"
                             onClick={(e) => {
                               e.preventDefault();
-                              handlePageSelect('services', 'web-development');
+                              handlePageSelect('custom-software-development');
                             }}
                             className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
                           >
                             <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
-                              <Globe className="w-3.5 h-3.5" />
+                              <Cpu className="w-3.5 h-3.5" />
                             </div>
                             <div>
                               <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                Website Development
+                                Custom Software Development
                               </div>
                               <div className="text-[11px] text-slate-500 line-clamp-1">
-                                E-Commerce &amp; High-Speed Web Portals
+                                Desktop, Cloud SaaS &amp; AI Automation
                               </div>
                             </div>
                           </a>
 
                           <a
-                            href="/services/software-pos"
+                            href="/services/erp-pos-software"
                             onClick={(e) => {
                               e.preventDefault();
-                              handlePageSelect('services', 'software-pos');
+                              handlePageSelect('erp-pos-software');
                             }}
                             className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
                           >
@@ -221,10 +225,52 @@ export const Navbar: React.FC<NavbarProps> = ({
                             </div>
                             <div>
                               <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                POS Software Pricing
+                                ERP &amp; Offline POS Software
                               </div>
                               <div className="text-[11px] text-slate-500 line-clamp-1">
-                                Offline Retail POS, Khata &amp; Inventory
+                                Evonix Hisaab Pro · 7 Industry Editions
+                              </div>
+                            </div>
+                          </a>
+
+                          <a
+                            href="/services/web-ecommerce-development"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handlePageSelect('web-ecommerce-development');
+                            }}
+                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
+                          >
+                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
+                              <Globe className="w-3.5 h-3.5" />
+                            </div>
+                            <div>
+                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
+                                Web &amp; E-Commerce Agency
+                              </div>
+                              <div className="text-[11px] text-slate-500 line-clamp-1">
+                                High-Speed SEO Websites &amp; Online Stores
+                              </div>
+                            </div>
+                          </a>
+
+                          <a
+                            href="/software-development-company-uae"
+                            onClick={(e) => {
+                              e.preventDefault();
+                              handlePageSelect('software-development-company-uae');
+                            }}
+                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
+                          >
+                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
+                              <MapPin className="w-3.5 h-3.5" />
+                            </div>
+                            <div>
+                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
+                                UAE Software Solutions
+                              </div>
+                              <div className="text-[11px] text-slate-500 line-clamp-1">
+                                Dubai, Sharjah, Ajman &amp; Abu Dhabi Desk
                               </div>
                             </div>
                           </a>
@@ -246,27 +292,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                               </div>
                               <div className="text-[11px] text-slate-500 line-clamp-1">
                                 Factory Batch Control &amp; WeBOC Sync
-                              </div>
-                            </div>
-                          </a>
-
-                          <a
-                            href="/services#cloud-architecture"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handlePageSelect('services', 'cloud-architecture');
-                            }}
-                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
-                          >
-                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
-                              <Cpu className="w-3.5 h-3.5" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                Cloud &amp; Architecture
-                              </div>
-                              <div className="text-[11px] text-slate-500 line-clamp-1">
-                                Distributed Systems &amp; 99.9% Uptime
                               </div>
                             </div>
                           </a>
@@ -1098,36 +1123,56 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               {mobileExpandedSection === 'services' && (
                 <div className="p-2 space-y-1 bg-white border-t border-slate-100 text-xs">
-                  <button
-                    onClick={() => handlePageSelect('services', 'web-development')}
-                    className="w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
+                  <a
+                    href="/services/custom-software-development"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect('custom-software-development');
+                    }}
+                    className="block w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
                   >
-                    • Website Development & E-Commerce
-                  </button>
-                  <button
-                    onClick={() => handlePageSelect('services', 'software-pos')}
-                    className="w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
+                    • Custom Software Development
+                  </a>
+                  <a
+                    href="/services/erp-pos-software"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect('erp-pos-software');
+                    }}
+                    className="block w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
                   >
-                    • Custom Software & Retail POS
-                  </button>
-                  <button
-                    onClick={() => handlePageSelect('services', 'ai-automation')}
-                    className="w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
+                    • ERP &amp; Offline POS Software (Hisaab Pro)
+                  </a>
+                  <a
+                    href="/services/web-ecommerce-development"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect('web-ecommerce-development');
+                    }}
+                    className="block w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
                   >
-                    • Enterprise AI &amp; Automation
-                  </button>
-                  <button
-                    onClick={() => handlePageSelect('services', 'cloud-architecture')}
-                    className="w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
+                    • Web &amp; E-Commerce Development
+                  </a>
+                  <a
+                    href="/software-development-company-uae"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect('software-development-company-uae');
+                    }}
+                    className="block w-full text-left p-2 rounded-lg text-slate-700 hover:bg-slate-50 font-medium"
                   >
-                    • Cloud &amp; Scalable Architecture
-                  </button>
-                  <button
-                    onClick={() => handlePageSelect('services')}
-                    className="w-full text-left p-2 text-red-600 font-bold hover:underline"
+                    • Software Development Company UAE
+                  </a>
+                  <a
+                    href="/services"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handlePageSelect('services');
+                    }}
+                    className="block w-full text-left p-2 text-red-600 font-bold hover:underline"
                   >
                     → Open Full Services Page
-                  </button>
+                  </a>
                 </div>
               )}
             </div>

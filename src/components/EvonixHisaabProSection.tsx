@@ -25,8 +25,14 @@ import {
   Lock,
   Monitor,
   Receipt,
+  Calculator,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/content';
+import posCounterUiImg from '../assets/images/pos_counter_ui_1795293613062.jpg';
+import posKhataUiImg from '../assets/images/pos_khata_ui_1795293612761.jpg';
+import posPharmacyUiImg from '../assets/images/pos_pharmacy_ui_1795293612820.jpg';
+import posGarmentsUiImg from '../assets/images/pos_garments_ui_1795293612353.jpg';
+import posWholesaleMobileUiImg from '../assets/images/pos_wholesale_mobile_ui_1795293612468.jpg';
 
 export interface EvonixHisaabProSectionProps {
   id?: string;
@@ -345,6 +351,8 @@ interface IndustryEdition {
   title: string;
   screenshotSlot: string;
   screenshotSpec: string;
+  screenshotImg: string;
+  screenshotAlt: string;
   description: string;
   highlights: string[];
   icon: React.ReactNode;
@@ -358,6 +366,9 @@ const INDUSTRY_EDITIONS: IndustryEdition[] = [
     title: 'Kiryana store ka software — Grocery & Mart Edition',
     screenshotSlot: 'Kiryana Counter & Loose-Unit Billing UI',
     screenshotSpec: '1280 × 720 · Loose Weight, Carton Conversion & Excel Import',
+    screenshotImg: posCounterUiImg,
+    screenshotAlt:
+      'Evonix Hisaab Pro Kiryana store ka software desktop POS counter interface with barcode billing and split payments in PKR',
     description:
       'Dedicated Kiryana store ka software with fast barcode scanning, loose/dozen/carton unit conversions, weight-scale support, customer udhaar limits, and bulk Excel catalog import.',
     highlights: [
@@ -375,6 +386,9 @@ const INDUSTRY_EDITIONS: IndustryEdition[] = [
     title: 'Pharmacy & medical store software Pakistan',
     screenshotSlot: 'Pharmacy Salt Search & 35,500+ SKU UI',
     screenshotSpec: '1280 × 720 · Salt/Formula Search, FEFO Expiry & Narcotic Register',
+    screenshotImg: posPharmacyUiImg,
+    screenshotAlt:
+      'Evonix Hisaab Pro Pharmacy & medical store software Pakistan screen showing medicine salt search, strip vs box pricing, and FEFO expiry alerts',
     description:
       'Purpose-built Pharmacy & medical store software Pakistan featuring search by salt/generic formula, a pre-loaded 35,500+ SKU medicine catalog, FEFO batch expiry alerts, and a controlled narcotic register.',
     highlights: [
@@ -392,6 +406,9 @@ const INDUSTRY_EDITIONS: IndustryEdition[] = [
     title: 'Garments & boutique POS software — Apparel & Footwear',
     screenshotSlot: 'Garments & Footwear Matrix + Hang-Tag UI',
     screenshotSpec: '1280 × 720 · Size & Color Matrix, Hang-Tags & Qist Plans',
+    screenshotImg: posGarmentsUiImg,
+    screenshotAlt:
+      'Evonix Hisaab Pro Garments & boutique POS software showing size-color stock matrix and barcode hang-tag sticker printing',
     description:
       'Flexible Garments & boutique POS software for clothing boutiques and footwear shops: complete size & color variant matrix, barcode hang-tag printing, silai/tailoring tracking, exchanges, and qist (installment) plans.',
     highlights: [
@@ -409,6 +426,9 @@ const INDUSTRY_EDITIONS: IndustryEdition[] = [
     title: 'Mobile shop IMEI & PTA status software',
     screenshotSlot: 'Mobile IMEI Serial & Repair Job Card UI',
     screenshotSpec: '1280 × 720 · IMEI Ledger, PTA Status & Qist Tracking',
+    screenshotImg: posWholesaleMobileUiImg,
+    screenshotAlt:
+      'Evonix Hisaab Pro Mobile shop IMEI & installment software displaying 15-digit IMEI warranty ledger and payment schedule in PKR',
     description:
       'Specialized Mobile shop IMEI & PTA status software for phone and electronics dealers: serial/IMEI tracking per unit, PTA approval status logs, used-phone trade-in records, repair job cards, and installment tracking.',
     highlights: [
@@ -426,6 +446,9 @@ const INDUSTRY_EDITIONS: IndustryEdition[] = [
     title: 'Wholesale & distribution software Pakistan — Cosmetics & Traders',
     screenshotSlot: 'Wholesale Tiered Pricing & A4 Invoice UI',
     screenshotSpec: '1280 × 720 · Carton/Piece Rates, Credit Limits & A4 Bills',
+    screenshotImg: posWholesaleMobileUiImg,
+    screenshotAlt:
+      'Evonix Hisaab Pro Wholesale & distribution software Pakistan screen displaying piece, dozen, and carton tiered rates with live margin tracking',
     description:
       'High-speed Wholesale & distribution software Pakistan for cosmetics showrooms and wholesale traders: carton/piece tiered rate lists, buyer credit limits, shade/batch expiry logs, and itemized A4 invoices.',
     highlights: [
@@ -556,14 +579,78 @@ export const HISAAB_PRO_FAQS = [
     answer:
       'Yes. Our onboarding team performs zero-loss data migration from Excel sheets or paper registers, configures FBR Tier-1 POS digital invoicing if required, and connects all standard 58mm/80mm thermal printers, barcode scanners, and automatic cash drawers.',
   },
+  {
+    question:
+      'Is Evonix Hisaab Pro ready for FBR 2026 Digital Invoicing QR codes and POS integration?',
+    answer:
+      'Yes. Evonix Hisaab Pro supports NTN/STRN tax rules, itemized GST summaries, and FBR Tier-1 POS fiscalization QR codes when connected. Your billing stays 100% offline during internet drops and queues fiscal receipts cleanly once online.',
+  },
+  {
+    question:
+      'Kya yeh dukaan ka hisaab software aur udhaar khata PC par bina internet chalta hai?',
+    answer:
+      'Ji haan. Evonix Hisaab Pro 100% offline Windows desktop software hai jo bina internet ke aap ke computer ya shop LAN par tez chalta hai. Aap barcode billing, loose/carton stock, galla hisaab aur customer udhaar khata baghair monthly cloud fees ke chala sakte hain.',
+  },
+  {
+    question:
+      'Medical store software price in Pakistan kitni hai aur kya salt/formula search milta hai?',
+    answer:
+      'Evonix Hisaab Pro pharmacy aur medical store edition mein 35,500+ medicines, generic salt/formula search, strip-to-box rate conversion aur 90-day expiry alerts shamil hain. Starter Yearly plan Rs 15,000/year aur Business Lifetime sirf Rs 38,000 one-time key hai (14-day free trial ke sath).',
+  },
+  {
+    question:
+      'Mobile shop IMEI software aur garments shop barcode sticker printer sath chalta hai?',
+    answer:
+      'Ji haan. Mobile shop edition har phone ka 15-digit IMEI, PTA status aur warranty slip save karta hai. Garments aur footwear shops ke liye size-color matrix aur thermal hang-tag barcode stickers bulk mein print hote hain.',
+  },
+  {
+    question:
+      'FBR Tier-1 POS integration kin dukano par laazmi hai aur kaise check karein?',
+    answer:
+      'Agar aap ki dukaan 1,000 sq ft ya bari hai, shopping plaza mein hai, chain branch hai, ya saal ka bijli bill Rs 12 lakh (Rs 1.2M) se zyada hai to FBR Tier-1 POS integration laazmi hai. Aap hamare free FBR Tier-1 POS Checker tool se 30 second mein apna status check kar sakte hain.',
+  },
 ];
 
-const SCREENSHOT_SLOTS = [
-  { num: '01', label: 'POS Counter', spec: 'Fast Barcode Counter UI (16:9)' },
-  { num: '02', label: 'Digital Khata', spec: 'Udhaar & WhatsApp Ledger (16:9)' },
-  { num: '03', label: 'Pharmacy (35,500+ SKUs)', spec: 'Salt Search & FEFO Batch (16:9)' },
-  { num: '04', label: 'Garments & Footwear', spec: 'Size-Color Matrix & Tags (16:9)' },
-  { num: '05', label: 'Wholesale & Mobile', spec: 'IMEI & Tiered Rates (16:9)' },
+const SCREENSHOT_SLOTS: {
+  num: string;
+  label: string;
+  spec: string;
+  targetId: string;
+  industryId?: IndustryId;
+}[] = [
+  {
+    num: '01',
+    label: 'POS Counter',
+    spec: 'Fast Barcode Counter UI (16:9)',
+    targetId: 'pos-frame-counter',
+  },
+  {
+    num: '02',
+    label: 'Digital Khata',
+    spec: 'Udhaar & WhatsApp Ledger (16:9)',
+    targetId: 'pos-frame-khata',
+  },
+  {
+    num: '03',
+    label: 'Pharmacy (35,500+ SKUs)',
+    spec: 'Salt Search & FEFO Batch (16:9)',
+    targetId: 'pos-frame-industry',
+    industryId: 'pharmacy',
+  },
+  {
+    num: '04',
+    label: 'Garments & Footwear',
+    spec: 'Size-Color Matrix & Tags (16:9)',
+    targetId: 'pos-frame-industry',
+    industryId: 'garments',
+  },
+  {
+    num: '05',
+    label: 'Wholesale & Mobile',
+    spec: 'IMEI & Tiered Rates (16:9)',
+    targetId: 'pos-frame-industry',
+    industryId: 'mobile',
+  },
 ];
 
 export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
@@ -579,6 +666,36 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
   const [selectedRole, setSelectedRole] = useState<RoleId>('all');
   const [activeIndustry, setActiveIndustry] = useState<IndustryId>('kiryana');
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
+  const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
+
+  // Interactive One-Time vs. Monthly Cloud POS Savings Calculator state
+  const [cloudMonthlyFee, setCloudMonthlyFee] = useState<number>(4000);
+  const [counterCount, setCounterCount] = useState<number>(1);
+  const [calcYears, setCalcYears] = useState<number>(3);
+
+  const cloudTotalPkr = cloudMonthlyFee * counterCount * 12 * calcYears;
+  const extraLanCounters = Math.max(0, counterCount - 2);
+  const evonixLifetimePkr = 38000 + extraLanCounters * 8000;
+  const evonixYearlyPkr = 15000 * counterCount * calcYears;
+  const lifetimeSavingsPkr = Math.max(0, cloudTotalPkr - evonixLifetimePkr);
+  const breakEvenMonths = Math.max(
+    1,
+    Math.ceil(evonixLifetimePkr / Math.max(1, cloudMonthlyFee * counterCount))
+  );
+
+  const markImageFailed = (key: string) => {
+    setFailedImages((prev) => ({ ...prev, [key]: true }));
+  };
+
+  const handleScreenshotSlotJump = (slot: (typeof SCREENSHOT_SLOTS)[number]) => {
+    if (slot.industryId) {
+      setActiveIndustry(slot.industryId);
+    }
+    const el = document.getElementById(slot.targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
 
   const filteredKhata =
     agingFilter === 'all'
@@ -660,10 +777,47 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                   <span aria-hidden="true">·</span>
                   <span>Silent Daily USB Backups</span>
                 </div>
+
+                {/* Pre-Ramadan Retail Setup Strip + FBR Tier-1 Checker Quick Link */}
+                <div className="pt-3 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <p className="text-xs text-slate-700 leading-relaxed">
+                    <span className="font-semibold text-[#C81E1E]">Pre-Ramadan 2027 Setup Open:</span>{' '}
+                    Upgrade your kiryana, pharmacy, garments, or footwear counter before the February Ramadan rush with same-day Sialkot install &amp; free Excel stock import.
+                  </p>
+                  {onNavigatePage && (
+                    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 shrink-0">
+                      <a
+                        href="/services/erp-pos-software/computer-it-printers"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigatePage('hisaab-pro-computer-it');
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C81E1E] hover:underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>Computer &amp; IT Edition (5 Screens)</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                      <a
+                        href="/tools/fbr-tier1-pos-checker"
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onNavigatePage('fbr-tier1-pos-checker');
+                        }}
+                        className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-900 hover:text-[#C81E1E] underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                      >
+                        <span>Free FBR Tier-1 Checker</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </a>
+                    </div>
+                  )}
+                </div>
               </div>
 
               {/* Clean UI Screenshot Frame 01: POS Counter */}
-              <div className="lg:col-span-6 bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-4 text-left">
+              <div
+                id="pos-frame-counter"
+                className="lg:col-span-6 bg-white border border-[#E5E7EB] rounded-xl p-4 sm:p-5 space-y-4 text-left"
+              >
                 <div className="flex items-center justify-between pb-3 border-b border-[#E5E7EB]">
                   <div className="flex items-center gap-2">
                     <Monitor className="w-4 h-4 text-[#C81E1E]" />
@@ -671,50 +825,45 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                       UI Frame 01 · Fast Barcode Counter Screen
                     </span>
                   </div>
-                  <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                    16:9 Screenshot Slot
+                  <span className="font-mono text-[11px] text-[#C81E1E] font-semibold tabular-nums">
+                    OFFLINE · WINDOWS LAN
                   </span>
                 </div>
 
-                <div className="aspect-[16/10] w-full bg-[#FAFAF9] border border-dashed border-[#CBD5E1] rounded-lg p-4 sm:p-5 flex flex-col justify-between">
-                  <div className="flex items-center justify-between text-xs border-b border-[#E5E7EB] pb-2.5">
-                    <span className="font-mono font-semibold text-slate-700">
-                      EVONIX HISAAB PRO · POS COUNTER
-                    </span>
-                    <span className="font-mono text-[11px] text-[#C81E1E] font-semibold">
-                      OFFLINE · WINDOWS LAN
-                    </span>
-                  </div>
+                <div className="aspect-video w-full bg-[#FAFAF9] border border-[#E5E7EB] rounded-lg overflow-hidden">
+                  {!failedImages['hero-counter'] ? (
+                    <img
+                      src={posCounterUiImg}
+                      alt="Evonix Hisaab Pro Offline POS billing counter software screenshot showing barcode cart, PKR totals, and JazzCash/Easypaisa/Khata split payments"
+                      loading="eager"
+                      referrerPolicy="no-referrer"
+                      onError={() => markImageFailed('hero-counter')}
+                      className="w-full h-full object-cover object-top block"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-5 text-center space-y-1">
+                      <span className="text-xs font-semibold text-slate-800">
+                        Evonix Hisaab Pro · Fast Barcode Counter
+                      </span>
+                      <span className="font-mono text-[11px] text-slate-500">
+                        Cash · Card · JazzCash · Easypaisa · Khata Split
+                      </span>
+                    </div>
+                  )}
+                </div>
 
-                  <div className="my-auto text-center space-y-2 py-4">
-                    <p className="text-sm font-semibold text-slate-800">
-                      Evonix Hisaab Pro Counter Screenshot Frame
-                    </p>
-                    <p className="text-xs text-slate-500 max-w-sm mx-auto leading-relaxed">
-                      Place your real Fast Barcode Counter screenshot here (recommended 1280 × 800 PNG or WebP).
-                    </p>
-                    <div className="pt-2 flex flex-wrap justify-center gap-x-3 gap-y-1 font-mono text-[11px] text-slate-500 tabular-nums">
-                      <span>Cash / Card</span>
-                      <span aria-hidden="true">·</span>
-                      <span>JazzCash / Easypaisa</span>
-                      <span aria-hidden="true">·</span>
-                      <span>Khata Split</span>
-                    </div>
+                <div className="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#E5E7EB] font-mono tabular-nums text-[11px]">
+                  <div>
+                    <div className="text-slate-400">Lookup</div>
+                    <div className="font-semibold text-slate-900">&lt; 15 ms</div>
                   </div>
-
-                  <div className="grid grid-cols-3 gap-2.5 pt-2.5 border-t border-[#E5E7EB] font-mono tabular-nums text-[11px]">
-                    <div>
-                      <div className="text-slate-400">Lookup</div>
-                      <div className="font-semibold text-slate-900">&lt; 15 ms</div>
-                    </div>
-                    <div>
-                      <div className="text-slate-400">Internet</div>
-                      <div className="font-semibold text-slate-900">0% Required</div>
-                    </div>
-                    <div className="text-right">
-                      <div className="text-slate-400">Backup</div>
-                      <div className="font-semibold text-[#C81E1E]">Auto Daily USB</div>
-                    </div>
+                  <div>
+                    <div className="text-slate-400">Internet</div>
+                    <div className="font-semibold text-slate-900">0% Required</div>
+                  </div>
+                  <div className="text-right">
+                    <div className="text-slate-400">Backup</div>
+                    <div className="font-semibold text-[#C81E1E]">Auto Daily USB</div>
                   </div>
                 </div>
 
@@ -735,11 +884,11 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
             </div>
           </div>
 
-          {/* 5 Custom UI Screenshot Slots Directory */}
+          {/* 5 Custom UI Screen Directory */}
           <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-4 sm:p-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 mb-3 border-b border-[#E5E7EB] text-left">
               <span className="text-xs font-semibold text-slate-900">
-                Dedicated UI Screenshot Slots (Real Product Captures Only)
+                Evonix Hisaab Pro Desktop Screens (Click Any Module to Jump)
               </span>
               <span className="font-mono text-[11px] text-slate-500">
                 POS Counter · Digital Khata · Pharmacy · Garments &amp; Footwear · Wholesale
@@ -747,9 +896,11 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-left">
               {SCREENSHOT_SLOTS.map((slot) => (
-                <div
+                <button
                   key={slot.num}
-                  className="bg-white border border-[#E5E7EB] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2"
+                  type="button"
+                  onClick={() => handleScreenshotSlotJump(slot)}
+                  className="bg-white border border-[#E5E7EB] hover:border-[#C81E1E] rounded-lg px-3.5 py-2.5 flex items-center justify-between gap-2 transition-colors cursor-pointer text-left"
                 >
                   <div className="min-w-0">
                     <div className="text-xs font-semibold text-slate-900 truncate">
@@ -760,7 +911,7 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                   <span className="font-mono text-[11px] text-[#C81E1E] font-semibold tabular-nums shrink-0">
                     {slot.num}
                   </span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
@@ -870,20 +1021,36 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
               </ul>
 
               {/* UI Screenshot Slot 02: Digital Khata */}
-              <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-4 space-y-2 mt-2">
+              <div
+                id="pos-frame-khata"
+                className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-4 space-y-2.5 mt-2"
+              >
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-semibold text-slate-900">
                     UI Frame 02 · Digital Khata Screen
                   </span>
-                  <span className="font-mono text-[11px] text-slate-500">16:9 Slot</span>
+                  <span className="font-mono text-[11px] text-[#C81E1E]">Udhaar Ledger</span>
                 </div>
-                <div className="aspect-[16/7] w-full bg-white border border-dashed border-[#CBD5E1] rounded-lg flex flex-col items-center justify-center p-4 text-center">
-                  <span className="text-xs font-semibold text-slate-700">
-                    Digital Khata Ledger Screenshot Placeholder
-                  </span>
-                  <span className="text-[11px] text-slate-500 mt-1">
-                    Drop your real Customer Khata &amp; Aging Report screenshot here
-                  </span>
+                <div className="aspect-video w-full bg-white border border-[#E5E7EB] rounded-lg overflow-hidden">
+                  {!failedImages['khata-ui'] ? (
+                    <img
+                      src={posKhataUiImg}
+                      alt="Evonix Hisaab Pro Digital Khata software screen showing customer udhaar balances, aging breakdown, and WhatsApp payment reminders in PKR"
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      onError={() => markImageFailed('khata-ui')}
+                      className="w-full h-full object-cover object-top block"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center">
+                      <span className="text-xs font-semibold text-slate-700">
+                        Digital Khata &amp; Aging Report
+                      </span>
+                      <span className="text-[11px] text-slate-500 mt-1">
+                        Customer udhaar limits &amp; one-click WhatsApp reminders
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             </div>
@@ -1241,21 +1408,42 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
               </button>
             </div>
 
-            {/* Industry UI Screenshot Placeholder Frame */}
-            <div className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-4 space-y-3">
-              <div className="flex items-center justify-between text-xs border-b border-[#E5E7EB] pb-2.5">
-                <span className="font-semibold text-slate-900">
+            {/* Industry UI Screenshot Frame */}
+            <div
+              id="pos-frame-industry"
+              className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-4 space-y-3"
+            >
+              <div className="flex items-center justify-between text-xs border-b border-[#E5E7EB] pb-2.5 gap-2">
+                <span className="font-semibold text-slate-900 truncate">
                   {activeIndustryObj.screenshotSlot}
                 </span>
-                <span className="font-mono text-[11px] text-[#C81E1E]">UI Frame</span>
+                <span className="font-mono text-[11px] text-[#C81E1E] shrink-0">
+                  Desktop UI
+                </span>
               </div>
-              <div className="aspect-[16/10] w-full bg-[#FAFAF9] border border-dashed border-[#CBD5E1] rounded-lg flex flex-col items-center justify-center p-5 text-center space-y-1.5">
-                <span className="text-xs font-semibold text-slate-800">
-                  Drop Real Screenshot Here
-                </span>
-                <span className="font-mono text-[11px] text-slate-500">
-                  {activeIndustryObj.screenshotSpec}
-                </span>
+              <div className="aspect-video w-full bg-[#FAFAF9] border border-[#E5E7EB] rounded-lg overflow-hidden">
+                {!failedImages[`ind-${activeIndustryObj.id}`] ? (
+                  <img
+                    src={activeIndustryObj.screenshotImg}
+                    alt={activeIndustryObj.screenshotAlt}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    onError={() => markImageFailed(`ind-${activeIndustryObj.id}`)}
+                    className="w-full h-full object-cover object-top block"
+                  />
+                ) : (
+                  <div className="w-full h-full flex flex-col items-center justify-center p-5 text-center space-y-1">
+                    <span className="text-xs font-semibold text-slate-800">
+                      {activeIndustryObj.screenshotSlot}
+                    </span>
+                    <span className="font-mono text-[11px] text-slate-500">
+                      {activeIndustryObj.screenshotSpec}
+                    </span>
+                  </div>
+                )}
+              </div>
+              <div className="font-mono text-[11px] text-slate-500 pt-0.5">
+                {activeIndustryObj.screenshotSpec}
               </div>
             </div>
           </div>
@@ -1451,6 +1639,245 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                   >
                     {plan.ctaLabel}
                   </button>
+                </div>
+              </div>
+            ))}
+          </div>
+          {/* Interactive One-Time vs. Monthly Cloud POS Savings Calculator */}
+          <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-6 sm:p-8 space-y-6">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
+              <div className="space-y-1.5 max-w-2xl">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C81E1E]">
+                  <Calculator className="w-4 h-4" />
+                  <span>One-Time License vs. Monthly Cloud POS Savings</span>
+                </div>
+                <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
+                  See How Much You Save Without Monthly POS Subscriptions
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  Compare recurring monthly cloud POS fees against owning your Evonix Hisaab Pro offline Windows key outright.
+                </p>
+              </div>
+              <div className="font-mono text-xs text-slate-500 tabular-nums">
+                Break-even in{' '}
+                <span className="text-[#C81E1E] font-semibold">
+                  {breakEvenMonths} {breakEvenMonths === 1 ? 'month' : 'months'}
+                </span>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              {/* Inputs */}
+              <div className="lg:col-span-7 space-y-5">
+                <div className="space-y-2.5">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <label htmlFor="cloud-pos-fee-range" className="font-semibold text-slate-800">
+                      Typical Cloud POS Fee (Per Counter / Month)
+                    </label>
+                    <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                      Rs {cloudMonthlyFee.toLocaleString()} / mo
+                    </span>
+                  </div>
+                  <input
+                    id="cloud-pos-fee-range"
+                    type="range"
+                    min={2000}
+                    max={12000}
+                    step={500}
+                    value={cloudMonthlyFee}
+                    onChange={(e) => setCloudMonthlyFee(Number(e.target.value))}
+                    className="w-full accent-[#C81E1E] cursor-pointer"
+                  />
+                  <div className="flex flex-wrap gap-2">
+                    {[2500, 4000, 6000, 8500].map((preset) => (
+                      <button
+                        key={preset}
+                        type="button"
+                        onClick={() => setCloudMonthlyFee(preset)}
+                        className={`px-3 py-1.5 rounded-lg font-mono text-xs tabular-nums transition-colors cursor-pointer ${
+                          cloudMonthlyFee === preset
+                            ? 'bg-[#C81E1E] text-white font-semibold'
+                            : 'bg-white border border-[#E5E7EB] text-slate-700 hover:bg-slate-50'
+                        }`}
+                      >
+                        Rs {preset.toLocaleString()}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <div className="text-xs font-semibold text-slate-800">Active Shop Counters</div>
+                    <div className="grid grid-cols-5 gap-1.5">
+                      {[1, 2, 3, 4, 5].map((cnt) => (
+                        <button
+                          key={cnt}
+                          type="button"
+                          onClick={() => setCounterCount(cnt)}
+                          className={`py-2 rounded-lg font-mono text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                            counterCount === cnt
+                              ? 'bg-[#C81E1E] text-white'
+                              : 'bg-white border border-[#E5E7EB] text-slate-700 hover:bg-slate-50'
+                          }`}
+                        >
+                          {cnt}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="text-xs font-semibold text-slate-800">Ownership Horizon</div>
+                    <div className="grid grid-cols-4 gap-1.5">
+                      {[1, 2, 3, 5].map((yr) => (
+                        <button
+                          key={yr}
+                          type="button"
+                          onClick={() => setCalcYears(yr)}
+                          className={`py-2 rounded-lg font-mono text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                            calcYears === yr
+                              ? 'bg-[#C81E1E] text-white'
+                              : 'bg-white border border-[#E5E7EB] text-slate-700 hover:bg-slate-50'
+                          }`}
+                        >
+                          {yr} Yr
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-xs text-slate-500 leading-relaxed">
+                  Business Lifetime (Rs 38,000) covers up to 2 LAN PCs out of the box. Extra LAN counters add a one-time Rs 8,000 seat key with zero monthly bills.
+                </p>
+              </div>
+
+              {/* Comparison Output */}
+              <div className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-4">
+                <div className="space-y-2.5 text-xs sm:text-sm font-mono tabular-nums">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+                    <span className="text-slate-600 font-sans">
+                      Cloud POS ({calcYears} yr · {counterCount} {counterCount === 1 ? 'PC' : 'PCs'})
+                    </span>
+                    <span className="font-semibold text-slate-900">
+                      Rs {cloudTotalPkr.toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+                    <span className="text-slate-600 font-sans">Evonix Starter Yearly</span>
+                    <span className="font-semibold text-slate-900">
+                      Rs {evonixYearlyPkr.toLocaleString()}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+                    <span className="text-slate-900 font-sans font-semibold">
+                      Evonix Business Lifetime
+                    </span>
+                    <span className="font-semibold text-[#C81E1E]">
+                      Rs {evonixLifetimePkr.toLocaleString()}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-lg p-4 flex items-center justify-between gap-3">
+                  <div>
+                    <div className="text-xs text-slate-500">
+                      Net Savings Over {calcYears} {calcYears === 1 ? 'Year' : 'Years'}
+                    </div>
+                    <div className="font-mono text-2xl font-semibold text-[#C81E1E] tabular-nums mt-0.5">
+                      Rs {lifetimeSavingsPkr.toLocaleString()}
+                    </div>
+                  </div>
+                  <div className="text-right font-mono text-xs text-slate-500 tabular-nums">
+                    <div>Payback</div>
+                    <div className="text-slate-900 font-semibold">{breakEvenMonths} mo</div>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onOpenQuote(
+                      `Evonix Hisaab Pro — Business Lifetime (${counterCount} PCs, Saving Rs ${lifetimeSavingsPkr.toLocaleString()} over ${calcYears} yrs)`
+                    )
+                  }
+                  className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  <span>Lock Lifetime Key (Rs {evonixLifetimePkr.toLocaleString()})</span>
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* =====================================================================
+          BLOCK 4B: GOLDEN TRIANGLE LOCAL ON-SITE SETUP & VISIT COVERAGE
+         ===================================================================== */}
+      <section className="py-14 sm:py-16 bg-white border-b border-[#E5E7EB]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-left">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-xs font-semibold text-[#C81E1E]">
+                08B · Sialkot &amp; Golden Triangle On-Site Setup
+              </p>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                Same-Day Technician Visit &amp; Thermal Printer Setup Near You
+              </h2>
+              <p className="text-sm text-slate-600 leading-relaxed">
+                We do not leave you with a download link. Our local desk visits your shop, connects your barcode scanner and 80mm receipt printer, and trains your cashier in person.
+              </p>
+            </div>
+            {onNavigatePage && (
+              <a
+                href="/tools/fbr-tier1-pos-checker"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePage('fbr-tier1-pos-checker');
+                }}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#FAFAF9] hover:bg-slate-100 border border-[#E5E7EB] text-xs font-semibold text-slate-900 transition-colors shrink-0 whitespace-nowrap cursor-pointer"
+              >
+                <span>Check FBR Tier-1 Eligibility (Free)</span>
+                <ArrowRight className="w-3.5 h-3.5 text-[#C81E1E]" />
+              </a>
+            )}
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[
+              {
+                zone: 'Sialkot City Markets',
+                areas: 'Paris Road, Kotli Behram, Sialkot Cantt, Rangpura & Trunk Bazar',
+                eta: 'Same-Day (2–4 Hrs)',
+              },
+              {
+                zone: 'Sialkot Industrial Belt',
+                areas: 'Daska Road, Small Industrial Estate (SIE), Shahabpura & Sambrial',
+                eta: 'Same-Day On-Site',
+              },
+              {
+                zone: 'Nearby Tehsils',
+                areas: 'Daska, Pasrur, Wazirabad & Ugoki retail markets',
+                eta: 'Next-Day Visit',
+              },
+              {
+                zone: 'Gujranwala, Gujrat & All Pakistan',
+                areas: 'Gujranwala, Gujrat, Lahore, Islamabad, Karachi & remote cities',
+                eta: '30-Min Live Setup',
+              },
+            ].map((item) => (
+              <div
+                key={item.zone}
+                className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 flex flex-col justify-between gap-4"
+              >
+                <div className="space-y-1.5">
+                  <h3 className="text-sm font-semibold text-slate-900">{item.zone}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.areas}</p>
+                </div>
+                <div className="pt-3 border-t border-[#E5E7EB] font-mono text-xs font-semibold text-[#C81E1E] tabular-nums">
+                  {item.eta}
                 </div>
               </div>
             ))}

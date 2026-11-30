@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   Globe,
   Smartphone,
@@ -22,6 +22,7 @@ import {
   Receipt,
   Printer,
   RefreshCw,
+  AlertTriangle,
 } from 'lucide-react';
 
 interface CoreServiceItem {
@@ -119,7 +120,7 @@ const BUSINESS_SOLUTIONS: {
     num: '02',
     title: 'Multi-Branch Retail Chains',
     description:
-      'Centralized head-office control across multiple branches, inter-branch stock transfers, unified profit reporting, and offline-capable POS counters that sync seamlessly whenever connected.',
+      'Centralized head-office control across multiple branches, inter-branch stock transfers, unified profit reporting, and offline-capable POS counters that sync cleanly whenever connected.',
     icon: <Building2 className="w-5 h-5 text-[#C81E1E]" />,
   },
   {
@@ -229,10 +230,88 @@ export interface ServicesProps {
   onNavigatePage?: (page: any, subTarget?: string) => void;
 }
 
+type UaeWaveId = 'wave1' | 'wave2' | 'gov';
+
+interface UaeWaveConfig {
+  id: UaeWaveId;
+  label: string;
+  revenueRule: string;
+  aspDeadline: string;
+  goLiveDate: string;
+  scopeNote: string;
+}
+
+const UAE_EINVOICE_WAVES: UaeWaveConfig[] = [
+  {
+    id: 'wave1',
+    label: 'AED 50M+ Enterprise',
+    revenueRule: 'Annual Revenue ≥ AED 50 Million (Phase 1)',
+    aspDeadline: 'July 31, 2026',
+    goLiveDate: 'January 1, 2027',
+    scopeNote: 'Mandatory B2B & B2G Peppol 5-corner PINT-AE XML exchange.',
+  },
+  {
+    id: 'wave2',
+    label: 'Under AED 50M SME',
+    revenueRule: 'Annual Revenue < AED 50 Million (Phase 2)',
+    aspDeadline: 'March 31, 2027',
+    goLiveDate: 'July 1, 2027',
+    scopeNote: 'Applies to trading companies, distributors, and service LLCs across Dubai & Sharjah.',
+  },
+  {
+    id: 'gov',
+    label: 'UAE Government Entity',
+    revenueRule: 'Federal & Local Government Entities (Phase 3)',
+    aspDeadline: 'March 31, 2027',
+    goLiveDate: 'October 1, 2027',
+    scopeNote: 'Full B2G structured XML clearance and 5-year FTA archival required.',
+  },
+];
+
+const UAE_READINESS_CHECKS = [
+  {
+    id: 'trn',
+    label: 'TRN & Buyer Master Data Verified',
+    detail: 'All B2B customer TRNs, legal names, and emirate addresses are clean inside your ERP.',
+  },
+  {
+    id: 'pint',
+    label: 'PINT-AE Structured XML Export Ready',
+    detail: 'Your billing software generates structured XML/JSON invoices, not only flat PDF files.',
+  },
+  {
+    id: 'asp',
+    label: 'Accredited Service Provider (ASP) Selected',
+    detail: 'Connected to an FTA-accredited Peppol Access Point for real-time 5-corner reporting.',
+  },
+  {
+    id: 'archive',
+    label: '5-Year FTA Archive & Credit Note Flow',
+    detail: 'Automated tamper-proof invoice storage plus linked debit/credit notes for VAT returns.',
+  },
+];
+
 export const Services: React.FC<ServicesProps> = ({
   onSelectServiceForQuote,
   onNavigatePage,
 }) => {
+  const [selectedUaeWave, setSelectedUaeWave] = useState<UaeWaveId>('wave2');
+  const [uaeChecks, setUaeChecks] = useState<Record<string, boolean>>({
+    trn: true,
+    pint: false,
+    asp: false,
+    archive: false,
+  });
+
+  const activeUaeWave =
+    UAE_EINVOICE_WAVES.find((w) => w.id === selectedUaeWave) || UAE_EINVOICE_WAVES[1];
+  const checkedCount = UAE_READINESS_CHECKS.filter((c) => uaeChecks[c.id]).length;
+  const readinessScore = Math.round((checkedCount / UAE_READINESS_CHECKS.length) * 100);
+
+  const toggleUaeCheck = (id: string) => {
+    setUaeChecks((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
   return (
     <div className="bg-white text-slate-900">
       {/* ========================================================
@@ -764,6 +843,156 @@ export const Services: React.FC<ServicesProps> = ({
                 <p className="text-xs text-slate-600 leading-relaxed">
                   Built-in TRN/VAT tax ledgers, structured audit logs, and UAE e-invoicing readiness aligned with FTA compliance timelines for 2026 and 2027 cross-border trading groups.
                 </p>
+              </div>
+            </div>
+
+            {/* Interactive UAE E-Invoicing 2027 Deadline & Readiness Checker */}
+            <div className="pt-6 border-t border-[#E5E7EB] space-y-5">
+              <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div className="space-y-1">
+                  <p className="font-mono text-xs font-semibold text-[#C81E1E]">
+                    Interactive Tool · UAE Ministry of Finance &amp; FTA E-Invoicing Mandate
+                  </p>
+                  <h4 className="text-lg sm:text-xl font-semibold text-slate-900">
+                    UAE E-Invoicing 2027 Deadline &amp; ERP Readiness Checker
+                  </h4>
+                  <p className="text-xs sm:text-sm text-slate-600">
+                    Pick your UAE business tier and check your current ERP gaps to see your statutory ASP appointment date and go-live window.
+                  </p>
+                </div>
+
+                <div
+                  className="flex flex-wrap gap-1.5"
+                  role="tablist"
+                  aria-label="UAE E-Invoicing Revenue Tier"
+                >
+                  {UAE_EINVOICE_WAVES.map((wave) => (
+                    <button
+                      key={wave.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selectedUaeWave === wave.id}
+                      onClick={() => setSelectedUaeWave(wave.id)}
+                      className={`px-3 py-2 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        selectedUaeWave === wave.id
+                          ? 'bg-[#C81E1E] text-white'
+                          : 'bg-[#FAFAF9] text-slate-700 border border-[#E5E7EB] hover:bg-white'
+                      }`}
+                    >
+                      {wave.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                {/* 4 Readiness Checklist Toggles */}
+                <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {UAE_READINESS_CHECKS.map((item) => {
+                    const isChecked = !!uaeChecks[item.id];
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => toggleUaeCheck(item.id)}
+                        aria-pressed={isChecked}
+                        className={`text-left p-4 rounded-xl border transition-colors cursor-pointer space-y-1.5 ${
+                          isChecked
+                            ? 'bg-white border-[#C81E1E]'
+                            : 'bg-[#FAFAF9] border-[#E5E7EB] hover:bg-white'
+                        }`}
+                      >
+                        <div className="flex items-start justify-between gap-2">
+                          <span className="text-xs sm:text-sm font-semibold text-slate-900 leading-snug">
+                            {item.label}
+                          </span>
+                          <span
+                            className={`w-5 h-5 rounded flex items-center justify-center shrink-0 border ${
+                              isChecked
+                                ? 'bg-[#C81E1E] border-[#C81E1E] text-white'
+                                : 'bg-white border-slate-300 text-transparent'
+                            }`}
+                          >
+                            <Check className="w-3.5 h-3.5" />
+                          </span>
+                        </div>
+                        <p className="text-xs text-slate-600 leading-relaxed">{item.detail}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Live Statutory Timeline & Score Readout */}
+                <div className="lg:col-span-5 bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 space-y-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <div>
+                      <div className="text-xs text-slate-500">ERP Readiness Score</div>
+                      <div className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+                        {readinessScore}%{' '}
+                        <span className="text-xs font-normal text-slate-500">
+                          ({checkedCount}/4 ready)
+                        </span>
+                      </div>
+                    </div>
+                    <span className="font-mono text-xs font-semibold text-[#C81E1E]">
+                      {readinessScore === 100
+                        ? 'Audit Ready'
+                        : readinessScore >= 50
+                        ? 'Partial Setup'
+                        : 'Action Needed'}
+                    </span>
+                  </div>
+
+                  <div className="w-full h-2 bg-white border border-[#E5E7EB] rounded-full overflow-hidden">
+                    <div
+                      className="h-full bg-[#C81E1E] transition-all duration-300"
+                      style={{ width: `${readinessScore}%` }}
+                    />
+                  </div>
+
+                  <div className="space-y-2 text-xs font-mono tabular-nums pt-1">
+                    <div className="text-slate-600 font-sans font-semibold">
+                      {activeUaeWave.revenueRule}
+                    </div>
+                    <div className="flex items-center justify-between py-2 border-y border-[#E5E7EB]">
+                      <span className="text-slate-500 font-sans">Appoint ASP Deadline</span>
+                      <span className="font-semibold text-slate-900">
+                        {activeUaeWave.aspDeadline}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between pb-2 border-b border-[#E5E7EB]">
+                      <span className="text-slate-500 font-sans">Mandatory Go-Live</span>
+                      <span className="font-semibold text-[#C81E1E]">
+                        {activeUaeWave.goLiveDate}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-600 font-sans leading-relaxed">
+                      {activeUaeWave.scopeNote}
+                    </p>
+                  </div>
+
+                  <div className="bg-white border border-[#E5E7EB] rounded-lg p-3 flex items-start gap-2.5 text-xs text-slate-700">
+                    <AlertTriangle className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                    <span>
+                      Non-compliance risk: <strong className="font-mono text-slate-900">AED 5,000/month</strong> for late ASP onboarding or missed e-invoice rollout.
+                    </span>
+                  </div>
+
+                  {onSelectServiceForQuote && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onSelectServiceForQuote(
+                          `UAE E-Invoicing 2027 ERP Upgrade (${activeUaeWave.label} · ${readinessScore}% Ready)`
+                        )
+                      }
+                      className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                    >
+                      <span>Book UAE E-Invoicing ERP Review</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
           </div>

@@ -14,31 +14,73 @@
       "destination": "/sitemap-store.xml"
     },
     {
-      "source": "/tools",
-      "destination": "/index.html"
+      "source": "/etsy-trend-finder",
+      "destination": "/etsy-trend-finder/index.html"
     },
     {
-      "source": "/tools/:path*",
-      "destination": "/index.html"
+      "source": "/etsy-fee-calculator",
+      "destination": "/etsy-fee-calculator/index.html"
     },
     {
-      "source": "/tool",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/tool/:path*",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/locations/sialkot/pos-hardware",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/((?!api/).*)",
+      "source": "/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|llms|og-image\\.jpg).*)",
       "destination": "/index.html"
     }
   ],
   "redirects": [
+    {
+      "source": "/etsy-trend-finder/",
+      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-fee-calculator/",
+      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/etsy-trend-finder",
+      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
+      "permanent": true
+    },
+    {
+      "source": "/tools/etsy-trend-finder/",
+      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
+      "permanent": true
+    },
+    {
+      "source": "/tools/etsy-fee-calculator",
+      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/etsy-fee-calculator/",
+      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-trend-finder",
+      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-trend-finder",
+      "has": [{ "type": "host", "value": "evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-fee-calculator",
+      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-fee-calculator",
+      "has": [{ "type": "host", "value": "evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "permanent": true
+    },
     {
       "source": "/pos-software-in-sialkot",
       "destination": "/blog/pos-software-in-sialkot",
@@ -130,11 +172,6 @@
       "permanent": true
     },
     {
-      "source": "/etsy-fee-calculator",
-      "destination": "/tools/etsy-fee-calculator",
-      "permanent": true
-    },
-    {
       "source": "/amazon-fbm-calculator",
       "destination": "/tools/amazon-fbm-calculator",
       "permanent": true
@@ -181,7 +218,7 @@
     },
     {
       "source": "/factory-network-tester",
-      "destination": "/tools/network-latency-tester",
+      "destination": "/tools/factory-network-tester",
       "permanent": true
     },
     {
@@ -211,12 +248,12 @@
     },
     {
       "source": "/uk-eu-vat-calculator",
-      "destination": "/tools/uk-vat-calculator",
+      "destination": "/tools/uk-eu-vat-calculator",
       "permanent": true
     },
     {
       "source": "/us-duty-nexus-estimator",
-      "destination": "/tools/us-customs-duty-estimator",
+      "destination": "/tools/us-duty-nexus-estimator",
       "permanent": true
     },
     {
@@ -322,14 +359,14 @@
       "permanent": true
     },
     {
-      "source": "/:slug+",
+      "source": "/:slug((?!etsy-trend-finder$|etsy-fee-calculator$|sitemap\\.xml$|sitemap-tools\\.xml$|robots\\.txt$|llms\\.txt$|llms-full\\.txt$|api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|og-image\\.jpg).+)",
       "has": [
         {
           "type": "host",
           "value": "tools.evonixtec.com"
         }
       ],
-      "destination": "https://www.evonixtec.com/tools/:slug+",
+      "destination": "https://www.evonixtec.com/tools/:slug",
       "permanent": true
     },
     {
@@ -356,6 +393,15 @@
     }
   ],
   "headers": [
+    {
+      "source": "/api/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
     {
       "source": "/(.*)",
       "headers": [

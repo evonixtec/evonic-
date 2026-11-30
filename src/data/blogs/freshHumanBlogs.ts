@@ -7,7 +7,7 @@ export const FRESH_HUMAN_BLOGS: BlogPost[] = [
     title: 'POS Software in Sialkot - Price, Features & Installation in 2026 | EVONIX Tech Guide',
     category: 'software-dev',
     categoryLabel: 'Point of Sale & Retail Automation',
-    excerpt: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 15000 - 85000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 4002',
+    excerpt: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 15000 - 85000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 0002',
     readTime: '5 min read',
     publishedDate: '2026-10-17T10:00:00+00:00',
     author: {
@@ -26,7 +26,7 @@ export const FRESH_HUMAN_BLOGS: BlogPost[] = [
       'Shahabpura'
     ],
     metaTitle: 'POS Software in Sialkot - Price, Features & Installation 2026 | EVONIXTEC',
-    metaDescription: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 1500 - 85000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 4002',
+    metaDescription: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 1500 - 85000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 0002',
     targetKeywords: [
       'POS software in Sialkot',
       'billing software Sialkot',
@@ -131,7 +131,7 @@ Yes, we have [Surgical Instruments POS with export packing list](/blog/sialkot-s
 
 Stop losing money on manual khata. Get professional POS billing system in Sialkot today.
 
-**Call for Free Demo:** +92 326 324 4002
+**Call for Free Demo:** +92 326 324 0002
 **Visit Us:** EVONIX Technologies, Kotli Behram, Sialkot, Punjab 51310, PK
 **Email:** info@evonixtec.com
 **Hours:** Mon-Sat: 09:00-20:00

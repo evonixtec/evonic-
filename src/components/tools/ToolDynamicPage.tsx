@@ -3,6 +3,7 @@ import { toolsRegistry, ToolMetadata, resolveToolSlug } from '../../data/toolsRe
 import { CheckCircle2, ArrowRight, ShieldCheck, HelpCircle, ArrowLeft, Grid } from 'lucide-react';
 import { NavPageId } from '../../types';
 import { EcommerceHardwareBanner } from '../EcommerceHardwareBanner';
+import { B2BConversionBanner } from '../common/B2BConversionBanner';
 
 // Lazy-loaded or passed-in tool widgets
 interface ToolDynamicPageProps {
@@ -23,7 +24,14 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
   children,
 }) => {
   const tool: ToolMetadata | undefined = resolveToolSlug(toolSlug);
-  const canonicalUrl = tool ? `https://www.evonixtec.com/tools/${tool.slug}` : 'https://www.evonixtec.com/tools';
+  const isEtsyTool = tool?.slug === 'etsy-trend-finder' || tool?.slug === 'etsy-fee-calculator';
+  const canonicalUrl = tool
+    ? tool.slug === 'etsy-trend-finder'
+      ? 'https://tools.evonixtec.com/etsy-trend-finder'
+      : tool.slug === 'etsy-fee-calculator'
+      ? 'https://tools.evonixtec.com/etsy-fee-calculator'
+      : `https://www.evonixtec.com/tools/${tool.slug}`
+    : 'https://www.evonixtec.com/tools';
 
   useEffect(() => {
     if (!tool) return;
@@ -31,19 +39,7 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
     // 1. Update Document Title
     document.title = tool.metaTitle;
 
-    // 2. Update Meta Description & Keywords
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', tool.metaDescription);
-    }
-
-    // 3. Update Canonical Link
-    let canonicalLink = document.querySelector('link[rel="canonical"]');
-    if (canonicalLink) {
-      canonicalLink.setAttribute('href', canonicalUrl);
-    }
-
-    // 4. Update OpenGraph & Twitter Tags
+    // 2. Update Meta Description & Robots
     const updateOrCreateMeta = (attr: string, val: string, content: string) => {
       let el = document.querySelector(`meta[${attr}="${val}"]`);
       if (!el) {
@@ -54,14 +50,62 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
       el.setAttribute('content', content);
     };
 
+    updateOrCreateMeta('name', 'description', tool.metaDescription);
+    updateOrCreateMeta(
+      'name',
+      'robots',
+      'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'
+    );
+
+    // 3. Update Canonical Link
+    let canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (!canonicalLink) {
+      canonicalLink = document.createElement('link');
+      canonicalLink.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalLink);
+    }
+    canonicalLink.setAttribute('href', canonicalUrl);
+
+    // 4. Update OpenGraph & Twitter Tags
     const resolvedOgTitle = tool.ogTitle || tool.metaTitle;
     const resolvedOgDesc = tool.ogDescription || tool.metaDescription;
+    const resolvedTwitterTitle =
+      tool.slug === 'etsy-trend-finder'
+        ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Evonix Tools'
+        : resolvedOgTitle;
+    const resolvedTwitterDesc =
+      tool.slug === 'etsy-trend-finder'
+        ? 'Analyze Etsy search demand, Page-1 competition, and generate 13 SEO tags in seconds—no signup required.'
+        : resolvedOgDesc;
 
+    updateOrCreateMeta('property', 'og:type', 'website');
+    updateOrCreateMeta(
+      'property',
+      'og:site_name',
+      isEtsyTool ? 'Evonix Tools' : 'Evonix Technologies'
+    );
+    if (isEtsyTool) {
+      updateOrCreateMeta('property', 'og:locale', 'en_US');
+    }
     updateOrCreateMeta('property', 'og:title', resolvedOgTitle);
     updateOrCreateMeta('property', 'og:description', resolvedOgDesc);
     updateOrCreateMeta('property', 'og:url', canonicalUrl);
-    updateOrCreateMeta('name', 'twitter:title', resolvedOgTitle);
-    updateOrCreateMeta('name', 'twitter:description', resolvedOgDesc);
+    if (tool.slug === 'etsy-trend-finder') {
+      const ogImgUrl = 'https://tools.evonixtec.com/images/etsy-trend-finder-og.jpg';
+      updateOrCreateMeta('property', 'og:image', ogImgUrl);
+      updateOrCreateMeta('property', 'og:image:type', 'image/jpeg');
+      updateOrCreateMeta('property', 'og:image:width', '1200');
+      updateOrCreateMeta('property', 'og:image:height', '675');
+      updateOrCreateMeta(
+        'property',
+        'og:image:alt',
+        'Evonix Tools Free Etsy Trend and Keyword Finder with live demand chart and 13-tag SEO kit'
+      );
+      updateOrCreateMeta('name', 'twitter:image', ogImgUrl);
+    }
+    updateOrCreateMeta('name', 'twitter:card', 'summary_large_image');
+    updateOrCreateMeta('name', 'twitter:title', resolvedTwitterTitle);
+    updateOrCreateMeta('name', 'twitter:description', resolvedTwitterDesc);
 
     // 5. Inject Programmatic JSON-LD Schema (SoftwareApplication & FAQPage)
     const scriptId = 'tool-dynamic-schema';
@@ -73,70 +117,124 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
       document.head.appendChild(script);
     }
 
-    const jsonLd = {
-      '@context': 'https://schema.org',
-      '@graph': [
-        {
-          '@type': 'SoftwareApplication',
-          name: tool.name,
-          url: canonicalUrl,
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'All',
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-            availability: 'https://schema.org/InStock',
-          },
-          provider: {
-            '@type': 'Organization',
-            name: 'evonix technologies',
-            url: 'https://www.evonixtec.com',
-          },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: '4.9',
-            reviewCount: '128',
-            bestRating: '5',
-            worstRating: '1',
-          },
-        },
-        {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
+    const isEtsyTrendFinder = tool.slug === 'etsy-trend-finder';
+    const jsonLd = isEtsyTrendFinder
+      ? {
+          '@context': 'https://schema.org',
+          '@graph': [
             {
-              '@type': 'ListItem',
-              position: 1,
-              name: 'Home',
-              item: 'https://www.evonixtec.com',
+              '@type': 'SoftwareApplication',
+              name: 'Evonix Etsy Trend & Keyword Finder',
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'Web Browser',
+              url: 'https://tools.evonixtec.com/etsy-trend-finder',
+              description:
+                'Free Etsy Trend and Keyword Finder combining live Google Trends momentum, Etsy buyer search autocomplete, Page-1 competition scores, and a 13-tag SEO generator.',
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD',
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: 'Evonix Technologies',
+                url: 'https://www.evonixtec.com',
+              },
             },
             {
-              '@type': 'ListItem',
-              position: 2,
-              name: 'Web Tools',
-              item: 'https://www.evonixtec.com/tools',
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Evonix Tools',
+                  item: 'https://tools.evonixtec.com/',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Etsy Trend & Keyword Finder',
+                  item: 'https://tools.evonixtec.com/etsy-trend-finder',
+                },
+              ],
             },
             {
-              '@type': 'ListItem',
-              position: 3,
-              name: tool.name,
-              item: canonicalUrl,
+              '@type': 'FAQPage',
+              mainEntity: tool.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.a,
+                },
+              })),
             },
           ],
-        },
-        {
-          '@type': 'FAQPage',
-          mainEntity: tool.faqs.map((f) => ({
-            '@type': 'Question',
-            name: f.q,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: f.a,
+        }
+      : {
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'SoftwareApplication',
+              name: tool.name,
+              url: canonicalUrl,
+              applicationCategory: 'BusinessApplication',
+              operatingSystem: 'All',
+              offers: {
+                '@type': 'Offer',
+                price: '0',
+                priceCurrency: 'USD',
+                availability: 'https://schema.org/InStock',
+              },
+              provider: {
+                '@type': 'Organization',
+                name: 'evonix technologies',
+                url: 'https://www.evonixtec.com',
+              },
+              aggregateRating: {
+                '@type': 'AggregateRating',
+                ratingValue: '4.9',
+                reviewCount: '128',
+                bestRating: '5',
+                worstRating: '1',
+              },
             },
-          })),
-        },
-      ],
-    };
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                {
+                  '@type': 'ListItem',
+                  position: 1,
+                  name: 'Home',
+                  item: 'https://www.evonixtec.com',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 2,
+                  name: 'Web Tools',
+                  item: 'https://www.evonixtec.com/tools',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
+                  name: tool.name,
+                  item: canonicalUrl,
+                },
+              ],
+            },
+            {
+              '@type': 'FAQPage',
+              mainEntity: tool.faqs.map((f) => ({
+                '@type': 'Question',
+                name: f.q,
+                acceptedAnswer: {
+                  '@type': 'Answer',
+                  text: f.a,
+                },
+              })),
+            },
+          ],
+        };
 
     script.textContent = JSON.stringify(jsonLd);
 
@@ -269,6 +367,16 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
         <section className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-hidden min-h-[550px]">
           {children}
         </section>
+
+        {/* B2B CONVERSION CTA BANNER (Below Main Tool Workspace) */}
+        <B2BConversionBanner
+          variant="banner"
+          surface="dark"
+          preset={isEtsyTool ? 'etsy-scaling' : 'default'}
+          contextLabel={`Tool Inquiry: ${tool.name}`}
+          onNavigatePage={onNavigatePage}
+          onOpenQuote={onOpenQuote}
+        />
 
         {/* E-COMMERCE HARDWARE FUNNEL BANNER (Stripe, Amazon FBA, eBay, Temu) */}
         {['stripe-fee-calculator', 'amazon-fba-calculator', 'ebay-fee-calculator', 'temu-seller-calculator'].includes(tool.slug) ? (
@@ -446,53 +554,66 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
           </section>
         )}
 
-        {/* CRAWLABLE ON-PAGE CONTENT (PREVENTS THIN-CONTENT PENALTY) */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-slate-800/80 pt-10">
-          <div className="space-y-4 text-left">
-            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <span>Step-by-Step Instructions</span>
-            </h2>
-            <ol className="space-y-2.5">
-              {tool.howToSteps.map((step, i) => (
-                <li
-                  key={i}
-                  className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 bg-slate-900/60 p-3 rounded-xl border border-slate-800/70"
-                >
-                  <span className="w-5 h-5 rounded-full bg-slate-800 text-blue-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
-                    {i + 1}
-                  </span>
-                  <span className="leading-relaxed">{step}</span>
-                </li>
-              ))}
-            </ol>
+        {/* CRAWLABLE ON-PAGE CONTENT + STICKY B2B SIDEBAR CTA */}
+        <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 border-t border-slate-800/80 pt-10 items-start">
+          <div className="lg:col-span-8 space-y-8">
+            <div className="space-y-4 text-left">
+              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <span>Step-by-Step Instructions</span>
+              </h2>
+              <ol className="space-y-2.5">
+                {tool.howToSteps.map((step, i) => (
+                  <li
+                    key={i}
+                    className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-300 bg-slate-900/60 p-3 rounded-xl border border-slate-800/70"
+                  >
+                    <span className="w-5 h-5 rounded-full bg-slate-800 text-blue-400 text-xs font-mono font-bold flex items-center justify-center shrink-0">
+                      {i + 1}
+                    </span>
+                    <span className="leading-relaxed">{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="space-y-4 text-left">
+              <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+                <HelpCircle className="w-4 h-4 text-blue-400" />
+                <span>Industrial Context &amp; FAQ</span>
+              </h2>
+              <div className="space-y-3">
+                {tool.faqs.map((faq, i) => (
+                  <details
+                    key={i}
+                    open={i === 0}
+                    className="group bg-slate-900/60 border border-slate-800/70 rounded-xl p-3.5 space-y-1.5"
+                  >
+                    <summary className="text-xs sm:text-sm font-semibold text-white flex items-center justify-between cursor-pointer list-none select-none">
+                      <span className="flex items-start gap-2">
+                        <span className="text-blue-400 font-bold shrink-0">Q:</span>
+                        <span>{faq.q}</span>
+                      </span>
+                      <span className="text-slate-400 text-xs transition-transform group-open:rotate-180 ml-2">▼</span>
+                    </summary>
+                    <p className="text-xs text-slate-300 leading-relaxed pl-5 pt-2 border-t border-slate-800/50 mt-2">
+                      {faq.a}
+                    </p>
+                  </details>
+                ))}
+              </div>
+            </div>
           </div>
 
-          <div className="space-y-4 text-left">
-            <h2 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <HelpCircle className="w-4 h-4 text-blue-400" />
-              <span>Industrial Context &amp; FAQ</span>
-            </h2>
-            <div className="space-y-3">
-              {tool.faqs.map((faq, i) => (
-                <details
-                  key={i}
-                  open={i === 0}
-                  className="group bg-slate-900/60 border border-slate-800/70 rounded-xl p-3.5 space-y-1.5"
-                >
-                  <summary className="text-xs sm:text-sm font-semibold text-white flex items-center justify-between cursor-pointer list-none select-none">
-                    <span className="flex items-start gap-2">
-                      <span className="text-blue-400 font-bold shrink-0">Q:</span>
-                      <span>{faq.q}</span>
-                    </span>
-                    <span className="text-slate-400 text-xs transition-transform group-open:rotate-180 ml-2">▼</span>
-                  </summary>
-                  <p className="text-xs text-slate-300 leading-relaxed pl-5 pt-2 border-t border-slate-800/50 mt-2">
-                    {faq.a}
-                  </p>
-                </details>
-              ))}
-            </div>
+          <div className="lg:col-span-4 lg:sticky lg:top-24">
+            <B2BConversionBanner
+              variant="sidebar"
+              surface="dark"
+              preset={isEtsyTool ? 'etsy-scaling' : 'default'}
+              contextLabel={`Tool Sidebar Inquiry: ${tool.name}`}
+              onNavigatePage={onNavigatePage}
+              onOpenQuote={onOpenQuote}
+            />
           </div>
         </section>
 
@@ -513,13 +634,13 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {[
+              { slug: 'etsy-trend-finder', name: 'Etsy Trend & Niche Finder', tag: 'Live Demand & 13 Tags' },
+              { slug: 'etsy-fee-calculator', name: 'Etsy Fee & Profit Calc', tag: 'USD / GBP / EUR / AED' },
+              { slug: 'uae-einvoicing-2027-checker', name: 'UAE E-Invoicing 2027 Checker', tag: 'PINT-AE & Fines' },
+              { slug: 'fbr-tier1-pos-checker', name: 'FBR Tier-1 POS Checker', tag: 'Pakistan Retail' },
               { slug: 'stripe-fee-calculator', name: 'Stripe Fee Calculator', tag: '2.9% + $0.30 Rates' },
               { slug: 'amazon-fba-calculator', name: 'Amazon FBA Calculator', tag: 'Pick & Pack Profits' },
-              { slug: 'ebay-fee-calculator', name: 'eBay Fee Calculator', tag: 'FVF & Store Rates' },
-              { slug: 'temu-seller-calculator', name: 'Temu Seller Calculator', tag: 'Cross-Border Margin' },
               { slug: 'shopify-fee-calculator', name: 'Shopify Fee Calculator', tag: 'Gateway & Tiers' },
-              { slug: 'amazon-fbm-calculator', name: 'Amazon FBM Calculator', tag: 'Merchant Shipping' },
-              { slug: 'etsy-fee-calculator', name: 'Etsy Fee Calculator', tag: 'Listing & Payoneer' },
               { slug: 'tiktok-shop-fee-calculator', name: 'TikTok Shop Calculator', tag: 'UK 9% & US 6%' },
             ].map((relTool, idx) => (
               <a

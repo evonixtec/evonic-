@@ -14,7 +14,7 @@ const COUNTRIES = [
   { code: 'CA', name: 'Canada', dialCode: '+1', flag: '🇨🇦', placeholder: '(416) 555-0199' },
   { code: 'DE', name: 'Germany / Europe', dialCode: '+49', flag: '🇩🇪', placeholder: '151 12345678' },
   { code: 'AU', name: 'Australia', dialCode: '+61', flag: '🇦🇺', placeholder: '412 345 678' },
-  { code: 'PK', name: 'Pakistan', dialCode: '+92', flag: '🇵🇰', placeholder: '326 3244002' },
+  { code: 'PK', name: 'Pakistan', dialCode: '+92', flag: '🇵🇰', placeholder: '326 3240002' },
   { code: 'OTHER', name: 'Other International', dialCode: '+', flag: '🌐', placeholder: 'Phone number' },
 ];
 

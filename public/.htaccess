@@ -1,23 +1,54 @@
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  
+
   # Ensure HTTPS
   RewriteCond %{HTTPS} off
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
   # ========================================================
-  # 301 SEO REDIRECTS FOR TOOLS SUBDOMAIN -> MAIN CANONICAL /tools/
-  # Preserves 100% Google SEO link juice and permanently eliminates duplicate content
+  # SUBDOMAIN SITEMAP HOSTING (200 OK)
+  # ========================================================
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^sitemap\.xml$ /sitemap-tools.xml [L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^sitemap\.xml$ /sitemap-store.xml [L]
+
+  # ========================================================
+  # SINGLE HOST AUTHORITY & TRAILING SLASH NORMALIZATION FOR ETSY TOOLS
+  # Consolidates all ranking signals onto https://tools.evonixtec.com/etsy-*
+  # ========================================================
+  RewriteRule ^etsy-trend-finder/$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
+  RewriteRule ^etsy-fee-calculator/$ https://tools.evonixtec.com/etsy-fee-calculator [R=301,L]
+  RewriteRule ^tools/etsy-trend-finder/?$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
+  RewriteRule ^tools/etsy-fee-calculator/?$ https://tools.evonixtec.com/etsy-fee-calculator [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?evonixtec\.com$ [NC]
+  RewriteRule ^etsy-trend-finder/?$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?evonixtec\.com$ [NC]
+  RewriteRule ^etsy-fee-calculator/?$ https://tools.evonixtec.com/etsy-fee-calculator [R=301,L]
+
+  # ========================================================
+  # 301 SEO REDIRECTS FOR LEGACY TOOLS SUBDOMAIN PATHS -> www.evonixtec.com/tools/
+  # Exempts native Etsy tools, sitemaps, robots/llms, API, and static assets
   # ========================================================
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
   RewriteRule ^tools/(.*)$ https://www.evonixtec.com/tools/$1 [R=301,L]
+
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
   RewriteRule ^hex-code-lookup/?$ https://www.evonixtec.com/tools/hs-code-lookup [R=301,L]
+
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
   RewriteRule ^/?$ https://www.evonixtec.com/tools [R=301,L]
+
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(etsy-trend-finder|etsy-fee-calculator)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(sitemap\.xml|sitemap-tools\.xml|robots\.txt|llms\.txt|llms-full\.txt|manifest\.json|og-image\.jpg)$ [NC]
+  RewriteCond %{REQUEST_URI} !^/(api|assets|images)/ [NC]
+  RewriteCond %{REQUEST_URI} !^/(favicon|logo-|apple-touch-icon) [NC]
   RewriteRule ^(.+)$ https://www.evonixtec.com/tools/$1 [R=301,L]
 
   # ========================================================
@@ -31,7 +62,6 @@
   RewriteRule ^tiktok-shop-fee-calculator/?$ https://www.evonixtec.com/tools/tiktok-shop-fee-calculator [R=301,L]
   RewriteRule ^shopify-fee-calculator/?$ https://www.evonixtec.com/tools/shopify-fee-calculator [R=301,L]
   RewriteRule ^temu-seller-calculator/?$ https://www.evonixtec.com/tools/temu-seller-calculator [R=301,L]
-  RewriteRule ^etsy-fee-calculator/?$ https://www.evonixtec.com/tools/etsy-fee-calculator [R=301,L]
   RewriteRule ^amazon-fbm-calculator/?$ https://www.evonixtec.com/tools/amazon-fbm-calculator [R=301,L]
   RewriteRule ^invoice/?$ https://www.evonixtec.com/tools/invoice-generator [R=301,L]
   RewriteRule ^export-barcode-studio/?$ https://www.evonixtec.com/tools/barcode-label-studio [R=301,L]
@@ -51,13 +81,6 @@
   RewriteRule ^schema-generator/?$ https://www.evonixtec.com/tools/schema-generator [R=301,L]
   RewriteRule ^trend-intelligence-suite/?$ https://www.evonixtec.com/tools/trend-intelligence-suite [R=301,L]
 
-  # ========================================================
-  # SUBDOMAIN SITEMAP HOSTING
-  # Maps https://store.evonixtec.com/sitemap.xml -> /sitemap-store.xml (200 OK)
-  # ========================================================
-  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
-  RewriteRule ^sitemap\.xml$ /sitemap-store.xml [L]
-
   # Prevent Apache mod_dir from issuing a 301 trailing-slash redirect on pre-rendered folders
   DirectorySlash Off
 
@@ -71,12 +94,12 @@
   RewriteRule ^index\.html$ - [L]
   RewriteCond %{REQUEST_FILENAME} !-f
   RewriteCond %{REQUEST_FILENAME} !-d
-  
+
   # Rewrite all other URLs to index.html with 200 status (SPA Fallback)
   RewriteRule . /index.html [L]
 </IfModule>
 
-# Security Headers & Cache
+# Security & Crawler Headers
 <IfModule mod_headers.c>
   Header set X-Content-Type-Options "nosniff"
   Header set X-Frame-Options "SAMEORIGIN"
@@ -84,4 +107,7 @@
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   Header set Permissions-Policy "camera=(), microphone=(), geolocation=(self)"
   Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+  <If "%{REQUEST_URI} =~ m#^/api/#">
+    Header set X-Robots-Tag "noindex, nofollow"
+  </If>
 </IfModule>

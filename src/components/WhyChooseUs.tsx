@@ -68,15 +68,15 @@ export const WhyChooseUs: React.FC = () => {
     <section id="why-us" className="py-20 md:py-24 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl mb-12 space-y-2.5 text-left">
+        <div className="max-w-3xl mb-12 space-y-3 text-left">
           <p className="text-xs font-semibold text-[#C81D25]">
             06 · Engineering Accountability
           </p>
-          <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-            Why commercial teams choose evonix
+          <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight leading-tight">
+            Why Local &amp; International Businesses Choose Evonix Technologies
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Overseas engineering standards paired with accessible on-site support in Sialkot.
+            From single retail outlets and pharmacies in Sialkot to growing enterprises across the Middle East, Europe, and North America, we bridge the gap between custom engineering and practical business usability. Whether you need an offline-first desktop ERP/POS system tailored to your industry or a high-converting web and e-commerce platform built to rank on Google, our team delivers fast, scalable, and user-friendly technology backed by responsive support.
           </p>
         </div>
 

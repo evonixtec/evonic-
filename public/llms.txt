@@ -1,37 +1,63 @@
-# evonix technologies - Engineering & Web Tools Suite
-> Leading IT engineering, enterprise website development, and industrial export software lab based in Sialkot, Pakistan (Kotli Behram / Paris Road) with 20+ years Dubai heritage.
+# Evonix Technologies - Offline POS, Enterprise Software & Web Tools Suite
+> Leading software engineering, offline Windows POS, UAE E-Invoicing ERP, and hardware diagnostic lab based in Sialkot, Pakistan (Kotli Behram / Paris Road) with 20+ years Dubai heritage.
 
-evonix provides 100% client-side, zero-database online utilities engineered for international exporters, e-commerce brands, developers, and hardware technicians. All calculations occur locally in browser memory without remote server data retention.
+Evonix builds 100% offline Windows POS & Digital Khata software (Evonix Hisaab Pro), custom UAE/Pakistan/UK/USA ERP & web platforms, and 100% client-side browser calculators for global exporters, e-commerce sellers, and IT engineers. From single retail outlets and pharmacies in Sialkot to growing enterprises across the Middle East, Europe, and North America, Evonix bridges custom engineering and practical business usability.
 
-## Core Online Web Tools & Calculators
+## Evonix Hisaab Pro — Offline POS & Digital Khata (Pakistan & Global)
 
-- [Global Micro-Invoice Generator](https://www.evonixtec.com/invoice): Multi-currency electronic commercial and tax invoice maker with Code128 barcodes, GST/VAT for 100+ countries, and A4 PDF export.
-- [B2B Industrial CBM & Freight Engine](https://www.evonixtec.com/cbm-calculator): Cargo Cubic Meters (CBM) volume calculator and air volumetric weight engine for 20ft, 40ft, and 40ft High Cube containers.
-- [E-Commerce Margin & COD Simulator](https://www.evonixtec.com/ecommerce-calculator): Unit economics, courier COD tariffs (TCS, Leopards, Trax, PostEx), RTO return loss simulator, and breakeven ROAS solver.
-- [Dedicated Developer Cost Calculator](https://www.evonixtec.com/developer-cost-calculator): International developer hourly rate comparison (USA/UK/Dubai vs Sialkot offshore rates) and team sizing simulator.
-- [Website AI Visibility & GEO E-E-A-T Auditor](https://www.evonixtec.com/ai-visibility-checker): Web domain audit for Google AI Overviews, ChatGPT Search, Claude, and Perplexity readiness.
-- [Export Barcode Label Studio](https://www.evonixtec.com/export-barcode-studio): GS1-128 and Code 128 thermal 4"x6" outer carton shipping labels for surgical, sports, and leather goods.
-- [Live RMA Bench Repair Tracker](https://www.evonixtec.com/live-repair-tracker): Real-time diagnostic bench ticket lookup, standby current measurements, and technician logs.
-- [Thermal Receipt Printer Diagnostic Engine](https://www.evonixtec.com/printer-diagnostics): ESC/POS 80mm thermal receipt printer troubleshooter, cutter lockups, and baud rate mismatches.
-- [Factory ERP & Customs Network Latency Benchmark](https://www.evonixtec.com/factory-network-tester): Dual-WAN ping jitter benchmark and WeBOC customs gateway connection stability.
-- [Evonixtec AI Trip Planner](https://www.evonixtec.com/tools/ai-trip-planner): Client-side AI itinerary generator with multi-day schedules, neighborhood clustering, expense forecasts, and export.
-- [10 Best AI Travel Tools & Hotel Deals Guide](https://www.evonixtec.com/ai-tools-name-for-travel-itinerary): Verified 2026 AI vacation planning apps, Hopper flight predictors, and Trip.com alliance hotel discounts (up to 60% off).
+- [Evonix Hisaab Pro ERP & Offline POS Overview](https://www.evonixtec.com/services/erp-pos-software): Flagship offline-first ERP and Point of Sale (POS) platform with 7 dedicated editions (Pharmacy & Medical Stores, Mobile & Electronics, Garments & Footwear, Auto Spare Parts, Computer/IT Hardware, Crockery & Homeware, Surgical & Trade Link). Instant thermal printing, batch/expiry & IMEI tracking, multi-ledger accounting, and automated daily local backups.
+- [Evonix Hisaab Pro — Computer, IT & Printer Services Showcase](https://www.evonixtec.com/services/erp-pos-software/computer-it-printers): Dedicated offline Windows desktop POS & ERP for computer shops, laptop importers, spare parts dealers & printer repair workshops. Serial/warranty lifecycle tracking, bulk container lot disaggregation with auto cost allocation, 80mm/58mm thermal receipts, 1-click WhatsApp PDF, unified Customer & Supplier Khata, 5 real desktop screenshots, and 15-day free trial request form.
+- [POS Software Pricing & Plans (Pakistan)](https://www.evonixtec.com/services/software-pos): 100% offline Windows 10/11 desktop & LAN POS software for Kiryana stores, Pharmacies (35,500+ medicines, salt search, FEFO expiry), Garments & Footwear (size-color matrix, hang-tags), Mobile IMEI shops, and Wholesale traders.
+  - Free Trial: Rs 0 for 14 days (up to 500 products, 1 PC / 1 User, Digital Khata, local backup)
+  - Starter Yearly: Rs 15,000 / year (unlimited products & bills, 1 PC / 2 Users, Digital Khata + WhatsApp reminders)
+  - Business Lifetime (Most Popular): Rs 38,000 one-time key (lifetime offline license, 2 PCs LAN / 3 Users, Pharmacy/Garments/Footwear modules, free Excel import, silent auto USB backup)
+  - Multi-Branch & ERP: Custom quote (unlimited counters, local branch sync, factory BOM, FBR Tier-1 POS integration)
+  - Key features: Zero internet dependency, 58mm/80mm thermal receipts, Cash/Card/JazzCash/Easypaisa/Khata split payments, Manager PIN-locked refunds/discounts, daily Galla closing, FBR 2026 Digital Invoicing QR ready.
 
-## Services & Expertise
+## International & Enterprise Software Solutions (UAE, Saudi Arabia, UK, USA & Pakistan)
 
-- [IT Consultancy & Enterprise Architecture](https://www.evonixtec.com/services): High-availability server infrastructure, ERP deployment, and IT roadmap advisory.
-- [Factory IT Maintenance & AMC](https://www.evonixtec.com/services): Preventive maintenance contracts for export manufacturing plants across Sialkot industrial estates.
-- [Chip-Level Hardware Repair](https://www.evonixtec.com/services): Component-level motherboard diagnostics, BGA reballing, and thermal imaging diagnostics.
-- [Custom Software & Retail POS](https://www.evonixtec.com/services): Offline-first POS systems, multi-store inventory synchronization, and custom web applications.
+- [Custom Software Development Company](https://www.evonixtec.com/services/custom-software-development): Bespoke Windows desktop applications, cloud SaaS platforms, business process automation, and private AI tools for Retail, Healthcare & Clinics, Wholesale & Distribution, Surgical & Manufacturing, and Logistics with UAE/KSA/UK/USA timezone overlap.
+- [Custom Web & E-Commerce Development Agency](https://www.evonixtec.com/services/web-ecommerce-development): High-converting corporate websites and B2B/B2C e-commerce platforms engineered for 95+ Core Web Vitals speed, clean technical SEO, multi-currency checkout (AED, SAR, GBP, USD, PKR), and offline POS inventory sync.
+- [Software Development Company in UAE (Dubai, Sharjah, Ajman & Abu Dhabi)](https://www.evonixtec.com/software-development-company-uae): Dedicated UAE engineering desk with 20+ years of Dubai corporate IT heritage. Delivers UAE VAT 5% compliant POS/ERP, English/Arabic bilingual receipts, UAE Ministry of Finance 2027 PINT-AE Peppol E-Invoicing readiness, auto spare parts & clinic software, and high-speed UAE corporate websites.
+- [Software Development Services Hub](https://www.evonixtec.com/services): Full-stack web applications (Next.js/React), native mobile apps, private AI workflow & WhatsApp Business automation for UAE, and UAE E-Invoicing 2027 (PINT-AE XML / Peppol 5-corner) ERP readiness for Phase 1 (Jan 2027) and Phase 2 SMEs (Jul 2027).
+- [Sialkot Export Factory ERP](https://www.evonixtec.com/sialkot-export-erp): Raw material purchasing, Bill of Materials (BOM), stitching/production batch tracking, and export packing lists for surgical, sportswear, and leather manufacturers.
+- [Custom Web Development (Sialkot & Export)](https://www.evonixtec.com/services/web-development): High-speed B2B export websites, Core Web Vitals engineering, and technical SEO architecture.
+- [Client Portfolio](https://www.evonixtec.com/portfolio): Delivered UAE enterprise portals, multi-branch retail POS, and Sialkot industrial deployments.
+
+## Core Online Business Tools & Calculators
+
+- [Free Business Tools Hub](https://www.evonixtec.com/tools): Complete suite of zero-login browser utilities and e-commerce calculators.
+- [Free Etsy Trend & Keyword Finder (2026–2027)](https://tools.evonixtec.com/etsy-trend-finder): Zero-login Etsy niche intelligence combining Google Trends momentum (90D, 12M, 5Y), Etsy buyer autocomplete mining, Page-1 competition & Opportunity Score (0–100), 60–90 day Etsy Holiday Radar, and one-click AI Etsy SEO title (<= 140 chars) + 13 unique multi-word tags (<= 20 chars each) with CSV export.
+- [Etsy Fee & Profit Calculator (USD, GBP, EUR, AED & Payoneer)](https://tools.evonixtec.com/etsy-fee-calculator): Companion Etsy seller calculator modeling $0.20 listing fees, 6.5% transaction fees, payment processing, 15% or 12% Offsite Ads ($100 cap), and net profit margins in USD, GBP, EUR, AED, and Payoneer.
+- [UAE E-Invoicing 2027 Readiness Checker](https://www.evonixtec.com/tools/uae-einvoicing-2027-checker): Instant UAE Ministry of Finance e-invoicing phase cutoff (Phase 1 Jan 2027, SME Phase 2 Jul 2027), Peppol PINT-AE XML readiness score, and AED 5,000/month fine estimator.
+- [Pakistan FBR Tier-1 POS Eligibility Checker](https://www.evonixtec.com/tools/fbr-tier1-pos-checker): 30-second FBR Section 2(43A) checker for medical stores, kiryana shops, garments, and retail outlets (1,000 sq ft, Rs 1.2M electricity bill, shopping plaza, chain, and wholesale triggers).
+- [Global Micro-Invoice Generator](https://www.evonixtec.com/invoice): Multi-currency commercial and tax invoice maker with Code128 barcodes, GST/VAT for 100+ countries, and A4 PDF export.
+- [B2B Industrial CBM & Freight Engine](https://www.evonixtec.com/cbm-calculator): Cargo CBM volume calculator and air volumetric weight engine for 20ft, 40ft, and 40ft High Cube containers.
+- [E-Commerce Margin & COD Simulator](https://www.evonixtec.com/ecommerce-calculator): Unit economics, Pakistani courier COD tariffs (TCS, Leopards, Trax, PostEx), RTO return loss simulator, and breakeven ROAS solver.
+- [Dedicated Developer Cost Calculator](https://www.evonixtec.com/developer-cost-calculator): Offshore vs onshore engineering rate comparison (USA/UK/Dubai vs Sialkot).
+- [Website AI Visibility & GEO E-E-A-T Auditor](https://www.evonixtec.com/ai-visibility-checker): Domain audit for Google AI Overviews, ChatGPT Search, Claude, and Perplexity citation readiness.
+- [Export Barcode Label Studio](https://www.evonixtec.com/export-barcode-studio): GS1-128 and Code 128 thermal 4"x6" outer carton shipping labels.
+- [Live RMA Bench Repair Tracker](https://www.evonixtec.com/live-repair-tracker): Real-time diagnostic bench ticket lookup and technician logs.
+- [Thermal Receipt Printer Diagnostic Engine](https://www.evonixtec.com/printer-diagnostics): ESC/POS 80mm thermal receipt printer troubleshooter.
+- [Factory ERP & Customs Network Latency Benchmark](https://www.evonixtec.com/factory-network-tester): Dual-WAN ping jitter and WeBOC customs gateway stability benchmark.
+
+## Featured Engineering, Export SEO & Hardware Guides
+
+- [High-Performance Landing Pages: Structure, Speed & SEO](https://www.evonixtec.com/blog/high-performance-landing-pages-structure-speed-seo)
+- [Essential Elements of a High-Converting B2B Portfolio Website](https://www.evonixtec.com/blog/essential-elements-high-converting-b2b-portfolio-website)
+- [Export SEO: Ranking #1 on Google for Daska Road Exporters](https://www.evonixtec.com/blog/export-seo-ranking-first-page-google-daska-road-sialkot)
+- [Heavy-Duty Laser Printer Fuser Repair on Daska Road, Sialkot](https://www.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories)
+- [Dell Latitude & HP EliteBook Type-C Charging IC Repair in Sialkot](https://www.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot)
 
 ## Contact & Company Info
 
-- [Official Website](https://www.evonixtec.com): Primary portal for evonix technologies.
-- [Company Profile & Dubai Heritage](https://www.evonixtec.com/about): 20+ years Dubai technology pedigree operating in Sialkot.
-- [Sialkot Coverage Areas](https://www.evonixtec.com/locations): On-site response across Paris Road, Small Industrial Estate, Sambrial, Daska, and Cantt.
+- [Official Website](https://www.evonixtec.com): Primary portal for Evonix Technologies.
+- [Company Profile & Dubai Heritage](https://www.evonixtec.com/about): 20+ years UAE enterprise technology heritage operating in Sialkot.
+- [Sialkot Coverage Areas](https://www.evonixtec.com/locations): On-site response across Paris Road, Small Industrial Estate, Daska Road, Sambrial, Daska, and Sialkot Cantt.
+- Direct Desk: +92 326 324 0002 | info@evonixtec.com | Kotli Behram, Sialkot, Pakistan.
 
 ## Optional
 
-- [Full LLM Specification](https://www.evonixtec.com/llms-full.txt): Complete detailed knowledge base, tool parameter definitions, and service catalog.
+- [Full LLM Specification](https://www.evonixtec.com/llms-full.txt): Complete pricing, compliance timelines, tool math formulas, and technical catalog.
 - [OpenAPI Specification](https://www.evonixtec.com/openapi.json): Machine-readable API specifications.
 - [AI Catalog Manifest](https://www.evonixtec.com/ai-catalog.json): Machine-readable Agentic Resource Discovery manifest.

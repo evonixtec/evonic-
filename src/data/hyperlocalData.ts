@@ -61,8 +61,8 @@ export const sialkotHardwareHub: CityHubConfig = {
     postalCode: '51310',
     country: 'PK',
   },
-  contactPhone: '+923263244002',
-  whatsappNumber: '923263244002',
+  contactPhone: '+923263240002',
+  whatsappNumber: '923263240002',
   deliveryTimeline: 'Same-day delivery across Sialkot (2-4 hours)',
   featuredHardware: [
     {

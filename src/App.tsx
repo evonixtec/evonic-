@@ -21,12 +21,13 @@ import { isToolPage } from './lib/toolUtils';
 import { isToolsSubdomain, isStoreSubdomain, getMainAgencyDomainUrl, getToolsDomainUrl, getStoreDomainUrl } from './lib/domainUtils';
 import { resolveToolSlug, ToolMetadata } from './data/toolsRegistry';
 
-// Statically imported home sections for instant render and zero dynamic import fetch failures
+// Statically imported above-the-fold home sections for instant LCP
 import { HomeServicesPreview } from './components/home/HomeServicesPreview';
-import { HomePortfolioPreview } from './components/home/HomePortfolioPreview';
 import { HomeJourneyGateway } from './components/home/HomeJourneyGateway';
-import { HomeToolsStoreSection } from './components/home/HomeToolsStoreSection';
-import FAQ from './components/FAQ';
+// Below-the-fold home sections lazy-loaded to keep main entry bundle lean
+const HomePortfolioPreview = lazy(() => import('./components/home/HomePortfolioPreview').then(m => ({ default: m.HomePortfolioPreview })));
+const HomeToolsStoreSection = lazy(() => import('./components/home/HomeToolsStoreSection').then(m => ({ default: m.HomeToolsStoreSection })));
+const FAQ = lazy(() => import('./components/FAQ'));
 const ToolDynamicPage = lazy(() => import('./components/tools/ToolDynamicPage').then(m => ({ default: m.ToolDynamicPage })));
 const EvonixHisaabProSection = lazy(() => import('./components/EvonixHisaabProSection').then(m => ({ default: m.EvonixHisaabProSection })));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
@@ -77,6 +78,16 @@ const SialkotExportErpPage = lazy(() => import('./components/SialkotExportErpPag
 const GuidelinesPage = lazy(() => import('./components/GuidelinesPage').then(m => ({ default: m.GuidelinesPage })));
 const StarterPromoPage = lazy(() => import('./pages/StarterPromoPage').then(m => ({ default: m.StarterPromoPage })));
 const HyperlocalLandingPage = lazy(() => import('./components/hyperlocal/HyperlocalLandingPage').then(m => ({ default: m.HyperlocalLandingPage })));
+const InternationalServiceLandingPage = lazy(() =>
+  import('./components/landing/InternationalServiceLandingPage').then(m => ({
+    default: m.InternationalServiceLandingPage,
+  }))
+);
+const HisaabEditionShowcasePage = lazy(() =>
+  import('./components/landing/HisaabEditionShowcasePage').then(m => ({
+    default: m.HisaabEditionShowcasePage,
+  }))
+);
 // Resilient dynamic import helper with automatic retry and graceful fallback for lazy chunks
 const lazyWithRetry = <T extends React.ComponentType<any>>(
   factory: () => Promise<{ default: T } | any>
@@ -119,12 +130,15 @@ const AmazonFbaCalculator = lazyWithRetry(() => import('./components/AmazonFbaCa
 const ShopifyFeeCalculator = lazyWithRetry(() => import('./components/ShopifyFeeCalculator'));
 const StripeFeeCalculator = lazyWithRetry(() => import('./components/StripeFeeCalculator'));
 const TemuSellerCalculator = lazyWithRetry(() => import('./components/TemuSellerCalculator'));
+const EtsyTrendFinder = lazyWithRetry(() => import('./components/EtsyTrendFinder'));
 const EtsyFeeCalculator = lazyWithRetry(() => import('./components/EtsyFeeCalculator'));
 const AmazonFbmCalculator = lazyWithRetry(() => import('./components/AmazonFbmCalculator'));
 const InstallationGuidePage = lazyWithRetry<React.FC<{ onNavigatePage?: (page: any) => void }>>(() => import('./components/InstallationGuidePage').then(m => ({ default: m.InstallationGuidePage })));
 const TrendIntelligenceSuite = lazyWithRetry(() => import('./components/TrendIntelligenceSuite'));
 const SchemaGenerator = lazyWithRetry(() => import('./components/SchemaGenerator'));
 const HsCodeLookup = lazyWithRetry(() => import('./components/HsCodeLookup'));
+const UaeEinvoicingChecker = lazyWithRetry(() => import('./components/UaeEinvoicingChecker'));
+const FbrTier1PosChecker = lazyWithRetry(() => import('./components/FbrTier1PosChecker'));
 
 // Loading spinner fallback for lazy chunks with reserved height to eliminate CLS
 const LazyLoaderFallback: React.FC = () => (
@@ -139,6 +153,7 @@ export const PAGE_TO_TOOL_SLUG: Partial<Record<NavPageId, string>> = {
   'export-barcode-studio': 'barcode-label-studio',
   'cbm-calculator': 'export-cbm-calculator',
   'ecommerce-calculator': 'ecommerce-margin-calculator',
+  'etsy-trend-finder': 'etsy-trend-finder',
   'etsy-fee-calculator': 'etsy-fee-calculator',
   'ebay-fee-calculator': 'ebay-fee-calculator',
   'tiktok-shop-fee-calculator': 'tiktok-shop-fee-calculator',
@@ -159,6 +174,8 @@ export const PAGE_TO_TOOL_SLUG: Partial<Record<NavPageId, string>> = {
   'ai-visibility-checker': 'ai-visibility-checker',
   'trend-intelligence-suite': 'trend-intelligence-suite',
   'ai-trip-planner': 'ai-trip-planner',
+  'uae-einvoicing-2027-checker': 'uae-einvoicing-2027-checker',
+  'fbr-tier1-pos-checker': 'fbr-tier1-pos-checker',
 };
 
 export default function App() {
@@ -277,6 +294,44 @@ export default function App() {
       path === 'surgical-instruments-pos-software-sialkot'
     ) {
       return 'guides';
+    }
+
+    // Dedicated International & Enterprise Service Landing Routes (MUST match before generic 'services/')
+    if (
+      path === 'services/custom-software-development' ||
+      path === 'custom-software-development'
+    ) {
+      return 'custom-software-development';
+    }
+
+    if (
+      path === 'services/erp-pos-software/computer-it-printers' ||
+      path === 'services/software-pos/computer-it-printers' ||
+      path === 'hisaab-pro-computer-it' ||
+      path === 'computer-it-pos'
+    ) {
+      return 'hisaab-pro-computer-it';
+    }
+
+    if (
+      path === 'services/erp-pos-software' ||
+      path === 'erp-pos-software'
+    ) {
+      return 'erp-pos-software';
+    }
+
+    if (
+      path === 'services/web-ecommerce-development' ||
+      path === 'web-ecommerce-development'
+    ) {
+      return 'web-ecommerce-development';
+    }
+
+    if (
+      path === 'software-development-company-uae' ||
+      path === 'uae-software-development'
+    ) {
+      return 'software-development-company-uae';
     }
 
     if (
@@ -471,6 +526,18 @@ export default function App() {
     }
 
     if (
+      path === 'etsy-trend-finder' ||
+      path === 'etsy-trends' ||
+      path === 'etsy-trend' ||
+      path === 'etsy-keyword-finder' ||
+      path === 'etsy-niche-finder' ||
+      path === 'etsy-tag-generator' ||
+      path.startsWith('etsy-trend')
+    ) {
+      return 'etsy-trend-finder';
+    }
+
+    if (
       path === 'etsy-fee-calculator' ||
       path === 'etsy-calculator' ||
       path === 'etsy-fee' ||
@@ -515,6 +582,24 @@ export default function App() {
       path.startsWith('json-ld')
     ) {
       return 'schema-generator';
+    }
+
+    if (
+      path === 'uae-einvoicing-2027-checker' ||
+      path === 'uae-einvoicing-checker' ||
+      path === 'uae-einvoicing' ||
+      path === 'pint-ae-checker'
+    ) {
+      return 'uae-einvoicing-2027-checker';
+    }
+
+    if (
+      path === 'fbr-tier1-pos-checker' ||
+      path === 'fbr-pos-checker' ||
+      path === 'fbr-tier1-checker' ||
+      path === 'fbr-tier1'
+    ) {
+      return 'fbr-tier1-pos-checker';
     }
 
     if (
@@ -901,11 +986,37 @@ export default function App() {
 
     // Clean Path Format: /services, /portfolio, /shop, /about, /guides, /contact, /tools, or /tools/[slug]
     let cleanPath = page === 'home' ? '/' : `/${page}`;
+    let querySuffix = '';
     const toolSlug = PAGE_TO_TOOL_SLUG[page as NavPageId];
     if (toolSlug) {
-      cleanPath = `/tools/${toolSlug}`;
+      const isToolsSubdomain =
+        typeof window !== 'undefined' &&
+        (window.location.hostname.toLowerCase() === 'tools.evonixtec.com' ||
+          window.location.hostname.toLowerCase().startsWith('tools.'));
+      if (
+        isToolsSubdomain ||
+        toolSlug === 'etsy-trend-finder' ||
+        toolSlug === 'etsy-fee-calculator'
+      ) {
+        cleanPath = `/${toolSlug}`;
+      } else {
+        cleanPath = `/tools/${toolSlug}`;
+      }
+      if (subTarget && subTarget.startsWith('?')) {
+        querySuffix = subTarget;
+      }
     } else if (page === 'services' && subTarget === 'software-pos') {
       cleanPath = '/services/software-pos';
+    } else if (page === 'custom-software-development') {
+      cleanPath = '/services/custom-software-development';
+    } else if (page === 'erp-pos-software') {
+      cleanPath = '/services/erp-pos-software';
+    } else if (page === 'hisaab-pro-computer-it') {
+      cleanPath = '/services/erp-pos-software/computer-it-printers';
+    } else if (page === 'web-ecommerce-development') {
+      cleanPath = '/services/web-ecommerce-development';
+    } else if (page === 'software-development-company-uae') {
+      cleanPath = '/software-development-company-uae';
     } else if (page === 'tools') {
       cleanPath = '/tools';
     } else if (page === 'ai-travel-tools') {
@@ -925,9 +1036,11 @@ export default function App() {
       setClusterParams({ city: subTarget as any, service: 'it-consultancy' });
     }
 
+    const fullTargetUrl = `${cleanPath}${querySuffix}`;
+
     // Update browser URL bar cleanly using HTML5 pushState (no hash '#')
-    if (window.location.pathname !== cleanPath) {
-      window.history.pushState({ page, subTarget }, '', cleanPath);
+    if (window.location.pathname + window.location.search !== fullTargetUrl) {
+      window.history.pushState({ page, subTarget }, '', fullTargetUrl);
     } else if (window.location.hash) {
       // Clear out outdated hash if present
       window.history.replaceState({ page, subTarget }, '', cleanPath);
@@ -1004,6 +1117,14 @@ export default function App() {
       navigateToPage('temu-seller-calculator');
       return;
     }
+    if (elementId === 'etsy-trend-finder' || elementId === 'etsy-trends' || elementId === 'etsy-niche-finder') {
+      navigateToPage('etsy-trend-finder');
+      return;
+    }
+    if (elementId === 'etsy-fee-calculator' || elementId === 'etsy-fee') {
+      navigateToPage('etsy-fee-calculator');
+      return;
+    }
     if (elementId === 'trend-intelligence-suite' || elementId === 'trend-intelligence') {
       navigateToPage('trend-intelligence-suite');
       return;
@@ -1056,8 +1177,10 @@ export default function App() {
         return <StripeFeeCalculator />;
       case 'temu-seller-calculator':
         return <TemuSellerCalculator />;
+      case 'etsy-trend-finder':
+        return <EtsyTrendFinder onNavigatePage={(p: NavPageId, sub?: string) => navigateToPage(p, sub)} />;
       case 'etsy-fee-calculator':
-        return <EtsyFeeCalculator />;
+        return <EtsyFeeCalculator onNavigatePage={(p: NavPageId, sub?: string) => navigateToPage(p, sub)} />;
       case 'amazon-fbm-calculator':
         return <AmazonFbmCalculator />;
       case 'schema-generator':
@@ -1092,6 +1215,20 @@ export default function App() {
           <AiTripPlannerStandalonePage
             onOpenQuote={() => handleOpenQuote('AI Travel Planner Custom Solution')}
             onNavigatePage={(p) => navigateToPage(p as NavPageId)}
+          />
+        );
+      case 'uae-einvoicing-2027-checker':
+        return (
+          <UaeEinvoicingChecker
+            onOpenQuote={handleOpenQuote}
+            onNavigatePage={(p: NavPageId, sub?: string) => navigateToPage(p, sub)}
+          />
+        );
+      case 'fbr-tier1-pos-checker':
+        return (
+          <FbrTier1PosChecker
+            onOpenQuote={handleOpenQuote}
+            onNavigatePage={(p: NavPageId, sub?: string) => navigateToPage(p, sub)}
           />
         );
       default:
@@ -1245,25 +1382,51 @@ export default function App() {
                   {/* Section 3 (#FFFFFF): Core B2B Software Capabilities */}
                   <HomeServicesPreview
                     onNavigateToServices={() => navigateToPage('services')}
+                    onNavigatePage={navigateToPage}
                     onOpenQuote={handleOpenQuote}
                   />
 
-                  {/* Section 4 (#FAFAF9): Featured UAE & Sialkot Client Deployments */}
-                  <HomePortfolioPreview
-                    onNavigateToPortfolio={() => navigateToPage('portfolio')}
-                    onOpenQuote={handleOpenQuote}
-                  />
+                  {/* Below-the-fold sections wrapped in local Suspense so Hero never suspends */}
+                  <Suspense fallback={<div className="min-h-[320px] bg-[#FAFAF9]" />}>
+                    {/* Section 4 (#FAFAF9): Featured UAE & Sialkot Client Deployments */}
+                    <HomePortfolioPreview
+                      onNavigateToPortfolio={() => navigateToPage('portfolio')}
+                      onOpenQuote={handleOpenQuote}
+                    />
 
-                  {/* Section 5 (#FFFFFF): Streamlined Tools & Hardware Store with Direct Internal SEO Links */}
-                  <HomeToolsStoreSection onNavigatePage={navigateToPage} />
+                    {/* Section 5 (#FFFFFF): Streamlined Tools & Hardware Store with Direct Internal SEO Links */}
+                    <HomeToolsStoreSection onNavigatePage={navigateToPage} />
 
-                  {/* Section 6 (#FAFAF9): FAQ & Direct Engineering Desk */}
-                  <FAQ
-                    onOpenQuote={handleOpenQuote}
-                    onNavigateSection={(sec) => navigateToPage(sec as NavPageId)}
-                  />
+                    {/* Section 6 (#FAFAF9): FAQ & Direct Engineering Desk */}
+                    <FAQ
+                      onOpenQuote={handleOpenQuote}
+                      onNavigateSection={(sec) => navigateToPage(sec as NavPageId)}
+                    />
+                  </Suspense>
                 </div>
               )}
+
+        {/* ========================================================
+            DEDICATED INTERNATIONAL & ENTERPRISE LANDING PAGES
+           ======================================================== */}
+        {(currentPage === 'custom-software-development' ||
+          currentPage === 'erp-pos-software' ||
+          currentPage === 'web-ecommerce-development' ||
+          currentPage === 'software-development-company-uae') && (
+          <InternationalServiceLandingPage
+            pageId={currentPage}
+            onNavigatePage={navigateToPage}
+            onOpenQuote={handleOpenQuote}
+          />
+        )}
+
+        {currentPage === 'hisaab-pro-computer-it' && (
+          <HisaabEditionShowcasePage
+            editionSlug="computer-it-printers"
+            onNavigatePage={navigateToPage}
+            onOpenQuote={handleOpenQuote}
+          />
+        )}
 
         {/* ========================================================
             PAGE 2: DEDICATED SERVICES & /services/software-pos PAGE

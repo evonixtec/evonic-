@@ -22,7 +22,7 @@ export const GOOGLE_BUSINESS_PROFILE = {
   googleMapsUrl: 'https://maps.google.com/?q=evonix+technologies+Kotli+Behram+Sialkot',
   writeReviewUrl: 'https://www.google.com/maps/search/?api=1&query=evonix+technologies+Kotli+Behram+Sialkot',
   shareReviewShortUrl: 'https://maps.google.com/?q=Kotli+Behram+Sialkot',
-  phone: '+92 326 324 4002',
+  phone: '+92 326 324 0002',
 };
 
 export const GENUINE_GOOGLE_REVIEWS: GoogleReviewItem[] = [

@@ -61,6 +61,7 @@ const PAGE_TITLES: Record<string, string> = {
   'shopify-fee-calculator': 'Shopify Fee Calc',
   'stripe-fee-calculator': 'Stripe Fee Calc',
   'temu-seller-calculator': 'Temu Seller Calc',
+  'etsy-trend-finder': 'Etsy Trend & Niche Finder',
   'etsy-fee-calculator': 'Etsy Fee Calc',
   'installation-guide': 'Installation Manual',
   admin: 'Admin Portal',
@@ -68,6 +69,8 @@ const PAGE_TITLES: Record<string, string> = {
   'sialkot-export-erp': 'Sialkot Export ERP',
   guidelines: 'IT Guidelines',
   'trend-intelligence-suite': 'Trend Intelligence',
+  'uae-einvoicing-2027-checker': 'UAE E-Invoicing 2027 Checker',
+  'fbr-tier1-pos-checker': 'FBR Tier-1 POS Checker',
 };
 
 // Map tool IDs to categories
@@ -88,6 +91,7 @@ const TOOL_CATEGORIES: Record<string, string> = {
   'tiktok-shop-fee-calculator': 'E-Commerce & Ads',
   'amazon-fba-calculator': 'E-Commerce & Export',
   'amazon-fbm-calculator': 'E-Commerce & Export',
+  'etsy-trend-finder': 'E-Commerce & Export',
   'etsy-fee-calculator': 'E-Commerce & Export',
   'shopify-fee-calculator': 'E-Commerce Platforms',
   'stripe-fee-calculator': 'Finance & Gateways',
@@ -101,6 +105,8 @@ const TOOL_CATEGORIES: Record<string, string> = {
   'ai-travel-tools': 'Travel Tech',
   'doorstep-support': 'Hardware Care',
   'installation-guide': 'Documentation',
+  'uae-einvoicing-2027-checker': 'UAE Compliance & Tax',
+  'fbr-tier1-pos-checker': 'Pakistan Retail POS',
 };
 
 function getCanonicalOrigin(): string {
@@ -182,6 +188,7 @@ export const DynamicBreadcrumb: React.FC<DynamicBreadcrumbProps> = ({
       activePage.includes('diagnostics') ||
       activePage.includes('tester') ||
       activePage.includes('lookup') ||
+      activePage.includes('finder') ||
       activePage.includes('schema') ||
       activePage === 'invoice';
 

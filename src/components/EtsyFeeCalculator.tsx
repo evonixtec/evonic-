@@ -24,10 +24,13 @@ import {
   Info
 } from 'lucide-react';
 import SpecialOfferBanner from './common/SpecialOfferBanner';
+import { COMPANY_INFO } from '../data/content';
 
-export type EtsyCurrency = 'USD' | 'EUR' | 'GBP' | 'CAD' | 'AUD' | 'PKR' | 'INR';
+import { NavPageId } from '../types';
 
-export type SellerCountry = 'US' | 'UK' | 'CA' | 'AU' | 'DE' | 'PK' | 'IN';
+export type EtsyCurrency = 'USD' | 'EUR' | 'GBP' | 'AED' | 'CAD' | 'AUD' | 'PKR' | 'INR';
+
+export type SellerCountry = 'US' | 'UK' | 'CA' | 'AU' | 'DE' | 'AE' | 'PK' | 'IN';
 
 interface CountryPreset {
   name: string;
@@ -44,6 +47,7 @@ const COUNTRY_PRESETS: Record<SellerCountry, CountryPreset> = {
   CA: { name: 'Canada', currency: 'CAD', paymentPercent: 3.0, paymentFixed: 0.25, regulatoryRate: 0.0, vatOnFeesRate: 13.0 },
   AU: { name: 'Australia', currency: 'AUD', paymentPercent: 3.0, paymentFixed: 0.25, regulatoryRate: 0.0, vatOnFeesRate: 10.0 },
   DE: { name: 'Germany (EU)', currency: 'EUR', paymentPercent: 4.0, paymentFixed: 0.30, regulatoryRate: 0.40, vatOnFeesRate: 19.0 },
+  AE: { name: 'United Arab Emirates (UAE)', currency: 'AED', paymentPercent: 4.5, paymentFixed: 1.10, regulatoryRate: 0.0, vatOnFeesRate: 5.0 },
   PK: { name: 'Pakistan (Payoneer)', currency: 'USD', paymentPercent: 4.5, paymentFixed: 0.30, regulatoryRate: 0.0, vatOnFeesRate: 0.0 },
   IN: { name: 'India (Etsy Payments)', currency: 'INR', paymentPercent: 4.5, paymentFixed: 25.0, regulatoryRate: 0.0, vatOnFeesRate: 18.0 }
 };
@@ -52,6 +56,7 @@ const CURRENCY_SYMBOLS: Record<EtsyCurrency, string> = {
   USD: '$',
   EUR: '€',
   GBP: '£',
+  AED: 'AED ',
   CAD: 'CA$',
   AUD: 'A$',
   PKR: 'Rs ',
@@ -62,15 +67,56 @@ const DEFAULT_RATES: Record<EtsyCurrency, number> = {
   USD: 1.0,
   EUR: 0.92,
   GBP: 0.79,
+  AED: 3.6725,
   CAD: 1.39,
   AUD: 1.52,
   PKR: 279.5,
   INR: 84.1
 };
 
-export const EtsyFeeCalculator: React.FC = () => {
+export interface EtsyFeeCalculatorProps {
+  onNavigatePage?: (page: NavPageId, subTarget?: string) => void;
+}
+
+const SimulatorInfoTooltip: React.FC<{ label: string; content: string }> = ({
+  label,
+  content,
+}) => {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <span
+      className="relative inline-flex items-center"
+      onMouseEnter={() => setOpen(true)}
+      onMouseLeave={() => setOpen(false)}
+    >
+      <button
+        type="button"
+        onClick={() => setOpen((prev) => !prev)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        aria-label={`About ${label}`}
+        aria-expanded={open}
+        className="inline-flex items-center justify-center w-4 h-4 rounded-full text-slate-400 hover:text-white focus:outline-none focus:text-white transition-colors cursor-pointer"
+      >
+        <Info className="w-3.5 h-3.5" />
+      </button>
+      {open && (
+        <span
+          role="tooltip"
+          className="absolute z-30 right-0 sm:left-1/2 sm:-translate-x-1/2 bottom-full mb-2 w-64 p-2.5 rounded-lg bg-slate-900 border border-slate-700 shadow-xl text-[11px] font-normal text-slate-200 leading-relaxed pointer-events-none"
+        >
+          {content}
+        </span>
+      )}
+    </span>
+  );
+};
+
+export const EtsyFeeCalculator: React.FC<EtsyFeeCalculatorProps> = ({ onNavigatePage }) => {
   // Language State
   const [lang, setLang] = useState<'en' | 'ur'>('en');
+  const [prefilledNiche, setPrefilledNiche] = useState<string | null>(null);
 
   // Input States
   const [sellerCountry, setSellerCountry] = useState<SellerCountry>('PK');
@@ -107,6 +153,7 @@ export const EtsyFeeCalculator: React.FC = () => {
   // UI state
   const [copied, setCopied] = useState<boolean>(false);
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
+  const [monthlyOrders, setMonthlyOrders] = useState<number>(150);
 
   // 1. Fetch live currency rates with fallback
   useEffect(() => {
@@ -131,6 +178,7 @@ export const EtsyFeeCalculator: React.FC = () => {
               USD: 1.0,
               EUR: data.rates.EUR || DEFAULT_RATES.EUR,
               GBP: data.rates.GBP || DEFAULT_RATES.GBP,
+              AED: data.rates.AED || DEFAULT_RATES.AED,
               CAD: data.rates.CAD || DEFAULT_RATES.CAD,
               AUD: data.rates.AUD || DEFAULT_RATES.AUD,
               PKR: data.rates.PKR || DEFAULT_RATES.PKR,
@@ -150,6 +198,76 @@ export const EtsyFeeCalculator: React.FC = () => {
     };
 
     fetchLiveRates();
+
+    // Check cross-tool handoff via URL query params (?price=...&item=...) or sessionStorage
+    let appliedFromUrl = false;
+    try {
+      if (typeof window !== 'undefined' && window.location.search) {
+        const params = new URLSearchParams(window.location.search);
+        const rawPrice = params.get('price');
+        const rawItem = params.get('item');
+        const parsedPrice = rawPrice ? parseFloat(rawPrice) : NaN;
+        if (Number.isFinite(parsedPrice) && parsedPrice > 0 && parsedPrice <= 100000) {
+          const usPreset = COUNTRY_PRESETS.US;
+          setItemPrice(Number(parsedPrice.toFixed(2)));
+          setSellerCountry('US');
+          setCurrency('USD');
+          setPaymentPercent(usPreset.paymentPercent);
+          setPaymentFixed(usPreset.paymentFixed);
+          setRegulatoryRate(usPreset.regulatoryRate);
+          setApplyRegulatory(false);
+          setVatOnFeesRate(usPreset.vatOnFeesRate);
+          setApplyVatOnFees(false);
+          setEnablePayoneer(false);
+          appliedFromUrl = true;
+        }
+        if (rawItem) {
+          const cleanItem = rawItem
+            .replace(/[\u0000-\u001F\u007F]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 80);
+          if (cleanItem.length >= 2) {
+            setPrefilledNiche(cleanItem);
+            window.dispatchEvent(
+              new CustomEvent('evonix:etsy-niche-change', {
+                detail: { keyword: cleanItem },
+              })
+            );
+          }
+        }
+      }
+    } catch {
+      // Ignore URL parse errors
+    }
+
+    if (!appliedFromUrl) {
+      try {
+        const saved = sessionStorage.getItem('evonix_etsy_prefill');
+        if (saved) {
+          const parsed = JSON.parse(saved) as { price?: number; keyword?: string };
+          if (typeof parsed.price === 'number' && parsed.price > 0) {
+            const usPreset = COUNTRY_PRESETS.US;
+            setItemPrice(Number(parsed.price.toFixed(2)));
+            setCurrency('USD');
+            setSellerCountry('US');
+            setPaymentPercent(usPreset.paymentPercent);
+            setPaymentFixed(usPreset.paymentFixed);
+            setRegulatoryRate(usPreset.regulatoryRate);
+            setApplyRegulatory(false);
+            setVatOnFeesRate(usPreset.vatOnFeesRate);
+            setApplyVatOnFees(false);
+            setEnablePayoneer(false);
+          }
+          if (typeof parsed.keyword === 'string' && parsed.keyword.trim()) {
+            setPrefilledNiche(parsed.keyword.trim().slice(0, 80));
+          }
+          sessionStorage.removeItem('evonix_etsy_prefill');
+        }
+      } catch {
+        // Ignore storage access errors
+      }
+    }
   }, []);
 
   // Update preset when country changes
@@ -433,11 +551,37 @@ Generated via evonixtec.com/etsy-fee-calculator`;
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+        {/* Companion Suite Switcher Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-800">
+          <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
+            <a
+              href="/etsy-trend-finder"
+              onClick={(e) => {
+                if (onNavigatePage) {
+                  e.preventDefault();
+                  onNavigatePage('etsy-trend-finder');
+                }
+              }}
+              className="px-3.5 py-1.5 rounded-md text-slate-300 hover:text-white text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <TrendingUp className="w-3.5 h-3.5 text-red-400" />
+              <span>Etsy Trend &amp; Niche Finder</span>
+            </a>
+            <span className="px-3.5 py-1.5 rounded-md bg-white text-slate-950 text-xs font-semibold whitespace-nowrap shrink-0">
+              Etsy Fee &amp; Profit Calculator
+            </span>
+          </div>
+          {prefilledNiche && (
+            <span className="text-xs font-mono text-emerald-400">
+              Loaded median price for niche: &ldquo;{prefilledNiche}&rdquo;
+            </span>
+          )}
+        </div>
+
         {/* Exchange Rate Status Bar */}
         <div className="flex flex-wrap items-center justify-between gap-2 py-2 px-3 bg-slate-900/60 border border-slate-800 text-xs text-slate-400 mb-6 font-mono">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            <span>Exchange Base: 1 USD = {rates.PKR.toFixed(1)} PKR • {rates.GBP.toFixed(3)} GBP • {rates.EUR.toFixed(3)} EUR</span>
+            <span>Exchange Base: 1 USD = {rates.GBP.toFixed(3)} GBP · {rates.EUR.toFixed(3)} EUR · {(rates.AED || 3.67).toFixed(2)} AED · {rates.PKR.toFixed(1)} PKR</span>
           </div>
           <div className="flex items-center gap-2 text-[11px] text-slate-500">
             <span>Source: open.er-api.com ({ratesUpdated})</span>
@@ -465,13 +609,14 @@ Generated via evonixtec.com/etsy-fee-calculator`;
                     onChange={(e) => handleCountryChange(e.target.value as SellerCountry)}
                     className="bg-slate-950 border border-slate-800 text-orange-400 text-xs font-bold px-2 py-1 focus:outline-none cursor-pointer"
                   >
+                    <option value="US">United States (USD)</option>
+                    <option value="UK">United Kingdom (GBP)</option>
+                    <option value="CA">Canada (CAD)</option>
+                    <option value="AU">Australia (AUD)</option>
+                    <option value="DE">Germany / EU (EUR)</option>
+                    <option value="AE">United Arab Emirates (AED)</option>
                     <option value="PK">Pakistan (Cross-Border Payoneer)</option>
-                    <option value="US">United States (Domestic)</option>
-                    <option value="UK">United Kingdom</option>
-                    <option value="CA">Canada</option>
-                    <option value="AU">Australia</option>
-                    <option value="DE">Germany (European Union)</option>
-                    <option value="IN">India</option>
+                    <option value="IN">India (INR)</option>
                   </select>
                 </div>
               </div>
@@ -934,6 +1079,188 @@ Generated via evonixtec.com/etsy-fee-calculator`;
             )}
           </div>
         </div>
+
+        {/* 2B. Interactive "Etsy Fees vs. Your Own Store" Annual Savings Simulator */}
+        {(() => {
+          const annualOrders = monthlyOrders * 12;
+          const annualGrossRevenue = calculations.totalOrderRevenue * annualOrders;
+          const annualEtsyFees =
+            calculations.totalEtsyFees * annualOrders +
+            (isEtsyPlus ? convertFromUsd(10) * 12 : 0);
+          // Baseline direct card processing on an independent store (~2.9% + $0.30 USD equiv per order)
+          const ownStorePerOrderProcessing =
+            calculations.totalOrderRevenue * 0.029 + convertFromUsd(0.3);
+          const annualOwnStoreProcessing = ownStorePerOrderProcessing * annualOrders;
+          const annualFeeSavings = Math.max(0, annualEtsyFees - annualOwnStoreProcessing);
+          const storeBuildBenchmarkUsd = 2500;
+          const storeBuildBenchmark = convertFromUsd(storeBuildBenchmarkUsd);
+          const monthlyFeeSavings = annualFeeSavings / 12;
+          const paybackMonths =
+            monthlyFeeSavings > 0 ? storeBuildBenchmark / monthlyFeeSavings : Infinity;
+          const paybackDisplay = !Number.isFinite(paybackMonths)
+            ? 'N/A'
+            : paybackMonths < 1
+            ? '< 1 month'
+            : paybackMonths <= 24
+            ? `~${paybackMonths.toFixed(1)} months`
+            : '24+ months';
+          const annualFeesRounded = fmt(annualEtsyFees, 0);
+          const waMessage = encodeURIComponent(
+            `Hi Evonix Technologies, I ran my numbers on your Etsy Fee Calculator (~${monthlyOrders} orders/mo, ~${annualFeesRounded}/yr in Etsy fees${prefilledNiche ? ` for "${prefilledNiche}"` : ''}). I'd like a quote for building my own independent e-commerce store.`
+          );
+
+          return (
+            <section
+              aria-label="Etsy Fees vs Your Own Store Annual Savings Simulator"
+              className="mt-8 bg-slate-900 border border-slate-800 rounded-xl p-5 sm:p-6 space-y-5"
+            >
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-4">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 text-xs text-slate-400">
+                    <Building2 className="w-3.5 h-3.5 text-[#C81E1E]" />
+                    <span>Scale Simulator</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Etsy Marketplace Fees vs. Independent Store</span>
+                  </div>
+                  <h2 className="text-base sm:text-lg font-bold text-white tracking-tight">
+                    How Much Does Etsy Take per Year as You Scale?
+                  </h2>
+                </div>
+
+                {/* Quick Volume Presets */}
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {[50, 150, 350, 750].map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => setMonthlyOrders(preset)}
+                      className={`px-3 py-1.5 rounded-md text-xs font-mono font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                        monthlyOrders === preset
+                          ? 'bg-white text-slate-950'
+                          : 'bg-slate-950 text-slate-300 border border-slate-800 hover:border-slate-600'
+                      }`}
+                    >
+                      {preset} / mo
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Monthly Volume Slider */}
+              <div className="space-y-2">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <label htmlFor="etsy-monthly-orders-slider" className="text-slate-300 font-medium">
+                    Estimated Monthly Order Volume
+                  </label>
+                  <span className="font-mono font-bold text-white tabular-nums">
+                    {monthlyOrders.toLocaleString()} orders/mo ({annualOrders.toLocaleString()} / yr ·{' '}
+                    {fmt(annualGrossRevenue)} gross)
+                  </span>
+                </div>
+                <input
+                  id="etsy-monthly-orders-slider"
+                  type="range"
+                  min={20}
+                  max={1000}
+                  step={10}
+                  value={monthlyOrders}
+                  onChange={(e) => setMonthlyOrders(Number(e.target.value))}
+                  className="w-full accent-[#C81E1E] cursor-pointer"
+                />
+                <div className="flex justify-between text-[11px] font-mono text-slate-500 tabular-nums">
+                  <span>20 / mo</span>
+                  <span>250 / mo</span>
+                  <span>500 / mo</span>
+                  <span>1,000 / mo</span>
+                </div>
+              </div>
+
+              {/* 4-Column Tabular Comparison with Realistic Payback Window */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="bg-slate-950 border border-slate-800 rounded-lg p-4 space-y-1">
+                  <span className="text-xs text-slate-400 block">Est. Annual Etsy Fees</span>
+                  <span className="font-mono text-2xl font-bold text-red-400 tabular-nums block">
+                    {fmt(annualEtsyFees)}
+                  </span>
+                  <span className="text-[11px] text-slate-500 block">
+                    Listing + 6.5% transaction + payments{offsiteAdsMode !== 'none' ? ` + ${offsiteAdsMode}% Offsite Ads` : ''}
+                  </span>
+                </div>
+
+                <div className="bg-slate-950 border border-slate-800 rounded-lg p-4 space-y-1">
+                  <span className="text-xs text-slate-400 block">Est. Own-Store Card Processing</span>
+                  <span className="font-mono text-2xl font-bold text-slate-100 tabular-nums block">
+                    {fmt(annualOwnStoreProcessing)}
+                  </span>
+                  <span className="text-[11px] text-slate-500 block">
+                    Approx. 2.9% + $0.30 direct gateway (0% marketplace cut)
+                  </span>
+                </div>
+
+                <div className="bg-slate-950 border border-emerald-500/35 rounded-lg p-4 space-y-1">
+                  <span className="text-xs text-emerald-400 font-semibold block">
+                    Est. Annual Fee Headroom Saved
+                  </span>
+                  <span className="font-mono text-2xl font-bold text-emerald-400 tabular-nums block">
+                    +{fmt(annualFeeSavings)} / yr
+                  </span>
+                  <span className="text-[11px] text-slate-400 block">
+                    ~{fmt(monthlyFeeSavings, 0)}/mo saved on repeat &amp; direct orders
+                  </span>
+                </div>
+
+                <div className="bg-slate-950 border border-slate-700 rounded-lg p-4 space-y-1">
+                  <span className="inline-flex items-center gap-1.5 text-xs text-slate-300 font-semibold">
+                    <span>Est. Payback Window</span>
+                    <SimulatorInfoTooltip
+                      label="Estimated Payback Window"
+                      content="Directional estimate dividing a typical ~$2,500 USD custom e-commerce storefront build by your estimated monthly Etsy fee savings. Does not include separate domain, hosting (~$20–$50/mo), or customer acquisition/marketing budgets."
+                    />
+                  </span>
+                  <span className="font-mono text-2xl font-bold text-white tabular-nums block">
+                    {paybackDisplay}
+                  </span>
+                  <span className="text-[11px] text-slate-400 block">
+                    {paybackMonths > 24
+                      ? 'At this volume, keep growing on Etsy first'
+                      : `vs. ~${fmt(storeBuildBenchmark, 0)} custom store benchmark`}
+                  </span>
+                </div>
+              </div>
+
+              {/* Direct B2B Conversion Action Row */}
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-3 border-t border-slate-800">
+                <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
+                  Directional estimate comparing platform fees only; independent stores have separate domain, hosting, and marketing budgets. Ready to keep more margin on repeat orders? Evonix Technologies builds custom e-commerce storefronts and inventory/ERP systems for scaling brands across the UAE, UK, USA &amp; globally.
+                </p>
+                <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                  <a
+                    href="https://www.evonixtec.com/services/web-ecommerce-development"
+                    onClick={(e) => {
+                      if (onNavigatePage) {
+                        e.preventDefault();
+                        onNavigatePage('web-ecommerce-development');
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                  >
+                    <span>Build Your Own Store</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${waMessage}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-700 text-slate-100 text-xs font-semibold transition-colors whitespace-nowrap"
+                  >
+                    <span>WhatsApp Quote</span>
+                    <ArrowUpRight className="w-3.5 h-3.5 text-emerald-400" />
+                  </a>
+                </div>
+              </div>
+            </section>
+          );
+        })()}
 
         {/* 3. Interactive Payoneer Multi-Stage Benchmark Table */}
         {enablePayoneer && (

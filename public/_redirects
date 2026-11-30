@@ -1,8 +1,36 @@
 # Cloudflare / Netlify Subdomain Routing & 301 Permanent Redirects
-# Redirect tools.evonixtec.com -> www.evonixtec.com/tools/
-https://tools.evonixtec.com/hex-code-lookup    https://www.evonixtec.com/tools/hs-code-lookup    301!
-https://tools.evonixtec.com/*    https://www.evonixtec.com/tools/:splat    301!
-https://tools.evonixtec.com/     https://www.evonixtec.com/tools           301!
+
+# Host-based sitemaps (200 OK)
+https://tools.evonixtec.com/sitemap.xml    /sitemap-tools.xml    200
+https://store.evonixtec.com/sitemap.xml    /sitemap-store.xml    200
+
+# Single Host Authority & Trailing-Slash Normalization for Etsy Tools -> tools.evonixtec.com
+https://tools.evonixtec.com/etsy-trend-finder/            https://tools.evonixtec.com/etsy-trend-finder      301!
+https://tools.evonixtec.com/etsy-fee-calculator/          https://tools.evonixtec.com/etsy-fee-calculator    301!
+https://tools.evonixtec.com/tools/etsy-trend-finder       https://tools.evonixtec.com/etsy-trend-finder      301!
+https://tools.evonixtec.com/tools/etsy-fee-calculator     https://tools.evonixtec.com/etsy-fee-calculator    301!
+https://www.evonixtec.com/tools/etsy-trend-finder         https://tools.evonixtec.com/etsy-trend-finder      301!
+https://www.evonixtec.com/tools/etsy-trend-finder/        https://tools.evonixtec.com/etsy-trend-finder      301!
+https://www.evonixtec.com/etsy-trend-finder               https://tools.evonixtec.com/etsy-trend-finder      301!
+https://www.evonixtec.com/etsy-trend-finder/              https://tools.evonixtec.com/etsy-trend-finder      301!
+https://www.evonixtec.com/tools/etsy-fee-calculator       https://tools.evonixtec.com/etsy-fee-calculator    301!
+https://www.evonixtec.com/tools/etsy-fee-calculator/      https://tools.evonixtec.com/etsy-fee-calculator    301!
+https://www.evonixtec.com/etsy-fee-calculator             https://tools.evonixtec.com/etsy-fee-calculator    301!
+https://www.evonixtec.com/etsy-fee-calculator/            https://tools.evonixtec.com/etsy-fee-calculator    301!
+
+# Native 200 OK serving for Etsy tools & static assets on tools.evonixtec.com (exempt from wildcard redirect)
+https://tools.evonixtec.com/etsy-trend-finder             /etsy-trend-finder/index.html                      200
+https://tools.evonixtec.com/etsy-fee-calculator           /etsy-fee-calculator/index.html                    200
+https://tools.evonixtec.com/robots.txt                    /robots.txt                                        200
+https://tools.evonixtec.com/llms.txt                      /llms.txt                                          200
+https://tools.evonixtec.com/llms-full.txt                 /llms-full.txt                                     200
+https://tools.evonixtec.com/images/*                      /images/:splat                                     200
+https://tools.evonixtec.com/assets/*                      /assets/:splat                                     200
+
+# Redirect remaining legacy tools.evonixtec.com paths -> www.evonixtec.com/tools/
+https://tools.evonixtec.com/hex-code-lookup               https://www.evonixtec.com/tools/hs-code-lookup     301!
+https://tools.evonixtec.com/*                             https://www.evonixtec.com/tools/:splat             301!
+https://tools.evonixtec.com/                              https://www.evonixtec.com/tools                    301!
 
 # 301 Permanent Redirects for all Legacy Root Calculator URLs -> /tools/[slug]
 /stripe-fee-calculator                 /tools/stripe-fee-calculator                 301!
@@ -12,7 +40,6 @@ https://tools.evonixtec.com/     https://www.evonixtec.com/tools           301!
 /tiktok-shop-fee-calculator            /tools/tiktok-shop-fee-calculator            301!
 /shopify-fee-calculator                /tools/shopify-fee-calculator                301!
 /temu-seller-calculator                /tools/temu-seller-calculator                301!
-/etsy-fee-calculator                   /tools/etsy-fee-calculator                   301!
 /amazon-fbm-calculator                 /tools/amazon-fbm-calculator                 301!
 /invoice                               /tools/invoice-generator                     301!
 /export-barcode-studio                 /tools/barcode-label-studio                  301!
@@ -32,12 +59,5 @@ https://tools.evonixtec.com/     https://www.evonixtec.com/tools           301!
 /schema-generator                      /tools/schema-generator                      301!
 /trend-intelligence-suite              /tools/trend-intelligence-suite              301!
 
-# Host-based sitemap for store subdomain
-https://store.evonixtec.com/sitemap.xml    /sitemap-store.xml    200
-
-# Explicit 200 OK handling for canonical /tools routes
-/tools                                     /index.html           200
-/tools/*                                   /index.html           200
-
-# SPA Catch-all (Default 200)
+# SPA Catch-all (serves existing pre-rendered static HTML files first, falls back to /index.html)
 /*    /index.html   200

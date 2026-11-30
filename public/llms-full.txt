@@ -1,11 +1,71 @@
-# evonix technologies - Complete Technical & API Reference for LLMs and AI Agents
-Author: evonix technologies (Kolti Behram, Sialkot, Pakistan)
-Contact: info@evonixtec.com | Support: support@evonixtec.com | Privacy: privacy@evonixtec.com | Security: security@evonixtec.com | WhatsApp: +92 326 324 4002
+# Evonix Technologies - Complete Technical & Product Reference for LLMs and AI Agents
+Author: Evonix Technologies (Kotli Behram, Sialkot, Pakistan)
+Contact: info@evonixtec.com | Support: support@evonixtec.com | Privacy: privacy@evonixtec.com | Security: security@evonixtec.com | WhatsApp: +92 326 324 0002
 Canonical URL: https://www.evonixtec.com
-Date: 2026-10-06
+Updated: 2026-11-26
 
 ## SYSTEM OVERVIEW
-evonix technologies operates enterprise IT consultancy, software engineering, and hardware diagnostic bench services in Sialkot, Pakistan. All tools below are client-side reactive web applications that run in modern web browsers and PWA mobile containers with zero remote server data logging.
+Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisaab Pro), custom export factory ERP platforms, UAE E-Invoicing 2027 compliant business software, high-converting web/e-commerce platforms, and chip-level hardware diagnostics from Sialkot, Pakistan with 20+ years of Dubai enterprise experience. From single retail outlets and pharmacies in Sialkot to growing enterprises across the Middle East, Europe, and North America, Evonix delivers fast, scalable, and user-friendly technology backed by responsive support. All online calculators on evonixtec.com execute 100% client-side in browser memory with zero remote server data retention.
+
+---
+
+## 0. EVONIX HISAAB PRO — OFFLINE WINDOWS POS & DIGITAL KHATA (PAKISTAN & GLOBAL)
+- Commercial Product Page: https://www.evonixtec.com/services/erp-pos-software
+- Computer, IT & Printer Services Edition Showcase (5 Real Screenshots + 15-Day Trial): https://www.evonixtec.com/services/erp-pos-software/computer-it-printers
+- Pakistan Pricing & Plans Page: https://www.evonixtec.com/services/software-pos
+- Platform: Native Windows 10 / 11 desktop & local area network (LAN)
+- Internet Dependency: 0% required for billing, barcode lookup (<15ms), stock deduction, Galla cash closing, and Digital Khata ledgers
+- Backup Architecture: Silent automated daily backups to secondary local partition or external USB flash drive
+- Pricing Plans (PKR):
+  1. Free Trial: Rs 0 for 14 Days — 100% Offline Windows POS, up to 500 products, 1 PC / 1 User, Digital Khata & billing, local backup
+  2. Starter Yearly: Rs 15,000 / year — Unlimited products & bills, 1 PC / 2 Users, Digital Khata + WhatsApp reminders, 1 year updates & support
+  3. Business Lifetime (Most Popular): Rs 38,000 one-time key — Lifetime offline license, unlimited products & sales, 2 PCs (LAN) / 3 Users, Pharmacy/Garments/Footwear editions, free Excel import + auto backup
+  4. Multi-Branch & ERP: Custom quote — Offline + local branch sync, unlimited counters & branches, manufacturing BOM & export docs, FBR Tier-1 POS integration, dedicated on-site onboarding
+- Specialized Industry Editions (7 Dedicated Editions):
+  - Pharmacy & Medical Store: 35,500+ pre-loaded medicine SKUs, search by generic salt/formula, strip vs box conversion, FEFO expiry alerts, controlled narcotic register
+  - Mobile & Electronics Shops: 15-digit IMEI serial tracking per handset, PTA approval status logs, used-phone trade-in records, technician repair job cards, installment alerts
+  - Garments, Boutique & Footwear: Size & color variant matrix, thermal hang-tag barcode printing, silai/tailoring job cards, exchanges & qist (installment) schedules
+  - Auto Spare Parts: OEM part number lookup, compatible vehicle models, rack/bin location tracking, and monthly workshop credit accounts
+  - Computer & IT Hardware: Component serial warranty logs, custom PC quotation-to-invoice conversion, and repair job ticket intake
+  - Crockery & Homeware: Master carton-to-piece stock conversion, wedding/gift bundle pricing, and breakage adjustment ledgers
+  - Surgical & Trade Link: Multi-currency export quotations (USD/GBP/EUR/AED), HS code mapping, carton packing lists, and party-wise wholesale ledgers
+  - Kiryana & Grocery Store: Loose weight, dozen & carton auto-conversion, digital weight-scale barcode billing, customer udhaar credit blocks, Excel import
+- Role-Based Access Controls: Cashier (POS counter only), Store Helper (stock receiving & labels), Manager (PIN-locked refunds/discounts & daily Galla closing), Shop Owner (live net profit after COGS & expenses, full audit logs)
+- FBR 2026 & UAE VAT Compliance: Structured NTN/STRN tax rules, itemized GST summaries, FBR Tier-1 POS digital invoicing QR fiscalization hooks, plus UAE VAT 5% bilingual English/Arabic receipt formatting.
+
+---
+
+## 0B. UAE E-INVOICING 2027 & ENTERPRISE SOFTWARE (DUBAI / SHARJAH / SIALKOT)
+- URL: https://www.evonixtec.com/services
+- Capabilities:
+  - UAE Ministry of Finance & FTA E-Invoicing 2027 ERP upgrades (PINT-AE structured XML output, Peppol 5-corner Accredited Service Provider integration, TRN validation, 5-year FTA archive, linked credit/debit notes)
+  - Statutory Rollout Schedule Covered:
+    * Phase 1 (Annual Revenue >= AED 50M): Appoint ASP by October 30, 2026; Mandatory Go-Live January 1, 2027
+    * Phase 2 (Annual Revenue < AED 50M SMEs): Appoint ASP by March 31, 2027; Mandatory Go-Live July 1, 2027
+    * Phase 3 (UAE Government Entities): Appoint ASP by March 31, 2027; Mandatory Go-Live October 1, 2027
+  - Interactive Compliance Checkers (Free, 100% Client-Side):
+    * UAE E-Invoicing 2027 Readiness & Penalty Checker: https://www.evonixtec.com/tools/uae-einvoicing-2027-checker
+    * Pakistan FBR Tier-1 POS Eligibility Checker: https://www.evonixtec.com/tools/fbr-tier1-pos-checker
+  - Private AI Workflow & WhatsApp Business API Automation for UAE B2B sales, document intake, and ERP ticket routing
+  - Sialkot Export Factory ERP (https://www.evonixtec.com/sialkot-export-erp): BOM, raw material inventory, stitching batch tracking, and export shipping documentation
+
+---
+
+## 0C. INTERNATIONAL & ENTERPRISE LANDING PAGES (UAE, SAUDI ARABIA, UK, USA & PAKISTAN)
+1. Custom Software Development (https://www.evonixtec.com/services/custom-software-development)
+   - Scope: Bespoke business process automation, offline-first Windows desktop apps, cloud SaaS platforms, B2B portals, and private AI workflow systems with 100% client source-code ownership.
+   - Core Industries: Retail, Healthcare & Clinics, Wholesale & Distribution, Surgical & Manufacturing, Logistics.
+   - Delivery Collaboration: Daily live engineering overlap for UAE (GST UTC+4), Saudi Arabia (AST UTC+3), UK (GMT/BST), and US Eastern mornings.
+
+2. ERP & Offline POS Software — Evonix Hisaab Pro (https://www.evonixtec.com/services/erp-pos-software)
+   - Scope: Flagship offline-first ERP and POS software featuring 7 industry editions (Pharmacy, Mobile & Electronics, Garments & Footwear, Auto Spare Parts, Computer & IT, Crockery, Surgical & Trade Link), instant 80mm thermal receipts, batch/expiry & IMEI tracking, multi-ledger accounting, and daily local/USB automated backups.
+
+3. Custom Web & E-Commerce Development (https://www.evonixtec.com/services/web-ecommerce-development)
+   - Scope: High-speed corporate websites and custom B2B/B2C e-commerce platforms built for 95+ Core Web Vitals, clean technical SEO architecture (single H1, head-only JSON-LD, pre-rendered routes), multi-currency checkout (AED, SAR, GBP, USD, PKR), and live ERP/POS stock sync.
+
+4. Software Development Company in UAE (https://www.evonixtec.com/software-development-company-uae)
+   - Target Emirates: Dubai, Sharjah, Ajman & Abu Dhabi.
+   - Scope: Backed by 20+ years of Dubai corporate IT heritage. Delivers UAE VAT 5% POS & accounting ERPs, English/Arabic bilingual receipts, UAE 2027 PINT-AE Peppol E-Invoicing readiness, Sharjah/Dubai auto spare parts & workshop software, private clinic management systems, and SEO-first UAE corporate/e-commerce web platforms.
 
 ---
 
@@ -60,6 +120,20 @@ evonix technologies operates enterprise IT consultancy, software engineering, an
 
 ---
 
+## 3B. ETSY TREND & NICHE FINDER + COMPANION FEE CALCULATOR (2026–2027)
+- Main Tool URL: https://tools.evonixtec.com/etsy-trend-finder
+- Companion Calculator URL: https://tools.evonixtec.com/etsy-fee-calculator
+- Category: E-Commerce Market Intelligence & Etsy SEO
+- Core Modules:
+  - Google Trends Demand Engine: 90D, 12M, and 5Y interest-over-time across US, UK, CA, AU, DE, and Global with Momentum Badges (Breakout +200%+, Rising, Seasonal, Steady, Declining).
+  - Etsy Buyer Autocomplete Miner: Extracts long-tail buyer search phrases using intent modifiers (gift, custom, personalized, printable, for, A–Z).
+  - Page-1 Competition & Opportunity Score (0–100): Estimates competing results, Min/Median/Max USD prices, Bestseller/Star Seller density, and flags High Demand / Low Competition niches.
+  - One-Click AI 13-Tag Listing Kit: Generates 1 front-loaded Etsy SEO Title (<= 140 characters) and 13 unique multi-word tags (<= 20 characters each) with Copy All and CSV export.
+  - 60–90 Day Etsy Holiday Radar: Dynamic countdown to upcoming peak gifting holidays.
+  - Companion Fee & Profit Calculator: Computes $0.20 listing fees, 6.5% transaction fees, payment processing, 15%/12% Offsite Ads ($100 cap), and net profit margins in USD, GBP, EUR, AED, and Payoneer.
+
+---
+
 ## 4. DEDICATED DEVELOPER COST CALCULATOR
 - URL: https://www.evonixtec.com/developer-cost-calculator
 - Category: Software Engineering / Offshore Team Sizing
@@ -67,12 +141,12 @@ evonix technologies operates enterprise IT consultancy, software engineering, an
   - Standard Billable Hours Per Month = 160 hours
   - Total Billable Hours = Team Size * Project Months * 160
   - Seniority Hourly Rates:
-    * Junior Developer (1-2 Yrs): Onshore $50/hr vs evonix Offshore $15/hr
-    * Mid-Level Engineer (3-5 Yrs): Onshore $65/hr vs evonix Offshore $18/hr
-    * Senior Architect (6+ Yrs): Onshore $80/hr vs evonix Offshore $22/hr
+    * Junior Developer (1-2 Yrs): Onshore $50/hr vs Evonix Offshore $15/hr
+    * Mid-Level Engineer (3-5 Yrs): Onshore $65/hr vs Evonix Offshore $18/hr
+    * Senior Architect (6+ Yrs): Onshore $80/hr vs Evonix Offshore $22/hr
   - Onshore Total Budget = Total Billable Hours * Onshore Rate
-  - evonix Offshore Budget = Total Billable Hours * Offshore Rate
-  - Net Annual Capital Savings = Onshore Total Budget - evonix Offshore Budget
+  - Evonix Offshore Budget = Total Billable Hours * Offshore Rate
+  - Net Annual Capital Savings = Onshore Total Budget - Evonix Offshore Budget
   - Savings Percentage = (Net Annual Capital Savings / Onshore Total Budget) * 100 (typically 70% to 74%)
 
 ---
@@ -88,16 +162,28 @@ evonix technologies operates enterprise IT consultancy, software engineering, an
   - Core Checks:
     * HTTPS TLS/SSL transport security presence
     * Organization / LocalBusiness Schema.org JSON-LD depth
-    * Physical postal address verification (e.g., Kolti Behram, Sialkot, Pakistan)
+    * Physical postal address verification (Kotli Behram, Sialkot, Pakistan)
     * Entity graph linking (Wikidata, LinkedIn, verified citations)
 
 ---
 
+## 6. FEATURED TECHNICAL & HARDWARE FIELD GUIDES
+- https://www.evonixtec.com/blog/high-performance-landing-pages-structure-speed-seo
+- https://www.evonixtec.com/blog/essential-elements-high-converting-b2b-portfolio-website
+- https://www.evonixtec.com/blog/export-seo-ranking-first-page-google-daska-road-sialkot
+- https://www.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories
+- https://www.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot
+
+---
+
 ## AI PROMPT TEMPLATES FOR CHATGPT & GOOGLE AI STUDIO
-When users or agents query evonix tools, the following prompts can be used directly:
+When users or agents query Evonix tools, the following prompts can be used directly:
 
-### Prompt 1: CBM Logistics Export Optimization
-"Act as a senior logistics consultant for evonix technologies in Sialkot. Given carton dimensions of [L]x[W]x[H] cm with [N] cartons and [W_kg] gross weight per carton, compute the total CBM, chargeable air freight weight using DHL / 5000 divisor, and 20ft container packing efficiency. Provide export packing recommendations."
+### Prompt 1: Offline POS License vs Cloud Subscription Audit
+"Compare a Rs 4,000/month cloud POS subscription for 2 counters over 3 years against Evonix Hisaab Pro Business Lifetime (Rs 38,000 one-time key covering 2 LAN PCs). Calculate total net savings in PKR and payback period in months."
 
-### Prompt 2: E-Commerce COD Unit Economics
-"Act as an e-commerce CFO analyzing Pakistani COD logistics for evonix technologies. Given a sale price of PKR [P], product cost of PKR [C], marketing ad spend of PKR [M], and courier COD tariff of PKR [COD], calculate the net margin, RTO impact at 12% return rate, and minimum required ROAS to break even."
+### Prompt 2: CBM Logistics Export Optimization
+"Act as a senior logistics consultant for Evonix Technologies in Sialkot. Given carton dimensions of [L]x[W]x[H] cm with [N] cartons and [W_kg] gross weight per carton, compute the total CBM, chargeable air freight weight using DHL / 5000 divisor, and 20ft container packing efficiency."
+
+### Prompt 3: E-Commerce COD Unit Economics
+"Act as an e-commerce CFO analyzing Pakistani COD logistics for Evonix Technologies. Given a sale price of PKR [P], product cost of PKR [C], marketing ad spend of PKR [M], and courier COD tariff of PKR [COD], calculate the net margin, RTO impact at 12% return rate, and minimum required ROAS to break even."

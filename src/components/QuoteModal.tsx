@@ -49,7 +49,7 @@ const COUNTRIES: CountryOption[] = [
   { code: 'KW', name: 'Kuwait', dialCode: '+965', flag: '🇰🇼', currency: 'KWD', placeholder: '9123 4567' },
   { code: 'BH', name: 'Bahrain', dialCode: '+973', flag: '🇧🇭', currency: 'BHD', placeholder: '3612 3456' },
   { code: 'AU', name: 'Australia', dialCode: '+61', flag: '🇦🇺', currency: 'USD', placeholder: '412 345 678' },
-  { code: 'PK', name: 'Pakistan', dialCode: '+92', flag: '🇵🇰', currency: 'PKR', placeholder: '326 3244002' },
+  { code: 'PK', name: 'Pakistan', dialCode: '+92', flag: '🇵🇰', currency: 'PKR', placeholder: '326 3240002' },
   { code: 'OTHER', name: 'Other International', dialCode: '+', flag: '🌐', currency: 'USD', placeholder: 'Enter phone number' },
 ];
 

@@ -35,18 +35,36 @@
           var h = window.location.hostname.toLowerCase();
           var p = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '';
           
-          // 301-equivalent immediate client redirect if accessed via tools.evonixtec.com
-          if (h === 'tools.evonixtec.com' || h.startsWith('tools.')) {
+          // Keep standalone Etsy tools natively on tools.evonixtec.com; redirect legacy root paths if needed
+          var isNativeToolsRoute =
+            p === '/etsy-trend-finder' ||
+            p === '/etsy-fee-calculator' ||
+            p === '/tools/etsy-trend-finder' ||
+            p === '/tools/etsy-fee-calculator';
+
+          if ((h === 'tools.evonixtec.com' || h.startsWith('tools.')) && !isNativeToolsRoute) {
             var toolTarget = p ? (p.startsWith('/tools/') ? p : ('/tools' + p)) : '/tools';
             window.location.replace('https://www.evonixtec.com' + toolTarget + window.location.search);
             return;
           }
 
           var base = 'https://www.evonixtec.com';
-          if (h === 'store.evonixtec.com' || h.startsWith('store.')) {
+          if (h === 'tools.evonixtec.com' || h.startsWith('tools.')) {
+            base = 'https://tools.evonixtec.com';
+          } else if (h === 'store.evonixtec.com' || h.startsWith('store.')) {
             base = 'https://store.evonixtec.com';
           }
-          var c = base + (p ? p : '/');
+          var canonicalPath = p;
+          if (p === '/etsy-trend-finder' || p === '/tools/etsy-trend-finder') {
+            base = 'https://tools.evonixtec.com';
+            canonicalPath = '/etsy-trend-finder';
+          } else if (p === '/etsy-fee-calculator' || p === '/tools/etsy-fee-calculator') {
+            base = 'https://tools.evonixtec.com';
+            canonicalPath = '/etsy-fee-calculator';
+          } else if ((h === 'tools.evonixtec.com' || h.startsWith('tools.')) && p.startsWith('/tools/')) {
+            canonicalPath = p.replace(/^\/tools/, '');
+          }
+          var c = base + (canonicalPath ? canonicalPath : '/');
           var l = document.getElementById('canonical-url') || document.querySelector('link[rel="canonical"]');
           if (l) { l.setAttribute('href', c); }
         } catch(e) {}
@@ -145,7 +163,7 @@
           },
           "image": "https://www.evonixtec.com/logo-192x192.png",
           "description": "Evonix Technologies delivers custom web software, offline retail POS systems, and Sialkot export ERP platforms engineered to UAE corporate standards.",
-          "telephone": "+923263244002",
+          "telephone": "+923263240002",
           "email": "info@evonixtec.com",
           "address": {
             "@type": "PostalAddress",

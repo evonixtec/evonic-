@@ -40,6 +40,11 @@ const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/tools`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/services/custom-software-development`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/services/erp-pos-software`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/services/erp-pos-software/computer-it-printers`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/services/web-ecommerce-development`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/software-development-company-uae`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services/web-development`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services/software-pos`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/portfolio`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
@@ -52,14 +57,17 @@ const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/locations`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/locations/sialkot/pos-hardware`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/installation-guide`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/ai-tools-name-for-travel-itinerary`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  // All canonical 24+ tools from central tools registry under /tools/[slug]
-  ...Object.values(toolsRegistry).map((tool) => ({
-    loc: `${DOMAIN_MAIN}/tools/${tool.slug}`,
-    changefreq: 'daily',
-    priority: '0.95',
-    lastmod: CURRENT_TIMESTAMP,
-  })),
+  { loc: `${DOMAIN_MAIN}/tools/micro-invoice-generator`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
+  // All canonical tools hosted on www.evonixtec.com/tools/[slug]
+  // (Excludes Etsy tools whose single canonical host is tools.evonixtec.com)
+  ...Object.values(toolsRegistry)
+    .filter((tool) => tool.slug !== 'etsy-trend-finder' && tool.slug !== 'etsy-fee-calculator')
+    .map((tool) => ({
+      loc: `${DOMAIN_MAIN}/tools/${tool.slug}`,
+      changefreq: 'daily',
+      priority: '0.95',
+      lastmod: CURRENT_TIMESTAMP,
+    })),
 ];
 
 const citySlugs = Object.keys(LOCAL_CITIES) as (keyof typeof LOCAL_CITIES)[];
@@ -112,35 +120,12 @@ const allMainRoutes = [
 ];
 
 // ==========================================
-// 2. SITEMAP 2: tools.evonixtec.com (Tools)
+// 2. SITEMAP 2: tools.evonixtec.com (Standalone 200-OK Self-Canonical Tools Only)
+// Strictly NO 301-redirecting URLs — legacy tools live on www.evonixtec.com/tools/*
 // ==========================================
 const toolsRoutes = [
-  { loc: `${DOMAIN_TOOLS}/`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/schema-generator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/hs-code-lookup`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/ecommerce-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/cbm-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/ebay-fee-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/tiktok-shop-fee-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/amazon-fba-fee-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/shopify-fee-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/etsy-fee-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/amazon-fbm-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/stripe-fee-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/temu-seller-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/developer-cost-calculator`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/trend-intelligence-suite`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/invoice`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/tools/micro-invoice-generator`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/export-barcode-studio`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/uk-eu-vat-calculator`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/us-duty-nexus-estimator`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/ce-ukca-compliance`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/ai-visibility-checker`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/tools/ai-trip-planner`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/ai-tools-name-for-travel-itinerary`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/installation-guide`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/factory-network-tester`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_TOOLS}/etsy-trend-finder`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_TOOLS}/etsy-fee-calculator`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
 ];
 
 // ==========================================

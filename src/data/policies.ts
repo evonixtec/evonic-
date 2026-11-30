@@ -86,7 +86,7 @@ export const PRIVACY_POLICY: PolicySection = {
         'Under GDPR, CCPA/CPRA, and Google Play Store User Data policies, you hold full legal rights regarding your information:',
         'Right to Access & Portability: You may request a copy of all correspondence and service history connected to your business.',
         'Right to Erasure (Data Deletion): You have the unconditional right to request the permanent deletion of your customer records, quotes, and repair tickets.',
-        'How to Request Deletion: Email privacy@evonixtec.com with subject "Data Deletion Request" or submit your request via WhatsApp at +92 326 324 4002. All records will be permanently purged from active systems within 30 days.'
+        'How to Request Deletion: Email privacy@evonixtec.com with subject "Data Deletion Request" or submit your request via WhatsApp at +92 326 324 0002. All records will be permanently purged from active systems within 30 days.'
       ]
     },
     {
@@ -112,7 +112,7 @@ export const PRIVACY_POLICY: PolicySection = {
         'Company Name: Evonix Technologies (SMC-Private Limited)',
         'SECP Registration: Corporate Universal Registration System, Government of Pakistan',
         'Physical Headquarters: Kotli Behram, Defense Road / Airport Road link, Sialkot 51310, Punjab, Pakistan',
-        'Privacy & Data Deletion Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone / WhatsApp: +92 326 324 4002'
+        'Privacy & Data Deletion Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone / WhatsApp: +92 326 324 0002'
       ]
     }
   ]
@@ -235,7 +235,7 @@ export const REFUND_POLICY: PolicySection = {
       content: [
         'To submit a refund or warranty claim, contact our billing desk directly:',
         'Email: support@evonixtec.com with subject "Refund / Warranty Claim"',
-        'WhatsApp Support: +92 326 324 4002 with your Invoice / RMA number or Google Play GPA ID.',
+        'WhatsApp Support: +92 326 324 0002 with your Invoice / RMA number or Google Play GPA ID.',
         'Resolution SLA: All requests are acknowledged within 4 business hours and resolved within 3 to 7 business days via original payment method (Google Play, Bank Transfer, JazzCash/EasyPaisa, or Wire).'
       ]
     }
@@ -344,7 +344,7 @@ export const DISCLAIMER_POLICY: PolicySection = {
       content: [
         'If you have questions regarding this disclaimer, fee algorithms, or would like to report a rate adjustment, please contact our engineering desk:',
         'Evonix Technologies • Kotli Behram, Sialkot 51310, Punjab, Pakistan',
-        'Official Email: info@evonixtec.com • Support: support@evonixtec.com • Direct Phone / WhatsApp: +92 326 324 4002',
+        'Official Email: info@evonixtec.com • Support: support@evonixtec.com • Direct Phone / WhatsApp: +92 326 324 0002',
         'Customer Service SLA: Got a question? Call us. We reply in 2 hours.'
       ]
     }

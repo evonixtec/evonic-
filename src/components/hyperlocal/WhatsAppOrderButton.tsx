@@ -12,7 +12,7 @@ interface WhatsAppOrderButtonProps {
 
 export const WhatsAppOrderButton: React.FC<WhatsAppOrderButtonProps> = ({
   product,
-  whatsappNumber = '923263244002',
+  whatsappNumber = '923263240002',
   className = '',
   buttonText = 'Order via WhatsApp (Instant COD)',
   showCodBadge = true,

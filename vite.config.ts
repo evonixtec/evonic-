@@ -50,6 +50,21 @@ export default defineConfig({
           if (id.includes('node_modules/react') || id.includes('node_modules/react-dom')) {
             return 'vendor-react';
           }
+          if (id.includes('/src/data/toolsRegistry')) {
+            return 'data-tools-registry';
+          }
+          if (id.includes('/src/data/localClusters')) {
+            return 'data-local-clusters';
+          }
+          if (id.includes('/src/data/blogs')) {
+            return 'data-blogs';
+          }
+          if (id.includes('/src/data/content')) {
+            return 'data-content';
+          }
+          if (id.includes('/src/lib/seo')) {
+            return 'lib-seo';
+          }
         },
       },
     },

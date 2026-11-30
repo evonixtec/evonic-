@@ -1,8 +1,9 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Search, BookOpen, Clock, Calendar, ArrowRight, Sparkles, Filter, CheckCircle2, ChevronRight, Barcode, Wrench, ExternalLink, Laptop } from 'lucide-react';
 import { ALL_BLOGS, B2B_BLOGS, HARDWARE_STORE_BLOGS, B2B_BLOG_CATEGORIES, STORE_BLOG_CATEGORIES, BlogCategory, BlogPost } from '../data/blogs';
-import { SectionId } from '../types';
+import { SectionId, NavPageId } from '../types';
 import { BlogReaderModal } from './BlogReaderModal';
+import { B2BConversionBanner } from './common/B2BConversionBanner';
 import { EvonixMark } from './EvonixLogo';
 import { applyBlogPostSEO, applyPageSEO } from '../lib/seo';
 import { isStoreSubdomain, getStoreDomainUrl, getMainAgencyDomainUrl } from '../lib/domainUtils';
@@ -578,6 +579,17 @@ export const BlogHub: React.FC<BlogHubProps> = ({
             </button>
           </div>
         )}
+
+        {/* B2B Conversion CTA Banner */}
+        <div className="mt-12">
+          <B2BConversionBanner
+            variant="banner"
+            surface="light"
+            contextLabel="Technical Guides Hub Consultation"
+            onNavigatePage={(page: NavPageId, subTarget?: string) => onNavigateSection(page, subTarget)}
+            onOpenQuote={onOpenQuoteModal}
+          />
+        </div>
       </div>
 
       {/* Full Screen Reading Modal */}

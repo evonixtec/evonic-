@@ -32,7 +32,7 @@ export const ORGANIZATION_SCHEMA = {
   url: `${BASE_URL}/`,
   logo: OFFICIAL_SQUARE_LOGO,
   image: `${BASE_URL}/logo-192x192.png`,
-  telephone: '+923263244002',
+  telephone: '+923263240002',
   email: 'info@evonixtec.com',
   sameAs: [
     'https://evonixtec.com',
@@ -74,7 +74,7 @@ export const LOCAL_BUSINESS_SCHEMA = {
   logo: OFFICIAL_SQUARE_LOGO,
   image: `${BASE_URL}/logo-192x192.png`,
   url: `${BASE_URL}/`,
-  telephone: '+92 326 324 4002',
+  telephone: '+92 326 324 0002',
   email: 'info@evonixtec.com',
   priceRange: 'PKR 50000 - PKR 1500000',
   currenciesAccepted: 'PKR, USD, AED, EUR',
@@ -379,7 +379,7 @@ export const FAQ_PAGE_SCHEMA = {
       name: 'How can I request a free quote or book a technical consultation with evonix?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You can request a free consultation directly through our website with GPS area detection, generate a tracking reference number, or message our engineering desk via WhatsApp at +92 326 324 4002.',
+        text: 'You can request a free consultation directly through our website with GPS area detection, generate a tracking reference number, or message our engineering desk via WhatsApp at +92 326 324 0002.',
       },
     },
   ],
@@ -771,7 +771,7 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   contact: {
     title: 'Contact Evonix | Sialkot IT Consultants',
     description:
-      'Got a question? Call us at +92 326 324 4002. We reply in 2 hours with doorstep IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
+      'Got a question? Call us at +92 326 324 0002. We reply in 2 hours with doorstep IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
     ogTitle: 'Contact Evonix | Sialkot IT Consultants',
     ogDescription:
       'Got a question? Call us. We reply in 2 hours. Rapid doorstep dispatch across Kotli Behram, Cantt, Sambrial, and Daska Road.',
@@ -1166,6 +1166,40 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
+  'uae-einvoicing-2027-checker': {
+    title: 'UAE E-Invoicing 2027 Checker | Evonix',
+    description:
+      'Check your UAE 2027 e-invoicing phase (Phase 1 Jan 2027, SME Phase 2 Jul 2027), Peppol PINT-AE XML readiness, and AED 5,000/month penalty risk.',
+    canonicalUrl: `${BASE_URL}/tools/uae-einvoicing-2027-checker`,
+    ogTitle: 'UAE E-Invoicing 2027 Readiness Checker | Evonix',
+    ogDescription:
+      'Free 30-second UAE MoF e-invoicing compliance checker for Dubai, Sharjah & Abu Dhabi businesses.',
+    ogType: 'website',
+    keywords: [
+      'uae e-invoicing 2027 checker',
+      'pint-ae readiness tool',
+      'uae e-invoicing penalty calculator',
+      'peppol asp uae deadline',
+    ],
+  },
+
+  'fbr-tier1-pos-checker': {
+    title: 'FBR Tier-1 POS Checker Pakistan | Evonix',
+    description:
+      'Check if your pharmacy, kiryana, garments, or retail shop qualifies for mandatory FBR Tier-1 POS integration under Section 2(43A) rules.',
+    canonicalUrl: `${BASE_URL}/tools/fbr-tier1-pos-checker`,
+    ogTitle: 'Pakistan FBR Tier-1 POS Eligibility Checker | Evonix',
+    ogDescription:
+      'Verify 1,000 sq ft, Rs 1.2M electricity, and plaza FBR Tier-1 POS rules in 30 seconds.',
+    ogType: 'website',
+    keywords: [
+      'fbr tier 1 pos checker',
+      'fbr pos integration pharmacy pakistan',
+      'medical store software price pakistan',
+      'offline pos software pakistan',
+    ],
+  },
+
   'amazon-fba-calculator': {
     title: 'Amazon FBA Profit Calculator | Evonix',
     description:
@@ -1235,20 +1269,41 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
-  'etsy-fee-calculator': {
-    title: 'Etsy Fee & Payoneer Calculator | Evonix',
+  'etsy-trend-finder': {
+    title: 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools',
     description:
-      'Calculate $0.20 Etsy listing fees, 6.5% transaction fees, 15% offsite ads with $100 cap, and Payoneer bank withdrawal rates.',
-    canonicalUrl: `${BASE_URL}/tools/etsy-fee-calculator`,
-    ogTitle: 'Etsy Fee & Payoneer Calculator | Evonix',
+      'Discover rising Etsy trends, breakout buyer keywords, and low-competition niches in real time. Free Etsy Trend Finder with Google Trends data, Page-1 competition scores, and 13-tag SEO generator.',
+    canonicalUrl: 'https://tools.evonixtec.com/etsy-trend-finder',
+    ogTitle: 'Free Etsy Trend & Keyword Finder (2026–2027) — Evonix Tools',
     ogDescription:
-      'Compute Etsy seller fees, offsite ad deductions, and Payoneer PKR/USD net bank deposits.',
+      'Find high-demand, low-competition Etsy niches using live Google Trends momentum, Etsy buyer autocomplete, and instant 13-tag SEO generation.',
+    ogType: 'website',
+    ogImage: 'https://tools.evonixtec.com/images/etsy-trend-finder-og.jpg',
+    keywords: [
+      'etsy trend finder',
+      'free etsy keyword tool',
+      'etsy niche finder 2026',
+      'etsy 13 tag generator',
+      'etsy search demand',
+      'etsy competition score',
+    ],
+  },
+
+  'etsy-fee-calculator': {
+    title: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix Tools',
+    description:
+      'Calculate $0.20 Etsy listing fees, 6.5% transaction fees, payment processing, 15% or 12% offsite ads ($100 cap), and net profit margins in USD, GBP, EUR, AED, and Payoneer.',
+    canonicalUrl: 'https://tools.evonixtec.com/etsy-fee-calculator',
+    ogTitle: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix Tools',
+    ogDescription:
+      'Compute Etsy seller fees, offsite ad deductions, and multi-currency net profit margins in USD, GBP, EUR, AED, and Payoneer.',
     ogType: 'website',
     ogImage: `${BASE_URL}/images/etsy-fee-calculator-2026.png`,
     keywords: [
       'etsy fee calculator',
       'etsy profit calculator',
       'etsy payoneer fee calculator',
+      'etsy profit calculator usd gbp eur aed',
     ],
   },
 
@@ -1365,6 +1420,103 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
+  'custom-software-development': {
+    title: 'Custom Software Development Company | UAE, UK, USA & Pakistan — Evonix Technologies',
+    description:
+      'Bespoke desktop, cloud, and AI-powered business software engineered by Evonix Technologies. Serving enterprises across Dubai, Sharjah, Saudi Arabia, UK, USA & Sialkot.',
+    canonicalUrl: `${BASE_URL}/services/custom-software-development`,
+    ogTitle: 'Custom Software Development Company | UAE, UK, USA & Pakistan — Evonix Technologies',
+    ogDescription:
+      'Bespoke desktop, cloud, and AI-powered business software engineered by Evonix Technologies for UAE, Saudi Arabia, UK, USA & Pakistan.',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    keywords: [
+      'custom software development company',
+      'custom software development UAE UK USA Pakistan',
+      'offline Windows desktop software development',
+      'cloud SaaS development company Dubai Sharjah',
+      'business process automation software Evonix',
+    ],
+  },
+
+  'erp-pos-software': {
+    title: 'ERP & Offline POS Software | Evonix Hisaab Pro by Evonix Technologies',
+    description:
+      'Fast, offline-first ERP and POS software for pharmacies, mobile shops, garments, auto spare parts, and retail chains. Barcode billing, batch/expiry, and multi-ledger accounting.',
+    canonicalUrl: `${BASE_URL}/services/erp-pos-software`,
+    ogTitle: 'ERP & Offline POS Software | Evonix Hisaab Pro by Evonix Technologies',
+    ogDescription:
+      'Fast, offline-first ERP and POS software for pharmacies, mobile shops, garments, auto spare parts, and retail chains.',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    keywords: [
+      'offline ERP and POS software',
+      'Evonix Hisaab Pro',
+      'pharmacy POS batch expiry software',
+      'auto spare parts POS software',
+      'mobile shop IMEI POS software',
+      'multi-ledger accounting POS',
+    ],
+  },
+
+  'hisaab-pro-computer-it': {
+    title: 'Evonix Hisaab Pro — Computer & IT POS | Evonix',
+    description:
+      'Offline Windows POS & ERP for computer shops, laptop importers & printer repair centers. Serial/warranty tracking, container lot splitting, 80mm thermal billing & unified Khata.',
+    canonicalUrl: `${BASE_URL}/services/erp-pos-software/computer-it-printers`,
+    ogTitle: 'Evonix Hisaab Pro — Computer, IT & Printer Services POS',
+    ogDescription:
+      'Inspect 5 real Windows desktop screenshots and request your 15-day free trial for Evonix Hisaab Pro Computer, IT & Printer Services.',
+    ogType: 'website',
+    ogImage: `${BASE_URL}/assets/aistudio/0000001_a8f9c796.png`,
+    keywords: [
+      'computer shop pos software pakistan',
+      'laptop serial number warranty software',
+      'printer repair shop billing software',
+      'evonix hisaab pro computer it edition',
+      'offline windows pos software sialkot',
+      'bulk container lot accounting software',
+    ],
+  },
+
+  'web-ecommerce-development': {
+    title: 'Custom Web & E-Commerce Development Agency | Evonix Technologies',
+    description:
+      'High-converting, SEO-optimized business websites and e-commerce stores built for speed and Google Search visibility across the UAE, UK, USA, and Pakistan.',
+    canonicalUrl: `${BASE_URL}/services/web-ecommerce-development`,
+    ogTitle: 'Custom Web & E-Commerce Development Agency | Evonix Technologies',
+    ogDescription:
+      'High-converting, SEO-optimized business websites and e-commerce stores built for Core Web Vitals speed and Google visibility.',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    keywords: [
+      'custom web development agency',
+      'e-commerce development company UAE UK USA',
+      'SEO optimized business websites',
+      'Core Web Vitals speed optimization',
+      'B2B e-commerce platform development',
+    ],
+  },
+
+  'software-development-company-uae': {
+    title: 'Software & Web Development Company in Dubai & Sharjah, UAE | Evonix Technologies',
+    description:
+      'Looking for a reliable software, POS, or web development partner in Dubai, Sharjah, or Abu Dhabi? Evonix Technologies delivers custom ERP, e-commerce, and AI solutions.',
+    canonicalUrl: `${BASE_URL}/software-development-company-uae`,
+    ogTitle: 'Software & Web Development Company in Dubai & Sharjah, UAE | Evonix Technologies',
+    ogDescription:
+      'Custom ERP, offline POS, web development, and AI automation for businesses in Dubai, Sharjah, Ajman, and Abu Dhabi.',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    keywords: [
+      'software development company Dubai',
+      'software development company Sharjah UAE',
+      'web development company Abu Dhabi Ajman',
+      'ERP POS software Dubai Sharjah',
+      'UAE e-invoicing 2027 PINT-AE ERP',
+    ],
+  },
+
   'not-found': {
     title: 'Page Not Found | Evonix',
     description: 'The requested page could not be found on Evonix Technologies. Return to our software services, POS pricing, export ERP, or free business tools.',
@@ -1473,11 +1625,20 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     'shopify-fee-calculator': { name: 'Shopify Fee Calculator', slug: 'shopify-fee-calculator' },
     'stripe-fee-calculator': { name: 'Stripe Fee Calculator', slug: 'stripe-fee-calculator' },
     'temu-seller-calculator': { name: 'Temu Seller Calculator', slug: 'temu-seller-calculator' },
+    'etsy-trend-finder': { name: 'Etsy Trend & Niche Finder', slug: 'etsy-trend-finder' },
     'etsy-fee-calculator': { name: 'Etsy Fee Calculator', slug: 'etsy-fee-calculator' },
     'trend-intelligence-suite': { name: 'Trend Intelligence Suite', slug: 'trend-intelligence-suite' },
     'schema-generator': { name: 'JSON-LD Schema Generator', slug: 'schema-generator' },
     'hs-code-lookup': { name: 'Global HS Code & Duty Lookup', slug: 'hs-code-lookup' },
     'ai-trip-planner': { name: 'AI Trip Planner', slug: 'ai-trip-planner' },
+    'uae-einvoicing-2027-checker': {
+      name: 'UAE E-Invoicing 2027 Checker',
+      slug: 'uae-einvoicing-2027-checker',
+    },
+    'fbr-tier1-pos-checker': {
+      name: 'FBR Tier-1 POS Checker',
+      slug: 'fbr-tier1-pos-checker',
+    },
   };
 
   // 1. BreadcrumbList for every route (guaranteed non-empty valid full URLs on every ListItem)
@@ -1593,7 +1754,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       name: 'evonix IT Hardware & POS Equipment Shop',
       url: `${BASE_URL}/shop`,
       description: meta.description,
-      telephone: '+92 326 3244002',
+      telephone: '+92 326 3240002',
       address: LOCAL_BUSINESS_SCHEMA.address,
       priceRange: 'PKR',
       hasOfferCatalog: {
@@ -1844,6 +2005,264 @@ function generateRouteStructuredData(pageId: NavPageId): object {
         name: 'evonix Technologies',
       },
     });
+  } else if (pageId === 'custom-software-development') {
+    const pageUrl = `${BASE_URL}/services/custom-software-development`;
+    graph.push(
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Services', url: `${BASE_URL}/services` },
+        { name: 'Custom Software Development', url: pageUrl },
+      ]),
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Custom Software Development',
+        serviceType: 'Custom Software Engineering, Windows Desktop Apps & Cloud SaaS',
+        provider: { '@id': `${BASE_URL}/#organization` },
+        url: pageUrl,
+        areaServed: ['United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States', 'Pakistan'],
+        description:
+          'Bespoke desktop, cloud, and AI-powered business software engineered by Evonix Technologies for growing enterprises.',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Do we get full ownership of the custom software source code?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Once your project milestones are completed, you receive full intellectual property and source code ownership with zero ongoing license lock-in.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How do you handle timezone collaboration for UAE, Saudi Arabia, UK, and USA clients?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Our engineering team overlaps full UAE and Saudi business hours (UTC+4 / UTC+3), UK morning-to-afternoon hours, and US East Coast mornings for live sprint reviews and WhatsApp/Zoom support.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can you build software that works offline and syncs later?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Offline-first architecture is our specialty. Your counters, clinics, or factory terminals keep running at full speed during internet drops and sync cleanly when online.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How long does a typical custom software build take?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Focused internal tools and MVP portals launch in 4 to 6 weeks. Larger multi-branch ERPs and SaaS platforms ship in phased 2-week milestones so your team starts testing early.',
+            },
+          },
+        ],
+      }
+    );
+  } else if (pageId === 'erp-pos-software') {
+    const pageUrl = `${BASE_URL}/services/erp-pos-software`;
+    graph.push(
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Services', url: `${BASE_URL}/services` },
+        { name: 'ERP & Offline POS Software', url: pageUrl },
+      ]),
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Evonix Hisaab Pro — Offline-First ERP & POS Software',
+        serviceType: 'Offline ERP & Point of Sale Software',
+        provider: { '@id': `${BASE_URL}/#organization` },
+        url: pageUrl,
+        areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States'],
+        description:
+          'Fast, offline-first ERP and POS software for pharmacies, mobile shops, garments, auto spare parts, and retail chains with barcode billing, batch/expiry, IMEI tracking, and multi-ledger accounting.',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Does Evonix Hisaab Pro require internet to bill customers?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'No. Evonix Hisaab Pro is 100% offline-first. Barcode scanning, thermal receipt printing, inventory updates, and customer khata run directly on your Windows PC or shop LAN without internet.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can you import our existing product list from Excel or another POS?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Our onboarding team imports your existing Excel sheets, barcodes, stock quantities, and opening customer/supplier balances so you go live quickly without re-typing.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Does it support multiple counters and staff permissions?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. You can connect multiple Windows counters over your local shop LAN and assign strict roles for Cashier, Store Helper, Manager (PIN-locked refunds), and Owner.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Is there a free trial before purchasing a license?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or one-time lifetime license.',
+            },
+          },
+        ],
+      }
+    );
+  } else if (pageId === 'hisaab-pro-computer-it') {
+    const pageUrl = `${BASE_URL}/services/erp-pos-software/computer-it-printers`;
+    graph.push(
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'ERP & Offline POS', url: `${BASE_URL}/services/erp-pos-software` },
+        { name: 'Computer, IT & Printer Services', url: pageUrl },
+      ]),
+      {
+        '@type': 'SoftwareApplication',
+        '@id': `${pageUrl}#software`,
+        name: 'Evonix Hisaab Pro — Computer, IT & Printer Services',
+        applicationCategory: 'BusinessApplication',
+        operatingSystem: 'Windows 10, Windows 11',
+        url: pageUrl,
+        image: `${BASE_URL}/assets/aistudio/0000001_a8f9c796.png`,
+        publisher: { '@id': `${BASE_URL}/#organization` },
+        description:
+          '100% offline-first Windows desktop POS and ERP for computer shops, laptop importers, spare parts dealers, and printer service centers with serial/warranty tracking, container lot splitting, 80mm thermal receipts, and unified Khata accounting.',
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'PKR',
+          description: '15-Day Free Trial & Live Demo available on request',
+        },
+      }
+    );
+  } else if (pageId === 'web-ecommerce-development') {
+    const pageUrl = `${BASE_URL}/services/web-ecommerce-development`;
+    graph.push(
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Services', url: `${BASE_URL}/services` },
+        { name: 'Web & E-Commerce Development', url: pageUrl },
+      ]),
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Custom Web & E-Commerce Development',
+        serviceType: 'Web Development, B2B/B2C E-Commerce & Technical SEO',
+        provider: { '@id': `${BASE_URL}/#organization` },
+        url: pageUrl,
+        areaServed: ['United Arab Emirates', 'United Kingdom', 'United States', 'Saudi Arabia', 'Pakistan'],
+        description:
+          'High-converting, SEO-optimized corporate websites and e-commerce platforms engineered for Core Web Vitals speed and Google Search rankings.',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Do you build custom React/Next.js websites or template WordPress sites?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'We specialize in custom high-speed React, TypeScript, and modern headless/e-commerce architectures that pass Core Web Vitals out of the box and avoid bloated plugin security risks.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Will my website be ready for Google Search indexing on day one?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Every page ships with clean URLs, unique meta titles and descriptions, semantic headings, compressed images, XML sitemap support, and valid Schema.org JSON-LD inside the page head.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can you connect my online store with offline POS inventory?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. We can integrate your e-commerce store with Evonix Hisaab Pro or your existing ERP so stock levels and orders stay synced.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'What is the turnaround time for a business website or e-commerce store?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Corporate websites typically launch in 2 to 3 weeks. Full custom e-commerce stores with payment gateways and catalog import launch in 4 to 6 weeks.',
+            },
+          },
+        ],
+      }
+    );
+  } else if (pageId === 'software-development-company-uae') {
+    const pageUrl = `${BASE_URL}/software-development-company-uae`;
+    graph.push(
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'UAE Software Development', url: pageUrl },
+      ]),
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: 'Software, ERP & Web Development in Dubai & Sharjah, UAE',
+        serviceType: 'Custom Software, ERP, Offline POS & Web Development in UAE',
+        provider: { '@id': `${BASE_URL}/#organization` },
+        url: pageUrl,
+        areaServed: ['Dubai', 'Sharjah', 'Ajman', 'Abu Dhabi', 'United Arab Emirates'],
+        description:
+          'Custom ERP, offline POS, web development, e-commerce, and AI automation for businesses across Dubai, Sharjah, Ajman, and Abu Dhabi.',
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        mainEntity: [
+          {
+            '@type': 'Question',
+            name: 'Do you support businesses in Dubai, Sharjah, Ajman, and Abu Dhabi directly?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Our leadership brings 20+ years of Dubai corporate IT experience, and our team operates in full GCC business hours (UTC+4) with direct WhatsApp, phone, and Zoom consultations.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Are your ERP and POS systems ready for UAE VAT 5% and 2027 E-Invoicing?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. Our billing engines generate UAE VAT 5% compliant tax invoices with TRN fields and structured data exports engineered for the UAE Ministry of Finance 2027 Peppol PINT-AE e-invoicing rollout.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'Can you migrate our existing data from Tally, QuickBooks, or Excel?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Yes. We handle structured data cleanup and migration for product catalogs, OEM part numbers, customer/supplier balances, and opening inventory before go-live.',
+            },
+          },
+          {
+            '@type': 'Question',
+            name: 'How quickly can we start a consultation call for our UAE project?',
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: 'Message us on WhatsApp or submit a consultation request—our senior engineering desk replies within 2 hours to schedule a technical call in UAE time.',
+            },
+          },
+        ],
+      }
+    );
   }
 
   return {

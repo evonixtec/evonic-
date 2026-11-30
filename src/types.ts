@@ -28,6 +28,7 @@ export type NavPageId =
   | 'shopify-fee-calculator'
   | 'stripe-fee-calculator'
   | 'temu-seller-calculator'
+  | 'etsy-trend-finder'
   | 'etsy-fee-calculator'
   | 'amazon-fbm-calculator'
   | 'installation-guide'
@@ -39,6 +40,13 @@ export type NavPageId =
   | 'schema-generator'
   | 'hs-code-lookup'
   | 'sialkot-pos-hardware'
+  | 'custom-software-development'
+  | 'erp-pos-software'
+  | 'web-ecommerce-development'
+  | 'software-development-company-uae'
+  | 'uae-einvoicing-2027-checker'
+  | 'fbr-tier1-pos-checker'
+  | 'hisaab-pro-computer-it'
   | 'starter'
   | 'not-found';
 

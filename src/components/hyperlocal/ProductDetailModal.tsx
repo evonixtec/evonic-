@@ -304,11 +304,11 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span>Testing Bench: Kotli Behram, Sialkot</span>
                   <a
-                    href="tel:+923263244002"
+                    href="tel:+923263240002"
                     className="text-emerald-400 font-semibold hover:underline flex items-center gap-1"
                   >
                     <Phone className="w-3 h-3" />
-                    <span>Call Technician (+92 326 324 4002)</span>
+                    <span>Call Technician (+92 326 324 0002)</span>
                   </a>
                 </div>
               </div>
@@ -346,7 +346,7 @@ export const ProductDetailModal: React.FC<ProductDetailModalProps> = ({
                     Kotli Behram, Defense Road Sialkot • DRAP Lic: PB-SKT-4892
                   </p>
                   <p className="text-[10px] text-slate-600">
-                    Ph: +92 326 324 4002 • NTN: 9482103-4
+                    Ph: +92 326 324 0002 • NTN: 9482103-4
                   </p>
                   <div className="pt-1 text-[9px] text-slate-500 flex justify-between">
                     <span>Inv: #MED-8492</span>

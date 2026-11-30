@@ -100,6 +100,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://www.evonixtec.com/tools/micro-invoice-generator</loc>
+    <lastmod>2026-11-30T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://www.evonixtec.com/tools/export-cbm-calculator</loc>
     <lastmod>2026-11-12T09:59:12.274Z</lastmod>
     <changefreq>daily</changefreq>
@@ -125,12 +131,6 @@
   </url>
   <url>
     <loc>https://www.evonixtec.com/tools/ai-visibility-checker</loc>
-    <lastmod>2026-11-12T09:59:12.274Z</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url>
-    <loc>https://www.evonixtec.com/tools/etsy-fee-calculator</loc>
     <lastmod>2026-11-12T09:59:12.274Z</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
@@ -241,6 +241,18 @@
     <loc>https://www.evonixtec.com/tools/ai-trip-planner</loc>
     <lastmod>2026-11-12T09:59:12.274Z</lastmod>
     <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.evonixtec.com/tools/uae-einvoicing-2027-checker</loc>
+    <lastmod>2026-11-26T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.evonixtec.com/tools/fbr-tier1-pos-checker</loc>
+    <lastmod>2026-11-26T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
@@ -764,5 +776,35 @@
     <lastmod>2026-11-12T09:59:12.274Z</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.evonixtec.com/services/custom-software-development</loc>
+    <lastmod>2026-11-22T12:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.evonixtec.com/services/erp-pos-software</loc>
+    <lastmod>2026-11-22T12:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.evonixtec.com/services/erp-pos-software/computer-it-printers</loc>
+    <lastmod>2026-11-26T00:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.evonixtec.com/services/web-ecommerce-development</loc>
+    <lastmod>2026-11-22T12:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://www.evonixtec.com/software-development-company-uae</loc>
+    <lastmod>2026-11-22T12:00:00.000Z</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
   </url>
 </urlset>

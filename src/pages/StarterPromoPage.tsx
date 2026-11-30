@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 
 export const StarterPromoPage: React.FC = () => {
-  const whatsappNumber = '923263244002';
+  const whatsappNumber = '923263240002';
 
   // Apply noindex, nofollow directive strictly so this campaign does not index on Google
   useEffect(() => {
@@ -63,11 +63,11 @@ export const StarterPromoPage: React.FC = () => {
           </div>
           <div className="flex items-center gap-3">
             <a
-              href="tel:+923263244002"
+              href="tel:+923263240002"
               className="hidden sm:inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 transition-colors"
             >
               <Phone className="w-3.5 h-3.5" />
-              <span>+92 326 324 4002</span>
+              <span>+92 326 324 0002</span>
             </a>
             <a
               href={getWhatsAppLink('General Inquiry')}

@@ -19,9 +19,10 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { BlogPost, getRelatedBlogs, ALL_BLOGS } from '../data/blogs';
-import { SectionId } from '../types';
+import { NavPageId, SectionId } from '../types';
 import { EvonixMark } from './EvonixLogo';
 import { getStoreDomainUrl } from '../lib/domainUtils';
+import { B2BConversionBanner } from './common/B2BConversionBanner';
 
 interface BlogReaderModalProps {
   blog: BlogPost | null;
@@ -200,7 +201,7 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.96, y: 20 }}
           transition={{ duration: 0.25 }}
-          className="relative w-full max-w-4xl bg-white rounded-[32px] sm:rounded-[40px] shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
+          className="relative w-full max-w-5xl bg-white rounded-[28px] sm:rounded-[32px] shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[92vh]"
         >
           {/* Top Bar */}
           <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50 sticky top-0 z-20">
@@ -308,8 +309,10 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
               </div>
             )}
 
-            {/* Human-Crafted Content Renderer (Zero AI artifacts) */}
-            <div className="max-w-none text-[#1E1E1E] leading-[1.6] space-y-6 text-sm sm:text-base text-left">
+            {/* Article Body + Sticky Sidebar B2B Conversion CTA */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              {/* Human-Crafted Content Renderer (Zero AI artifacts) */}
+              <div className="lg:col-span-8 max-w-none text-[#1E1E1E] leading-[1.6] space-y-6 text-sm sm:text-base text-left">
               {(() => {
                 // Split content into clean logical blocks
                 const rawBlocks = blog.content.trim().split(/\n\s*\n/);
@@ -456,7 +459,30 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                   );
                 });
               })()}
+              </div>
+
+              {/* Sticky Sidebar B2B Conversion CTA */}
+              <div className="lg:col-span-4 lg:sticky lg:top-6">
+                <B2BConversionBanner
+                  variant="sidebar"
+                  surface="light"
+                  contextLabel={`Article Sidebar Inquiry: ${blog.title}`}
+                  onBeforeNavigate={onClose}
+                  onNavigatePage={(page: NavPageId, subTarget?: string) => onNavigateSection(page, subTarget)}
+                  onOpenQuote={onOpenQuoteModal}
+                />
+              </div>
             </div>
+
+            {/* Full-Width B2B Conversion CTA Banner Below Article Content */}
+            <B2BConversionBanner
+              variant="banner"
+              surface="light"
+              contextLabel={`Article Inquiry: ${blog.title}`}
+              onBeforeNavigate={onClose}
+              onNavigatePage={(page: NavPageId, subTarget?: string) => onNavigateSection(page, subTarget)}
+              onOpenQuote={onOpenQuoteModal}
+            />
 
             {/* Structured FAQ Section (Rendered with Semantic Schema H2/H3 Alignment) */}
             {blog.faqs && blog.faqs.length > 0 && (

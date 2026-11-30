@@ -13,6 +13,11 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
 User-agent: PerplexityBot
 Allow: /
 Disallow: /api/
@@ -28,5 +33,7 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
+Sitemap: https://tools.evonixtec.com/sitemap.xml
 Sitemap: https://www.evonixtec.com/sitemap.xml
 Sitemap: https://store.evonixtec.com/sitemap.xml
+

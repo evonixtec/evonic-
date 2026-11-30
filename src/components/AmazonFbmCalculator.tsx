@@ -404,10 +404,10 @@ Calculated via EVONIX Technologies: https://www.evonixtec.com/amazon-fbm-calcula
             <p className="text-xs text-slate-400">On-site IT and cross-border ecommerce consulting in Sialkot.</p>
           </div>
           <a
-            href="tel:+923263244002"
+            href="tel:+923263240002"
             className="px-4 py-2 bg-blue-600 text-white font-bold text-xs rounded-xl hover:bg-blue-500 transition-colors"
           >
-            Call +92 326 324 4002
+            Call +92 326 324 0002
           </a>
         </div>
       </main>
