@@ -224,7 +224,7 @@ Etsy deducts three primary fees on every order:
 
 If you sell from Pakistan using Payoneer, remember that Payoneer applies an inbound transfer fee and an FX spread when converting Dollars into Rupees.
 
-To avoid hidden losses, use our free [Etsy Fee Calculator](/tools/etsy-fee-calculator) before publishing your listings. It reverse-calculates your ideal sale price to protect your profit margin.
+To avoid hidden losses, use our free [Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator) before publishing your listings. It reverse-calculates your ideal sale price to protect your profit margin.
 
 ---
 

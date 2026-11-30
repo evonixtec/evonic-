@@ -1604,8 +1604,12 @@ pages.push({
         Our dedicated workstation portal for sellers, exporters, and freelancers. 100% free browser tools with zero signup and complete client-side data privacy.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-        <a href="/tools/etsy-fee-calculator" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
-          <h3 class="text-white font-bold text-base">Etsy Fee &amp; Payoneer Profit Calculator</h3>
+        <a href="https://tools.evonixtec.com/etsy-trend-finder" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
+          <h3 class="text-white font-bold text-base">Free Etsy Trend &amp; Keyword Finder (2026–2027)</h3>
+          <p class="text-xs text-slate-400 mt-1">Find rising Etsy trends, breakout buyer keywords, Page-1 competition scores, and 13-tag SEO kits in real time.</p>
+        </a>
+        <a href="https://tools.evonixtec.com/etsy-fee-calculator" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
+          <h3 class="text-white font-bold text-base">Etsy Fee &amp; Profit Calculator (USD, GBP, EUR, AED &amp; Payoneer)</h3>
           <p class="text-xs text-slate-400 mt-1">Calculate exact $0.20 listing renewal fees, 6.5% transaction cut, payment processing, and net profit margins.</p>
         </a>
         <a href="/tools/invoice-generator" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
@@ -1832,7 +1836,7 @@ Object.values(toolsRegistry).forEach((tool) => {
           ${
             isEtsyTrend
               ? `<div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
-                  <a href="/etsy-fee-calculator" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-red-500">Companion Tool: Etsy Fee &amp; Profit Calculator (USD, GBP, EUR, AED) &rarr;</a>
+                  <a href="https://tools.evonixtec.com/etsy-fee-calculator" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-red-500">Companion Tool: Etsy Fee &amp; Profit Calculator (USD, GBP, EUR, AED) &rarr;</a>
                 </div>`
               : ''
           }
@@ -3703,6 +3707,60 @@ function generateStaticPages() {
     const targetFile = path.join(targetDir, 'index.html');
     fs.writeFileSync(targetFile, modifiedHtml, 'utf-8');
     createdCount++;
+  }
+
+  // Auto-sync EVERY non-redirect pre-rendered route into vercel.json rewrites before the SPA fallback
+  const distRoot = path.resolve(process.cwd(), 'dist');
+  const vercelPath = path.resolve(process.cwd(), 'vercel.json');
+  if (fs.existsSync(vercelPath)) {
+    const vercelConfig = JSON.parse(fs.readFileSync(vercelPath, 'utf-8'));
+    const redirectedSources = new Set<string>(
+      (vercelConfig.redirects || [])
+        .filter((r: { source: string; has?: unknown[] }) => (!r.has || r.has.length === 0) && !r.source.endsWith('/'))
+        .map((r: { source: string }) => r.source.replace(/^\/+/, ''))
+    );
+
+    const prerenderedRoutes = Array.from(
+      new Set(
+        pages
+          .filter((p) => !p.isRedirect && p.route)
+          .map((p) => p.route.replace(/^\/+|\/+$/g, ''))
+          .filter((route) => {
+            if (!route) return false;
+            if (redirectedSources.has(route)) return false;
+            if (route.startsWith('shop/') || route.startsWith('store/')) return false;
+            return fs.existsSync(path.join(distRoot, route, 'index.html'));
+          })
+      )
+    ).sort();
+
+    const hostSitemapRewrites = [
+      {
+        source: '/sitemap.xml',
+        has: [{ type: 'host', value: 'tools.evonixtec.com' }],
+        destination: '/sitemap-tools.xml',
+      },
+      {
+        source: '/sitemap.xml',
+        has: [{ type: 'host', value: 'store.evonixtec.com' }],
+        destination: '/sitemap-store.xml',
+      },
+    ];
+
+    const routeRewrites = prerenderedRoutes.map((route) => ({
+      source: `/${route}`,
+      destination: `/${route}/index.html`,
+    }));
+
+    const spaFallbackRewrite = {
+      source:
+        '/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
+      destination: '/index.html',
+    };
+
+    vercelConfig.rewrites = [...hostSitemapRewrites, ...routeRewrites, spaFallbackRewrite];
+    fs.writeFileSync(vercelPath, JSON.stringify(vercelConfig, null, 2) + '\n', 'utf-8');
+    console.log(`Synced ${routeRewrites.length} pre-rendered route rewrites into vercel.json!`);
   }
 
   console.log(`Successfully generated ${createdCount} semantic pre-rendered static HTML routes in dist/!`);

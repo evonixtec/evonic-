@@ -301,7 +301,7 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Preview Card Footer Link */}
               <div className="pt-4 mt-5 border-t border-[#E5E7EB] flex items-center justify-between text-xs">
                 <a
-                  href={previewMode === 'erp' ? '/sialkot-export-erp' : '/tools/etsy-fee-calculator'}
+                  href={previewMode === 'erp' ? '/sialkot-export-erp' : 'https://tools.evonixtec.com/etsy-fee-calculator'}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavigate(previewMode === 'erp' ? 'sialkot-export-erp' : 'etsy-fee-calculator');

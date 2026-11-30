@@ -145,8 +145,8 @@ const allMainRoutes = [
 // Strictly NO 301-redirecting URLs — legacy tools live on www.evonixtec.com/tools/*
 // ==========================================
 const toolsRoutes = [
-  { loc: `${DOMAIN_TOOLS}/etsy-trend-finder`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_TOOLS}/etsy-fee-calculator`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_TOOLS}/etsy-trend-finder`, changefreq: 'daily', priority: '1.0', lastmod: PRIORITY_REFRESH_LASTMOD },
+  { loc: `${DOMAIN_TOOLS}/etsy-fee-calculator`, changefreq: 'weekly', priority: '0.95', lastmod: PRIORITY_REFRESH_LASTMOD },
 ];
 
 // ==========================================

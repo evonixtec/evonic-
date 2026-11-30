@@ -477,7 +477,7 @@ ${enablePayoneer ? `Payoneer & Wire Fees: -${fmt(calculations.totalPayoneerDeduc
 Cost of Goods & Shipping: -${fmt(calculations.totalCogs)}
 Net Take-Home Cash: ${fmt(calculations.netProfit)}
 Net Profit Margin: ${calculations.profitMargin.toFixed(1)}%
-Generated via evonixtec.com/etsy-fee-calculator`;
+Generated via tools.evonixtec.com/etsy-fee-calculator`;
 
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -555,9 +555,9 @@ Generated via evonixtec.com/etsy-fee-calculator`;
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-800">
           <div className="flex items-center gap-1 p-1 bg-slate-900 border border-slate-800 rounded-lg">
             <a
-              href="/etsy-trend-finder"
+              href="https://tools.evonixtec.com/etsy-trend-finder"
               onClick={(e) => {
-                if (onNavigatePage) {
+                if (onNavigatePage && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                   e.preventDefault();
                   onNavigatePage('etsy-trend-finder');
                 }

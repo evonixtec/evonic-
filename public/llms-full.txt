@@ -2,25 +2,23 @@
 Author: Evonix Technologies (Kotli Behram, Sialkot, Pakistan)
 Contact: info@evonixtec.com | Support: support@evonixtec.com | Privacy: privacy@evonixtec.com | Security: security@evonixtec.com | WhatsApp: +92 326 324 0002
 Canonical URL: https://www.evonixtec.com
-Updated: 2026-11-26
+Updated: 2026-12-01
 
 ## SYSTEM OVERVIEW
-Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisaab Pro), custom export factory ERP platforms, UAE E-Invoicing 2027 compliant business software, high-converting web/e-commerce platforms, and chip-level hardware diagnostics from Sialkot, Pakistan with 20+ years of Dubai enterprise experience. From single retail outlets and pharmacies in Sialkot to growing enterprises across the Middle East, Europe, and North America, Evonix delivers fast, scalable, and user-friendly technology backed by responsive support. All online calculators on evonixtec.com execute 100% client-side in browser memory with zero remote server data retention.
+Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisaab Pro), custom export factory ERP platforms, UAE E-Invoicing 2027 compliant business software, high-converting web/e-commerce platforms, and chip-level hardware diagnostics from Sialkot, Pakistan with 20+ years of Dubai enterprise experience. All online calculators on evonixtec.com execute 100% client-side in browser memory with zero remote server data retention.
 
 ---
 
 ## 0. EVONIX HISAAB PRO — OFFLINE WINDOWS POS & DIGITAL KHATA (PAKISTAN & GLOBAL)
 - Commercial Product Page: https://www.evonixtec.com/services/erp-pos-software
 - Computer, IT & Printer Services Edition Showcase (5 Real Screenshots + 15-Day Trial): https://www.evonixtec.com/services/erp-pos-software/computer-it-printers
-- Pakistan Pricing & Plans Page: https://www.evonixtec.com/services/software-pos
+- Installation & Setup Guide: https://www.evonixtec.com/installation-guide
 - Platform: Native Windows 10 / 11 desktop & local area network (LAN)
 - Internet Dependency: 0% required for billing, barcode lookup (<15ms), stock deduction, Galla cash closing, and Digital Khata ledgers
 - Backup Architecture: Silent automated daily backups to secondary local partition or external USB flash drive
-- Pricing Plans (PKR):
-  1. Free Trial: Rs 0 for 14 Days — 100% Offline Windows POS, up to 500 products, 1 PC / 1 User, Digital Khata & billing, local backup
-  2. Starter Yearly: Rs 15,000 / year — Unlimited products & bills, 1 PC / 2 Users, Digital Khata + WhatsApp reminders, 1 year updates & support
-  3. Business Lifetime (Most Popular): Rs 38,000 one-time key — Lifetime offline license, unlimited products & sales, 2 PCs (LAN) / 3 Users, Pharmacy/Garments/Footwear editions, free Excel import + auto backup
-  4. Multi-Branch & ERP: Custom quote — Offline + local branch sync, unlimited counters & branches, manufacturing BOM & export docs, FBR Tier-1 POS integration, dedicated on-site onboarding
+- Evaluation & Pricing Policy:
+  - 100% Free 15-Day Evaluation Trial on the customer's Windows PC before any commitment.
+  - Final license quote is tailored after the 15-day trial based on the selected industry edition, number of PCs/counters, and any custom reports or workflow changes requested during evaluation.
 - Specialized Industry Editions (7 Dedicated Editions):
   - Pharmacy & Medical Store: 35,500+ pre-loaded medicine SKUs, search by generic salt/formula, strip vs box conversion, FEFO expiry alerts, controlled narcotic register
   - Mobile & Electronics Shops: 15-digit IMEI serial tracking per handset, PTA approval status logs, used-phone trade-in records, technician repair job cards, installment alerts
@@ -69,8 +67,8 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 
 ---
 
-## 1. GLOBAL MICRO-INVOICE GENERATOR
-- URL: https://www.evonixtec.com/invoice
+## 1. FREE ONLINE INVOICE GENERATOR (PDF DOWNLOAD, NO SIGNUP)
+- URL: https://www.evonixtec.com/tools/invoice-generator
 - Category: Financial / Export Billing
 - Input Schema:
   - seller: { companyName, address, taxId, phone, email, iban }
@@ -87,7 +85,7 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 ---
 
 ## 2. B2B INDUSTRIAL CBM & FREIGHT ENGINE
-- URL: https://www.evonixtec.com/cbm-calculator
+- URL: https://www.evonixtec.com/tools/export-cbm-calculator
 - Category: Logistics / Sea & Air Export
 - Mathematical Formulas:
   - Single Carton Volume (CBM) = (Length_cm * Width_cm * Height_cm) / 1,000,000
@@ -106,7 +104,7 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 ---
 
 ## 3. E-COMMERCE PROFIT MARGIN & COURIER COD SIMULATOR
-- URL: https://www.evonixtec.com/ecommerce-calculator
+- URL: https://www.evonixtec.com/tools/ecommerce-margin-calculator
 - Category: E-Commerce Unit Economics / Ads Optimization
 - Mathematical Formulas:
   - Base Courier Cost = First KG Rate + CEIL(MAX(0, Weight - 1)) * Additional KG Rate
@@ -134,8 +132,18 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 
 ---
 
+## 3C. MARKETPLACE & PAYMENT FEE CALCULATORS (CANONICAL /tools/*)
+- Shopify Fee & Profit Calculator: https://www.evonixtec.com/tools/shopify-fee-calculator
+- Temu Seller Fee Calculator (2026–2027 Semi-Managed & Fully-Managed): https://www.evonixtec.com/tools/temu-seller-calculator
+- eBay Fee & Profit Calculator: https://www.evonixtec.com/tools/ebay-fee-calculator
+- Amazon FBA Fee Calculator: https://www.evonixtec.com/tools/amazon-fba-calculator
+- Stripe Fee Calculator: https://www.evonixtec.com/tools/stripe-fee-calculator
+- TikTok Shop Fee Calculator: https://www.evonixtec.com/tools/tiktok-shop-fee-calculator
+
+---
+
 ## 4. DEDICATED DEVELOPER COST CALCULATOR
-- URL: https://www.evonixtec.com/developer-cost-calculator
+- URL: https://www.evonixtec.com/tools/developer-cost-calculator
 - Category: Software Engineering / Offshore Team Sizing
 - Mathematical Formulas:
   - Standard Billable Hours Per Month = 160 hours
@@ -152,7 +160,7 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 ---
 
 ## 5. WEBSITE AI VISIBILITY & GEO E-E-A-T AUDITOR
-- URL: https://www.evonixtec.com/ai-visibility-checker
+- URL: https://www.evonixtec.com/tools/ai-visibility-checker
 - Category: Generative Engine Optimization (GEO) / Search Entity Architecture
 - Evaluation Weights:
   - E-E-A-T Score (Experience, Expertise, Authoritativeness, Trustworthiness): 35% weight

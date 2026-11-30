@@ -1062,7 +1062,15 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
                   {/* Footer */}
                   <div className="p-4 bg-slate-50/80 border-t border-slate-100 flex items-center justify-end">
                     <a
-                      href={`/tools/${PAGE_TO_TOOL_SLUG[tool.navTarget as NavPageId] || tool.id}`}
+                      href={
+                        tool.id === 'etsy-trend-finder'
+                          ? 'https://tools.evonixtec.com/etsy-trend-finder'
+                          : tool.id === 'etsy-fee-calculator'
+                          ? 'https://tools.evonixtec.com/etsy-fee-calculator'
+                          : tool.id === 'sialkot-export-erp'
+                          ? '/sialkot-export-erp'
+                          : `/tools/${PAGE_TO_TOOL_SLUG[tool.navTarget as NavPageId] || tool.id}`
+                      }
                       onClick={(e) => {
                         if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
                           e.preventDefault();

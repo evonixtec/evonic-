@@ -157,7 +157,7 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
 
 اگر آپ پاکستان یا کسی بھی دوسرے ملک سے کام کر رہے ہیں تو ایک قانونی **etsy uk only Account open** کر کے برٹش پاؤنڈز میں پے آؤٹ لے سکتے ہیں۔ اس سے بین الاقوامی خریدار بھی تسلی سے خریداری کرتے ہیں کیونکہ وہ جانتے ہیں کہ **is etsy safe to buy from**۔
 
-اس موضوع پر مکمل رہنمائی کے لیے ہماری نئی تفصیلی گائیڈ [How to Start an Etsy Shop in 2026](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide) پڑھیں اور اپنی ہر لسٹنگ کا پرافٹ ہمارے فری [Etsy Fee Calculator](/tools/etsy-fee-calculator) سے چیک کریں۔
+اس موضوع پر مکمل رہنمائی کے لیے ہماری نئی تفصیلی گائیڈ [How to Start an Etsy Shop in 2026](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide) پڑھیں اور اپنی ہر لسٹنگ کا پرافٹ ہمارے فری [Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator) سے چیک کریں۔
 
 ---
 

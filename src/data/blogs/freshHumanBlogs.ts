@@ -97,7 +97,7 @@ Want to see how we help sports industry? Read [Sports Goods Shop POS Software Si
 
 Many local traders ask us on WhatsApp **how to start an etsy shop** alongside their counter sales. Some wonder if they need a paid **etsy course** or if an **etsy uk only Account open** is better for GBP payouts.
 
-Others ask if sourcing from **ali express** is acceptable, or whether international buyers feel **is etsy safe to buy from**. We always advise sellers to focus on genuine local crafting, use an **etsy uk only** focus if targeting Britain, and calculate exact margins using our [Free Etsy Fee Calculator](/tools/etsy-fee-calculator). Check our complete [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
+Others ask if sourcing from **ali express** is acceptable, or whether international buyers feel **is etsy safe to buy from**. We always advise sellers to focus on genuine local crafting, use an **etsy uk only** focus if targeting Britain, and calculate exact margins using our [Free Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator). Check our complete [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
 
 ### Verified Client Testimonial (Kotli Behram, Sialkot)
 
@@ -688,7 +688,7 @@ That is only part of the story. In real life, fees add up fast.
 
 When you sell an item, Etsy takes four to five different fees. If you sell from Pakistan or outside the US, Payoneer takes another cut too.
 
-👉 **[Launch Live EtsyFeePro Calculator & Check Your Real Payout](/etsy-fee-calculator)**
+👉 **[Launch Live EtsyFeePro Calculator & Check Your Real Payout](https://tools.evonixtec.com/etsy-fee-calculator)**
 
 ---
 
@@ -716,7 +716,7 @@ There is good news though. Etsy has an official rule: this ad fee has a maximum 
 
 Even if you sell a luxury leather jacket for $1,200, Etsy will only take $100 for ads, not $180.
 
-Our [EtsyFeePro Calculator](/etsy-fee-calculator) automatically checks this $100 cap for you.
+Our [EtsyFeePro Calculator](https://tools.evonixtec.com/etsy-fee-calculator) automatically checks this $100 cap for you.
 
 ---
 
@@ -760,7 +760,7 @@ Always use this simple formula:
 
 **Target Selling Price = (Product Cost + Real Courier Cost + $0.20) / (1 - Total Fee Percentage - Desired Profit Margin)**
 
-You can find your target price in seconds using our [Free EtsyFeePro Calculator](/etsy-fee-calculator).
+You can find your target price in seconds using our [Free EtsyFeePro Calculator](https://tools.evonixtec.com/etsy-fee-calculator).
 
 ---
 

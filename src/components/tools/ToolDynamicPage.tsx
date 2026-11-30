@@ -642,13 +642,22 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
               { slug: 'amazon-fba-calculator', name: 'Amazon FBA Calculator', tag: 'Pick & Pack Profits' },
               { slug: 'shopify-fee-calculator', name: 'Shopify Fee Calculator', tag: 'Gateway & Tiers' },
               { slug: 'tiktok-shop-fee-calculator', name: 'TikTok Shop Calculator', tag: 'UK 9% & US 6%' },
-            ].map((relTool, idx) => (
+            ].map((relTool, idx) => {
+              const relHref =
+                relTool.slug === 'etsy-trend-finder'
+                  ? 'https://tools.evonixtec.com/etsy-trend-finder'
+                  : relTool.slug === 'etsy-fee-calculator'
+                  ? 'https://tools.evonixtec.com/etsy-fee-calculator'
+                  : `/tools/${relTool.slug}`;
+              return (
               <a
                 key={idx}
-                href={`/tools/${relTool.slug}`}
+                href={relHref}
                 onClick={(e) => {
-                  e.preventDefault();
-                  onNavigatePage(relTool.slug as NavPageId);
+                  if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onNavigatePage(relTool.slug as NavPageId);
+                  }
                 }}
                 className={`p-3.5 rounded-xl border transition-all text-left space-y-1 block cursor-pointer ${
                   tool.slug === relTool.slug
@@ -663,7 +672,8 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
                   {relTool.name}
                 </h3>
               </a>
-            ))}
+              );
+            })}
           </div>
         </section>
       </main>

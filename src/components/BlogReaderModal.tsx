@@ -47,6 +47,8 @@ const resolveSectionHref = (targetSection: string): string => {
     about: '/about',
     contact: '/contact',
     locations: '/locations',
+    'etsy-trend-finder': 'https://tools.evonixtec.com/etsy-trend-finder',
+    'etsy-fee-calculator': 'https://tools.evonixtec.com/etsy-fee-calculator',
     'export-barcode-studio': '/tools/barcode-label-studio',
     invoice: '/tools/invoice-generator',
     'cbm-calculator': '/tools/export-cbm-calculator',

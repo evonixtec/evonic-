@@ -288,10 +288,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             <ul className="space-y-2 text-slate-200">
               <li className="text-slate-200">
                 <a
-                  href="/tools/etsy-fee-calculator"
+                  href="https://tools.evonixtec.com/etsy-trend-finder"
                   onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('etsy-fee-calculator');
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onNavigate('etsy-trend-finder');
+                    }
+                  }}
+                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                >
+                  Etsy Trend &amp; Keyword Finder
+                </a>
+              </li>
+              <li className="text-slate-200">
+                <a
+                  href="https://tools.evonixtec.com/etsy-fee-calculator"
+                  onClick={(e) => {
+                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onNavigate('etsy-fee-calculator');
+                    }
                   }}
                   className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                 >

@@ -103,7 +103,7 @@ By decoupling monolithic systems into domain-driven microservices, enterprise so
 
 Many enterprise exporters also connect marketplace channels directly to their central software. Teams frequently ask on WhatsApp **how to start an etsy shop** connected to their ERP, or if they need a costly **etsy course**.
 
-Others wonder if items from **ali express** can be listed, or ask **is etsy safe to buy from** when accepting corporate card orders. We always recommend building dedicated brand channels, targeting Britain with an **etsy uk only** storefront and an **etsy uk only Account open**, and calculating net margins via our [Free Etsy Fee Calculator](/tools/etsy-fee-calculator). See our full [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
+Others wonder if items from **ali express** can be listed, or ask **is etsy safe to buy from** when accepting corporate card orders. We always recommend building dedicated brand channels, targeting Britain with an **etsy uk only** storefront and an **etsy uk only Account open**, and calculating net margins via our [Free Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator). See our full [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
 
 ### 2. Private AI & Secure Data Governance
 

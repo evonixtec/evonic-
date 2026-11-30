@@ -882,7 +882,11 @@ export const EtsyTrendFinder: React.FC<EtsyTrendFinderProps> = ({ onNavigatePage
     if (onNavigatePage) {
       onNavigatePage('etsy-fee-calculator', querySuffix || undefined);
     } else if (typeof window !== 'undefined') {
-      window.location.href = `/etsy-fee-calculator${querySuffix}`;
+      const base =
+        window.location.hostname.endsWith('evonixtec.com')
+          ? 'https://tools.evonixtec.com'
+          : '';
+      window.location.href = `${base}/etsy-fee-calculator${querySuffix}`;
     }
   };
 

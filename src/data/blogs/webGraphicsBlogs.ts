@@ -63,7 +63,7 @@ Key Conversion Pillars
 4. E-Commerce Buyer Trust and Photography:
 When shoppers browse online, they wonder **is etsy safe to buy from** and whether the seller is trustworthy. Using stock photos from **ali express** ruins credibility.
 
-If you are researching **how to start an etsy shop**, skip the expensive **etsy course** packages and invest in honest product photos. For sellers using an **etsy uk only** storefront or completing an **etsy uk only Account open**, show genuine packaging to build confidence. Read our [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide) and check margins on our [Etsy Fee Calculator](/tools/etsy-fee-calculator).
+If you are researching **how to start an etsy shop**, skip the expensive **etsy course** packages and invest in honest product photos. For sellers using an **etsy uk only** storefront or completing an **etsy uk only Account open**, show genuine packaging to build confidence. Read our [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide) and check margins on our [Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator).
     `,
   },
   {

@@ -1343,7 +1343,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {/* 1. TOP HIGHLIGHT: eBay Fee & Profit Builder */}
                   <a
-                    href="/ebay-fee-calculator"
+                    href="/tools/ebay-fee-calculator"
                     onClick={(e) => {
                       e.preventDefault();
                       handlePageSelect('ebay-fee-calculator');
