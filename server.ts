@@ -7,6 +7,10 @@ import {
   generateEtsyListingKit,
   rewriteEtsyListingSeo,
 } from './server/etsyTrendService';
+import {
+  generateEvonixSalesReply,
+  type SalesChatHistoryTurn,
+} from './server/evonixSalesAdvisorService';
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
@@ -126,6 +130,55 @@ async function startServer(): Promise<void> {
           : `${targetPath}${querySuffix}`;
       res.redirect(301, targetUrl);
       return;
+    }
+
+    // Storefront host-specific SEO rules: trailing-slash 301, deprecated slug 301s, and robots-store.txt
+    if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
+      if (req.path === '/robots.txt') {
+        const baseDir = IS_PROD
+          ? path.resolve(process.cwd(), 'dist')
+          : path.resolve(process.cwd(), 'public');
+        const storeRobots = path.resolve(baseDir, 'robots-store.txt');
+        if (fs.existsSync(storeRobots)) {
+          res.type('text/plain; charset=utf-8').sendFile(storeRobots);
+          return;
+        }
+      }
+
+      // Normalize trailing slashes on store.evonixtec.com via 301 (except root '/')
+      if (req.path.length > 1 && req.path.endsWith('/')) {
+        const normalizedPath = req.path.replace(/\/+$/, '');
+        res.redirect(301, `${normalizedPath}${querySuffix}`);
+        return;
+      }
+
+      const storeCleanPath = req.path.replace(/\/+$/, '').toLowerCase();
+      const STORE_DEPRECATED_301: Record<string, string> = {
+        '/services/doorstep-support': '/hardware-repair',
+        '/doorstep-support': '/hardware-repair',
+        '/live-repair-tracker': '/hardware-repair',
+        '/repair-tracker': '/hardware-repair',
+        '/bench-intake-pass': '/hardware-repair',
+        '/thermal-hotspot-inspector': '/hardware-repair',
+        '/printer-diagnostics': '/printers',
+        '/printer-troubleshooter': '/printers',
+        '/pos-hardware': '/pos-terminals',
+        '/shop': '/',
+        '/store': '/',
+        '/products': '/',
+      };
+      if (STORE_DEPRECATED_301[storeCleanPath]) {
+        res.redirect(301, STORE_DEPRECATED_301[storeCleanPath]);
+        return;
+      }
+      if (storeCleanPath.startsWith('/products/')) {
+        res.redirect(301, `/product/${storeCleanPath.slice('/products/'.length)}`);
+        return;
+      }
+      if (storeCleanPath.startsWith('/category/')) {
+        res.redirect(301, `/${storeCleanPath.slice('/category/'.length)}`);
+        return;
+      }
     }
 
     // Host-aware /sitemap.xml routing for subdomains
@@ -280,6 +333,73 @@ async function startServer(): Promise<void> {
     }
   });
 
+  // 3C. Evonix AI Website Sales Advisor & WhatsApp Handoff Endpoint (Server-Side Gemini API)
+  app.post('/api/sales-chat', apiRateLimiter, async (req: Request, res: Response) => {
+    try {
+      const body = req.body as {
+        messages?: unknown;
+        pagePath?: unknown;
+        host?: unknown;
+      };
+
+      const rawMessages = Array.isArray(body?.messages) ? body.messages : [];
+      const messages: SalesChatHistoryTurn[] = rawMessages
+        .filter(
+          (item): item is { role: 'user' | 'assistant'; text: string } =>
+            Boolean(item) &&
+            typeof item === 'object' &&
+            ((item as { role?: unknown }).role === 'user' ||
+              (item as { role?: unknown }).role === 'assistant') &&
+            typeof (item as { text?: unknown }).text === 'string' &&
+            (item as { text: string }).text.trim().length > 0
+        )
+        .slice(-16)
+        .map((item) => ({
+          role: item.role,
+          text: item.text.trim().slice(0, 800),
+        }));
+
+      if (messages.length === 0 || messages[messages.length - 1].role !== 'user') {
+        res.status(400).json({ error: 'Please enter a valid message to chat with Evonix AI.' });
+        return;
+      }
+
+      const pagePath =
+        typeof body?.pagePath === 'string' ? body.pagePath.slice(0, 160) : '/';
+      const host =
+        typeof body?.host === 'string'
+          ? body.host.slice(0, 80)
+          : (req.headers.host || 'www.evonixtec.com').split(':')[0];
+
+      const result = await generateEvonixSalesReply({
+        messages,
+        pagePath,
+        host,
+      });
+
+      res.json(result);
+    } catch (err) {
+      const rawMessage =
+        err instanceof Error ? err.message : 'Evonix AI is temporarily unavailable.';
+      let status = 500;
+      let userMessage = rawMessage;
+
+      if (/valid message|enter a message/i.test(rawMessage)) {
+        status = 400;
+      } else if (/GEMINI_API_KEY|API_KEY_INVALID|PERMISSION_DENIED|403/i.test(rawMessage)) {
+        status = 503;
+        userMessage =
+          'Evonix AI chat is temporarily offline. You can tap "Chat Directly on WhatsApp" above for instant support.';
+      } else if (/RESOURCE_EXHAUSTED|429/i.test(rawMessage)) {
+        status = 429;
+        userMessage =
+          'Evonix AI is handling high traffic right now. Please retry in a few seconds or continue on WhatsApp.';
+      }
+
+      res.status(status).json({ error: userMessage });
+    }
+  });
+
   // 4. Mount Vite Middleware in Development OR Serve Built Static Pages in Production
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
@@ -296,7 +416,25 @@ async function startServer(): Promise<void> {
     app.use(express.static(distDir, { extensions: ['html'] }));
 
     app.get('*', (req: Request, res: Response) => {
+      const host = (req.headers.host || '').split(':')[0].toLowerCase();
       const cleanPath = req.path.replace(/^\/+|\/+$/g, '');
+
+      // Serve store.evonixtec.com self-canonical pre-rendered HTML files when hosted on store subdomain
+      if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
+        const storeCandidate = cleanPath
+          ? path.resolve(distDir, 'store-site', cleanPath, 'index.html')
+          : path.resolve(distDir, 'store-site', 'index.html');
+        if (storeCandidate.startsWith(distDir + path.sep) && fs.existsSync(storeCandidate)) {
+          res.sendFile(storeCandidate);
+          return;
+        }
+        const storeHomeFallback = path.resolve(distDir, 'store-site', 'index.html');
+        if (fs.existsSync(storeHomeFallback)) {
+          res.sendFile(storeHomeFallback);
+          return;
+        }
+      }
+
       if (cleanPath) {
         const candidate = path.resolve(distDir, cleanPath, 'index.html');
         if (candidate.startsWith(distDir + path.sep) && fs.existsSync(candidate)) {

@@ -11,6 +11,7 @@ import { ErrorBoundary } from './components/common/ErrorBoundary';
 import { PageHeaderBanner } from './components/common/PageHeaderBanner';
 import { VideoBackground } from './components/common/VideoBackground';
 import { COMPANY_INFO } from './data/content';
+import { getStoreCategoryBySlug } from './data/storeCategories';
 import { initAntiCopyShield, initializeConsoleShield } from './lib/security';
 import { applyPageSEO } from './lib/seo';
 import { MobileBottomNav } from './components/MobileBottomNav';
@@ -350,7 +351,15 @@ export default function App() {
       return 'portfolio';
     }
 
-    if (path === 'shop' || path.startsWith('shop/') || path === 'store' || path === 'products' || path === 'hardware') {
+    if (
+      path === 'shop' ||
+      path.startsWith('shop/') ||
+      path === 'store' ||
+      path === 'products' ||
+      path === 'hardware' ||
+      path.startsWith('product/') ||
+      Boolean(getStoreCategoryBySlug(path))
+    ) {
       return 'shop';
     }
 
@@ -1319,24 +1328,48 @@ export default function App() {
               {/* ========================================================
                   PAGE 0: STORE SUBDOMAIN (store.evonixtec.com)
                  ======================================================== */}
-              {isStoreMode && (currentPage === 'home' || currentPage === 'shop') && (
-                <div className="space-y-0">
-                  <VideoBackground theme="hardware-circuit" overlayOpacity="medium">
-                    <PageHeaderBanner
-                      transparentBg
-                      currentPage="shop"
-                      breadcrumbCurrent="Hardware & Shop"
-                      badgeText="Original & Tested Commercial Hardware"
-                      title="IT Hardware, POS Systems & Equipment Shop"
-                      subtitle="Imported Dell/HP/Lenovo business laptops, heavy-duty 80mm thermal receipt printers, 2D barcode scanners, and all-in-one capacitive touch POS terminals with localized Sialkot warranties."
-                      onNavigateHome={() => navigateToPage('home')}
-                      onOpenQuote={() => handleOpenQuote('Hardware Bulk Procurement Inquiry')}
-                      ctaText="Inquire Bulk Hardware"
+              {isStoreMode && (currentPage === 'home' || currentPage === 'shop') && (() => {
+                const rawStorePath =
+                  typeof window !== 'undefined'
+                    ? window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase()
+                    : '';
+                const storeProductSlug = rawStorePath.startsWith('product/')
+                  ? rawStorePath.slice('product/'.length)
+                  : null;
+                const storeCategorySlug = getStoreCategoryBySlug(rawStorePath)?.slug || null;
+                return (
+                  <div className="space-y-0">
+                    {!storeProductSlug && (
+                      <VideoBackground theme="hardware-circuit" overlayOpacity="medium">
+                        <PageHeaderBanner
+                          transparentBg
+                          currentPage="shop"
+                          breadcrumbCurrent="Hardware & Shop"
+                          badgeText="Original & Tested Commercial Hardware"
+                          title="IT Hardware, POS Systems & Equipment Shop"
+                          subtitle="Imported Dell/HP/Lenovo business laptops, heavy-duty 80mm thermal receipt printers, 2D barcode scanners, and all-in-one capacitive touch POS terminals with localized Sialkot warranties."
+                          onNavigateHome={() => navigateToPage('home')}
+                          onOpenQuote={() => handleOpenQuote('Hardware Bulk Procurement Inquiry')}
+                          ctaText="Inquire Bulk Hardware"
+                        />
+                      </VideoBackground>
+                    )}
+                    <Shop
+                      initialCategorySlug={storeCategorySlug}
+                      initialProductSlug={storeProductSlug}
+                      onNavigateStorePath={(targetPath) => {
+                        if (typeof window !== 'undefined') {
+                          const clean = targetPath.startsWith('/') ? targetPath : `/${targetPath}`;
+                          window.history.pushState({}, '', clean);
+                          window.scrollTo({ top: 0, behavior: 'smooth' });
+                          window.dispatchEvent(new PopStateEvent('popstate'));
+                        }
+                      }}
+                      onInquireProduct={(prod) => handleOpenQuote(`Inquiry: ${prod}`)}
                     />
-                  </VideoBackground>
-                  <Shop onInquireProduct={(prod) => handleOpenQuote(`Inquiry: ${prod}`)} />
-                </div>
-              )}
+                  </div>
+                );
+              })()}
 
               {/* ========================================================
                   PAGE 1: TOOLS SUBDOMAIN WORKSTATION (tools.evonixtec.com)
@@ -1619,9 +1652,9 @@ export default function App() {
         )}
 
         {/* ========================================================
-            PAGE 4: DEDICATED HARDWARE & SHOP PAGE (store.evonixtec.com & /shop)
+            PAGE 4: DEDICATED HARDWARE & SHOP PAGE (/shop on main domain)
            ======================================================== */}
-        {currentPage === 'shop' && (
+        {!isStoreMode && currentPage === 'shop' && (
           <div className="space-y-0">
             <VideoBackground theme="hardware-circuit" overlayOpacity="medium">
               <PageHeaderBanner
@@ -1938,12 +1971,10 @@ export default function App() {
         </Suspense>
       )}
 
-      {/* Live Human Engineering Support Desk with Engr. Hamza Tariq (Hidden on all Tool Pages) */}
-      {!isToolPage(currentPage) && (
-        <Suspense fallback={null}>
-          <LiveSupportChat onOpenQuote={handleOpenQuote} />
-        </Suspense>
-      )}
+      {/* Evonix AI Sales Chat & WhatsApp Handoff Widget — Live across www, tools & store subdomains */}
+      <Suspense fallback={null}>
+        <LiveSupportChat onOpenQuote={handleOpenQuote} currentPage={currentPage} />
+      </Suspense>
 
 
       {/* Native App-Style Mobile Bottom Navigation Dock (Thumb Reach) */}

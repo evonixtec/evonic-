@@ -743,10 +743,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="https://store.evonixtec.com/services/doorstep-support"
+              href="https://store.evonixtec.com/hardware-repair"
               className="hover:text-white transition-colors cursor-pointer"
             >
-              Doorstep IT
+              Hardware Repair
             </a>
             <span>·</span>
             <a

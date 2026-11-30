@@ -1,0 +1,44 @@
+# Robots.txt for https://store.evonixtec.com/
+# Clean Storefront Indexing Policy — Evonix Technologies Hardware & POS Store
+
+User-agent: *
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /search
+Disallow: /api/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /search
+Disallow: /api/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /search
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /search
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cart
+Disallow: /checkout
+Disallow: /account
+Disallow: /search
+Disallow: /api/
+
+Sitemap: https://store.evonixtec.com/sitemap.xml

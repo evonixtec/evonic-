@@ -16,6 +16,40 @@
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
   RewriteRule ^sitemap\.xml$ /sitemap-store.xml [L]
 
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^robots\.txt$ /robots-store.txt [L]
+
+  # ========================================================
+  # STORE.EVONIXTEC.COM TRAILING-SLASH & DEPRECATED SLUG 301s
+  # ========================================================
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^(.+)/$ https://store.evonixtec.com/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^(services/doorstep-support|doorstep-support|live-repair-tracker|repair-tracker|bench-intake-pass|thermal-hotspot-inspector)$ https://store.evonixtec.com/hardware-repair [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^(printer-diagnostics|printer-troubleshooter)$ https://store.evonixtec.com/printers [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^pos-hardware$ https://store.evonixtec.com/pos-terminals [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^(shop|store|products)$ https://store.evonixtec.com/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^products/(.+)$ https://store.evonixtec.com/product/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^category/(.+)$ https://store.evonixtec.com/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^$ /store-site/index.html [L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteCond %{DOCUMENT_ROOT}/store-site/$1/index.html -f
+  RewriteRule ^(.+)$ /store-site/$1/index.html [L]
+
   # ========================================================
   # SINGLE HOST AUTHORITY & TRAILING SLASH NORMALIZATION FOR ETSY TOOLS
   # Consolidates all ranking signals onto https://tools.evonixtec.com/etsy-*

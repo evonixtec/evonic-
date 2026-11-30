@@ -1,5 +1,7 @@
 import { NavPageId } from '../components/Navbar';
 import type { BlogPost } from '../data/blogs/types';
+import type { ShopProduct } from '../types';
+import type { StoreCategoryDef } from '../data/storeCategories';
 
 export interface PageMetadata {
   title: string;
@@ -2315,8 +2317,8 @@ export function applyPageSEO(
     const isTools = hostname === 'tools.evonixtec.com' || hostname.startsWith('tools.') || window.location.search.includes('subdomain=tools');
 
     if (isStore) {
-      // Strict self-referencing absolute canonicals for store.evonixtec.com
-      canonicalUrl = `${STORE_BASE_URL}${rawPath === '/' ? '' : rawPath}`;
+      // Strict self-referencing, parameter-free canonicals for store.evonixtec.com
+      canonicalUrl = `${STORE_BASE_URL}${rawPath === '/' ? '/' : rawPath}`;
     } else if (isTools) {
       // Strict self-referencing absolute canonicals for tools.evonixtec.com
       canonicalUrl = `${TOOLS_BASE_URL}${rawPath === '/' ? '' : rawPath}`;
@@ -2647,4 +2649,112 @@ export async function submitAllBlogPostsToIndexNow(posts: BlogPost[]): Promise<b
   const urls = posts.map((p) => `${BASE_URL}/blog/${p.slug}`);
   return pingIndexNow(urls);
 }
+
+const STORE_PRODUCT_SCHEMA_ID = 'evonix-store-product-schema';
+
+/**
+ * Removes any dynamic store Product JSON-LD from <head> when leaving a product view.
+ */
+export function clearStoreProductSchema(): void {
+  if (typeof document === 'undefined') return;
+  const existing = document.getElementById(STORE_PRODUCT_SCHEMA_ID);
+  if (existing) existing.remove();
+}
+
+/**
+ * Updates <head> metadata, self-referencing canonical, and <head>-only Product JSON-LD
+ * for an individual product page on store.evonixtec.com.
+ */
+export function applyStoreProductSEO(product: ShopProduct): void {
+  if (typeof document === 'undefined') return;
+
+  const canonicalUrl = `${STORE_BASE_URL}/product/${product.id}`;
+  const priceNumber = product.discountedPrice || 50000;
+  const imageUrl = product.imageUrl
+    ? product.imageUrl.startsWith('http')
+      ? product.imageUrl
+      : `${STORE_BASE_URL}${product.imageUrl}`
+    : `${STORE_BASE_URL}/og-image.jpg`;
+  const title = `${product.name} | Evonix Store`;
+  const description = `${product.description} Price: PKR ${priceNumber.toLocaleString()}. ${product.warranty}.`;
+  const condition = product.condition.toLowerCase().includes('new')
+    ? 'https://schema.org/NewCondition'
+    : 'https://schema.org/RefurbishedCondition';
+
+  document.title = title;
+  updateMetaTag('name', 'description', description);
+  updateMetaTag('name', 'robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+  updateMetaTag('name', 'googlebot', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+  updateMetaTag('property', 'og:title', title);
+  updateMetaTag('property', 'og:description', description);
+  updateMetaTag('property', 'og:url', canonicalUrl);
+  updateMetaTag('property', 'og:type', 'website');
+  updateMetaTag('property', 'og:image', imageUrl);
+  updateMetaTag('name', 'twitter:title', title);
+  updateMetaTag('name', 'twitter:description', description);
+  updateMetaTag('name', 'twitter:image', imageUrl);
+  updateCanonicalLink(canonicalUrl);
+
+  const productSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    image: [imageUrl],
+    description,
+    sku: product.id,
+    brand: {
+      '@type': 'Brand',
+      name: 'Evonix Technologies',
+    },
+    offers: {
+      '@type': 'Offer',
+      url: canonicalUrl,
+      priceCurrency: 'PKR',
+      price: String(priceNumber),
+      priceValidUntil: '2027-12-31',
+      itemCondition: condition,
+      availability: 'https://schema.org/InStock',
+      seller: {
+        '@type': 'Organization',
+        name: 'Evonix Technologies',
+        url: BASE_URL,
+      },
+    },
+  };
+
+  let script = document.getElementById(STORE_PRODUCT_SCHEMA_ID) as HTMLScriptElement | null;
+  if (!script) {
+    script = document.createElement('script');
+    script.id = STORE_PRODUCT_SCHEMA_ID;
+    script.type = 'application/ld+json';
+    document.head.appendChild(script);
+  }
+  script.textContent = JSON.stringify(productSchema);
+}
+
+/**
+ * Updates <head> metadata and self-referencing canonical for a store.evonixtec.com category page.
+ */
+export function applyStoreCategorySEO(category: StoreCategoryDef | null): void {
+  if (typeof document === 'undefined') return;
+  clearStoreProductSchema();
+
+  const canonicalUrl = category ? `${STORE_BASE_URL}/${category.slug}` : `${STORE_BASE_URL}/`;
+  const title = category ? category.title : 'Evonix Store | POS Hardware, Thermal Printers & Laptops';
+  const description = category
+    ? category.description
+    : 'Shop Dubai-imported business laptops, touch POS terminals, 80mm thermal printers, SSDs, and RAM upgrades with written warranty from Evonix Technologies.';
+
+  document.title = title;
+  updateMetaTag('name', 'description', description);
+  updateMetaTag('name', 'robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+  updateMetaTag('name', 'googlebot', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1');
+  updateMetaTag('property', 'og:title', title);
+  updateMetaTag('property', 'og:description', description);
+  updateMetaTag('property', 'og:url', canonicalUrl);
+  updateMetaTag('name', 'twitter:title', title);
+  updateMetaTag('name', 'twitter:description', description);
+  updateCanonicalLink(canonicalUrl);
+}
+
 

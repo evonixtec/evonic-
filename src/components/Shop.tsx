@@ -1,5 +1,16 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { SHOP_PRODUCTS, COMPANY_INFO } from '../data/content';
+import {
+  STORE_CATEGORIES,
+  getStoreCategoryBySlug,
+  getStoreCategorySlug,
+} from '../data/storeCategories';
+import {
+  applyStoreProductSEO,
+  applyStoreCategorySEO,
+  clearStoreProductSchema,
+} from '../lib/seo';
+import { isStoreSubdomain } from '../lib/domainUtils';
 import { ShopProduct } from '../types';
 import { OptimizedImage } from './common/OptimizedImage';
 import { ShopHeroVideoBanner } from './shop/ShopHeroVideoBanner';
@@ -35,16 +46,55 @@ import {
 
 interface ShopProps {
   onInquireProduct: (productName: string) => void;
+  initialCategorySlug?: string | null;
+  initialProductSlug?: string | null;
+  onNavigateStorePath?: (path: string) => void;
 }
 
-export const Shop: React.FC<ShopProps> = ({ onInquireProduct }) => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+export const Shop: React.FC<ShopProps> = ({
+  onInquireProduct,
+  initialCategorySlug = null,
+  initialProductSlug = null,
+  onNavigateStorePath,
+}) => {
+  const initialCatDef = getStoreCategoryBySlug(initialCategorySlug);
+  const [selectedCategory, setSelectedCategory] = useState<string>(
+    initialCatDef ? initialCatDef.categoryName : 'all'
+  );
   const [selectedBrand, setSelectedBrand] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   // Mode switch: 'b2c' shows 20% discounted prices in PKR; 'b2b' strictly hides all product prices on profile
   const [shopMode, setShopMode] = useState<'b2c' | 'b2b'>('b2c');
   const [activeModalProduct, setActiveModalProduct] = useState<ShopProduct | null>(null);
   const [displayCount, setDisplayCount] = useState<number>(24);
+  const isStoreHost = isStoreSubdomain();
+
+  const activeRouteProduct = useMemo(() => {
+    if (!initialProductSlug) return null;
+    const cleanSlug = initialProductSlug.replace(/^\/+|\/+$/g, '').toLowerCase();
+    return SHOP_PRODUCTS.find((p) => p.id.toLowerCase() === cleanSlug) || null;
+  }, [initialProductSlug]);
+
+  useEffect(() => {
+    const matchedCat = getStoreCategoryBySlug(initialCategorySlug);
+    if (matchedCat) {
+      setSelectedCategory(matchedCat.categoryName);
+    } else if (!initialProductSlug) {
+      setSelectedCategory('all');
+    }
+  }, [initialCategorySlug, initialProductSlug]);
+
+  useEffect(() => {
+    if (!isStoreHost) return;
+    if (activeRouteProduct) {
+      applyStoreProductSEO(activeRouteProduct);
+    } else {
+      applyStoreCategorySEO(getStoreCategoryBySlug(initialCategorySlug));
+    }
+    return () => {
+      clearStoreProductSchema();
+    };
+  }, [isStoreHost, activeRouteProduct, initialCategorySlug]);
 
   // Custom price calculator state for comparing Daraz/Market rate
   const [calculatorInput, setCalculatorInput] = useState<string>('90000');
@@ -160,123 +210,12 @@ export const Shop: React.FC<ShopProps> = ({ onInquireProduct }) => {
     return filteredProducts.slice(0, displayCount);
   }, [filteredProducts, displayCount]);
 
-  // Schema.org ItemList & Product structured data for Google SEO
-  const shopJsonLd = useMemo(() => {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Evonix Technologies Hardware & Laptops Store Sialkot',
-      description: 'Dubai direct import business laptops, printers, POS terminals, and computer parts in Sialkot with 20% discount in Pakistani Rupees.',
-      url: 'https://store.evonixtec.com',
-      numberOfItems: SHOP_PRODUCTS.length,
-      itemListElement: SHOP_PRODUCTS.slice(0, 30).map((prod, idx) => {
-        const cleanSku = (prod.id || `evo-item-${idx}`).replace('prod-', 'EVO-').toUpperCase();
-        // Deterministic 13-digit EAN/GTIN-13 compliant numeric code
-        const hashNum = Math.abs(prod.id.split('').reduce((acc, c) => acc * 31 + c.charCodeAt(0), 7452290000000)) % 10000000000;
-        const gtin13 = `890${String(hashNum).padStart(10, '0')}`;
-        const condition = prod.condition?.toLowerCase().includes('new')
-          ? 'https://schema.org/NewCondition'
-          : 'https://schema.org/RefurbishedCondition';
-        const brandName = prod.brand || (prod.category.includes('Laptop') ? 'HP' : 'Evonix');
-        const itemImage = prod.imageUrl
-          ? (prod.imageUrl.startsWith('http') ? prod.imageUrl : `https://store.evonixtec.com${prod.imageUrl}`)
-          : 'https://store.evonixtec.com/images/branding/evonix-og-image.webp';
-
-        return {
-          '@type': 'ListItem',
-          position: idx + 1,
-          item: {
-            '@type': 'Product',
-            '@id': `https://store.evonixtec.com#${prod.id}`,
-            name: prod.name,
-            description: prod.description,
-            image: [itemImage],
-            sku: cleanSku,
-            mpn: cleanSku,
-            gtin13: gtin13,
-            gtin: gtin13,
-            brand: {
-              '@type': 'Brand',
-              name: brandName,
-            },
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.9',
-              reviewCount: '148',
-              bestRating: '5',
-              worstRating: '1',
-            },
-            review: [
-              {
-                '@type': 'Review',
-                author: {
-                  '@type': 'Person',
-                  name: 'Tariq Mahmood',
-                },
-                datePublished: '2025-10-15',
-                reviewBody: 'Genuine commercial quality hardware with fast on-site delivery in Sialkot. Tested before payment.',
-                reviewRating: {
-                  '@type': 'Rating',
-                  ratingValue: '5',
-                  bestRating: '5',
-                },
-              },
-            ],
-            offers: {
-              '@type': 'Offer',
-              url: 'https://store.evonixtec.com',
-              priceCurrency: 'PKR',
-              price: prod.discountedPrice || 50000,
-              validFrom: '2025-01-01',
-              priceValidUntil: '2027-12-31',
-              itemCondition: condition,
-              availability: 'https://schema.org/InStock',
-              seller: {
-                '@type': 'Organization',
-                name: 'Evonix Technologies Sialkot',
-                url: 'https://www.evonixtec.com',
-              },
-              hasMerchantReturnPolicy: {
-                '@type': 'MerchantReturnPolicy',
-                applicableCountry: 'PK',
-                returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
-                merchantReturnDays: 10,
-                returnMethod: 'https://schema.org/ReturnInStore',
-                returnFees: 'https://schema.org/FreeReturn',
-              },
-              shippingDetails: {
-                '@type': 'OfferShippingDetails',
-                shippingRate: {
-                  '@type': 'MonetaryAmount',
-                  value: 0,
-                  currency: 'PKR',
-                },
-                shippingDestination: {
-                  '@type': 'DefinedRegion',
-                  addressCountry: 'PK',
-                },
-                deliveryTime: {
-                  '@type': 'ShippingDeliveryTime',
-                  handlingTime: {
-                    '@type': 'QuantitativeValue',
-                    minValue: 0,
-                    maxValue: 1,
-                    unitCode: 'DAY',
-                  },
-                  transitTime: {
-                    '@type': 'QuantitativeValue',
-                    minValue: 1,
-                    maxValue: 3,
-                    unitCode: 'DAY',
-                  },
-                },
-              },
-            },
-          },
-        };
-      }),
-    };
-  }, []);
+  const navigateStoreClean = (path: string, e?: React.MouseEvent) => {
+    if (isStoreHost && onNavigateStorePath) {
+      if (e) e.preventDefault();
+      onNavigateStorePath(path);
+    }
+  };
 
   const generateWhatsAppLink = (product: ShopProduct) => {
     let priceText = '';
@@ -305,14 +244,115 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
   const calcSavings = parsedCalcPrice - calcEvonixPrice;
 
   return (
-    <section id="shop" className="py-16 md:py-24 bg-white border-b border-slate-200">
-      {/* Dynamic SEO Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(shopJsonLd) }}
-      />
-
+    <section id="shop" className="py-12 md:py-20 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Dedicated Indexable Product Detail View for /product/<id> */}
+        {activeRouteProduct && (
+          <div className="mb-14 pb-12 border-b border-slate-200 text-left">
+            <nav aria-label="Breadcrumb" className="mb-6 text-xs text-slate-500 flex flex-wrap items-center gap-2">
+              <a
+                href="/"
+                onClick={(e) => navigateStoreClean('/', e)}
+                className="hover:text-red-600 font-semibold"
+              >
+                Evonix Store
+              </a>
+              <span>/</span>
+              <a
+                href={`/${getStoreCategorySlug(activeRouteProduct.category)}`}
+                onClick={(e) => navigateStoreClean(`/${getStoreCategorySlug(activeRouteProduct.category)}`, e)}
+                className="hover:text-red-600 font-semibold"
+              >
+                {activeRouteProduct.category}
+              </a>
+              <span>/</span>
+              <span className="text-slate-900 font-bold">{activeRouteProduct.name}</span>
+            </nav>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+              <div className="rounded-[24px] overflow-hidden border border-slate-200 bg-slate-50">
+                {activeRouteProduct.imageUrl && (
+                  <OptimizedImage
+                    src={activeRouteProduct.imageUrl}
+                    webpSrc={activeRouteProduct.imageWebp}
+                    alt={activeRouteProduct.imageAlt || activeRouteProduct.name}
+                    aspectRatio="aspect-[16/10]"
+                    badge={activeRouteProduct.condition}
+                    badgeColor={activeRouteProduct.condition.includes('Brand New') ? 'emerald' : 'red'}
+                  />
+                )}
+              </div>
+
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-800">
+                    {activeRouteProduct.brand || activeRouteProduct.category}
+                  </span>
+                  {activeRouteProduct.generation && (
+                    <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-red-50 text-red-700 border border-red-200">
+                      {activeRouteProduct.generation}
+                    </span>
+                  )}
+                  <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    {activeRouteProduct.availability}
+                  </span>
+                </div>
+
+                <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black text-[#1E1E1E] tracking-tight leading-tight">
+                  {activeRouteProduct.name}
+                </h1>
+
+                <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {activeRouteProduct.description}
+                </p>
+
+                <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1">
+                  {activeRouteProduct.marketPrice && (
+                    <div className="text-xs text-slate-400 line-through">
+                      Market Rate: PKR {activeRouteProduct.marketPrice.toLocaleString()}
+                    </div>
+                  )}
+                  <div className="text-2xl sm:text-3xl font-black text-red-600">
+                    {activeRouteProduct.discountedPrice
+                      ? `PKR ${activeRouteProduct.discountedPrice.toLocaleString()}`
+                      : activeRouteProduct.priceEstimate}
+                  </div>
+                  <div className="text-xs font-semibold text-emerald-700">
+                    {activeRouteProduct.warranty} · Brand: Evonix Technologies
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 pt-1">
+                  {activeRouteProduct.specs.map((spec, idx) => (
+                    <div key={idx} className="flex items-center gap-2 text-xs sm:text-sm text-slate-700">
+                      <Check className="w-4 h-4 text-emerald-600 shrink-0" />
+                      <span>{spec}</span>
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={generateWhatsAppLink(activeRouteProduct)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md transition-all"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Order on WhatsApp</span>
+                  </a>
+                  <a
+                    href={`/${getStoreCategorySlug(activeRouteProduct.category)}`}
+                    onClick={(e) => navigateStoreClean(`/${getStoreCategorySlug(activeRouteProduct.category)}`, e)}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-800 font-semibold text-sm transition-colors"
+                  >
+                    <span>Browse More {activeRouteProduct.category}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         {/* Section Header */}
         <div className="max-w-4xl mb-8 space-y-3 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700">
@@ -541,7 +581,7 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
             </div>
           </div>
 
-          {/* Main Category Tabs (All 9 Hardware Categories) */}
+          {/* Main Category Tabs (All Hardware Categories + Clean Store Category Links) */}
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
@@ -551,6 +591,10 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                   setDisplayCount(24);
                   if (cat.id !== 'Laptops & PCs' && cat.id !== 'all') {
                     setSelectedBrand('all');
+                  }
+                  if (isStoreHost && onNavigateStorePath) {
+                    const targetPath = cat.id === 'all' ? '/' : `/${getStoreCategorySlug(cat.id)}`;
+                    onNavigateStorePath(targetPath);
                   }
                 }}
                 className={`px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer ${
@@ -563,6 +607,21 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
               </button>
             ))}
           </div>
+
+          {isStoreHost && (
+            <nav aria-label="Store Category Directory" className="flex flex-wrap items-center gap-2 pt-1 text-xs">
+              {STORE_CATEGORIES.map((catDef) => (
+                <a
+                  key={catDef.slug}
+                  href={`/${catDef.slug}`}
+                  onClick={(e) => navigateStoreClean(`/${catDef.slug}`, e)}
+                  className="text-slate-600 hover:text-red-600 underline underline-offset-2"
+                >
+                  {catDef.label}
+                </a>
+              ))}
+            </nav>
+          )}
 
           {/* Laptop Brand Sub-filters (shown when Laptops or All is active) */}
           {(selectedCategory === 'all' || selectedCategory === 'Laptops & PCs') && (
@@ -654,9 +713,20 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                       </span>
                     </div>
 
-                    {/* Product Name */}
+                    {/* Product Name (Crawlable Clean Product URL) */}
                     <h3 className="text-base sm:text-lg font-black text-[#1E1E1E] group-hover:text-red-600 transition-colors text-left leading-tight">
-                      {product.name}
+                      <a
+                        href={isStoreHost ? `/product/${product.id}` : `https://store.evonixtec.com/product/${product.id}`}
+                        onClick={(e) => {
+                          if (isStoreHost && onNavigateStorePath) {
+                            e.preventDefault();
+                            onNavigateStorePath(`/product/${product.id}`);
+                          }
+                        }}
+                        className="hover:underline"
+                      >
+                        {product.name}
+                      </a>
                     </h3>
 
                     {/* Processor & Storage Highlights */}
@@ -753,13 +823,21 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                     {/* Actions: Secondary Specs Outline + Single Primary Red WhatsApp Button */}
                     <div className="flex items-center gap-2 pt-1">
                       {/* Secondary Outline Action */}
-                      <button
-                        type="button"
-                        onClick={() => setActiveModalProduct(product)}
+                      <a
+                        href={isStoreHost ? `/product/${product.id}` : `https://store.evonixtec.com/product/${product.id}`}
+                        onClick={(e) => {
+                          if (isStoreHost && onNavigateStorePath) {
+                            e.preventDefault();
+                            onNavigateStorePath(`/product/${product.id}`);
+                          } else if (!isStoreHost) {
+                            e.preventDefault();
+                            setActiveModalProduct(product);
+                          }
+                        }}
                         className="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                       >
                         Full Specs
-                      </button>
+                      </a>
 
                       {/* Single Primary Red Button Rule */}
                       <a
@@ -1077,13 +1155,21 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
             </h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <a
-                href="https://www.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories"
+                href={
+                  isStoreHost
+                    ? '/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories'
+                    : 'https://www.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories'
+                }
                 className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-500 text-slate-800 font-semibold block transition-colors"
               >
                 HP &amp; Canon Laser Printer Fuser Repair in Sialkot &rarr;
               </a>
               <a
-                href="https://www.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot"
+                href={
+                  isStoreHost
+                    ? '/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot'
+                    : 'https://www.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot'
+                }
                 className="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-500 text-slate-800 font-semibold block transition-colors"
               >
                 Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair &rarr;

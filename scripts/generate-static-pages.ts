@@ -1,9 +1,11 @@
 import fs from 'fs';
 import path from 'path';
-import { ALL_BLOGS } from '../src/data/blogs';
+import { ALL_BLOGS, HARDWARE_STORE_BLOGS } from '../src/data/blogs';
 import { LOCAL_CITIES, CLUSTER_SERVICES, getClusterData } from '../src/data/localClusters';
 import { COMPANY_INFO, SERVICES, PORTFOLIO_DATA, FAQ_ITEMS } from '../src/data/content';
 import { toolsRegistry } from '../src/data/toolsRegistry';
+import { STORE_CATEGORIES, getStoreCategorySlug } from '../src/data/storeCategories';
+import { COMPREHENSIVE_STORE_PRODUCTS } from '../src/data/storeProducts';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const DOMAIN = 'https://www.evonixtec.com';
@@ -3709,7 +3711,289 @@ function generateStaticPages() {
     createdCount++;
   }
 
-  // Auto-sync EVERY non-redirect pre-rendered route into vercel.json rewrites before the SPA fallback
+  // =========================================================================
+  // PRE-RENDER STORE.EVONIXTEC.COM PAGES INTO dist/store-site/
+  // 100% self-referencing https://store.evonixtec.com/... canonicals + <head>-only Product JSON-LD
+  // =========================================================================
+  const STORE_DOMAIN = 'https://store.evonixtec.com';
+  const storePages: StaticPageDef[] = [];
+
+  // 1. Store Homepage
+  storePages.push({
+    route: '',
+    title: 'Evonix Store | POS Hardware, Thermal Printers & Laptops',
+    description:
+      'Shop Dubai-imported business laptops, touch POS terminals, 80mm thermal receipt printers, barcode scanners, RAM & SSDs with written warranty in Sialkot.',
+    canonical: `${STORE_DOMAIN}/`,
+    ogSiteName: 'Evonix Store',
+    heading: 'Evonix Hardware, POS Terminals & Imported Laptops Store',
+    subheading: 'Direct Dubai Imports · Written Sialkot Lab Warranty · 20% Off Market Rates',
+    breadcrumb: [{ name: 'Evonix Store', url: `${STORE_DOMAIN}/` }],
+    bodyHtml: `
+      <div class="space-y-8">
+        <p class="text-base text-slate-700 leading-relaxed">
+          Order bench-tested business laptops, 80mm thermal receipt printers, dual-screen POS terminals, and NVMe SSD upgrades directly from Evonix Technologies.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          ${STORE_CATEGORIES.map(
+            (cat) => `
+            <a href="/${cat.slug}" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block">
+              <h2 class="text-sm font-bold text-slate-900">${escapeHtml(cat.label)}</h2>
+              <p class="text-xs text-slate-600 mt-1">${escapeHtml(cat.description)}</p>
+            </a>
+          `
+          ).join('')}
+        </div>
+        <h2 class="text-xl font-bold text-slate-900">Featured Hardware Units</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          ${COMPREHENSIVE_STORE_PRODUCTS.slice(0, 18)
+            .map(
+              (prod) => `
+            <a href="/product/${prod.id}" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block">
+              <h3 class="text-sm font-bold text-slate-900">${escapeHtml(prod.name)}</h3>
+              <p class="text-xs text-[#C81E1E] font-bold mt-1">PKR ${(prod.discountedPrice || 50000).toLocaleString()}</p>
+              <p class="text-xs text-slate-600 mt-1">${escapeHtml(prod.description)}</p>
+            </a>
+          `
+            )
+            .join('')}
+        </div>
+      </div>
+    `,
+  });
+
+  // 2. Store Category Pages (8 clean self-canonical category URLs)
+  for (const cat of STORE_CATEGORIES) {
+    const catProducts = COMPREHENSIVE_STORE_PRODUCTS.filter(
+      (p) => p.category === cat.categoryName || getStoreCategorySlug(p.category) === cat.slug
+    );
+    storePages.push({
+      route: cat.slug,
+      title: cat.title,
+      description: cat.description,
+      canonical: `${STORE_DOMAIN}/${cat.slug}`,
+      ogSiteName: 'Evonix Store',
+      heading: cat.heading,
+      subheading: cat.subheading,
+      breadcrumb: [
+        { name: 'Evonix Store', url: `${STORE_DOMAIN}/` },
+        { name: cat.label, url: `${STORE_DOMAIN}/${cat.slug}` },
+      ],
+      bodyHtml: `
+        <div class="space-y-6">
+          <p class="text-base text-slate-700 leading-relaxed">${escapeHtml(cat.description)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${catProducts
+              .map(
+                (prod) => `
+              <a href="/product/${prod.id}" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block">
+                <h2 class="text-sm font-bold text-slate-900">${escapeHtml(prod.name)}</h2>
+                <p class="text-xs text-[#C81E1E] font-bold mt-1">PKR ${(prod.discountedPrice || 50000).toLocaleString()}</p>
+                <p class="text-xs text-slate-600 mt-1">${escapeHtml(prod.description)}</p>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `,
+    });
+  }
+
+  // 3. Individual Product Pages (/product/<id>) with <head>-only Product JSON-LD
+  for (const prod of COMPREHENSIVE_STORE_PRODUCTS) {
+    const prodPrice = prod.discountedPrice || 50000;
+    const prodCanonical = `${STORE_DOMAIN}/product/${prod.id}`;
+    const prodImage = prod.imageUrl
+      ? prod.imageUrl.startsWith('http')
+        ? prod.imageUrl
+        : `${STORE_DOMAIN}${prod.imageUrl}`
+      : `${STORE_DOMAIN}/og-image.jpg`;
+    const prodCondition = prod.condition.toLowerCase().includes('new')
+      ? 'https://schema.org/NewCondition'
+      : 'https://schema.org/RefurbishedCondition';
+    const catSlug = getStoreCategorySlug(prod.category);
+
+    storePages.push({
+      route: `product/${prod.id}`,
+      title: formatConciseTitle(prod.name, ' | Evonix Store', 58),
+      description: `${prod.description} Price: PKR ${prodPrice.toLocaleString()}. ${prod.warranty}.`,
+      canonical: prodCanonical,
+      ogSiteName: 'Evonix Store',
+      ogImage: prodImage,
+      heading: prod.name,
+      subheading: `PKR ${prodPrice.toLocaleString()} · ${prod.condition} · ${prod.warranty}`,
+      breadcrumb: [
+        { name: 'Evonix Store', url: `${STORE_DOMAIN}/` },
+        { name: prod.category, url: `${STORE_DOMAIN}/${catSlug}` },
+        { name: prod.name, url: prodCanonical },
+      ],
+      schemaType: 'Product',
+      schemaJson: {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: prod.name,
+        image: [prodImage],
+        description: prod.description,
+        sku: prod.id,
+        brand: {
+          '@type': 'Brand',
+          name: 'Evonix Technologies',
+        },
+        offers: {
+          '@type': 'Offer',
+          url: prodCanonical,
+          priceCurrency: 'PKR',
+          price: String(prodPrice),
+          priceValidUntil: '2027-12-31',
+          itemCondition: prodCondition,
+          availability: 'https://schema.org/InStock',
+          seller: {
+            '@type': 'Organization',
+            name: 'Evonix Technologies',
+            url: DOMAIN,
+          },
+        },
+      },
+      bodyHtml: `
+        <div class="space-y-6">
+          <p class="text-base text-slate-700 leading-relaxed">${escapeHtml(prod.description)}</p>
+          <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
+            <p class="text-2xl font-bold text-[#C81E1E]">PKR ${prodPrice.toLocaleString()}</p>
+            <p class="text-xs text-slate-600 mt-1">Warranty: ${escapeHtml(prod.warranty)} · Status: ${escapeHtml(prod.availability)}</p>
+          </div>
+          <h2 class="text-lg font-bold text-slate-900">Technical Specifications</h2>
+          <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700">
+            ${prod.specs.map((s) => `<li>${escapeHtml(s)}</li>`).join('')}
+          </ul>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/${catSlug}" class="px-4 py-2 rounded-lg border border-[#E5E7EB] text-slate-900 font-semibold text-sm">More ${escapeHtml(prod.category)}</a>
+            <a href="/" class="px-4 py-2 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Browse All Store Hardware</a>
+          </div>
+        </div>
+      `,
+    });
+  }
+
+  // 4. Store Hardware Repair & Maintenance Blogs (/blog/<slug>)
+  for (const blog of HARDWARE_STORE_BLOGS) {
+    const blogCanonical = `${STORE_DOMAIN}/blog/${blog.slug}`;
+    storePages.push({
+      route: `blog/${blog.slug}`,
+      title: formatConciseTitle(blog.title, ' | Evonix Store', 58),
+      description: blog.excerpt || blog.title,
+      canonical: blogCanonical,
+      ogSiteName: 'Evonix Store',
+      heading: blog.title,
+      subheading: `${blog.category} · ${blog.readTime}`,
+      breadcrumb: [
+        { name: 'Evonix Store', url: `${STORE_DOMAIN}/` },
+        { name: 'Hardware Repair', url: `${STORE_DOMAIN}/hardware-repair` },
+        { name: blog.title, url: blogCanonical },
+      ],
+      bodyHtml: formatMarkdownToHtml(blog.content || blog.excerpt || ''),
+    });
+  }
+
+  const storeSiteRoot = path.join(DIST_DIR, 'store-site');
+  let storeCreatedCount = 0;
+  for (const sp of storePages) {
+    const targetDir = sp.route ? path.join(storeSiteRoot, sp.route) : storeSiteRoot;
+    fs.mkdirSync(targetDir, { recursive: true });
+
+    let storeHtml = baseHtml;
+    storeHtml = storeHtml.replace(/<title>.*?<\/title>/i, `<title>${escapeHtml(sp.title)}</title>`);
+    storeHtml = storeHtml.replace(
+      /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
+      `<meta name="description" content="${sp.description.replace(/"/g, '&quot;')}" />`
+    );
+    if (/<link[^>]+rel="canonical"[^>]*\/?>/i.test(storeHtml)) {
+      storeHtml = storeHtml.replace(
+        /<link[^>]+rel="canonical"[^>]*\/?>/i,
+        `<link rel="canonical" href="${sp.canonical}" />`
+      );
+    } else {
+      storeHtml = storeHtml.replace('</head>', `  <link rel="canonical" href="${sp.canonical}" />\n</head>`);
+    }
+    storeHtml = storeHtml.replace(
+      /<meta\s+property="og:title"\s+content=".*?"\s*\/?>/i,
+      `<meta property="og:title" content="${sp.title.replace(/"/g, '&quot;')}" />`
+    );
+    storeHtml = storeHtml.replace(
+      /<meta\s+property="og:description"\s+content=".*?"\s*\/?>/i,
+      `<meta property="og:description" content="${sp.description.replace(/"/g, '&quot;')}" />`
+    );
+    storeHtml = storeHtml.replace(
+      /<meta\s+property="og:url"\s+content=".*?"\s*\/?>/i,
+      `<meta property="og:url" content="${sp.canonical}" />`
+    );
+    storeHtml = storeHtml.replace(
+      /<meta\s+property="og:site_name"\s+content=".*?"\s*\/?>/i,
+      `<meta property="og:site_name" content="Evonix Store" />`
+    );
+    storeHtml = storeHtml.replace(
+      /<meta\s+name="twitter:title"\s+content=".*?"\s*\/?>/i,
+      `<meta name="twitter:title" content="${sp.title.replace(/"/g, '&quot;')}" />`
+    );
+    storeHtml = storeHtml.replace(
+      /<meta\s+name="twitter:description"\s+content=".*?"\s*\/?>/i,
+      `<meta name="twitter:description" content="${sp.description.replace(/"/g, '&quot;')}" />`
+    );
+    if (sp.ogImage) {
+      storeHtml = storeHtml.replace(
+        /<meta\s+property="og:image"\s+content=".*?"\s*\/?>/i,
+        `<meta property="og:image" content="${sp.ogImage}" />`
+      );
+      storeHtml = storeHtml.replace(
+        /<meta\s+name="twitter:image"\s+content=".*?"\s*\/?>/i,
+        `<meta name="twitter:image" content="${sp.ogImage}" />`
+      );
+    }
+    if (sp.schemaJson) {
+      storeHtml = storeHtml.replace(
+        '</head>',
+        `\n  <script type="application/ld+json">\n${JSON.stringify(sp.schemaJson, null, 2)}\n  </script>\n</head>`
+      );
+    }
+
+    const storeBreadcrumb = buildBreadcrumbsHtml(sp.breadcrumb);
+    const storeBody = normalizeOptionALightBody(sp.bodyHtml);
+    const storePrerender = `
+      <div id="root">
+        <div class="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
+          <header class="border-b border-[#E5E7EB] bg-white text-slate-900 px-4 py-4 sm:px-8">
+            <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+              <a href="/" class="font-bold text-lg text-slate-900"><span class="text-[#C81E1E]">Evonix</span> Hardware Store</a>
+              <nav aria-label="Store Navigation" class="flex flex-wrap items-center gap-4 text-sm text-slate-700 font-medium">
+                <a href="/pos-terminals">POS Terminals</a>
+                <a href="/printers">Printers</a>
+                <a href="/laptops">Laptops</a>
+                <a href="/desktops">Desktops</a>
+                <a href="/ssd-storage">SSDs</a>
+                <a href="/hardware-repair">Repair Lab</a>
+                <a href="https://www.evonixtec.com/">Main Agency</a>
+              </nav>
+            </div>
+          </header>
+          <main class="flex-1 max-w-5xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-10">
+            ${storeBreadcrumb}
+            <header class="mb-8 border-b border-[#E5E7EB] pb-6">
+              <h1 class="text-3xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">${escapeHtml(sp.heading)}</h1>
+              ${sp.subheading ? `<p class="text-sm sm:text-base text-[#C81E1E] font-semibold mt-2">${escapeHtml(sp.subheading)}</p>` : ''}
+            </header>
+            <div class="seo-article-body text-slate-700">${storeBody}</div>
+          </main>
+        </div>
+      </div>
+    `.trim();
+
+    storeHtml = storeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+    storeHtml = storeHtml.replace('<div id="root"></div>', storePrerender);
+    fs.writeFileSync(path.join(targetDir, 'index.html'), storeHtml, 'utf-8');
+    storeCreatedCount++;
+  }
+
+  // Auto-sync EVERY non-redirect pre-rendered route (www + store) into vercel.json rewrites before the SPA fallback
   const distRoot = path.resolve(process.cwd(), 'dist');
   const vercelPath = path.resolve(process.cwd(), 'vercel.json');
   if (fs.existsSync(vercelPath)) {
@@ -3734,7 +4018,7 @@ function generateStaticPages() {
       )
     ).sort();
 
-    const hostSitemapRewrites = [
+    const hostStaticRewrites = [
       {
         source: '/sitemap.xml',
         has: [{ type: 'host', value: 'tools.evonixtec.com' }],
@@ -3745,6 +4029,26 @@ function generateStaticPages() {
         has: [{ type: 'host', value: 'store.evonixtec.com' }],
         destination: '/sitemap-store.xml',
       },
+      {
+        source: '/robots.txt',
+        has: [{ type: 'host', value: 'store.evonixtec.com' }],
+        destination: '/robots-store.txt',
+      },
+    ];
+
+    const storeHostRewrites = [
+      {
+        source: '/',
+        has: [{ type: 'host', value: 'store.evonixtec.com' }],
+        destination: '/store-site/index.html',
+      },
+      ...storePages
+        .filter((sp) => Boolean(sp.route))
+        .map((sp) => ({
+          source: `/${sp.route}`,
+          has: [{ type: 'host', value: 'store.evonixtec.com' }],
+          destination: `/store-site/${sp.route}/index.html`,
+        })),
     ];
 
     const routeRewrites = prerenderedRoutes.map((route) => ({
@@ -3754,16 +4058,25 @@ function generateStaticPages() {
 
     const spaFallbackRewrite = {
       source:
-        '/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
+        '/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
       destination: '/index.html',
     };
 
-    vercelConfig.rewrites = [...hostSitemapRewrites, ...routeRewrites, spaFallbackRewrite];
+    vercelConfig.rewrites = [
+      ...hostStaticRewrites,
+      ...storeHostRewrites,
+      ...routeRewrites,
+      spaFallbackRewrite,
+    ];
     fs.writeFileSync(vercelPath, JSON.stringify(vercelConfig, null, 2) + '\n', 'utf-8');
-    console.log(`Synced ${routeRewrites.length} pre-rendered route rewrites into vercel.json!`);
+    console.log(
+      `Synced ${storeHostRewrites.length} store.evonixtec.com + ${routeRewrites.length} www route rewrites (${vercelConfig.rewrites.length} total) into vercel.json!`
+    );
   }
 
-  console.log(`Successfully generated ${createdCount} semantic pre-rendered static HTML routes in dist/!`);
+  console.log(
+    `Successfully generated ${createdCount} main static HTML routes + ${storeCreatedCount} store.evonixtec.com self-canonical routes in dist/!`
+  );
 }
 
 generateStaticPages();

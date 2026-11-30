@@ -3,6 +3,8 @@ import path from 'path';
 import { B2B_BLOGS, HARDWARE_STORE_BLOGS } from '../src/data/blogs';
 import { LOCAL_CITIES } from '../src/data/localClusters';
 import { toolsRegistry } from '../src/data/toolsRegistry';
+import { STORE_CATEGORIES } from '../src/data/storeCategories';
+import { COMPREHENSIVE_STORE_PRODUCTS } from '../src/data/storeProducts';
 
 const DOMAIN_MAIN = 'https://www.evonixtec.com';
 const DOMAIN_TOOLS = 'https://tools.evonixtec.com';
@@ -150,25 +152,26 @@ const toolsRoutes = [
 ];
 
 // ==========================================
-// 3. SITEMAP 3: store.evonixtec.com (Hardware, POS Terminals, Printers, Repair)
+// 3. SITEMAP 3: store.evonixtec.com (100% 200-OK, Self-Canonical Indexable URLs Only)
+// Strictly excludes /cart, /checkout, /account, /search, query params, 301 redirects & 404s.
 // ==========================================
 const storeRoutes = [
-  { loc: `${DOMAIN_STORE}/`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/pos-terminals`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/printers`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/laptops`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/hardware-repair`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/services/doorstep-support`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/laptop-repairing-sialkot`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/live-repair-tracker`, changefreq: 'daily', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/bench-intake-pass`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/printer-troubleshooter`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_STORE}/thermal-hotspot-inspector`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_STORE}/`, changefreq: 'daily', priority: '1.0', lastmod: PRIORITY_REFRESH_LASTMOD },
+  ...STORE_CATEGORIES.map((cat) => ({
+    loc: `${DOMAIN_STORE}/${cat.slug}`,
+    changefreq: 'weekly',
+    priority: '0.90',
+    lastmod: PRIORITY_REFRESH_LASTMOD,
+  })),
+  ...COMPREHENSIVE_STORE_PRODUCTS.map((prod) => ({
+    loc: `${DOMAIN_STORE}/product/${prod.id}`,
+    changefreq: 'weekly',
+    priority: '0.85',
+    lastmod: PRIORITY_REFRESH_LASTMOD,
+  })),
   ...HARDWARE_STORE_BLOGS.map((blog) => ({
     loc: `${DOMAIN_STORE}/blog/${blog.slug}`,
-    lastmod: PRIORITY_REFRESH_BLOG_SLUGS.has(blog.slug)
-      ? PRIORITY_REFRESH_LASTMOD
-      : CURRENT_TIMESTAMP,
+    lastmod: PRIORITY_REFRESH_LASTMOD,
     changefreq: 'weekly',
     priority: '0.80',
   })),

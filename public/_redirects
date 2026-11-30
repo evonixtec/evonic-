@@ -1,8 +1,28 @@
 # Cloudflare / Netlify Subdomain Routing & 301 Permanent Redirects
 
-# Host-based sitemaps (200 OK)
+# Host-based sitemaps & robots (200 OK)
 https://tools.evonixtec.com/sitemap.xml    /sitemap-tools.xml    200
 https://store.evonixtec.com/sitemap.xml    /sitemap-store.xml    200
+https://store.evonixtec.com/robots.txt     /robots-store.txt     200
+
+# Store.evonixtec.com deprecated slug 301 redirects
+https://store.evonixtec.com/services/doorstep-support     https://store.evonixtec.com/hardware-repair       301!
+https://store.evonixtec.com/doorstep-support              https://store.evonixtec.com/hardware-repair       301!
+https://store.evonixtec.com/live-repair-tracker           https://store.evonixtec.com/hardware-repair       301!
+https://store.evonixtec.com/repair-tracker                https://store.evonixtec.com/hardware-repair       301!
+https://store.evonixtec.com/bench-intake-pass             https://store.evonixtec.com/hardware-repair       301!
+https://store.evonixtec.com/thermal-hotspot-inspector     https://store.evonixtec.com/hardware-repair       301!
+https://store.evonixtec.com/printer-diagnostics           https://store.evonixtec.com/printers              301!
+https://store.evonixtec.com/printer-troubleshooter        https://store.evonixtec.com/printers              301!
+https://store.evonixtec.com/pos-hardware                  https://store.evonixtec.com/pos-terminals         301!
+https://store.evonixtec.com/shop                          https://store.evonixtec.com/                      301!
+https://store.evonixtec.com/store                         https://store.evonixtec.com/                      301!
+https://store.evonixtec.com/products                      https://store.evonixtec.com/                      301!
+https://store.evonixtec.com/products/*                    https://store.evonixtec.com/product/:splat        301!
+https://store.evonixtec.com/category/*                    https://store.evonixtec.com/:splat                301!
+https://store.evonixtec.com/                              /store-site/index.html                            200
+https://store.evonixtec.com/product/*                     /store-site/product/:splat/index.html             200
+https://store.evonixtec.com/blog/*                        /store-site/blog/:splat/index.html                200
 
 # Single Host Authority & Trailing-Slash Normalization for Etsy Tools -> tools.evonixtec.com
 https://tools.evonixtec.com/etsy-trend-finder/            https://tools.evonixtec.com/etsy-trend-finder      301!
