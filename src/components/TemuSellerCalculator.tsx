@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { getHardwareDeviceId, activateLicenseKey, isToolUnlocked } from '../lib/licenseSystem';
 import SpecialOfferBanner from './common/SpecialOfferBanner';
+import OwnStoreSavingsCta from './tools/OwnStoreSavingsCta';
 
 // Preserved payment setting for future monetization reactivation
 export const PAYONEER_PAYMENT_URL = 'https://link.payoneer.com/Token?t=92EF253542CE4D4DA2F32B91E7DB463F&src=pl';
@@ -412,6 +413,33 @@ export default function TemuSellerCalculator() {
             </div>
           </div>
         </div>
+
+        {/* Own Store Savings & WhatsApp Consultation CTA Block */}
+        <OwnStoreSavingsCta
+          toolName="Temu Seller Fee Calculator"
+          platformName="Temu"
+          subtitleLabel="Temu Marketplace Cuts vs. Independent Brand Store"
+          headline="How Much Does Temu Take per Year as You Scale?"
+          feeMetricLabel="Est. Annual Temu Fees"
+          feeBreakdownNote={`Category commission (${(TEMU_CATEGORIES.find((c) => c.id === categoryId) || TEMU_CATEGORIES[0]).commissionRate}%) + ${customsTariffPercent}% tariff deductions`}
+          ownStoreLabel="Est. Own-Store Card Processing"
+          ownStoreNote="Approx. 2.9% + $0.30 direct checkout (0% marketplace commission or rolling reserve)"
+          perOrderRevenue={sellingPrice}
+          perOrderPlatformFee={numUnits > 0 ? totalPlatformDeductions / numUnits : 0}
+          ownStorePerOrderFee={sellingPrice * 0.029 + 0.3}
+          storeBuildBenchmark={2500}
+          extraContext={`${(TEMU_CATEGORIES.find((c) => c.id === categoryId) || TEMU_CATEGORIES[0]).name}`}
+          formatMoney={(val, decimals = 2) => {
+            if (decimals === 0) {
+              return `$${Math.round(val).toLocaleString('en-US')}`;
+            }
+            return `$${val.toLocaleString('en-US', {
+              minimumFractionDigits: decimals,
+              maximumFractionDigits: decimals,
+            })}`;
+          }}
+          ctaDescription="Control your retail pricing, customer list, and cash flow without marketplace reserves or price wars. Evonix Technologies builds direct-to-consumer e-commerce storefronts and export/factory ERP systems for manufacturers and cross-border sellers."
+        />
 
         {/* ========================================================
             PART 6 SEO CONTENT SECTION - VERBATIM H1/H2 TAGS & FAQ

@@ -94,33 +94,33 @@ function getPageContextHook(host: string, pagePath: string): PageHookConfig {
     };
   }
 
-  if (/erp-pos|software-pos|sialkot-export-erp|hisaab|computer-it/.test(cleanPath)) {
+  if (/erp-pos|software-pos|sialkot-export-erp|hisaab|computer-it|products/.test(cleanPath)) {
     return {
       badge: 'Evonix Hisaab Pro Advisor',
       greeting:
-        'Salam! Tired of slow cloud billing or manual stock mistakes? Evonix Hisaab Pro runs 100% offline on Windows with instant 80mm thermal billing.\n\nStart our 100% Free 15-Day Trial with zero risk. What type of business do you run and which city are you in?',
+        'Salam! We configure your 15-day free trial specifically around your business type, tax rules, and billing/invoice format—not a generic one-size-fits-all file.\n\nShare your business type and city so our solutions team can confirm your workflow and prepare your personalized 15-day trial.',
       quickReplies: [
-        'Start 15-Day Free Trial',
+        'Request Custom 15-Day Free Trial',
         'Pharmacy / Medical store POS',
         'Mobile / Garments / Retail shop',
       ],
       directWhatsAppText:
-        'Hi Evonix Technologies, I want to start my 15-Day Free Trial of Evonix Hisaab Pro.',
+        "Hi Evonix Technologies, I'd like a custom-configured 15-Day Free Trial for Evonix Hisaab Pro. Name: Not provided yet | Business: Not specified yet | City/Country: Not specified yet",
     };
   }
 
   return {
     badge: 'Evonix AI Solutions Advisor',
     greeting:
-      'Salam! Welcome to Evonix Technologies.\n\nLooking for Evonix Hisaab Pro (100% offline ERP/POS with a 15-Day Free Trial), a custom e-commerce store, or POS hardware? Tell me your business type and city.',
+      'Salam! Welcome to Evonix Technologies.\n\nLooking for a custom-configured 15-Day Free Trial of Evonix Hisaab Pro (tailored to your tax rules and invoice format), an independent e-commerce store, or POS hardware? Tell me your business type and city.',
     quickReplies: [
-      '15-Day Free Trial — Evonix Hisaab Pro',
+      'Custom 15-Day Trial — Evonix Hisaab Pro',
       'Build my custom e-commerce store',
       'Custom software / UAE ERP project',
       'POS hardware & thermal printers',
     ],
     directWhatsAppText:
-      'Hi Evonix Technologies, I visited your website and would like to speak with your solutions team.',
+      "Hi Evonix Technologies, I'd like a custom-configured 15-Day Free Trial or consultation. Name: Not provided yet | Business: Not specified yet | City/Country: Not specified yet",
   };
 }
 
@@ -134,12 +134,120 @@ function getWhatsAppButtonLabel(funnel?: SalesFunnel): string {
       return 'Continue on WhatsApp — Order POS Hardware';
     case 'hisaab_trial':
     default:
-      return 'Continue on WhatsApp — Get 15-Day Trial';
+      return 'Continue on WhatsApp — Request Custom 15-Day Trial';
   }
 }
 
 function buildWhatsAppUrl(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+const CHAT_STORAGE_KEY = 'evonix_ai_sales_chat_v1';
+
+const POLITE_BUSY_FALLBACK_MESSAGE =
+  'Our AI advisor is briefly busy—tap the green button below to share your business type and city on WhatsApp so our solutions team can confirm your workflow and prepare your custom-configured 15-Day Free Trial.';
+
+function trackWhatsAppHandoff(params: {
+  source: 'chat_cta' | 'chat_header';
+  funnel: string;
+  pagePath: string;
+  host: string;
+}): void {
+  if (typeof window === 'undefined') return;
+  try {
+    const win = window as unknown as {
+      gtag?: (...args: unknown[]) => void;
+      dataLayer?: Record<string, unknown>[];
+    };
+    if (typeof win.gtag === 'function') {
+      win.gtag('event', 'evonix_whatsapp_handoff', {
+        handoff_source: params.source,
+        sales_funnel: params.funnel,
+        page_path: params.pagePath,
+        page_host: params.host,
+      });
+    }
+    if (Array.isArray(win.dataLayer)) {
+      win.dataLayer.push({
+        event: 'evonix_whatsapp_handoff',
+        handoff_source: params.source,
+        sales_funnel: params.funnel,
+        page_path: params.pagePath,
+        page_host: params.host,
+      });
+    }
+    window.dispatchEvent(new CustomEvent('evonix-whatsapp-handoff', { detail: params }));
+  } catch {
+    // Analytics should never block navigation
+  }
+}
+
+function loadStoredChatMessages(defaultGreeting: string): SalesChatMessage[] {
+  if (typeof window !== 'undefined') {
+    try {
+      const raw = window.sessionStorage.getItem(CHAT_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (
+          Array.isArray(parsed) &&
+          parsed.length > 0 &&
+          parsed.every(
+            (m) =>
+              m &&
+              typeof m.id === 'string' &&
+              (m.role === 'user' || m.role === 'assistant') &&
+              typeof m.text === 'string'
+          )
+        ) {
+          return parsed.slice(-30) as SalesChatMessage[];
+        }
+      }
+    } catch {
+      // Ignore storage read issues
+    }
+  }
+  return [
+    {
+      id: 'welcome-0',
+      role: 'assistant',
+      text: defaultGreeting,
+      timestamp: formatClock(),
+    },
+  ];
+}
+
+async function postSalesChatJson(
+  endpoint: string,
+  payload: {
+    messages: { role: 'user' | 'assistant'; text: string }[];
+    pagePath: string;
+    host: string;
+  }
+): Promise<{
+  reply: string;
+  ready_for_whatsapp?: boolean;
+  whatsapp_prefill_message?: string;
+  lead_summary?: LeadSummary;
+}> {
+  const res = await fetch(endpoint, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/json',
+    },
+    body: JSON.stringify(payload),
+  });
+
+  const contentType = (res.headers.get('content-type') || '').toLowerCase();
+  if (!res.ok || !contentType.includes('application/json')) {
+    throw new Error('non_json_or_error');
+  }
+
+  const data = await res.json();
+  if (!data || typeof data.reply !== 'string' || !data.reply.trim()) {
+    throw new Error('invalid_payload');
+  }
+  return data;
 }
 
 export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage }) => {
@@ -158,14 +266,19 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
     };
   }, [currentPage]);
 
-  const [messages, setMessages] = useState<SalesChatMessage[]>(() => [
-    {
-      id: 'welcome-0',
-      role: 'assistant',
-      text: pageContext.hook.greeting,
-      timestamp: formatClock(),
-    },
-  ]);
+  const [messages, setMessages] = useState<SalesChatMessage[]>(() =>
+    loadStoredChatMessages(pageContext.hook.greeting)
+  );
+
+  // Persist active chat conversation in sessionStorage so navigating pages keeps the thread
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    try {
+      window.sessionStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(messages.slice(-30)));
+    } catch {
+      // Ignore storage quota errors
+    }
+  }, [messages]);
 
   // Refresh opening hook automatically if the visitor navigates before starting a conversation
   useEffect(() => {
@@ -218,23 +331,35 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
         .filter((m) => !m.isError)
         .map((m) => ({ role: m.role, text: m.text }));
 
-      const res = await fetch('/api/sales-chat', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          messages: apiMessages,
-          pagePath: pageContext.path,
-          host: pageContext.host,
-        }),
-      });
+      const requestPayload = {
+        messages: apiMessages,
+        pagePath: pageContext.path,
+        host: pageContext.host,
+      };
 
-      const data = await res.json();
-      if (!res.ok) {
-        throw new Error(
-          typeof data?.error === 'string'
-            ? data.error
-            : 'Unable to reach Evonix AI right now. You can chat directly on WhatsApp.'
-        );
+      let data: {
+        reply: string;
+        ready_for_whatsapp?: boolean;
+        whatsapp_prefill_message?: string;
+        lead_summary?: LeadSummary;
+      };
+
+      try {
+        data = await postSalesChatJson('/api/sales-chat', requestPayload);
+      } catch {
+        const cleanHost = pageContext.host.toLowerCase();
+        const isEvonixSubdomain =
+          cleanHost === 'tools.evonixtec.com' ||
+          cleanHost === 'store.evonixtec.com' ||
+          cleanHost === 'evonixtec.com';
+        if (isEvonixSubdomain) {
+          data = await postSalesChatJson(
+            'https://www.evonixtec.com/api/sales-chat',
+            requestPayload
+          );
+        } else {
+          throw new Error('sales_chat_unavailable');
+        }
       }
 
       const aiReply: SalesChatMessage = {
@@ -252,17 +377,13 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
       };
 
       setMessages((prev) => [...prev, aiReply]);
-    } catch (err) {
-      const errText =
-        err instanceof Error
-          ? err.message
-          : 'Connection hiccup. Tap below to message our team directly on WhatsApp.';
+    } catch {
       setMessages((prev) => [
         ...prev,
         {
           id: `err-${Date.now()}`,
           role: 'assistant',
-          text: errText,
+          text: POLITE_BUSY_FALLBACK_MESSAGE,
           timestamp: formatClock(),
           readyForWhatsApp: true,
           whatsappPrefillMessage: `${pageContext.hook.directWhatsAppText} Message: ${text}`,
@@ -275,6 +396,13 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
   };
 
   const handleResetChat = () => {
+    if (typeof window !== 'undefined') {
+      try {
+        window.sessionStorage.removeItem(CHAT_STORAGE_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+    }
     setMessages([
       {
         id: 'welcome-0',
@@ -314,12 +442,12 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
         </button>
       )}
 
-      {/* Responsive Chat Drawer / Window */}
+      {/* Responsive Chat Drawer / Window — Solid Opaque #FFFFFF Surface */}
       {isOpen && (
         <div
           role="dialog"
           aria-label="Evonix AI Solutions Advisor"
-          className="fixed inset-x-3 bottom-20 sm:inset-x-auto sm:left-6 sm:bottom-6 z-50 w-auto sm:w-[390px] max-w-[calc(100vw-24px)] h-[72vh] max-h-[580px] bg-white rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
+          className="fixed inset-x-3 bottom-20 sm:inset-x-auto sm:left-6 sm:bottom-6 z-[60] w-auto sm:w-[390px] max-w-[calc(100vw-24px)] h-[72vh] max-h-[580px] bg-[#ffffff] opacity-100 rounded-2xl border border-slate-200 shadow-2xl flex flex-col overflow-hidden"
         >
           {/* Header with Persistent Direct WhatsApp Link */}
           <div className="bg-slate-950 text-white px-4 py-3.5 border-b border-slate-800 shrink-0">
@@ -369,6 +497,14 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
                 href={directWhatsAppHref}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppHandoff({
+                    source: 'chat_header',
+                    funnel: 'direct_header',
+                    pagePath: pageContext.path,
+                    host: pageContext.host,
+                  })
+                }
                 className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-emerald-300 hover:text-white text-[11px] font-bold transition-colors shrink-0"
               >
                 <span>Chat Directly on WhatsApp</span>
@@ -377,8 +513,8 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
             </div>
           </div>
 
-          {/* Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5 bg-slate-50">
+          {/* Messages Scroll Area — Solid Opaque White (#FFFFFF) so background text never bleeds through */}
+          <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5 bg-[#ffffff] opacity-100">
             {messages.map((msg) => {
               const isUser = msg.role === 'user';
               return (
@@ -390,7 +526,7 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
                     className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-xs sm:text-[13px] leading-relaxed whitespace-pre-line shadow-2xs ${
                       isUser
                         ? 'bg-red-600 text-white rounded-br-sm'
-                        : 'bg-white text-slate-800 border border-slate-200 rounded-bl-sm'
+                        : 'bg-[#f8fafc] text-slate-900 border border-slate-200 rounded-bl-sm'
                     }`}
                   >
                     <p>{msg.text}</p>
@@ -402,6 +538,14 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
                           href={buildWhatsAppUrl(msg.whatsappPrefillMessage)}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() =>
+                            trackWhatsAppHandoff({
+                              source: 'chat_cta',
+                              funnel: msg.funnel || 'hisaab_trial',
+                              pagePath: pageContext.path,
+                              host: pageContext.host,
+                            })
+                          }
                           className="w-full inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md shadow-emerald-600/20 transition-all"
                         >
                           <CheckCircle2 className="w-4 h-4 shrink-0" />
@@ -448,13 +592,13 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Input Bar */}
+          {/* Input Bar — Solid Opaque White (#FFFFFF) */}
           <form
             onSubmit={(e) => {
               e.preventDefault();
               sendMessage(inputValue);
             }}
-            className="p-3 bg-white border-t border-slate-200 flex items-center gap-2 shrink-0"
+            className="p-3 bg-[#ffffff] opacity-100 border-t border-slate-200 flex items-center gap-2 shrink-0"
           >
             <input
               type="text"
@@ -464,7 +608,7 @@ export const LiveSupportChat: React.FC<LiveSupportChatProps> = ({ currentPage })
               maxLength={600}
               disabled={isSending}
               aria-label="Message Evonix AI"
-              className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-500 disabled:opacity-60"
+              className="flex-1 min-w-0 px-3.5 py-2.5 rounded-xl bg-[#f8fafc] border border-slate-200 text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-red-500 disabled:opacity-60"
             />
             <button
               type="submit"

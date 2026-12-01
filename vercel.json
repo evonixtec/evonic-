@@ -70,7 +70,7 @@
       "destination": "/blog/diagnosing-laptop-motherboard-short-circuits-chip-level/index.html"
     },
     {
-      "source": "/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
+      "source": "/((?!api(?:/|$)|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
       "destination": "/index.html"
     }
   ],
@@ -490,7 +490,7 @@
       "permanent": true
     },
     {
-      "source": "/:slug((?!etsy-trend-finder$|etsy-fee-calculator$|sitemap\\.xml$|sitemap-tools\\.xml$|robots\\.txt$|llms\\.txt$|llms-full\\.txt$|google[a-z0-9]+\\.html$|BingSiteAuth\\.xml$|pinterest-[a-z0-9_]+\\.html$|api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|og-image\\.jpg).+)",
+      "source": "/:slug((?!etsy-trend-finder$|etsy-fee-calculator$|sitemap\\.xml$|sitemap-tools\\.xml$|robots\\.txt$|llms\\.txt$|llms-full\\.txt$|google[a-z0-9]+\\.html$|BingSiteAuth\\.xml$|pinterest-[a-z0-9_]+\\.html$|api(?:/|$)|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|og-image\\.jpg).+)",
       "has": [
         {
           "type": "host",
@@ -530,6 +530,10 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
         }
       ]
     },

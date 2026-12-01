@@ -5,6 +5,12 @@ https://tools.evonixtec.com/sitemap.xml    /sitemap-tools.xml    200
 https://store.evonixtec.com/sitemap.xml    /sitemap-store.xml    200
 https://store.evonixtec.com/robots.txt     /robots-store.txt     200
 
+# Exempt /api/* across all domains so serverless API endpoints always return JSON (never index.html)
+https://www.evonixtec.com/api/*            /api/:splat           200
+https://tools.evonixtec.com/api/*          /api/:splat           200
+https://store.evonixtec.com/api/*          /api/:splat           200
+/api/*                                     /api/:splat           200
+
 # Store.evonixtec.com deprecated slug 301 redirects
 https://store.evonixtec.com/services/doorstep-support     https://store.evonixtec.com/hardware-repair       301!
 https://store.evonixtec.com/doorstep-support              https://store.evonixtec.com/hardware-repair       301!

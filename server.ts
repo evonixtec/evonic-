@@ -11,38 +11,20 @@ import {
   generateEvonixSalesReply,
   type SalesChatHistoryTurn,
 } from './server/evonixSalesAdvisorService';
+import { checkDistributedRateLimit } from './server/apiHttpUtils';
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-// Lightweight sliding-window rate limiter for public /api/* endpoints
-const rateBuckets = new Map<string, { count: number; resetAt: number }>();
-const RATE_WINDOW_MS = 60 * 1000;
-const RATE_MAX_REQUESTS = 45;
-
-function apiRateLimiter(req: Request, res: Response, next: NextFunction): void {
-  const ip =
-    (req.headers['x-forwarded-for'] as string)?.split(',')[0]?.trim() ||
-    req.socket.remoteAddress ||
-    'unknown';
-  const now = Date.now();
-  const bucket = rateBuckets.get(ip);
-
-  if (!bucket || bucket.resetAt <= now) {
-    if (rateBuckets.size > 2000) rateBuckets.clear();
-    rateBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
-    next();
-    return;
-  }
-
-  if (bucket.count >= RATE_MAX_REQUESTS) {
+async function apiRateLimiter(req: Request, res: Response, next: NextFunction): Promise<void> {
+  const bucket = req.path.replace(/^\/api\//, '').replace(/[^a-z0-9_-]/gi, '_') || 'api';
+  const result = await checkDistributedRateLimit(req, bucket, 45, 60_000);
+  if (!result.allowed) {
     res.status(429).json({
       error: 'Too many requests. Please wait a moment and try again.',
     });
     return;
   }
-
-  bucket.count += 1;
   next();
 }
 
@@ -57,9 +39,29 @@ async function startServer(): Promise<void> {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
 
-    // Prevent search engine indexation of JSON API endpoints
+    // API routes: CORS for all 3 Evonix domains, noindex, no-store, and preflight handling
     if (req.path.startsWith('/api/')) {
+      const origin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+      const allowedOrigins = new Set([
+        'https://www.evonixtec.com',
+        'https://evonixtec.com',
+        'https://tools.evonixtec.com',
+        'https://store.evonixtec.com',
+        'http://localhost:3000',
+        'http://127.0.0.1:3000',
+      ]);
+      if (allowedOrigins.has(origin)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+      }
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
+      res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
       res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      res.setHeader('Cache-Control', 'no-store');
+      if (req.method === 'OPTIONS') {
+        res.status(204).end();
+        return;
+      }
       next();
       return;
     }
@@ -400,6 +402,11 @@ async function startServer(): Promise<void> {
     }
   });
 
+  // Never let unmatched /api/* routes fall through to SPA HTML
+  app.all('/api/*', (_req: Request, res: Response) => {
+    res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
   // 4. Mount Vite Middleware in Development OR Serve Built Static Pages in Production
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');
@@ -418,6 +425,17 @@ async function startServer(): Promise<void> {
     app.get('*', (req: Request, res: Response) => {
       const host = (req.headers.host || '').split(':')[0].toLowerCase();
       const cleanPath = req.path.replace(/^\/+|\/+$/g, '');
+      const notFoundHtml = path.resolve(distDir, '404.html');
+
+      const sendTrue404 = () => {
+        res.status(404);
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+        if (fs.existsSync(notFoundHtml)) {
+          res.sendFile(notFoundHtml);
+          return;
+        }
+        res.sendFile(path.resolve(distDir, 'index.html'));
+      };
 
       // Serve store.evonixtec.com self-canonical pre-rendered HTML files when hosted on store subdomain
       if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
@@ -426,6 +444,10 @@ async function startServer(): Promise<void> {
           : path.resolve(distDir, 'store-site', 'index.html');
         if (storeCandidate.startsWith(distDir + path.sep) && fs.existsSync(storeCandidate)) {
           res.sendFile(storeCandidate);
+          return;
+        }
+        if (/^(product|blog)\//i.test(cleanPath)) {
+          sendTrue404();
           return;
         }
         const storeHomeFallback = path.resolve(distDir, 'store-site', 'index.html');
@@ -439,6 +461,11 @@ async function startServer(): Promise<void> {
         const candidate = path.resolve(distDir, cleanPath, 'index.html');
         if (candidate.startsWith(distDir + path.sep) && fs.existsSync(candidate)) {
           res.sendFile(candidate);
+          return;
+        }
+        // Return true HTTP 404 (not soft 200) for invalid /product/*, /blog/*, or /tools/* slugs
+        if (/^(product|blog|tools)\//i.test(cleanPath)) {
+          sendTrue404();
           return;
         }
       }

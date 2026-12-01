@@ -23,7 +23,9 @@ import {
   Printer,
   RefreshCw,
   AlertTriangle,
+  ExternalLink,
 } from 'lucide-react';
+import { EXPANDED_SERVICE_PILLARS } from '../data/softwareProducts';
 
 interface CoreServiceItem {
   id: string;
@@ -314,6 +316,118 @@ export const Services: React.FC<ServicesProps> = ({
 
   return (
     <div className="bg-white text-slate-900">
+      {/* ========================================================
+          0. EXPANDED 7-PILLAR AGENCY SERVICES CATALOG
+         ======================================================== */}
+      <section
+        id="full-agency-services"
+        className="py-16 sm:py-20 bg-white border-b border-[#E5E7EB]"
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left">
+            <div className="max-w-3xl space-y-2.5">
+              <p className="text-xs font-semibold text-[#C81E1E]">
+                Full-Service Software &amp; Digital Agency · 7 Core Pillars
+              </p>
+              <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
+                Everything Your Business Needs Under One Roof
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
+                From offline-first ERPs and e-commerce stores to WhatsApp AI chatbots, technical SEO, and Sialkot POS hardware — delivered by one engineering team across UAE, UK, USA, Saudi Arabia, and Pakistan.
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 self-start lg:self-auto">
+              <a
+                href="/products"
+                onClick={(e) => {
+                  if (onNavigatePage) {
+                    e.preventDefault();
+                    onNavigatePage('products');
+                  }
+                }}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Browse 45 Software Products</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+              {onSelectServiceForQuote && (
+                <button
+                  type="button"
+                  onClick={() => onSelectServiceForQuote('Custom Agency Project Scope')}
+                  className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#FAFAF9] hover:bg-slate-100 text-slate-900 font-semibold text-sm border border-[#E5E7EB] transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <span>Book Free Consultation</span>
+                </button>
+              )}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {EXPANDED_SERVICE_PILLARS.map((pillar) => (
+              <article
+                key={pillar.id}
+                id={`service-pillar-${pillar.id}`}
+                className="bg-[#FAFAF9] border border-[#E5E7EB] hover:border-slate-300 rounded-xl p-6 flex flex-col justify-between transition-colors text-left"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-lg font-semibold text-slate-900 leading-snug">
+                      {pillar.title}
+                    </h3>
+                    <span className="font-mono text-xs font-semibold text-[#C81E1E] tabular-nums shrink-0">
+                      {pillar.num}
+                    </span>
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                    {pillar.summary}
+                  </p>
+
+                  <ul className="space-y-2 pt-3 border-t border-[#E5E7EB] text-xs sm:text-sm text-slate-800">
+                    {pillar.items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <Check className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                        <span className="leading-snug">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="pt-4 mt-5 border-t border-[#E5E7EB]">
+                  {pillar.externalUrl ? (
+                    <a
+                      href={pillar.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs font-semibold text-[#C81E1E] hover:text-[#A6171E] inline-flex items-center gap-1.5"
+                    >
+                      <span>{pillar.ctaLabel}</span>
+                      <ExternalLink className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (pillar.targetPage && onNavigatePage) {
+                          onNavigatePage(pillar.targetPage);
+                        } else if (onSelectServiceForQuote) {
+                          onSelectServiceForQuote(pillar.title);
+                        }
+                      }}
+                      className="text-xs font-semibold text-[#C81E1E] hover:text-[#A6171E] inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <span>{pillar.ctaLabel}</span>
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ========================================================
           1. SOLUTIONS BY BUSINESS TYPE (Evonix Hisaab Pro)
          ======================================================== */}

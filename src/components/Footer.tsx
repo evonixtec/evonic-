@@ -160,6 +160,18 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               <span>Core Services</span>
             </h3>
             <ul className="space-y-2 text-slate-200">
+              <li className="text-white">
+                <a
+                  href="/products"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigate('products');
+                  }}
+                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-semibold"
+                >
+                  Our Products (45 Systems)
+                </a>
+              </li>
               <li className="text-slate-200">
                 <a
                   href="/services"
@@ -721,6 +733,31 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                 Certified IT Hardware, POS Billing Counters, Thermal Printers &amp; Laptops
               </p>
             </a>
+          </div>
+        </div>
+
+        {/* 3B. Authentic Evonix Credentials Trust Strip */}
+        <div
+          aria-label="Evonix Technologies Credentials"
+          className="mb-6 rounded-xl bg-white/[0.04] border border-white/10 px-4 py-3.5"
+        >
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div className="flex items-center gap-2 text-slate-200">
+              <ShieldCheck className="w-4 h-4 text-[#F87171] shrink-0" />
+              <span className="font-medium">SECP Registered</span>
+            </div>
+            <div className="flex items-center gap-2 text-slate-200">
+              <Globe className="w-4 h-4 text-[#F87171] shrink-0" />
+              <span className="font-medium">UAE &amp; Pakistan Operations</span>
+            </div>
+            <div className="flex items-center gap-2 text-slate-200">
+              <Building2 className="w-4 h-4 text-[#F87171] shrink-0" />
+              <span className="font-medium">FTA VAT 201 / PINT AE Ready</span>
+            </div>
+            <div className="flex items-center gap-2 text-slate-200">
+              <Cpu className="w-4 h-4 text-[#F87171] shrink-0" />
+              <span className="font-medium">Offline-First Architecture</span>
+            </div>
           </div>
         </div>
 

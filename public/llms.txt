@@ -12,10 +12,11 @@ Evonix Technologies builds 100% offline Windows ERP & POS software (Evonix Hisaa
 
 ## Additional ERP, POS & Agency Pages
 
+- [Our Products — 45 Offline ERP, POS & Business Systems](https://www.evonixtec.com/products): Complete filterable catalog of 45 ready-to-deploy offline-first ERP, POS, healthcare, e-commerce, education, and business software systems across 8 categories (Evonix Signature ERPs, Retail & POS, Industry & Trade, Healthcare, E-Commerce, Education, Business & Services, and Fitness & Beauty). All systems start with a 15-day free trial via WhatsApp onboarding.
 - [Evonix Hisaab Pro — Computer, IT & Printer Services Edition](https://www.evonixtec.com/services/erp-pos-software/computer-it-printers): Offline Windows POS & ERP with serial/warranty tracking, container lot splitting, 80mm thermal receipts, unified Customer & Supplier Khata, and 15-day free trial request.
 - [Evonix Hisaab Pro Installation & Setup Guide (Windows Offline ERP & POS)](https://www.evonixtec.com/installation-guide): Step-by-step installation, license activation, and 80mm thermal printer setup guide for Evonix Hisaab Pro desktop ERP & POS software.
 - [Sialkot Export ERP Software](https://www.evonixtec.com/sialkot-export-erp): Offline-first ERP for Sialkot surgical, sports, and leather manufacturers covering raw material lots, Bill of Materials (BOM), batch costing, and WeBOC/customs export docs.
-- [All Software & IT Services](https://www.evonixtec.com/services): Complete overview of custom software, ERP/POS, web engineering, and UAE 2027 E-Invoicing readiness.
+- [All Software & Agency Services (7 Core Pillars)](https://www.evonixtec.com/services): Full-service catalog covering Software & ERP, Web & App Development, E-Commerce Solutions, AI & Business Automation, Design & Branding, Digital Growth & Marketing, and Cloud & IT Infrastructure, plus UAE 2027 E-Invoicing readiness.
 - [Client Portfolio](https://www.evonixtec.com/portfolio): Delivered UAE corporate portals, retail POS rollouts, and Sialkot manufacturing systems.
 
 ## Standalone Etsy Seller Tools (`tools.evonixtec.com`)
@@ -47,7 +48,7 @@ Evonix Technologies builds 100% offline Windows ERP & POS software (Evonix Hisaa
 - [US Duty & Nexus Estimator](https://www.evonixtec.com/tools/us-duty-nexus-estimator): US import duty and economic sales tax nexus estimator.
 - [CE & UKCA Compliance Generator](https://www.evonixtec.com/tools/ce-ukca-compliance-generator): Declaration of Conformity template generator for European and UK export shipments.
 - [Factory ERP & Customs Network Latency Benchmark](https://www.evonixtec.com/tools/factory-network-tester): Dual-WAN ping jitter and WeBOC customs gateway stability benchmark.
-- [Hardware Store & Sialkot Repair Portal](https://store.evonixtec.com): 80mm thermal receipt printers, barcode label printers, scanners, touch POS terminals, and bench repair tracking (`https://store.evonixtec.com/live-repair-tracker`, `https://store.evonixtec.com/printer-troubleshooter`).
+- [Hardware Store & Sialkot Repair Portal](https://store.evonixtec.com): 80mm thermal receipt printers, barcode label printers, scanners, touch POS terminals, and bench hardware repair (`https://store.evonixtec.com/hardware-repair`, `https://store.evonixtec.com/printers`).
 
 ## Featured Technical Guides
 
@@ -68,4 +69,5 @@ Evonix Technologies builds 100% offline Windows ERP & POS software (Evonix Hisaa
 - [Full LLM Specification](https://www.evonixtec.com/llms-full.txt)
 - [Main XML Sitemap](https://www.evonixtec.com/sitemap.xml)
 - [Tools Subdomain Sitemap](https://tools.evonixtec.com/sitemap.xml)
+- [Hardware Store Sitemap](https://store.evonixtec.com/sitemap.xml)
 - [AI Catalog Manifest](https://www.evonixtec.com/ai-catalog.json)

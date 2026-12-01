@@ -28,6 +28,7 @@ import {
 import { ThemeSwitcher } from './ThemeSwitcher';
 import { isToolPage } from '../lib/toolUtils';
 import { isToolsSubdomain, isStoreSubdomain, getMainAgencyDomainUrl, getToolsDomainUrl, getStoreDomainUrl } from '../lib/domainUtils';
+import { PRODUCT_CATEGORIES, SOFTWARE_PRODUCTS, EXPANDED_SERVICE_PILLARS } from '../data/softwareProducts';
 
 import { NavPageId } from '../types';
 export type { NavPageId };
@@ -144,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             className="hidden lg:flex items-center gap-0.5 xl:gap-1 min-w-0"
             aria-label="Main Navigation"
           >
-            {/* 1. Software Services + Dropdown */}
+            {/* 1. Products (45 Systems) + Services (7 Pillars) Mega-Menus */}
             {!isSubTools && !isSubStore && (() => {
               const isPosRoute =
                 currentPage === 'services' &&
@@ -153,6 +154,103 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               return (
                 <>
+                  {/* 1. Products Mega-Menu (45 ERP/POS Systems across 8 Categories) */}
+                  <div
+                    className="relative"
+                    onMouseEnter={() => setActiveDropdown('products')}
+                    onMouseLeave={() => setActiveDropdown(null)}
+                  >
+                    <a
+                      href="/products"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        handlePageSelect('products', 'all');
+                      }}
+                      className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap shrink-0 ${
+                        currentPage === 'products'
+                          ? 'text-[#C81E1E] font-semibold bg-slate-100/80'
+                          : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
+                      }`}
+                      aria-expanded={activeDropdown === 'products'}
+                    >
+                      <span>Products</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                          activeDropdown === 'products' ? 'rotate-180 text-[#C81E1E]' : 'text-slate-400'
+                        }`}
+                      />
+                    </a>
+
+                    {activeDropdown === 'products' && (
+                      <div className="absolute top-full left-0 w-[540px] pt-1.5 z-50">
+                        <div className="bg-white rounded-xl shadow-xl border border-slate-200 p-4 space-y-3">
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                            <div>
+                              <div className="text-xs font-semibold text-slate-900">
+                                Evonix Software Catalog (45 Ready Systems)
+                              </div>
+                              <div className="text-[11px] text-slate-500">
+                                100% Offline-First Windows ERP, POS &amp; Business Platforms
+                              </div>
+                            </div>
+                            <span className="text-[11px] font-semibold text-[#C81E1E]">
+                              15-Day Free Trial
+                            </span>
+                          </div>
+
+                          <div className="grid grid-cols-2 gap-1.5">
+                            {PRODUCT_CATEGORIES.map((cat) => {
+                              const count = SOFTWARE_PRODUCTS.filter((p) => p.categoryId === cat.id).length;
+                              return (
+                                <a
+                                  key={cat.id}
+                                  href="/products"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    handlePageSelect('products', cat.id);
+                                  }}
+                                  className="p-2.5 rounded-lg hover:bg-[#FAFAF9] border border-transparent hover:border-slate-200 transition-colors flex items-center justify-between gap-2 group cursor-pointer"
+                                >
+                                  <span className="text-xs font-medium text-slate-800 group-hover:text-[#C81E1E] transition-colors">
+                                    {cat.label}
+                                  </span>
+                                  <span className="font-mono text-[11px] text-slate-400 group-hover:text-slate-700 tabular-nums">
+                                    {count}
+                                  </span>
+                                </a>
+                              );
+                            })}
+                          </div>
+
+                          <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-3">
+                            <a
+                              href="/sialkot-export-erp"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handlePageSelect('sialkot-export-erp');
+                              }}
+                              className="text-xs font-medium text-slate-600 hover:text-[#C81E1E] transition-colors"
+                            >
+                              Flagship: Sialkot Export ERP &rarr;
+                            </a>
+                            <a
+                              href="/products"
+                              onClick={(e) => {
+                                e.preventDefault();
+                                handlePageSelect('products', 'all');
+                              }}
+                              className="py-1.5 px-3.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+                            >
+                              <span>View All 45 Products</span>
+                              <ArrowRight className="w-3 h-3" />
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* 2. Services Mega-Menu (All 7 Agency Service Pillars) */}
                   <div
                     className="relative"
                     onMouseEnter={() => setActiveDropdown('services')}
@@ -175,7 +273,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       }`}
                       aria-expanded={activeDropdown === 'services'}
                     >
-                      <span>Software Services</span>
+                      <span>Services</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 transition-transform duration-200 ${
                           activeDropdown === 'services' ? 'rotate-180 text-[#C81E1E]' : 'text-slate-400'
@@ -184,151 +282,100 @@ export const Navbar: React.FC<NavbarProps> = ({
                     </a>
 
                     {activeDropdown === 'services' && (
-                      <div className="absolute top-full left-0 w-84 pt-1.5 z-50">
-                        <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-2 space-y-1">
-                          <div className="px-2.5 py-1.5 text-[11px] font-semibold text-slate-500 flex items-center justify-between border-b border-slate-100 mb-1">
-                            <span>Services &amp; Solutions</span>
-                            <span className="text-[#C81E1E]">UAE · UK · USA · PK</span>
+                      <div className="absolute top-full -left-24 w-[760px] pt-1.5 z-50">
+                        <div className="bg-white rounded-xl shadow-xl border border-slate-200 p-4 space-y-3">
+                          <div className="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span className="text-xs font-semibold text-slate-900">
+                              7 Full-Stack Agency Service Pillars
+                            </span>
+                            <span className="text-[11px] font-semibold text-[#C81E1E]">
+                              UAE · UK · USA · KSA · Pakistan
+                            </span>
                           </div>
 
-                          <a
-                            href="/services/custom-software-development"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handlePageSelect('custom-software-development');
-                            }}
-                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
-                          >
-                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
-                              <Cpu className="w-3.5 h-3.5" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                Custom Software Development
+                          <div className="grid grid-cols-3 gap-3">
+                            {EXPANDED_SERVICE_PILLARS.map((pillar) => (
+                              <div
+                                key={pillar.id}
+                                className="p-2.5 rounded-lg bg-[#FAFAF9] border border-slate-100 space-y-1.5"
+                              >
+                                <div className="text-xs font-semibold text-slate-900 flex items-center justify-between">
+                                  <span>{pillar.title}</span>
+                                  <span className="font-mono text-[10px] text-[#C81E1E]">
+                                    {pillar.num}
+                                  </span>
+                                </div>
+                                <ul className="space-y-1 text-[11px] text-slate-600">
+                                  {pillar.items.map((item) => (
+                                    <li key={item} className="leading-snug">
+                                      {pillar.externalUrl ? (
+                                        <a
+                                          href={pillar.externalUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="hover:text-[#C81E1E] transition-colors"
+                                        >
+                                          {item}
+                                        </a>
+                                      ) : (
+                                        <button
+                                          type="button"
+                                          onClick={() =>
+                                            handlePageSelect(
+                                              (pillar.targetPage || 'services') as NavPageId
+                                            )
+                                          }
+                                          className="text-left hover:text-[#C81E1E] transition-colors cursor-pointer"
+                                        >
+                                          {item}
+                                        </button>
+                                      )}
+                                    </li>
+                                  ))}
+                                </ul>
                               </div>
-                              <div className="text-[11px] text-slate-500 line-clamp-1">
-                                Desktop, Cloud SaaS &amp; AI Automation
-                              </div>
-                            </div>
-                          </a>
+                            ))}
 
-                          <a
-                            href="/services/erp-pos-software"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handlePageSelect('erp-pos-software');
-                            }}
-                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
-                          >
-                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
-                              <Monitor className="w-3.5 h-3.5" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                ERP &amp; Offline POS Software
+                            <div className="p-2.5 rounded-lg bg-slate-900 text-white flex flex-col justify-between space-y-2 col-span-2">
+                              <div>
+                                <div className="text-[11px] font-semibold text-red-300">
+                                  Regional Desk
+                                </div>
+                                <div className="text-xs font-semibold text-white mt-0.5">
+                                  UAE Software, VAT 201 &amp; 2027 PINT-AE Desk
+                                </div>
+                                <p className="text-[11px] text-slate-300 mt-1">
+                                  Dedicated Dubai, Sharjah, Ajman &amp; Abu Dhabi custom software and ERP onboarding.
+                                </p>
                               </div>
-                              <div className="text-[11px] text-slate-500 line-clamp-1">
-                                Evonix Hisaab Pro · 7 Industry Editions
-                              </div>
-                            </div>
-                          </a>
-
-                          <a
-                            href="/services/web-ecommerce-development"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handlePageSelect('web-ecommerce-development');
-                            }}
-                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
-                          >
-                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
-                              <Globe className="w-3.5 h-3.5" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                Web &amp; E-Commerce Agency
-                              </div>
-                              <div className="text-[11px] text-slate-500 line-clamp-1">
-                                High-Speed SEO Websites &amp; Online Stores
+                              <div className="flex flex-wrap items-center gap-2 pt-1">
+                                <a
+                                  href="/software-development-company-uae"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    handlePageSelect('software-development-company-uae');
+                                  }}
+                                  className="px-3 py-1.5 rounded-md bg-[#C81E1E] hover:bg-[#A6171E] text-white text-[11px] font-semibold transition-colors"
+                                >
+                                  UAE Solutions &rarr;
+                                </a>
+                                <a
+                                  href="/services"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    handlePageSelect('services');
+                                  }}
+                                  className="px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-[11px] font-semibold transition-colors"
+                                >
+                                  All Services
+                                </a>
                               </div>
                             </div>
-                          </a>
-
-                          <a
-                            href="/software-development-company-uae"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handlePageSelect('software-development-company-uae');
-                            }}
-                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
-                          >
-                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
-                              <MapPin className="w-3.5 h-3.5" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                UAE Software Solutions
-                              </div>
-                              <div className="text-[11px] text-slate-500 line-clamp-1">
-                                Dubai, Sharjah, Ajman &amp; Abu Dhabi Desk
-                              </div>
-                            </div>
-                          </a>
-
-                          <a
-                            href="/sialkot-export-erp"
-                            onClick={(e) => {
-                              e.preventDefault();
-                              handlePageSelect('sialkot-export-erp');
-                            }}
-                            className="w-full text-left p-2 rounded-lg hover:bg-slate-50 transition-colors flex items-start gap-2.5 group cursor-pointer"
-                          >
-                            <div className="p-1.5 rounded-md bg-slate-100 text-slate-700 group-hover:bg-[#C81E1E] group-hover:text-white transition-colors flex-shrink-0 mt-0.5">
-                              <Boxes className="w-3.5 h-3.5" />
-                            </div>
-                            <div>
-                              <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
-                                Sialkot Export ERP Software
-                              </div>
-                              <div className="text-[11px] text-slate-500 line-clamp-1">
-                                Factory Batch Control &amp; WeBOC Sync
-                              </div>
-                            </div>
-                          </a>
-
-                          <div className="pt-1.5 border-t border-slate-100">
-                            <a
-                              href="/services"
-                              onClick={(e) => {
-                                e.preventDefault();
-                                handlePageSelect('services');
-                              }}
-                              className="w-full py-1.5 px-3 rounded-lg bg-slate-50 hover:bg-slate-100 text-center text-xs font-semibold text-[#C81E1E] flex items-center justify-center gap-1 cursor-pointer transition-colors"
-                            >
-                              <span>All Software Services</span>
-                              <ArrowRight className="w-3 h-3" />
-                            </a>
                           </div>
                         </div>
                       </div>
                     )}
                   </div>
-
-                  {/* 2. POS Software Pricing */}
-                  <a
-                    href="/services/software-pos"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handlePageSelect('services', 'software-pos');
-                    }}
-                    className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                      isPosRoute
-                        ? 'text-[#C81E1E] font-semibold bg-slate-100/80'
-                        : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
-                    }`}
-                  >
-                    POS Pricing
-                  </a>
 
                   {/* 3. Sialkot Export ERP */}
                   <a
@@ -343,7 +390,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
                   >
-                    Sialkot Export ERP
+                    Export ERP
                   </a>
 
                   {/* 4. Free Business Tools */}
@@ -1105,6 +1152,23 @@ export const Navbar: React.FC<NavbarProps> = ({
               <span>{isSub ? 'All Tools Hub' : 'Home'}</span>
             </button>
 
+            {/* Products (45 Software Systems) Mobile Link */}
+            {!isSubTools && !isSubStore && (
+              <a
+                href="/products"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handlePageSelect('products', 'all');
+                }}
+                className={`w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold flex items-center justify-between ${
+                  currentPage === 'products' ? 'bg-red-50 text-[#C81E1E]' : 'text-slate-800 hover:bg-slate-100'
+                }`}
+              >
+                <span>Our Products (45 ERP &amp; POS Systems)</span>
+                <span className="font-mono text-[11px] font-semibold text-[#C81E1E]">45</span>
+              </a>
+            )}
+
             {/* Services with expandable sub-items */}
             <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
               <button
@@ -1113,7 +1177,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 }
                 className="w-full text-left px-3.5 py-2.5 text-sm font-bold text-slate-800 flex items-center justify-between bg-slate-50"
               >
-                <span>Services</span>
+                <span>Services (7 Pillars)</span>
                 <ChevronDown
                   className={`w-4 h-4 transition-transform ${
                     mobileExpandedSection === 'services' ? 'rotate-180 text-red-600' : ''

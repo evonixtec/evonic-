@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { getHardwareDeviceId, activateLicenseKey, isToolUnlocked } from '../lib/licenseSystem';
 import SpecialOfferBanner from './common/SpecialOfferBanner';
+import OwnStoreSavingsCta from './tools/OwnStoreSavingsCta';
 
 // Preserved payment setting for future monetization reactivation
 export const PAYONEER_PAYMENT_URL = 'https://link.payoneer.com/Token?t=92EF253542CE4D4DA2F32B91E7DB463F&src=pl';
@@ -957,6 +958,34 @@ Calculated via EVONIX Technologies: https://www.evonixtec.com/amazon-fba-fee-cal
               </div>
             </div>
           </div>
+
+          {/* Own Store Savings & WhatsApp Consultation CTA Block */}
+          <OwnStoreSavingsCta
+            toolName="Amazon FBA Fee Calculator"
+            platformName="Amazon FBA"
+            subtitleLabel="Amazon FBA Fees vs. Independent Store"
+            headline="How Much Does Amazon Take per Year as You Scale?"
+            feeMetricLabel="Est. Annual Amazon Fees"
+            feeBreakdownNote={`Referral (${effectiveReferralRate}%) + FBA pick/pack${applyFuelSurcharge ? ' + 3.5% fuel' : ''}${isPeakSeason ? ' + Q4 peak' : ''} + storage`}
+            ownStoreLabel="Est. Own-Store Card Processing"
+            ownStoreNote="Approx. 2.9% + $0.30 direct gateway (0% marketplace referral cut)"
+            perOrderRevenue={salePrice}
+            perOrderPlatformFee={totalAmazonFeesPerUnit}
+            ownStorePerOrderFee={salePrice * 0.029 + 0.3}
+            storeBuildBenchmark={2500}
+            extraContext={`${effectiveReferralRate}% referral tier · ${currency}`}
+            formatMoney={(valInUsd, decimals = 2) => {
+              const converted = valInUsd * currentCurrency.rateFromUsd;
+              if (currency === 'PKR' || decimals === 0) {
+                return `${currentCurrency.symbol}${Math.round(converted).toLocaleString('en-US')}`;
+              }
+              return `${currentCurrency.symbol}${converted.toLocaleString('en-US', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals,
+              })}`;
+            }}
+            ctaDescription="Keep repeat buyers off Amazon's 15%+ referral cut and rising 2026 FBA surcharges. Evonix Technologies builds custom direct-to-consumer e-commerce storefronts and inventory/ERP systems for scaling brands across the USA, UK, UAE, and globally."
+          />
 
           {/* ========================================================
               PART 6 SEO CONTENT SECTION - VERBATIM H1/H2 TAGS & FAQ

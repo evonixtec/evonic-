@@ -2,6 +2,7 @@ import { NavPageId } from '../components/Navbar';
 import type { BlogPost } from '../data/blogs/types';
 import type { ShopProduct } from '../types';
 import type { StoreCategoryDef } from '../data/storeCategories';
+import { SOFTWARE_PRODUCTS } from '../data/softwareProducts';
 
 export interface PageMetadata {
   title: string;
@@ -665,6 +666,29 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
       'export manufacturing ERP',
       'Dubai software expertise',
       'Evonix Technologies',
+    ],
+  },
+
+  products: {
+    title: 'Our Products — 45 Offline ERP, POS & Business Systems | Evonix',
+    description:
+      'Browse 45 ready-to-deploy offline-first ERP, POS, healthcare, e-commerce, education, and business software systems by Evonix Technologies. Start a 15-day free trial.',
+    ogTitle: 'Our Products — 45 Offline ERP, POS & Business Systems | Evonix',
+    ogDescription:
+      'From retail shops and pharmacies to export factories and e-commerce stores — browse 45 offline-first ERP, POS, and management systems with a 15-day free trial.',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    canonicalUrl: `${BASE_URL}/products`,
+    keywords: [
+      'Evonix Hisaab Pro',
+      'offline ERP software',
+      'offline POS software Pakistan',
+      'UAE VAT POS software',
+      'Sialkot export ERP',
+      'pharmacy POS software',
+      'school management system',
+      'hospital management system',
+      'business management software catalog',
     ],
   },
 
@@ -2263,6 +2287,49 @@ function generateRouteStructuredData(pageId: NavPageId): object {
             },
           },
         ],
+      }
+    );
+  } else if (pageId === 'products') {
+    const pageUrl = `${BASE_URL}/products`;
+    graph.push(
+      buildBreadcrumbSchema([
+        { name: 'Home', url: `${BASE_URL}/` },
+        { name: 'Our Products', url: pageUrl },
+      ]),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: meta.title,
+        description: meta.description,
+        breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+        publisher: { '@id': `${BASE_URL}/#organization` },
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${pageUrl}#itemlist`,
+        name: 'Evonix Technologies 45 Business Software, ERP & POS Systems',
+        numberOfItems: SOFTWARE_PRODUCTS.length,
+        itemListElement: SOFTWARE_PRODUCTS.map((product, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'SoftwareApplication',
+            name: product.name,
+            applicationCategory: 'BusinessApplication',
+            applicationSubCategory: product.categoryLabel,
+            operatingSystem: 'Windows 10, Windows 11, Web',
+            description: product.description,
+            url: `${pageUrl}#${product.slug}`,
+            publisher: { '@id': `${BASE_URL}/#organization` },
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'USD',
+              description: '100% Free 15-Day Evaluation Trial on Windows PC',
+            },
+          },
+        })),
       }
     );
   }

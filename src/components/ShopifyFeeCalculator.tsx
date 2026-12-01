@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { getHardwareDeviceId, activateLicenseKey, isToolUnlocked } from '../lib/licenseSystem';
 import SpecialOfferBanner from './common/SpecialOfferBanner';
+import OwnStoreSavingsCta from './tools/OwnStoreSavingsCta';
 
 // Preserved payment setting for future monetization reactivation
 export const PAYONEER_PAYMENT_URL = 'https://link.payoneer.com/Token?t=92EF253542CE4D4DA2F32B91E7DB463F&src=pl';
@@ -437,6 +438,42 @@ export default function ShopifyFeeCalculator() {
             </div>
           </div>
         </div>
+
+        {/* Own Store Savings & WhatsApp Consultation CTA Block */}
+        {(() => {
+          const activePlan = SHOPIFY_PLANS.find((p) => p.id === planId) || SHOPIFY_PLANS[0];
+          const grossPerOrder = retailPrice + shippingCharged;
+          const shopifyPerOrderFee = numOrders > 0 ? totalPlatformFees / numOrders : 0;
+          const ownStoreDirectFee = grossPerOrder * 0.025 + 0.3;
+          return (
+            <OwnStoreSavingsCta
+              toolName="Shopify Fee Calculator"
+              platformName="Shopify"
+              subtitleLabel="Shopify Subscription + Gateway Penalties vs. Owned Storefront"
+              headline="How Much Do Shopify Subscriptions & Gateway Fees Cost per Year?"
+              feeMetricLabel="Est. Annual Shopify Fees"
+              feeBreakdownNote={`${activePlan.name} + ${activePlan.onlineRate}% processing${!useShopifyPayments ? ` + ${activePlan.thirdPartyFee}% third-party penalty` : ''}`}
+              ownStoreLabel="Est. Custom Store Direct Processing"
+              ownStoreNote="Approx. 2.5% + $0.30 direct gateway ($0 monthly Shopify subscription or app tax)"
+              perOrderRevenue={grossPerOrder}
+              perOrderPlatformFee={shopifyPerOrderFee}
+              annualFixedPlatformCost={activePlan.monthlyCost * 12}
+              ownStorePerOrderFee={ownStoreDirectFee}
+              storeBuildBenchmark={2500}
+              extraContext={`${activePlan.name}${!useShopifyPayments ? ' · Third-Party Gateway' : ''}`}
+              formatMoney={(val, decimals = 2) => {
+                if (decimals === 0) {
+                  return `$${Math.round(val).toLocaleString('en-US')}`;
+                }
+                return `$${val.toLocaleString('en-US', {
+                  minimumFractionDigits: decimals,
+                  maximumFractionDigits: decimals,
+                })}`;
+              }}
+              ctaDescription="Tired of recurring Shopify plan upgrades, paid app subscriptions, and third-party gateway penalties? Evonix Technologies builds fast, fully owned custom e-commerce stores and POS/inventory ERPs with zero monthly platform rent."
+            />
+          );
+        })()}
 
         {/* ========================================================
             PART 6 SEO CONTENT SECTION - VERBATIM H1/H2 TAGS & FAQ

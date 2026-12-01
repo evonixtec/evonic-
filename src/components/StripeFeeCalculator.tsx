@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { getHardwareDeviceId, activateLicenseKey, isToolUnlocked } from '../lib/licenseSystem';
 import SpecialOfferBanner from './common/SpecialOfferBanner';
+import OwnStoreSavingsCta from './tools/OwnStoreSavingsCta';
 
 // Preserved payment setting for future monetization reactivation
 export const PAYONEER_PAYMENT_URL = 'https://link.payoneer.com/Token?t=92EF253542CE4D4DA2F32B91E7DB463F&src=pl';
@@ -454,6 +455,33 @@ export default function StripeFeeCalculator() {
             </div>
           </div>
         </div>
+
+        {/* Own Store Savings & WhatsApp Consultation CTA Block */}
+        <OwnStoreSavingsCta
+          toolName="Stripe Fee Calculator"
+          platformName="Stripe"
+          subtitleLabel="High-Fee Processing vs. Custom Own-Store Billing"
+          headline="How Much Do Stripe & Platform Cuts Cost You Every Year?"
+          feeMetricLabel="Est. Annual Stripe Fees"
+          feeBreakdownNote={`${isInternationalCard ? country.internationalRate : country.domesticRate}% + ${country.symbol}${country.fixedFee.toFixed(2)} ${isInternationalCard ? 'intl' : 'domestic'}${currencyConversion ? ' + 1% FX' : ''}${platformSaaSCut > 0 ? ` + ${platformSaaSCut}% SaaS cut` : ''}`}
+          ownStoreLabel="Est. Direct / Local Settlement"
+          ownStoreNote="Approx. 1.5% local bank/ACH & direct storefront checkout (0% SaaS middleman)"
+          perOrderRevenue={numTransactions > 0 ? grossCharge / numTransactions : amountInput}
+          perOrderPlatformFee={numTransactions > 0 ? stripeFeeTotal / numTransactions : 0}
+          ownStorePerOrderFee={(numTransactions > 0 ? grossCharge / numTransactions : amountInput) * 0.015}
+          storeBuildBenchmark={2500}
+          extraContext={`${country.name} · ${effectiveFeePercent.toFixed(2)}% effective fee`}
+          formatMoney={(val, decimals = 2) => {
+            if (decimals === 0) {
+              return `${country.symbol}${Math.round(val).toLocaleString('en-US')}`;
+            }
+            return `${country.symbol}${val.toLocaleString('en-US', {
+              minimumFractionDigits: decimals,
+              maximumFractionDigits: decimals,
+            })}`;
+          }}
+          ctaDescription="Stop losing extra margin to cross-border FX markups and third-party SaaS commissions. Evonix Technologies builds custom e-commerce storefronts, multi-gateway checkout systems, and automated ERP/invoicing workflows tailored to your market."
+        />
 
         {/* ========================================================
             PART 6 SEO CONTENT SECTION - VERBATIM H1/H2 TAGS & FAQ

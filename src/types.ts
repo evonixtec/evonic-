@@ -1,5 +1,6 @@
 export type NavPageId =
   | 'home'
+  | 'products'
   | 'services'
   | 'portfolio'
   | 'shop'

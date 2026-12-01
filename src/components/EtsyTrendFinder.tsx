@@ -448,6 +448,10 @@ export const EtsyTrendFinder: React.FC<EtsyTrendFinderProps> = ({ onNavigatePage
           timeframe: targetTf,
         });
         const res = await fetch(`/api/etsy/trends?${params.toString()}`);
+        const contentType = res.headers.get('content-type') || '';
+        if (!contentType.includes('application/json')) {
+          throw new Error('Trend intelligence service is temporarily unavailable. Please try again in a moment.');
+        }
         const payload = (await res.json()) as EtsyTrendResponse & { error?: string };
         if (!res.ok) {
           throw new Error(payload.error || 'Could not load trend intelligence.');
@@ -663,6 +667,10 @@ export const EtsyTrendFinder: React.FC<EtsyTrendFinderProps> = ({ onNavigatePage
           geo,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('AI rewrite service is temporarily unavailable. Please try again shortly.');
+      }
       const payload = (await res.json()) as EtsyAuditRewriteResponse & { error?: string };
       if (!res.ok) {
         throw new Error(payload.error || 'Could not rewrite Etsy listing right now.');
@@ -760,6 +768,10 @@ export const EtsyTrendFinder: React.FC<EtsyTrendFinderProps> = ({ onNavigatePage
           avgPriceUsd: trendData?.competition.medianPriceUsd,
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        throw new Error('Listing kit service is temporarily unavailable. Please try again shortly.');
+      }
       const data = (await res.json()) as EtsyListingKitResponse & { error?: string };
       if (!res.ok) {
         throw new Error(data.error || 'Failed to generate 13-tag Etsy listing kit.');

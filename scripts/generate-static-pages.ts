@@ -6,6 +6,11 @@ import { COMPANY_INFO, SERVICES, PORTFOLIO_DATA, FAQ_ITEMS } from '../src/data/c
 import { toolsRegistry } from '../src/data/toolsRegistry';
 import { STORE_CATEGORIES, getStoreCategorySlug } from '../src/data/storeCategories';
 import { COMPREHENSIVE_STORE_PRODUCTS } from '../src/data/storeProducts';
+import {
+  PRODUCT_CATEGORIES,
+  SOFTWARE_PRODUCTS,
+  EXPANDED_SERVICE_PILLARS,
+} from '../src/data/softwareProducts';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const DOMAIN = 'https://www.evonixtec.com';
@@ -177,9 +182,9 @@ function buildSeoHeader(_currentRoute: string): string {
           <span class="text-[#C81E1E] font-extrabold">Evonix</span> Technologies
         </a>
         <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm text-slate-700 font-medium">
-          <a href="/services/custom-software-development" class="hover:text-[#C81E1E]">Custom Software</a>
+          <a href="/products" class="hover:text-[#C81E1E]">Products (45)</a>
+          <a href="/services" class="hover:text-[#C81E1E]">Services</a>
           <a href="/services/erp-pos-software" class="hover:text-[#C81E1E]">ERP &amp; POS</a>
-          <a href="/services/web-ecommerce-development" class="hover:text-[#C81E1E]">Web &amp; E-Commerce</a>
           <a href="/software-development-company-uae" class="hover:text-[#C81E1E]">UAE Solutions</a>
           <a href="/tools" class="hover:text-[#C81E1E]">Business Tools</a>
           <a href="/guides" class="hover:text-[#C81E1E]">Retail Guides</a>
@@ -217,6 +222,7 @@ function buildSeoFooter(): string {
         <nav aria-label="Core Services Navigation">
           <h3 class="text-white font-bold text-base mb-3">Core Solutions</h3>
           <ul class="space-y-2 text-xs text-slate-200">
+            <li><a href="/products" class="text-white font-semibold hover:text-red-300">Our Products (45 Systems)</a></li>
             <li><a href="/services" class="text-slate-200 hover:text-white">Software Services</a></li>
             <li><a href="/services/custom-software-development" class="text-white font-medium hover:text-red-300">Custom Software Development</a></li>
             <li><a href="/services/erp-pos-software" class="text-white font-medium hover:text-red-300">ERP &amp; Offline POS Software</a></li>
@@ -449,18 +455,113 @@ pages.push({
 });
 
 pages.push({
+  route: 'products',
+  title: 'Our Products — 45 Offline ERP, POS & Business Systems | Evonix',
+  description:
+    'Browse 45 ready-to-deploy offline-first ERP, POS, healthcare, e-commerce, education, and business software systems by Evonix Technologies. Start a 15-day free trial.',
+  canonical: `${DOMAIN}/products`,
+  heading: 'Every Business, One Software Partner',
+  subheading: '45 Ready-to-Deploy Offline-First ERP, POS & Business Management Systems',
+  breadcrumb: [
+    { name: 'Home', url: '/' },
+    { name: 'Our Products', url: '/products' },
+  ],
+  schemaType: 'ItemList',
+  schemaJson: {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Evonix Technologies 45 Business Software, ERP & POS Systems',
+    url: `${DOMAIN}/products`,
+    numberOfItems: SOFTWARE_PRODUCTS.length,
+    itemListElement: SOFTWARE_PRODUCTS.map((product, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'SoftwareApplication',
+        name: product.name,
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: product.categoryLabel,
+        operatingSystem: 'Windows 10, Windows 11, Web',
+        description: product.description,
+        url: `${DOMAIN}/products#${product.slug}`,
+        publisher: {
+          '@type': 'Organization',
+          name: 'Evonix Technologies',
+          url: `${DOMAIN}/`,
+        },
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+          description: '100% Free 15-Day Evaluation Trial on Windows PC',
+        },
+      },
+    })),
+  },
+  bodyHtml: `
+    <div class="space-y-8 text-slate-700">
+      <p class="text-base sm:text-lg leading-relaxed">
+        From retail shops and pharmacies to export factories and e-commerce stores &mdash; browse 45 ready-to-deploy offline-first ERP, POS, and management systems. Every product starts with a 100% Free 15-Day Evaluation Trial on your Windows PC.
+      </p>
+
+      <div class="flex flex-wrap gap-2 text-xs font-semibold">
+        ${PRODUCT_CATEGORIES.map((cat) => {
+            const count = SOFTWARE_PRODUCTS.filter((p) => p.categoryId === cat.id).length;
+            return `<span class="px-3 py-1.5 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-800">${escapeHtml(cat.label)} (${count})</span>`;
+          })
+          .join('')}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        ${SOFTWARE_PRODUCTS.map(
+          (prod) => `
+          <article id="${escapeHtml(prod.slug)}" class="p-5 rounded-xl bg-white border border-[#E5E7EB] space-y-2.5">
+            <div class="flex items-center justify-between text-xs text-slate-500">
+              <span>${escapeHtml(prod.categoryLabel)}</span>
+              <span>#${prod.id}</span>
+            </div>
+            <h2 class="text-base font-semibold text-slate-900">${escapeHtml(prod.name)}</h2>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(prod.description)}</p>
+            <div class="pt-2 border-t border-[#E5E7EB] flex items-center justify-between text-xs font-semibold">
+              <span class="text-[#C81E1E]">Start 15-Day Free Trial</span>
+              <a href="/contact" class="text-slate-700 hover:text-[#C81E1E]">Details &rarr;</a>
+            </div>
+          </article>
+        `
+        ).join('')}
+      </div>
+    </div>
+  `,
+});
+
+pages.push({
   route: 'services',
   title: 'Software Development Services | Evonix',
-  description: 'Custom web engineering, offline-first Windows POS software, industrial export ERPs, and cloud architecture built by Evonix Technologies in Sialkot.',
+  description: 'Full-service software & digital agency covering 7 core pillars: Software & ERP, Web & App Development, E-Commerce, AI Automation, Design & Branding, Technical SEO, and Cloud & POS Hardware.',
   canonical: `${DOMAIN}/services`,
-  heading: 'Engineering & IT Services in Sialkot',
-  subheading: 'Precision Software, Retail POS, and Hardware Engineering',
+  heading: 'Full-Spectrum Software & Digital Agency Services',
+  subheading: '7 Core Pillars: Offline ERP/POS, Web & Apps, E-Commerce, AI Automation & Cloud',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }],
   bodyHtml: `
     <div class="space-y-8 text-slate-300">
       <p class="text-base sm:text-lg leading-relaxed">
-        EVONIX provides complete IT support for retailers, export manufacturers, and businesses in Sialkot and Punjab.
+        Evonix Technologies builds custom software, 45 ready-to-deploy ERP &amp; POS systems, e-commerce storefronts, WhatsApp AI chatbots, technical SEO funnels, and POS hardware infrastructure across the UAE, UK, USA, Saudi Arabia, and Pakistan.
       </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        ${EXPANDED_SERVICE_PILLARS.map((pillar) => `
+          <div class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold text-slate-900">${escapeHtml(pillar.title)}</h2>
+              <span class="text-xs font-mono font-bold text-[#C81E1E]">${escapeHtml(pillar.num)}</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(pillar.summary)}</p>
+            <ul class="space-y-1 text-xs text-slate-800 pt-2">
+              ${pillar.items.map((item) => `<li>&check; ${escapeHtml(item)}</li>`).join('')}
+            </ul>
+          </div>
+        `).join('')}
+      </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         ${SERVICES.map((s) => `
@@ -3993,6 +4094,52 @@ function generateStaticPages() {
     storeCreatedCount++;
   }
 
+  // Generate branded static 404.html (with noindex, nofollow) for true HTTP 404 responses on Vercel & Express
+  let notFoundHtml = baseHtml;
+  notFoundHtml = notFoundHtml.replace(
+    /<title>.*?<\/title>/i,
+    '<title>Page Not Found (404) | Evonix Technologies</title>'
+  );
+  notFoundHtml = notFoundHtml.replace(
+    /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
+    '<meta name="description" content="The requested page could not be found on Evonix Technologies." />'
+  );
+  if (/<meta\s+name="robots"[^>]*\/?>/i.test(notFoundHtml)) {
+    notFoundHtml = notFoundHtml.replace(
+      /<meta\s+name="robots"[^>]*\/?>/i,
+      '<meta name="robots" content="noindex, nofollow" />'
+    );
+  } else {
+    notFoundHtml = notFoundHtml.replace(
+      '</head>',
+      '  <meta name="robots" content="noindex, nofollow" />\n</head>'
+    );
+  }
+  notFoundHtml = notFoundHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+  notFoundHtml = notFoundHtml.replace(
+    '<div id="root"></div>',
+    `<div id="root">
+      <div class="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
+        ${buildSeoHeader('404')}
+        <main class="flex-1 max-w-2xl mx-auto px-4 py-20 text-center space-y-5">
+          <p class="font-mono text-xs font-semibold text-[#C81E1E]">HTTP 404 · Page Not Found</p>
+          <h1 class="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">We could not find that page.</h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
+            The product, article, or tool link you opened may have moved or no longer exists.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <a href="/" class="px-5 py-2.5 rounded-lg bg-[#C81E1E] text-white text-sm font-semibold">Go to Homepage</a>
+            <a href="/products" class="px-5 py-2.5 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 text-sm font-semibold">Browse 45 Products</a>
+            <a href="/services" class="px-5 py-2.5 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 text-sm font-semibold">Our Services</a>
+            <a href="/tools" class="px-5 py-2.5 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 text-sm font-semibold">Free Tools</a>
+          </div>
+        </main>
+        ${buildSeoFooter()}
+      </div>
+    </div>`
+  );
+  fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf-8');
+
   // Auto-sync EVERY non-redirect pre-rendered route (www + store) into vercel.json rewrites before the SPA fallback
   const distRoot = path.resolve(process.cwd(), 'dist');
   const vercelPath = path.resolve(process.cwd(), 'vercel.json');
@@ -4056,9 +4203,10 @@ function generateStaticPages() {
       destination: `/${route}/index.html`,
     }));
 
+    // Exclude /api/* and unmatched /product/* or /blog/* slugs so invalid dynamic slugs return true HTTP 404 via 404.html
     const spaFallbackRewrite = {
       source:
-        '/((?!api/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
+        '/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|404\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
       destination: '/index.html',
     };
 

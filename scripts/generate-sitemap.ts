@@ -52,8 +52,9 @@ ${urls
 // ==========================================
 const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/`, changefreq: 'daily', priority: '1.0', lastmod: PRIORITY_REFRESH_LASTMOD },
+  { loc: `${DOMAIN_MAIN}/products`, changefreq: 'weekly', priority: '0.95', lastmod: '2026-12-02' },
+  { loc: `${DOMAIN_MAIN}/services`, changefreq: 'daily', priority: '0.95', lastmod: '2026-12-02' },
   { loc: `${DOMAIN_MAIN}/tools`, changefreq: 'daily', priority: '1.0', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/services`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services/custom-software-development`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services/erp-pos-software`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services/erp-pos-software/computer-it-printers`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },

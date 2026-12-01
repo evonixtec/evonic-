@@ -39,6 +39,7 @@ const Testimonials = lazy(() => import('./components/Testimonials').then(m => ({
 // Lazy-loaded dedicated subpages & utility panels
 const AboutUs = lazy(() => import('./components/AboutUs').then(m => ({ default: m.AboutUs })));
 const Services = lazy(() => import('./components/Services').then(m => ({ default: m.Services })));
+const ProductsHub = lazy(() => import('./components/ProductsHub').then(m => ({ default: m.ProductsHub })));
 const Technologies = lazy(() => import('./components/Technologies').then(m => ({ default: m.Technologies })));
 const GlobalReach = lazy(() => import('./components/GlobalReach').then(m => ({ default: m.GlobalReach })));
 const Portfolio = lazy(() => import('./components/Portfolio').then(m => ({ default: m.Portfolio })));
@@ -349,6 +350,10 @@ export default function App() {
 
     if (path === 'portfolio' || path.startsWith('portfolio/') || path === 'projects' || path === 'case-studies') {
       return 'portfolio';
+    }
+
+    if (!isStoreSubdomain() && (path === 'products' || path.startsWith('products/'))) {
+      return 'products';
     }
 
     if (
@@ -795,6 +800,7 @@ export default function App() {
   const [activePolicyModal, setActivePolicyModal] = useState<PolicyType>(null);
   const [isBlogModalOpen, setIsBlogModalOpen] = useState<boolean>(false);
   const [selectedServiceForQuote, setSelectedServiceForQuote] = useState<string>('Website Development');
+  const [productsInitialCategory, setProductsInitialCategory] = useState<string>('all');
   const [securityAlert, setSecurityAlert] = useState<string | null>(null);
 
   // Initialize Anti-Copy, Anti-Scrape, and Console Security Shield
@@ -1026,6 +1032,9 @@ export default function App() {
       cleanPath = '/services/web-ecommerce-development';
     } else if (page === 'software-development-company-uae') {
       cleanPath = '/software-development-company-uae';
+    } else if (page === 'products') {
+      cleanPath = '/products';
+      setProductsInitialCategory(subTarget || 'all');
     } else if (page === 'tools') {
       cleanPath = '/tools';
     } else if (page === 'ai-travel-tools') {
@@ -1615,6 +1624,16 @@ export default function App() {
           </div>
           );
         })()}
+
+        {/* ========================================================
+            PAGE 2B: DEDICATED 45-PRODUCT SOFTWARE & ERP CATALOG (/products)
+           ======================================================== */}
+        {!isStoreMode && currentPage === 'products' && (
+          <ProductsHub
+            initialCategory={productsInitialCategory as any}
+            onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
+          />
+        )}
 
         {/* ========================================================
             PAGE 3: DEDICATED PORTFOLIO PAGE
