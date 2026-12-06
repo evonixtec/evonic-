@@ -977,6 +977,28 @@ export default function App() {
       return;
     }
 
+    // If on store.evonixtec.com and a tool route is triggered, redirect externally (never push /tools/* onto store host)
+    const targetToolSlug = PAGE_TO_TOOL_SLUG[page as NavPageId];
+    if (isStoreMode && (targetToolSlug || page === 'tools' || page === 'ai-travel-tools')) {
+      if (
+        targetToolSlug === 'etsy-trend-finder' ||
+        targetToolSlug === 'etsy-fee-calculator' ||
+        targetToolSlug === 'ai-trip-planner' ||
+        targetToolSlug === 'export-barcode-studio'
+      ) {
+        window.location.href = `https://tools.evonixtec.com/${targetToolSlug}`;
+      } else if (targetToolSlug === 'barcode-label-studio') {
+        window.location.href = 'https://tools.evonixtec.com/export-barcode-studio';
+      } else if (page === 'tools') {
+        window.location.href = 'https://tools.evonixtec.com/';
+      } else if (page === 'ai-travel-tools') {
+        window.location.href = getMainAgencyDomainUrl('/ai-tools-name-for-travel-itinerary');
+      } else if (targetToolSlug) {
+        window.location.href = getMainAgencyDomainUrl(`/tools/${targetToolSlug}`);
+      }
+      return;
+    }
+
     const SPECIALIZED_SECTION_MAP: Record<string, string> = {
       'sialkot-it-services': 'our-services-section',
       'pos-software-sialkot': 'our-services-section',
@@ -1000,9 +1022,9 @@ export default function App() {
     setCurrentPage(page as NavPageId);
 
     // Clean Path Format: /services, /portfolio, /shop, /about, /guides, /contact, /tools, or /tools/[slug]
-    let cleanPath = page === 'home' ? '/' : `/${page}`;
+    let cleanPath = page === 'home' || (isStoreMode && page === 'shop') ? '/' : `/${page}`;
     let querySuffix = '';
-    const toolSlug = PAGE_TO_TOOL_SLUG[page as NavPageId];
+    const toolSlug = targetToolSlug;
     if (toolSlug) {
       const isToolsSubdomain =
         typeof window !== 'undefined' &&

@@ -26,6 +26,7 @@ import { sialkotHardwareHub, LocalProduct } from '../../data/hyperlocalData';
 import { WhatsAppOrderButton } from './WhatsAppOrderButton';
 import { ProductDetailModal } from './ProductDetailModal';
 import { HyperlocalHeroBannerSlider } from './HyperlocalHeroBannerSlider';
+import { isStoreSubdomain } from '../../lib/domainUtils';
 
 interface HyperlocalLandingPageProps {
   onNavigatePage?: (page: string, subTarget?: string) => void;
@@ -58,6 +59,10 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
   // Set document title & inject LocalBusiness JSON-LD schema
   useEffect(() => {
     document.title = hub.metaTitle;
+    const isStoreHost = isStoreSubdomain();
+    const pageHostUrl = isStoreHost
+      ? 'https://store.evonixtec.com/locations/sialkot/pos-hardware'
+      : 'https://www.evonixtec.com/locations/sialkot/pos-hardware';
 
     const schemaId = 'sialkot-pos-hardware-schema';
     let scriptTag = document.getElementById(schemaId) as HTMLScriptElement | null;
@@ -75,7 +80,7 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
       'name': 'Evonix Sialkot POS Hardware & Thermal Printer Depot',
       'description': hub.metaDescription,
       'image': 'https://www.evonixtec.com/og-image.jpg',
-      'url': 'https://www.evonixtec.com/locations/sialkot/pos-hardware',
+      'url': pageHostUrl,
       'telephone': hub.contactPhone,
       'priceRange': 'PKR 8,500 - 68,000',
       'currenciesAccepted': 'PKR',
@@ -119,7 +124,7 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
             'position': index + 1,
             'itemOffered': {
               '@type': 'Product',
-              '@id': `https://www.evonixtec.com/locations/sialkot/pos-hardware#${item.id}`,
+              '@id': `${pageHostUrl}#${item.id}`,
               'name': item.name,
               'sku': item.sku,
               'mpn': item.sku,
@@ -157,7 +162,7 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
               ],
               'offers': {
                 '@type': 'Offer',
-                'url': 'https://www.evonixtec.com/locations/sialkot/pos-hardware',
+                'url': pageHostUrl,
                 'price': item.pricePKR.replace(/[^0-9]/g, ''),
                 'priceCurrency': 'PKR',
                 'validFrom': '2025-01-01',

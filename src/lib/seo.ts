@@ -735,12 +735,12 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   shop: {
-    title: 'POS Hardware & Laptops | Evonix Store',
+    title: 'Shop POS Hardware, Printers, Scanners & IT Accessories | Evonix Store',
     description:
-      'Buy commercial business laptops, touch POS terminals, 80mm thermal receipt printers, and barcode scanners with local warranty on store.evonixtec.com.',
-    ogTitle: 'POS Hardware & Laptops | Evonix Store',
+      'Buy reliable 80mm thermal receipt printers, barcode scanners, cash drawers, and offline-first POS systems in Sialkot & UAE. Fast delivery & WhatsApp support.',
+    ogTitle: 'Shop POS Hardware, Printers, Scanners & IT Accessories | Evonix Store',
     ogDescription:
-      'Imported commercial laptops, touch POS machines, thermal receipt printers, and barcode scanners on store.evonixtec.com.',
+      'Buy reliable 80mm thermal receipt printers, barcode scanners, cash drawers, and offline-first POS systems in Sialkot & UAE. Fast delivery & WhatsApp support.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     canonicalUrl: `${STORE_BASE_URL}/shop`,
@@ -1430,13 +1430,13 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   'sialkot-pos-hardware': {
-    title: 'POS Hardware & Printers Sialkot | Evonix',
+    title: 'POS Hardware & Thermal Printers in Sialkot — Doorstep Setup | Evonix Store',
     description:
-      'Order 80mm and 58mm thermal receipt printers, 2D barcode scanners, and touch POS terminals in Sialkot with 1-year local warranty.',
+      'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
     canonicalUrl: `${BASE_URL}/locations/sialkot/pos-hardware`,
-    ogTitle: 'POS Hardware & Printers Sialkot | Evonix',
+    ogTitle: 'POS Hardware & Thermal Printers in Sialkot — Doorstep Setup | Evonix Store',
     ogDescription:
-      'Thermal receipt printers, barcode scanners, and touch POS terminals with same-day Sialkot dispatch.',
+      'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     keywords: [
@@ -2807,10 +2807,12 @@ export function applyStoreCategorySEO(category: StoreCategoryDef | null): void {
   clearStoreProductSchema();
 
   const canonicalUrl = category ? `${STORE_BASE_URL}/${category.slug}` : `${STORE_BASE_URL}/`;
-  const title = category ? category.title : 'Evonix Store | POS Hardware, Thermal Printers & Laptops';
+  const title = category
+    ? category.title
+    : 'Evonix Store | POS Hardware, Thermal Printers, Barcode Scanners & Billing Systems';
   const description = category
     ? category.description
-    : 'Shop Dubai-imported business laptops, touch POS terminals, 80mm thermal printers, SSDs, and RAM upgrades with written warranty from Evonix Technologies.';
+    : 'Buy reliable 80mm thermal receipt printers, barcode scanners, cash drawers, and offline-first POS systems in Sialkot & UAE. Fast delivery & WhatsApp support.';
 
   document.title = title;
   updateMetaTag('name', 'description', description);

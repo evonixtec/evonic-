@@ -487,15 +487,30 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </a>
 
                 <button
-                  onClick={() => handlePageSelect('shop')}
+                  onClick={() => handlePageSelect('home')}
                   className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    currentPage === 'shop'
+                    currentPage === 'shop' || currentPage === 'home'
                       ? 'text-amber-800 bg-amber-50 font-bold border border-amber-200'
                       : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80'
                   }`}
                 >
                   Hardware Catalog
                 </button>
+
+                <a
+                  href="/locations/sialkot/pos-hardware"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handlePageSelect('sialkot-pos-hardware');
+                  }}
+                  className={`px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
+                    currentPage === 'sialkot-pos-hardware'
+                      ? 'text-amber-800 bg-amber-50 font-bold border border-amber-200'
+                      : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80'
+                  }`}
+                >
+                  Sialkot POS Depot
+                </a>
 
                 <a
                   href={getToolsDomainUrl()}
@@ -971,7 +986,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             </div>
             )}
 
-            {/* Company Dropdown (Consolidated with Hardware Store, About, Sialkot Lab & Regional Hubs) */}
+            {/* Company Dropdown (Agency & Tools Subdomains only) */}
+            {!isSubStore && (
             <div
               className="relative"
               onMouseEnter={() => setActiveDropdown('company')}
@@ -1081,6 +1097,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               )}
             </div>
+            )}
 
           </nav>
 
@@ -1142,15 +1159,30 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             )}
 
-            {/* Home (Agency Domain) or Tools Hub (Tools Subdomain) */}
+            {/* Home (Agency Domain) or Tools Hub (Tools Subdomain) or Store Root (Store Subdomain) */}
             <button
               onClick={() => handlePageSelect(isSub ? 'tools' : 'home')}
               className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold flex items-center justify-between ${
-                (isSub ? currentPage === 'tools' : currentPage === 'home') ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
+                (isSub ? currentPage === 'tools' : currentPage === 'home' || (isSubStore && currentPage === 'shop')) ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
               }`}
             >
-              <span>{isSub ? 'All Tools Hub' : 'Home'}</span>
+              <span>{isSub ? 'All Tools Hub' : isSubStore ? 'Hardware Catalog' : 'Home'}</span>
             </button>
+
+            {isSubStore && (
+              <a
+                href="/locations/sialkot/pos-hardware"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handlePageSelect('sialkot-pos-hardware');
+                }}
+                className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold flex items-center justify-between ${
+                  currentPage === 'sialkot-pos-hardware' ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
+                }`}
+              >
+                <span>Sialkot POS Hardware Depot</span>
+              </a>
+            )}
 
             {/* Products (45 Software Systems) Mobile Link */}
             {!isSubTools && !isSubStore && (
@@ -1169,7 +1201,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               </a>
             )}
 
-            {/* Services with expandable sub-items */}
+            {/* Services with expandable sub-items (Agency & Tools only) */}
+            {!isSubStore && (
             <div className="rounded-xl border border-slate-200 overflow-hidden bg-white">
               <button
                 onClick={() =>
@@ -1240,9 +1273,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </div>
               )}
             </div>
+            )}
 
             {/* Portfolio Link for Agency Domain */}
-            {!isSub && (
+            {!isSub && !isSubStore && (
               <>
                 <a
                   href="/services/software-pos"
@@ -1297,18 +1331,20 @@ export const Navbar: React.FC<NavbarProps> = ({
             )}
 
             {/* About Evonix Technologies */}
-            <a
-              href="/about"
-              onClick={(e) => {
-                e.preventDefault();
-                handlePageSelect('about');
-              }}
-              className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold flex items-center justify-between ${
-                currentPage === 'about' ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
-              }`}
-            >
-              <span>About Evonix Technologies</span>
-            </a>
+            {!isSubStore && (
+              <a
+                href="/about"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handlePageSelect('about');
+                }}
+                className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold flex items-center justify-between ${
+                  currentPage === 'about' ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
+                }`}
+              >
+                <span>About Evonix Technologies</span>
+              </a>
+            )}
 
             {/* Subdomain Bridges for Mobile (Agency Domain) */}
             {!isSubTools && !isSubStore && (

@@ -111,30 +111,7 @@ async function startServer(): Promise<void> {
       }
     }
 
-    // 301 Permanent Redirects: Root calculator aliases -> canonical /tools/* URLs (eliminates cannibalization)
-    const cleanReqPath = req.path.replace(/\/+$/, '').toLowerCase();
-    const ROOT_TO_CANONICAL_301: Record<string, string> = {
-      '/stripe-fee-calculator': '/tools/stripe-fee-calculator',
-      '/amazon-fba-calculator': '/tools/amazon-fba-calculator',
-      '/amazon-fba-fee-calculator': '/tools/amazon-fba-calculator',
-      '/shopify-fee-calculator': '/tools/shopify-fee-calculator',
-      '/temu-seller-calculator': '/tools/temu-seller-calculator',
-      '/ebay-fee-calculator': '/tools/ebay-fee-calculator',
-      '/invoice': '/tools/invoice-generator',
-      '/ai-visibility-checker': '/tools/ai-visibility-checker',
-      '/tools/sialkot-export-erp': '/sialkot-export-erp',
-    };
-    if (ROOT_TO_CANONICAL_301[cleanReqPath]) {
-      const targetPath = ROOT_TO_CANONICAL_301[cleanReqPath];
-      const targetUrl =
-        host === 'www.evonixtec.com' || host === 'evonixtec.com' || host === 'tools.evonixtec.com'
-          ? `https://www.evonixtec.com${targetPath}${querySuffix}`
-          : `${targetPath}${querySuffix}`;
-      res.redirect(301, targetUrl);
-      return;
-    }
-
-    // Storefront host-specific SEO rules: trailing-slash 301, deprecated slug 301s, and robots-store.txt
+    // Storefront host-specific SEO rules: tool 301s, trailing-slash 301, deprecated slug 301s, and robots-store.txt
     if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
       if (req.path === '/robots.txt') {
         const baseDir = IS_PROD
@@ -147,6 +124,46 @@ async function startServer(): Promise<void> {
         }
       }
 
+      const storeCleanPath = req.path.replace(/\/+$/, '').toLowerCase() || '/';
+
+      // Permanent 301 redirects for all /tools/* & legacy tool routes on store.evonixtec.com
+      if (storeCleanPath === '/tools') {
+        res.redirect(301, `https://tools.evonixtec.com/${querySuffix}`);
+        return;
+      }
+      if (storeCleanPath.startsWith('/tools/')) {
+        const toolSubSlug = req.path.replace(/\/+$/, '').slice('/tools/'.length);
+        res.redirect(301, `https://tools.evonixtec.com/${toolSubSlug}${querySuffix}`);
+        return;
+      }
+      if (storeCleanPath === '/ai-trip-planner') {
+        res.redirect(301, `https://tools.evonixtec.com/ai-trip-planner${querySuffix}`);
+        return;
+      }
+      if (storeCleanPath === '/export-barcode-studio') {
+        res.redirect(301, `https://tools.evonixtec.com/export-barcode-studio${querySuffix}`);
+        return;
+      }
+
+      // Redirect leaked root tool slugs off store.evonixtec.com to canonical www tools
+      const STORE_TOOL_SLUG_301: Record<string, string> = {
+        '/hs-code-lookup': '/tools/hs-code-lookup',
+        '/hex-code-lookup': '/tools/hs-code-lookup',
+        '/us-duty-nexus-estimator': '/tools/us-duty-nexus-estimator',
+        '/uk-eu-vat-calculator': '/tools/uk-eu-vat-calculator',
+        '/stripe-fee-calculator': '/tools/stripe-fee-calculator',
+        '/amazon-fba-calculator': '/tools/amazon-fba-calculator',
+        '/amazon-fba-fee-calculator': '/tools/amazon-fba-calculator',
+        '/shopify-fee-calculator': '/tools/shopify-fee-calculator',
+        '/temu-seller-calculator': '/tools/temu-seller-calculator',
+        '/ebay-fee-calculator': '/tools/ebay-fee-calculator',
+        '/schema-generator': '/tools/schema-generator',
+      };
+      if (STORE_TOOL_SLUG_301[storeCleanPath]) {
+        res.redirect(301, `https://www.evonixtec.com${STORE_TOOL_SLUG_301[storeCleanPath]}${querySuffix}`);
+        return;
+      }
+
       // Normalize trailing slashes on store.evonixtec.com via 301 (except root '/')
       if (req.path.length > 1 && req.path.endsWith('/')) {
         const normalizedPath = req.path.replace(/\/+$/, '');
@@ -154,7 +171,6 @@ async function startServer(): Promise<void> {
         return;
       }
 
-      const storeCleanPath = req.path.replace(/\/+$/, '').toLowerCase();
       const STORE_DEPRECATED_301: Record<string, string> = {
         '/services/doorstep-support': '/hardware-repair',
         '/doorstep-support': '/hardware-repair',
@@ -181,6 +197,29 @@ async function startServer(): Promise<void> {
         res.redirect(301, `/${storeCleanPath.slice('/category/'.length)}`);
         return;
       }
+    }
+
+    // 301 Permanent Redirects: Root calculator aliases -> canonical /tools/* URLs (eliminates cannibalization)
+    const cleanReqPath = req.path.replace(/\/+$/, '').toLowerCase();
+    const ROOT_TO_CANONICAL_301: Record<string, string> = {
+      '/stripe-fee-calculator': '/tools/stripe-fee-calculator',
+      '/amazon-fba-calculator': '/tools/amazon-fba-calculator',
+      '/amazon-fba-fee-calculator': '/tools/amazon-fba-calculator',
+      '/shopify-fee-calculator': '/tools/shopify-fee-calculator',
+      '/temu-seller-calculator': '/tools/temu-seller-calculator',
+      '/ebay-fee-calculator': '/tools/ebay-fee-calculator',
+      '/invoice': '/tools/invoice-generator',
+      '/ai-visibility-checker': '/tools/ai-visibility-checker',
+      '/tools/sialkot-export-erp': '/sialkot-export-erp',
+    };
+    if (ROOT_TO_CANONICAL_301[cleanReqPath]) {
+      const targetPath = ROOT_TO_CANONICAL_301[cleanReqPath];
+      const targetUrl =
+        host === 'www.evonixtec.com' || host === 'evonixtec.com' || host === 'tools.evonixtec.com'
+          ? `https://www.evonixtec.com${targetPath}${querySuffix}`
+          : `${targetPath}${querySuffix}`;
+      res.redirect(301, targetUrl);
+      return;
     }
 
     // Host-aware /sitemap.xml routing for subdomains

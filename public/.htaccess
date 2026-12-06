@@ -23,8 +23,20 @@
   RewriteRule ^robots\.txt$ /robots-store.txt [L]
 
   # ========================================================
-  # STORE.EVONIXTEC.COM TRAILING-SLASH & DEPRECATED SLUG 301s
+  # STORE.EVONIXTEC.COM TOOL 301s, TRAILING-SLASH & DEPRECATED SLUG 301s
   # ========================================================
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^tools/?$ https://tools.evonixtec.com/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^tools/(.+?)/?$ https://tools.evonixtec.com/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^ai-trip-planner/?$ https://tools.evonixtec.com/ai-trip-planner [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^export-barcode-studio/?$ https://tools.evonixtec.com/export-barcode-studio [R=301,L]
+
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
   RewriteRule ^(.+)/$ https://store.evonixtec.com/$1 [R=301,L]
 

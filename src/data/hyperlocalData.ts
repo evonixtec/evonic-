@@ -47,8 +47,8 @@ export interface CityHubConfig {
 export const sialkotHardwareHub: CityHubConfig = {
   citySlug: 'sialkot',
   cityName: 'Sialkot',
-  metaTitle: 'POS Hardware & Thermal Receipt Printers in Sialkot | Same-Day Dispatch',
-  metaDescription: 'Buy 80mm & 58mm thermal receipt printers, wireless barcode scanners, and touch POS systems in Sialkot. 1-year warranty, on-site testing, and instant COD.',
+  metaTitle: 'POS Hardware & Thermal Printers in Sialkot — Doorstep Setup | Evonix Store',
+  metaDescription: 'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
   serviceRadiusKm: 45,
   coordinates: {
     lat: 32.4945,

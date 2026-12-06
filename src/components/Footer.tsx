@@ -1,6 +1,8 @@
 import React from 'react';
 import { COMPANY_INFO } from '../data/content';
-import { getMainAgencyDomainUrl, getToolsDomainUrl, getStoreDomainUrl } from '../lib/domainUtils';
+import { getMainAgencyDomainUrl, getToolsDomainUrl, getStoreDomainUrl, isStoreSubdomain } from '../lib/domainUtils';
+import { STORE_CATEGORIES } from '../data/storeCategories';
+import { HARDWARE_STORE_BLOGS } from '../data/blogs';
 import { SectionId } from '../types';
 import { EvonixLogo } from './EvonixLogo';
 import {
@@ -27,6 +29,17 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenPolicy }) => {
+  const isStoreHost = isStoreSubdomain();
+
+  const navigateStoreClean = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
+    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+      e.preventDefault();
+      window.history.pushState({}, '', path);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -153,344 +166,119 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </div>
           </div>
 
-          {/* Column 2: Core Services */}
-          <nav className="lg:col-span-2 space-y-3" aria-label="Footer Core Services Navigation">
+          {/* Column 2: Core Services (or Hardware Categories on store.evonixtec.com) */}
+          <nav className="lg:col-span-2 space-y-3" aria-label={isStoreHost ? 'Store Hardware Categories Navigation' : 'Footer Core Services Navigation'}>
             <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
               <Wrench className="w-3.5 h-3.5 text-slate-300" />
-              <span>Core Services</span>
+              <span>{isStoreHost ? 'Hardware Store' : 'Core Services'}</span>
             </h3>
-            <ul className="space-y-2 text-slate-200">
-              <li className="text-white">
-                <a
-                  href="/products"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('products');
-                  }}
-                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-semibold"
-                >
-                  Our Products (45 Systems)
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/services"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('services');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Software Services
-                </a>
-              </li>
-              <li className="text-white">
-                <a
-                  href="/services/custom-software-development"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('custom-software-development');
-                  }}
-                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
-                >
-                  Custom Software Dev
-                </a>
-              </li>
-              <li className="text-white">
-                <a
-                  href="/services/erp-pos-software"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('erp-pos-software');
-                  }}
-                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
-                >
-                  ERP &amp; Offline POS
-                </a>
-              </li>
-              <li className="text-white">
-                <a
-                  href="/services/web-ecommerce-development"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('web-ecommerce-development');
-                  }}
-                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
-                >
-                  Web &amp; E-Commerce
-                </a>
-              </li>
-              <li className="text-white">
-                <a
-                  href="/software-development-company-uae"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('software-development-company-uae');
-                  }}
-                  className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
-                >
-                  UAE Software Partner
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/services/software-pos"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('services', 'software-pos');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  POS Pricing
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/sialkot-export-erp"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('sialkot-export-erp');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Sialkot Export ERP Software
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('tools');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Business Tools
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href={getStoreDomainUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-200 hover:text-white transition-colors text-left block"
-                >
-                  Hardware &amp; POS Store
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href={getStoreDomainUrl('/services/doorstep-support')}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-slate-200 hover:text-white transition-colors text-left block"
-                >
-                  Doorstep Support
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Column 3: Web Tools Hub */}
-          <nav className="lg:col-span-2 space-y-3" aria-label="Footer Business Tools Navigation">
-            <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
-              <Cpu className="w-3.5 h-3.5 text-slate-300" />
-              <span>Web Tools Hub</span>
-            </h3>
-            <ul className="space-y-2 text-slate-200">
-              <li className="text-slate-200">
-                <a
-                  href="https://tools.evonixtec.com/etsy-trend-finder"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                      e.preventDefault();
-                      onNavigate('etsy-trend-finder');
-                    }
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Etsy Trend &amp; Keyword Finder
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="https://tools.evonixtec.com/etsy-fee-calculator"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                      e.preventDefault();
-                      onNavigate('etsy-fee-calculator');
-                    }
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Etsy Fee &amp; Profit Calculator
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/ebay-fee-calculator"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('ebay-fee-calculator');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  eBay Fee &amp; Profit Calculator
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/shopify-fee-calculator"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('shopify-fee-calculator');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Shopify Fee &amp; Profit Calculator
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/temu-seller-calculator"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('temu-seller-calculator');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Temu Seller Fee Calculator
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/installation-guide"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('installation-guide');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Evonix Hisaab Pro Installation &amp; Setup Guide
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/invoice-generator"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('invoice');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Free Online Invoice Generator
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/ai-tools-name-for-travel-itinerary"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('ai-travel-tools');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  10 Best AI Travel Tools
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/ai-trip-planner"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('ai-trip-planner');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  AI Trip Planner Engine
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/factory-network-tester"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('factory-network-tester');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Factory Network Tester
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/ecommerce-calculator"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('ecommerce-calculator');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  E-Commerce Margin Calc
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/export-barcode-studio"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('export-barcode-studio');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  Export Barcode Studio
-                </a>
-              </li>
-              <li className="text-slate-200">
-                <a
-                  href="/tools/schema-generator"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('schema-generator');
-                  }}
-                  className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                >
-                  JSON-LD Schema Generator
-                </a>
-              </li>
-            </ul>
-          </nav>
-
-          {/* Column 4: Portfolio & Guides */}
-          <nav className="lg:col-span-2 space-y-4" aria-label="Footer Portfolio and Guides Navigation">
-            <div className="space-y-2">
-              <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
-                <Briefcase className="w-3.5 h-3.5 text-slate-300" />
-                <span>Client Portfolio</span>
-              </h3>
-              <ul className="space-y-1.5 text-slate-200">
-                <li className="text-white">
+            {isStoreHost ? (
+              <ul className="space-y-2 text-slate-200">
+                <li>
                   <a
-                    href="/portfolio"
+                    href="/"
+                    onClick={(e) => navigateStoreClean(e, '/')}
+                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-semibold"
+                  >
+                    All Hardware Units
+                  </a>
+                </li>
+                {STORE_CATEGORIES.map((cat) => (
+                  <li key={cat.slug}>
+                    <a
+                      href={`/${cat.slug}`}
+                      onClick={(e) => navigateStoreClean(e, `/${cat.slug}`)}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      {cat.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <a
+                    href="/locations/sialkot/pos-hardware"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('portfolio');
+                      onNavigate('sialkot-pos-hardware');
                     }}
                     className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
                   >
-                    Client Portfolio
+                    Sialkot POS Hardware Depot
+                  </a>
+                </li>
+              </ul>
+            ) : (
+              <ul className="space-y-2 text-slate-200">
+                <li className="text-white">
+                  <a
+                    href="/products"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('products');
+                    }}
+                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-semibold"
+                  >
+                    Our Products (45 Systems)
                   </a>
                 </li>
                 <li className="text-slate-200">
                   <a
-                    href="/portfolio"
+                    href="/services"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('portfolio');
+                      onNavigate('services');
                     }}
                     className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                   >
-                    Dubai Web Deployments
+                    Software Services
+                  </a>
+                </li>
+                <li className="text-white">
+                  <a
+                    href="/services/custom-software-development"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('custom-software-development');
+                    }}
+                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                  >
+                    Custom Software Dev
+                  </a>
+                </li>
+                <li className="text-white">
+                  <a
+                    href="/services/erp-pos-software"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('erp-pos-software');
+                    }}
+                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                  >
+                    ERP &amp; Offline POS
+                  </a>
+                </li>
+                <li className="text-white">
+                  <a
+                    href="/services/web-ecommerce-development"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('web-ecommerce-development');
+                    }}
+                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                  >
+                    Web &amp; E-Commerce
+                  </a>
+                </li>
+                <li className="text-white">
+                  <a
+                    href="/software-development-company-uae"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('software-development-company-uae');
+                    }}
+                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                  >
+                    UAE Software Partner
                   </a>
                 </li>
                 <li className="text-slate-200">
@@ -502,103 +290,485 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                     }}
                     className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                   >
-                    Offline POS Software
+                    POS Pricing
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/sialkot-export-erp"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('sialkot-export-erp');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Sialkot Export ERP Software
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('tools');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Business Tools
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href={getStoreDomainUrl()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    Hardware &amp; POS Store
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href={getStoreDomainUrl('/services/doorstep-support')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    Doorstep Support
                   </a>
                 </li>
               </ul>
+            )}
+          </nav>
+
+          {/* Column 3: Web Tools Hub (External canonical URLs when on store.evonixtec.com) */}
+          <nav className="lg:col-span-2 space-y-3" aria-label="Footer Business Tools Navigation">
+            <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
+              <Cpu className="w-3.5 h-3.5 text-slate-300" />
+              <span>Web Tools Hub</span>
+            </h3>
+            {isStoreHost ? (
+              <ul className="space-y-2 text-slate-200">
+                <li>
+                  <a
+                    href="https://tools.evonixtec.com/etsy-trend-finder"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    Etsy Trend &amp; Keyword Finder
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://tools.evonixtec.com/etsy-fee-calculator"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    Etsy Fee &amp; Profit Calculator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getMainAgencyDomainUrl('/tools/ebay-fee-calculator')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    eBay Fee &amp; Profit Calculator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getMainAgencyDomainUrl('/tools/shopify-fee-calculator')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    Shopify Fee &amp; Profit Calculator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getMainAgencyDomainUrl('/tools/temu-seller-calculator')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    Temu Seller Fee Calculator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getMainAgencyDomainUrl('/tools/invoice-generator')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-200 hover:text-white transition-colors text-left block"
+                  >
+                    Free Online Invoice Generator
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href={getMainAgencyDomainUrl('/tools')}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-red-300 transition-colors text-left block font-medium"
+                  >
+                    All 26 Business Tools &rarr;
+                  </a>
+                </li>
+              </ul>
+            ) : (
+              <ul className="space-y-2 text-slate-200">
+                <li className="text-slate-200">
+                  <a
+                    href="https://tools.evonixtec.com/etsy-trend-finder"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onNavigate('etsy-trend-finder');
+                      }
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Etsy Trend &amp; Keyword Finder
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="https://tools.evonixtec.com/etsy-fee-calculator"
+                    onClick={(e) => {
+                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                        e.preventDefault();
+                        onNavigate('etsy-fee-calculator');
+                      }
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Etsy Fee &amp; Profit Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/ebay-fee-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('ebay-fee-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    eBay Fee &amp; Profit Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/shopify-fee-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('shopify-fee-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Shopify Fee &amp; Profit Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/temu-seller-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('temu-seller-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Temu Seller Fee Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/installation-guide"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('installation-guide');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Evonix Hisaab Pro Installation &amp; Setup Guide
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/invoice-generator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('invoice');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Free Online Invoice Generator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/ai-tools-name-for-travel-itinerary"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('ai-travel-tools');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    10 Best AI Travel Tools
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/ai-trip-planner"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('ai-trip-planner');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    AI Trip Planner Engine
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/factory-network-tester"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('factory-network-tester');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Factory Network Tester
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/ecommerce-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('ecommerce-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    E-Commerce Margin Calc
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/export-barcode-studio"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('export-barcode-studio');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Export Barcode Studio
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/schema-generator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('schema-generator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    JSON-LD Schema Generator
+                  </a>
+                </li>
+              </ul>
+            )}
+          </nav>
+
+          {/* Column 4: Portfolio & Guides */}
+          <nav className="lg:col-span-2 space-y-4" aria-label="Footer Portfolio and Guides Navigation">
+            <div className="space-y-2">
+              <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
+                <Briefcase className="w-3.5 h-3.5 text-slate-300" />
+                <span>{isStoreHost ? 'Evonix Agency' : 'Client Portfolio'}</span>
+              </h3>
+              {isStoreHost ? (
+                <ul className="space-y-1.5 text-slate-200">
+                  <li>
+                    <a
+                      href={getMainAgencyDomainUrl('/products')}
+                      className="text-white hover:text-red-300 transition-colors text-left block font-medium"
+                    >
+                      45 ERP &amp; POS Systems
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getMainAgencyDomainUrl('/services/erp-pos-software')}
+                      className="text-slate-200 hover:text-white transition-colors text-left block"
+                    >
+                      Evonix Hisaab Pro POS
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href={getMainAgencyDomainUrl('/portfolio')}
+                      className="text-slate-200 hover:text-white transition-colors text-left block"
+                    >
+                      Client Portfolio
+                    </a>
+                  </li>
+                </ul>
+              ) : (
+                <ul className="space-y-1.5 text-slate-200">
+                  <li className="text-white">
+                    <a
+                      href="/portfolio"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('portfolio');
+                      }}
+                      className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                    >
+                      Client Portfolio
+                    </a>
+                  </li>
+                  <li className="text-slate-200">
+                    <a
+                      href="/portfolio"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('portfolio');
+                      }}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      Dubai Web Deployments
+                    </a>
+                  </li>
+                  <li className="text-slate-200">
+                    <a
+                      href="/services/software-pos"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('services', 'software-pos');
+                      }}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      Offline POS Software
+                    </a>
+                  </li>
+                </ul>
+              )}
             </div>
 
             <div className="space-y-2 pt-3 border-t border-white/10">
               <h3 className="text-xs font-semibold text-white flex items-center gap-1.5">
                 <BookOpen className="w-3.5 h-3.5 text-slate-300" />
-                <span>Technical Guides</span>
+                <span>{isStoreHost ? 'Hardware Repair Guides' : 'Technical Guides'}</span>
               </h3>
-              <ul className="space-y-1.5 text-slate-200">
-                <li className="text-white">
-                  <a
-                    href="/guides"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('guides');
-                    }}
-                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
-                  >
-                    Retail Guides
-                  </a>
-                </li>
-                <li className="text-[#ffffff]">
-                  <a
-                    href="/guidelines"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('guidelines');
-                    }}
-                    className="text-[#ffffff] hover:text-red-300 transition-colors text-left cursor-pointer block"
-                  >
-                    IT Guidelines
-                  </a>
-                </li>
-                <li className="text-slate-200">
-                  <a
-                    href="/blog/high-performance-landing-pages-structure-speed-seo"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('guides', 'blog/high-performance-landing-pages-structure-speed-seo');
-                    }}
-                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                  >
-                    Landing Page Speed &amp; SEO
-                  </a>
-                </li>
-                <li className="text-slate-200">
-                  <a
-                    href="/blog/essential-elements-high-converting-b2b-portfolio-website"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('guides', 'blog/essential-elements-high-converting-b2b-portfolio-website');
-                    }}
-                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                  >
-                    B2B Portfolio Essentials
-                  </a>
-                </li>
-                <li className="text-slate-200">
-                  <a
-                    href="/blog/export-seo-ranking-first-page-google-daska-road-sialkot"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('guides', 'blog/export-seo-ranking-first-page-google-daska-road-sialkot');
-                    }}
-                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                  >
-                    Sialkot Export SEO Guide
-                  </a>
-                </li>
-                <li className="text-slate-200">
-                  <a
-                    href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('guides', 'blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories');
-                    }}
-                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                  >
-                    Factory Laser Printer Repair
-                  </a>
-                </li>
-                <li className="text-slate-200">
-                  <a
-                    href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('guides', 'blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot');
-                    }}
-                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                  >
-                    Laptop Type-C IC Repair
-                  </a>
-                </li>
-              </ul>
+              {isStoreHost ? (
+                <ul className="space-y-1.5 text-slate-200">
+                  {HARDWARE_STORE_BLOGS.slice(0, 5).map((blog) => (
+                    <li key={blog.slug}>
+                      <a
+                        href={`/blog/${blog.slug}`}
+                        onClick={(e) => navigateStoreClean(e, `/blog/${blog.slug}`)}
+                        className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                      >
+                        {blog.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <ul className="space-y-1.5 text-slate-200">
+                  <li className="text-white">
+                    <a
+                      href="/guides"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('guides');
+                      }}
+                      className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
+                    >
+                      Retail Guides
+                    </a>
+                  </li>
+                  <li className="text-[#ffffff]">
+                    <a
+                      href="/guidelines"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('guidelines');
+                      }}
+                      className="text-[#ffffff] hover:text-red-300 transition-colors text-left cursor-pointer block"
+                    >
+                      IT Guidelines
+                    </a>
+                  </li>
+                  <li className="text-slate-200">
+                    <a
+                      href="/blog/high-performance-landing-pages-structure-speed-seo"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('guides', 'blog/high-performance-landing-pages-structure-speed-seo');
+                      }}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      Landing Page Speed &amp; SEO
+                    </a>
+                  </li>
+                  <li className="text-slate-200">
+                    <a
+                      href="/blog/essential-elements-high-converting-b2b-portfolio-website"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('guides', 'blog/essential-elements-high-converting-b2b-portfolio-website');
+                      }}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      B2B Portfolio Essentials
+                    </a>
+                  </li>
+                  <li className="text-slate-200">
+                    <a
+                      href="/blog/export-seo-ranking-first-page-google-daska-road-sialkot"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('guides', 'blog/export-seo-ranking-first-page-google-daska-road-sialkot');
+                      }}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      Sialkot Export SEO Guide
+                    </a>
+                  </li>
+                  <li className="text-slate-200">
+                    <a
+                      href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('guides', 'blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories');
+                      }}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      Factory Laser Printer Repair
+                    </a>
+                  </li>
+                  <li className="text-slate-200">
+                    <a
+                      href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        onNavigate('guides', 'blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot');
+                      }}
+                      className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    >
+                      Laptop Type-C IC Repair
+                    </a>
+                  </li>
+                </ul>
+              )}
             </div>
           </nav>
 
@@ -769,10 +939,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
 
           <nav className="flex flex-wrap items-center gap-2.5 sm:gap-3" aria-label="Footer Quick Links Navigation">
             <a
-              href="/about"
+              href={isStoreHost ? getMainAgencyDomainUrl('/about') : '/about'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('about');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('about');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -780,17 +952,22 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="https://store.evonixtec.com/hardware-repair"
+              href={isStoreHost ? '/hardware-repair' : 'https://store.evonixtec.com/hardware-repair'}
+              onClick={(e) => {
+                if (isStoreHost) navigateStoreClean(e, '/hardware-repair');
+              }}
               className="hover:text-white transition-colors cursor-pointer"
             >
               Hardware Repair
             </a>
             <span>·</span>
             <a
-              href="/sialkot-export-erp"
+              href={isStoreHost ? getMainAgencyDomainUrl('/sialkot-export-erp') : '/sialkot-export-erp'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('sialkot-export-erp');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('sialkot-export-erp');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -798,10 +975,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="/guides"
+              href={isStoreHost ? getMainAgencyDomainUrl('/guides') : '/guides'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('guides');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('guides');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -809,10 +988,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="/tools/network-latency-tester"
+              href={isStoreHost ? getMainAgencyDomainUrl('/tools/network-latency-tester') : '/tools/network-latency-tester'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('factory-network-tester');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('factory-network-tester');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -820,10 +1001,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="/locations/wazirabad"
+              href={isStoreHost ? getMainAgencyDomainUrl('/locations/wazirabad') : '/locations/wazirabad'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('locations', 'wazirabad');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('locations', 'wazirabad');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -831,10 +1014,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="/locations/sambrial"
+              href={isStoreHost ? getMainAgencyDomainUrl('/locations/sambrial') : '/locations/sambrial'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('locations', 'sambrial');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('locations', 'sambrial');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -842,10 +1027,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="/portfolio"
+              href={isStoreHost ? getMainAgencyDomainUrl('/portfolio') : '/portfolio'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('portfolio');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('portfolio');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -853,10 +1040,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="/locations"
+              href={isStoreHost ? getMainAgencyDomainUrl('/locations') : '/locations'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('locations');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('locations');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >
@@ -864,10 +1053,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </a>
             <span>·</span>
             <a
-              href="/contact"
+              href={isStoreHost ? getMainAgencyDomainUrl('/contact') : '/contact'}
               onClick={(e) => {
-                e.preventDefault();
-                onNavigate('contact');
+                if (!isStoreHost) {
+                  e.preventDefault();
+                  onNavigate('contact');
+                }
               }}
               className="hover:text-white transition-colors cursor-pointer"
             >

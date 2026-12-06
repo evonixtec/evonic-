@@ -11,7 +11,14 @@ https://tools.evonixtec.com/api/*          /api/:splat           200
 https://store.evonixtec.com/api/*          /api/:splat           200
 /api/*                                     /api/:splat           200
 
-# Store.evonixtec.com deprecated slug 301 redirects
+# Store.evonixtec.com tool 301 redirects & deprecated slug 301 redirects
+https://store.evonixtec.com/tools                         https://tools.evonixtec.com/                      301!
+https://store.evonixtec.com/tools/                        https://tools.evonixtec.com/                      301!
+https://store.evonixtec.com/tools/*                       https://tools.evonixtec.com/:splat                301!
+https://store.evonixtec.com/ai-trip-planner               https://tools.evonixtec.com/ai-trip-planner       301!
+https://store.evonixtec.com/ai-trip-planner/              https://tools.evonixtec.com/ai-trip-planner       301!
+https://store.evonixtec.com/export-barcode-studio         https://tools.evonixtec.com/export-barcode-studio 301!
+https://store.evonixtec.com/export-barcode-studio/        https://tools.evonixtec.com/export-barcode-studio 301!
 https://store.evonixtec.com/services/doorstep-support     https://store.evonixtec.com/hardware-repair       301!
 https://store.evonixtec.com/doorstep-support              https://store.evonixtec.com/hardware-repair       301!
 https://store.evonixtec.com/live-repair-tracker           https://store.evonixtec.com/hardware-repair       301!
@@ -27,6 +34,7 @@ https://store.evonixtec.com/products                      https://store.evonixte
 https://store.evonixtec.com/products/*                    https://store.evonixtec.com/product/:splat        301!
 https://store.evonixtec.com/category/*                    https://store.evonixtec.com/:splat                301!
 https://store.evonixtec.com/                              /store-site/index.html                            200
+https://store.evonixtec.com/locations/sialkot/pos-hardware /store-site/locations/sialkot/pos-hardware/index.html 200
 https://store.evonixtec.com/product/*                     /store-site/product/:splat/index.html             200
 https://store.evonixtec.com/blog/*                        /store-site/blog/:splat/index.html                200
 

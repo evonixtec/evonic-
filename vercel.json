@@ -130,6 +130,48 @@
       "permanent": true
     },
     {
+      "source": "/tools",
+      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/",
+      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/",
+      "permanent": true
+    },
+    {
+      "source": "/tools/:slug+",
+      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/:slug+",
+      "permanent": true
+    },
+    {
+      "source": "/ai-trip-planner",
+      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/ai-trip-planner",
+      "permanent": true
+    },
+    {
+      "source": "/ai-trip-planner/",
+      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/ai-trip-planner",
+      "permanent": true
+    },
+    {
+      "source": "/export-barcode-studio",
+      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/export-barcode-studio",
+      "permanent": true
+    },
+    {
+      "source": "/export-barcode-studio/",
+      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "destination": "https://tools.evonixtec.com/export-barcode-studio",
+      "permanent": true
+    },
+    {
       "source": "/tools/sialkot-export-erp",
       "destination": "/sialkot-export-erp",
       "permanent": true
@@ -217,7 +259,7 @@
     },
     {
       "source": "/tiktok-shop-fee-calculator",
-      "destination": "/tools/tiktok-shop-fee-calculator",
+      "destination": "https://www.evonixtec.com/tools/tiktok-shop-fee-calculator",
       "permanent": true
     },
     {
@@ -282,57 +324,57 @@
     },
     {
       "source": "/export-barcode-studio",
-      "destination": "/tools/barcode-label-studio",
+      "destination": "https://www.evonixtec.com/tools/barcode-label-studio",
       "permanent": true
     },
     {
       "source": "/factory-network-tester",
-      "destination": "/tools/factory-network-tester",
+      "destination": "https://www.evonixtec.com/tools/factory-network-tester",
       "permanent": true
     },
     {
       "source": "/trend-intelligence-suite",
-      "destination": "/tools/trend-intelligence-suite",
+      "destination": "https://www.evonixtec.com/tools/trend-intelligence-suite",
       "permanent": true
     },
     {
       "source": "/hs-code-lookup",
-      "destination": "/tools/hs-code-lookup",
+      "destination": "https://www.evonixtec.com/tools/hs-code-lookup",
       "permanent": true
     },
     {
       "source": "/hex-code-lookup",
-      "destination": "/tools/hs-code-lookup",
+      "destination": "https://www.evonixtec.com/tools/hs-code-lookup",
       "permanent": true
     },
     {
       "source": "/tools/hex-code-lookup",
-      "destination": "/tools/hs-code-lookup",
+      "destination": "https://www.evonixtec.com/tools/hs-code-lookup",
       "permanent": true
     },
     {
       "source": "/schema-generator",
-      "destination": "/tools/schema-generator",
+      "destination": "https://www.evonixtec.com/tools/schema-generator",
       "permanent": true
     },
     {
       "source": "/uk-eu-vat-calculator",
-      "destination": "/tools/uk-eu-vat-calculator",
+      "destination": "https://www.evonixtec.com/tools/uk-eu-vat-calculator",
       "permanent": true
     },
     {
       "source": "/us-duty-nexus-estimator",
-      "destination": "/tools/us-duty-nexus-estimator",
+      "destination": "https://www.evonixtec.com/tools/us-duty-nexus-estimator",
       "permanent": true
     },
     {
       "source": "/ce-ukca-compliance",
-      "destination": "/tools/ce-ukca-compliance-generator",
+      "destination": "https://www.evonixtec.com/tools/ce-ukca-compliance-generator",
       "permanent": true
     },
     {
       "source": "/ai-tools-name-for-travel-itinerary",
-      "destination": "/tools/ai-trip-planner",
+      "destination": "https://www.evonixtec.com/tools/ai-trip-planner",
       "permanent": true
     },
     {

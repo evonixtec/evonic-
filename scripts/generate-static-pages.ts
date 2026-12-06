@@ -1275,15 +1275,15 @@ shopCategoryPages.forEach((sc) => {
 // ==========================================
 pages.push({
   route: 'locations/sialkot/pos-hardware',
-  title: 'POS Hardware & Thermal Printers Sialkot | Evonix',
-  description: 'Buy 80mm & 58mm thermal receipt printers, wireless barcode scanners, and touch POS systems in Sialkot. 1-year warranty, on-site testing, and instant COD.',
+  title: 'POS Hardware & Thermal Printers in Sialkot — Doorstep Setup | Evonix Store',
+  description: 'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
   canonical: `${DOMAIN}/locations/sialkot/pos-hardware`,
   schemaType: 'ComputerStore',
   schemaJson: {
     '@context': 'https://schema.org',
     '@type': ['ComputerStore', 'LocalBusiness'],
     name: 'Evonix Sialkot POS Hardware & Thermal Printer Depot',
-    description: 'Buy 80mm & 58mm thermal receipt printers, wireless barcode scanners, and touch POS systems in Sialkot. 1-year warranty, on-site testing, and instant COD.',
+    description: 'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
     image: 'https://www.evonixtec.com/og-image.jpg',
     url: `${DOMAIN}/locations/sialkot/pos-hardware`,
     telephone: '+923263240002',
@@ -3822,9 +3822,9 @@ function generateStaticPages() {
   // 1. Store Homepage
   storePages.push({
     route: '',
-    title: 'Evonix Store | POS Hardware, Thermal Printers & Laptops',
+    title: 'Evonix Store | POS Hardware, Thermal Printers, Barcode Scanners & Billing Systems',
     description:
-      'Shop Dubai-imported business laptops, touch POS terminals, 80mm thermal receipt printers, barcode scanners, RAM & SSDs with written warranty in Sialkot.',
+      'Buy reliable 80mm thermal receipt printers, barcode scanners, cash drawers, and offline-first POS systems in Sialkot & UAE. Fast delivery & WhatsApp support.',
     canonical: `${STORE_DOMAIN}/`,
     ogSiteName: 'Evonix Store',
     heading: 'Evonix Hardware, POS Terminals & Imported Laptops Store',
@@ -3995,6 +3995,43 @@ function generateStaticPages() {
       bodyHtml: formatMarkdownToHtml(blog.content || blog.excerpt || ''),
     });
   }
+
+  // 5. Store Sialkot POS Hardware Depot (/locations/sialkot/pos-hardware)
+  storePages.push({
+    route: 'locations/sialkot/pos-hardware',
+    title: 'POS Hardware & Thermal Printers in Sialkot — Doorstep Setup | Evonix Store',
+    description:
+      'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
+    canonical: `${STORE_DOMAIN}/locations/sialkot/pos-hardware`,
+    ogSiteName: 'Evonix Store',
+    heading: 'POS Hardware & Thermal Printers in Sialkot',
+    subheading: '80mm Thermal Printers · Barcode Scanners · Doorstep POS Setup & Warranty',
+    breadcrumb: [
+      { name: 'Evonix Store', url: `${STORE_DOMAIN}/` },
+      { name: 'Sialkot POS Hardware', url: `${STORE_DOMAIN}/locations/sialkot/pos-hardware` },
+    ],
+    bodyHtml: `
+      <div class="space-y-6">
+        <p class="text-base text-slate-700 leading-relaxed">
+          Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <a href="/printers" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block">
+            <h2 class="text-sm font-bold text-slate-900">80mm Thermal Printers</h2>
+            <p class="text-xs text-slate-600 mt-1">Auto-cutter USB &amp; LAN receipt and barcode label printers.</p>
+          </a>
+          <a href="/pos-terminals" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block">
+            <h2 class="text-sm font-bold text-slate-900">Touch POS Terminals</h2>
+            <p class="text-xs text-slate-600 mt-1">Complete retail billing setups, cash drawers &amp; scanners.</p>
+          </a>
+          <a href="/" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block">
+            <h2 class="text-sm font-bold text-slate-900">Browse All Store Hardware</h2>
+            <p class="text-xs text-slate-600 mt-1">Laptops, SSD upgrades, RAM &amp; certified hardware units.</p>
+          </a>
+        </div>
+      </div>
+    `,
+  });
 
   const storeSiteRoot = path.join(DIST_DIR, 'store-site');
   let storeCreatedCount = 0;

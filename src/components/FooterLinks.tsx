@@ -1,33 +1,65 @@
 import React from 'react';
 import { GLOBAL_BLOGS_DATA } from '../config/blogsList';
-
 import { toolsRegistry } from '../data/toolsRegistry';
+import { isStoreSubdomain } from '../lib/domainUtils';
+import { STORE_CATEGORIES } from '../data/storeCategories';
+import { COMPREHENSIVE_STORE_PRODUCTS } from '../data/storeProducts';
+import { HARDWARE_STORE_BLOGS } from '../data/blogs';
 
 export default function FooterLinks() {
-  // Sialkot Localized Sells & Service Branches Area Clusters Array
-  const locationLinks = [
-    { name: "Sialkot POS Hardware Depot", path: "/locations/sialkot/pos-hardware" },
-    { name: "Daska IT Support Node", path: "/locations/daska" },
-    { name: "Daska Industrial Hardware", path: "https://store.evonixtec.com/hardware-repair" },
-    { name: "Daska POS & Inventory", path: "/locations/daska/pos-systems" },
-    { name: "Sambrial Laptop Repair", path: "https://store.evonixtec.com/laptop-repairing-sialkot" },
-    { name: "Sambrial Export Zone", path: "/locations/sambrial" },
-    { name: "Sambrial IT Consultancy", path: "/locations/sambrial/it-consultancy" },
-    { name: "Wazirabad Tech Hub", path: "/locations/wazirabad" },
-    { name: "Wazirabad Web Portals", path: "/locations/wazirabad/web-development" },
-    { name: "Wazirabad Hardware Care", path: "https://store.evonixtec.com/hardware-repair" },
-    { name: "Wazirabad POS Solutions", path: "/locations/wazirabad/pos-systems" },
-  ];
+  const isStoreHost = isStoreSubdomain();
 
-  // All 24+ Canonical Tools from Tools Registry & Enterprise Solutions
-  const toolLinks = [
-    ...Object.values(toolsRegistry).map((t) => ({
-      name: t.name,
-      path: `/tools/${t.slug}`,
-    })),
-    { name: "Sialkot Export ERP Suite", path: "/sialkot-export-erp" },
-    { name: "Software Installation Guide", path: "/installation-guide" },
-  ];
+  // Sialkot Localized Sells & Service Branches Area Clusters Array
+  const locationLinks = isStoreHost
+    ? [
+        { name: "All Store Hardware", path: "/" },
+        { name: "Sialkot POS Hardware Depot", path: "/locations/sialkot/pos-hardware" },
+        ...STORE_CATEGORIES.map((cat) => ({
+          name: cat.label,
+          path: `/${cat.slug}`,
+        })),
+      ]
+    : [
+        { name: "Sialkot POS Hardware Depot", path: "/locations/sialkot/pos-hardware" },
+        { name: "Daska IT Support Node", path: "/locations/daska" },
+        { name: "Daska Industrial Hardware", path: "https://store.evonixtec.com/hardware-repair" },
+        { name: "Daska POS & Inventory", path: "/locations/daska/pos-systems" },
+        { name: "Sambrial Laptop Repair", path: "https://store.evonixtec.com/laptop-repairing-sialkot" },
+        { name: "Sambrial Export Zone", path: "/locations/sambrial" },
+        { name: "Sambrial IT Consultancy", path: "/locations/sambrial/it-consultancy" },
+        { name: "Wazirabad Tech Hub", path: "/locations/wazirabad" },
+        { name: "Wazirabad Web Portals", path: "/locations/wazirabad/web-development" },
+        { name: "Wazirabad Hardware Care", path: "https://store.evonixtec.com/hardware-repair" },
+        { name: "Wazirabad POS Solutions", path: "/locations/wazirabad/pos-systems" },
+      ];
+
+  // Storefront uses featured product URLs & external agency/tools links; Agency domain lists /tools/*
+  const toolLinks = isStoreHost
+    ? [
+        ...COMPREHENSIVE_STORE_PRODUCTS.slice(0, 12).map((p) => ({
+          name: p.name,
+          path: `/product/${p.id}`,
+        })),
+        { name: "Evonix Main Agency", path: "https://www.evonixtec.com/" },
+        { name: "Free Business Tools Hub", path: "https://www.evonixtec.com/tools" },
+      ]
+    : [
+        ...Object.values(toolsRegistry).map((t) => ({
+          name: t.name,
+          path: t.slug === 'etsy-trend-finder' || t.slug === 'etsy-fee-calculator'
+            ? `https://tools.evonixtec.com/${t.slug}`
+            : `/tools/${t.slug}`,
+        })),
+        { name: "Sialkot Export ERP Suite", path: "/sialkot-export-erp" },
+        { name: "Software Installation Guide", path: "/installation-guide" },
+      ];
+
+  const blogLinks = isStoreHost
+    ? HARDWARE_STORE_BLOGS.map((b) => ({
+        name: b.title,
+        path: `/blog/${b.slug}`,
+      }))
+    : GLOBAL_BLOGS_DATA;
 
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey && path.startsWith('/')) {
@@ -44,12 +76,16 @@ export default function FooterLinks() {
         
         {/* COLUMN 1: CORPORATE FOOTPRINT SUMMARY */}
         <div className="space-y-3">
-          <h4 className="text-white font-black text-sm uppercase tracking-wider">Evonix Technologies</h4>
+          <h4 className="text-white font-black text-sm uppercase tracking-wider">
+            {isStoreHost ? 'Evonix Hardware Store' : 'Evonix Technologies'}
+          </h4>
           <p className="text-xs leading-relaxed text-slate-400 max-w-sm">
-            Premium international software utilities and IT consultancy based in Sialkot, Pakistan. Built for fast local support and global zero-database tools.
+            {isStoreHost
+              ? 'Bench-tested 80mm thermal receipt printers, barcode scanners, touch POS terminals, and Dubai-imported business laptops with Sialkot lab warranty.'
+              : 'Premium international software utilities and IT consultancy based in Sialkot, Pakistan. Built for fast local support and global zero-database tools.'}
           </p>
           <div className="text-[10px] text-slate-500 font-mono">
-            System Synchronization Check: October 2026
+            System Synchronization Check: December 2026
           </div>
           <div className="pt-2 text-xs">
             <span className="text-slate-300 font-semibold block mb-1">Direct Help Desk:</span>
@@ -57,9 +93,11 @@ export default function FooterLinks() {
           </div>
         </div>
 
-        {/* COLUMN 2: REGIONAL SIALKOT LOCATIONS SERVICE PATHS */}
-        <nav className="space-y-3" aria-label="Regional Service Clusters">
-          <h4 className="text-white font-black text-sm uppercase tracking-wider">Sialkot Service Clusters</h4>
+        {/* COLUMN 2: REGIONAL SIALKOT LOCATIONS / STORE CATEGORIES */}
+        <nav className="space-y-3" aria-label={isStoreHost ? 'Store Hardware Categories' : 'Regional Service Clusters'}>
+          <h4 className="text-white font-black text-sm uppercase tracking-wider">
+            {isStoreHost ? 'Hardware Categories' : 'Sialkot Service Clusters'}
+          </h4>
           <div className="grid grid-cols-2 gap-2 text-xs">
             {locationLinks.map((link, idx) => (
               <a
@@ -74,9 +112,11 @@ export default function FooterLinks() {
           </div>
         </nav>
 
-        {/* COLUMN 3: PREMIUM MULTI-CURRENCY WEB TOOLS MATRIX */}
-        <nav className="space-y-3" aria-label="Business Utilities Directory">
-          <h4 className="text-white font-black text-sm uppercase tracking-wider">International Utilities</h4>
+        {/* COLUMN 3: WEB TOOLS / FEATURED HARDWARE UNITS */}
+        <nav className="space-y-3" aria-label={isStoreHost ? 'Featured Store Hardware' : 'Business Utilities Directory'}>
+          <h4 className="text-white font-black text-sm uppercase tracking-wider">
+            {isStoreHost ? 'Featured Hardware Units' : 'International Utilities'}
+          </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
             {toolLinks.map((link, idx) => (
               <a
@@ -85,17 +125,19 @@ export default function FooterLinks() {
                 onClick={(e) => handleNav(e, link.path)}
                 className="hover:text-green-400 transition-colors duration-150 block text-[11px] font-medium text-slate-300"
               >
-                🚀 {link.name}
+                {isStoreHost ? '•' : '🚀'} {link.name}
               </a>
             ))}
           </div>
         </nav>
 
         {/* COLUMN 4: FIELD GUIDES & TECHNICAL CASE STUDIES */}
-        <nav className="space-y-3" aria-label="Field Case Studies Directory">
-          <h4 className="text-white font-black text-sm uppercase tracking-wider">Field Case Studies</h4>
+        <nav className="space-y-3" aria-label={isStoreHost ? 'Hardware Repair Guides' : 'Field Case Studies Directory'}>
+          <h4 className="text-white font-black text-sm uppercase tracking-wider">
+            {isStoreHost ? 'Hardware Repair Guides' : 'Field Case Studies'}
+          </h4>
           <div className="space-y-2 text-xs">
-            {GLOBAL_BLOGS_DATA.map((blog, idx) => (
+            {blogLinks.map((blog, idx) => (
               <a
                 key={idx}
                 href={blog.path}

@@ -158,6 +158,7 @@ const toolsRoutes = [
 // ==========================================
 const storeRoutes = [
   { loc: `${DOMAIN_STORE}/`, changefreq: 'daily', priority: '1.0', lastmod: PRIORITY_REFRESH_LASTMOD },
+  { loc: `${DOMAIN_STORE}/locations/sialkot/pos-hardware`, changefreq: 'weekly', priority: '0.95', lastmod: PRIORITY_REFRESH_LASTMOD },
   ...STORE_CATEGORIES.map((cat) => ({
     loc: `${DOMAIN_STORE}/${cat.slug}`,
     changefreq: 'weekly',
