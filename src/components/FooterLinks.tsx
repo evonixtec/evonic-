@@ -51,6 +51,10 @@ export default function FooterLinks() {
             : `/tools/${t.slug}`,
         })),
         { name: "Sialkot Export ERP Suite", path: "/sialkot-export-erp" },
+        { name: "Sialkot Industrial Export ERP", path: "/sialkot-industrial-export-erp" },
+        { name: "Evonix Hisaab Pro POS Hub", path: "/evonix-hisaab-pro" },
+        { name: "Leather ERP Sialkot Hub", path: "/leather-erp-sialkot" },
+        { name: "Software House in Sialkot", path: "/software-house-in-sialkot" },
         { name: "Software Installation Guide", path: "/installation-guide" },
       ];
 

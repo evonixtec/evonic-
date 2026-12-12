@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/content';
 import { NavPageId } from '../../types';
+import { PILLAR_CLUSTER_PAGES } from '../../data/topicalClusters';
 import { EvonixLogo } from '../EvonixLogo';
 import posCounterImg from '../../assets/images/pos_counter_ui_1795293613062.jpg';
 import posKhataImg from '../../assets/images/pos_khata_ui_1795293612761.jpg';
@@ -1666,6 +1667,36 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                       {rl.label}
                     </div>
                     <div className="text-xs text-slate-500">{rl.note}</div>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#C81E1E] shrink-0" />
+                </a>
+              ))}
+            </div>
+          </div>
+
+          {/* Dedicated Industry Topic Pillar Hubs (Internal Linking) */}
+          <div className="space-y-4 text-left pt-6 border-t border-[#E5E7EB]">
+            <h3 className="text-sm font-semibold text-slate-900">
+              Industry Topic Hubs &amp; Specialized ERP Guides
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {PILLAR_CLUSTER_PAGES.map((pillar) => (
+                <a
+                  key={pillar.slug}
+                  href={`/${pillar.slug}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigatePage('topical-cluster', pillar.slug);
+                  }}
+                  className="bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] rounded-xl p-4 flex items-center justify-between gap-3 transition-colors group"
+                >
+                  <div className="space-y-1">
+                    <div className="text-sm font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
+                      {pillar.breadcrumbLabel}
+                    </div>
+                    <div className="text-xs text-slate-500 line-clamp-1">
+                      {pillar.primaryKeyword}
+                    </div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#C81E1E] shrink-0" />
                 </a>

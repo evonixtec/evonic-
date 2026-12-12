@@ -21,6 +21,7 @@ import { MessageSquare, Phone, ArrowUp, ArrowRight, Search, Sparkles, MapPin, Wr
 import { isToolPage } from './lib/toolUtils';
 import { isToolsSubdomain, isStoreSubdomain, getMainAgencyDomainUrl, getToolsDomainUrl, getStoreDomainUrl } from './lib/domainUtils';
 import { resolveToolSlug, ToolMetadata } from './data/toolsRegistry';
+import { getTopicalClusterBySlug, PILLAR_CLUSTER_PAGES } from './data/topicalClusters';
 
 // Statically imported above-the-fold home sections for instant LCP
 import { HomeServicesPreview } from './components/home/HomeServicesPreview';
@@ -88,6 +89,11 @@ const InternationalServiceLandingPage = lazy(() =>
 const HisaabEditionShowcasePage = lazy(() =>
   import('./components/landing/HisaabEditionShowcasePage').then(m => ({
     default: m.HisaabEditionShowcasePage,
+  }))
+);
+const TopicalClusterPage = lazy(() =>
+  import('./components/landing/TopicalClusterPage').then(m => ({
+    default: m.TopicalClusterPage,
   }))
 );
 // Resilient dynamic import helper with automatic retry and graceful fallback for lazy chunks
@@ -744,6 +750,10 @@ export default function App() {
       return 'home';
     }
 
+    if (!isStoreSubdomain() && !isToolsSubdomain() && getTopicalClusterBySlug(path)) {
+      return 'topical-cluster';
+    }
+
     return 'not-found';
   };
 
@@ -792,6 +802,13 @@ export default function App() {
   }
 
   const [currentPage, setCurrentPage] = useState<NavPageId>(getInitialPage);
+  const [activeTopicalClusterSlug, setActiveTopicalClusterSlug] = useState<string>(() => {
+    if (typeof window !== 'undefined') {
+      const matched = getTopicalClusterBySlug(window.location.pathname);
+      if (matched) return matched.slug;
+    }
+    return 'sialkot-industrial-export-erp';
+  });
   const [isToolsMode, setIsToolsMode] = useState<boolean>(isToolsSubdomain);
   const [isStoreMode, setIsStoreMode] = useState<boolean>(isStoreSubdomain);
   const [clusterParams, setClusterParams] = useState(parseLocationFromPath);
@@ -815,7 +832,7 @@ export default function App() {
   // Synchronize Page Title, Meta Description, Open Graph & Sialkot SEO tags per sub-page
   useEffect(() => {
     applyPageSEO(currentPage);
-  }, [currentPage]);
+  }, [currentPage, activeTopicalClusterSlug]);
 
   // Clean URL synchronization: listen to browser back/forward buttons (popstate) and legacy hash
   useEffect(() => {
@@ -902,6 +919,10 @@ export default function App() {
       if (path) {
         if ((path === 'locations' || path.startsWith('location')) && !path.includes('pos-hardware')) {
           setClusterParams(parseLocationFromPath());
+        }
+        const matchedCluster = getTopicalClusterBySlug(path);
+        if (matchedCluster) {
+          setActiveTopicalClusterSlug(matchedCluster.slug);
         }
         const resolved = resolvePageFromPath(path);
         console.log('SYNC ROUTE FROM LOCATION:', { path, resolved });
@@ -1071,6 +1092,10 @@ export default function App() {
       cleanPath = '/guidelines';
     } else if (page === 'guides' && subTarget && subTarget.startsWith('blog/')) {
       cleanPath = `/${subTarget}`;
+    } else if (page === 'topical-cluster') {
+      const targetClusterSlug = (subTarget || activeTopicalClusterSlug || 'sialkot-industrial-export-erp').replace(/^\/+|\/+$/g, '');
+      setActiveTopicalClusterSlug(targetClusterSlug);
+      cleanPath = `/${targetClusterSlug}`;
     } else if (page === 'locations' && subTarget) {
       cleanPath = `/locations/${subTarget}`;
       setClusterParams({ city: subTarget as any, service: 'it-consultancy' });
@@ -1618,6 +1643,46 @@ export default function App() {
               </div>
             </div>
 
+            {/* Industry Topic Pillar Hubs (Internal Linking to 4 Topical Clusters) */}
+            <div className="bg-white py-12 px-4 sm:px-6 lg:px-8 border-b border-[#E5E7EB]">
+              <div className="max-w-7xl mx-auto space-y-5 text-left">
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-[#C81E1E]">
+                    Industry Software Topic Hubs
+                  </p>
+                  <h3 className="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
+                    Explore Dedicated ERP, POS, Leather &amp; Custom Software Pillar Guides
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {PILLAR_CLUSTER_PAGES.map((pillar) => (
+                    <a
+                      key={pillar.slug}
+                      href={`/${pillar.slug}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        navigateToPage('topical-cluster', pillar.slug);
+                      }}
+                      className="group bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] rounded-xl p-4 flex flex-col justify-between gap-3 transition-colors"
+                    >
+                      <div className="space-y-1">
+                        <div className="text-sm font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
+                          {pillar.breadcrumbLabel}
+                        </div>
+                        <p className="text-xs text-slate-600 line-clamp-2">
+                          {pillar.metaDescription}
+                        </p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E]">
+                        <span>Open Pillar Hub</span>
+                        <ArrowRight className="w-3.5 h-3.5" />
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+
             {/* Doorstep On-Site Callout */}
             <div className="bg-[#FAFAF9] py-14 border-b border-[#E5E7EB]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
@@ -1937,6 +2002,17 @@ export default function App() {
           <GuidelinesPage
             onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
             onOpenQuote={handleOpenQuote}
+          />
+        )}
+
+        {/* ========================================================
+            PAGE 25: SEO TOPICAL CLUSTER PILLAR & CLUSTER PAGES (22 ROUTES)
+           ======================================================== */}
+        {currentPage === 'topical-cluster' && (
+          <TopicalClusterPage
+            slug={activeTopicalClusterSlug}
+            onOpenQuote={handleOpenQuote}
+            onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
           />
         )}
 

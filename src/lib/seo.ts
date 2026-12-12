@@ -3,6 +3,7 @@ import type { BlogPost } from '../data/blogs/types';
 import type { ShopProduct } from '../types';
 import type { StoreCategoryDef } from '../data/storeCategories';
 import { SOFTWARE_PRODUCTS } from '../data/softwareProducts';
+import { getTopicalClusterBySlug, TOPICAL_CLUSTER_BY_SLUG } from '../data/topicalClusters';
 
 export interface PageMetadata {
   title: string;
@@ -1543,6 +1544,24 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
+  'topical-cluster': {
+    title: 'Sialkot Industrial Export ERP & Offline POS Guides | Evonix Technologies',
+    description:
+      'Industry software guides covering Sialkot Industrial Export ERP, Evonix Hisaab Pro offline POS, Leather ERP, and custom software ownership.',
+    canonicalUrl: `${BASE_URL}/sialkot-industrial-export-erp`,
+    ogTitle: 'Sialkot Industrial Export ERP & Offline POS Guides | Evonix Technologies',
+    ogDescription:
+      'Explore Evonix Technologies industry software hubs for Sialkot exporters, retail POS counters, tanneries, and custom software teams.',
+    ogType: 'website',
+    ogImage: DEFAULT_OG_IMAGE,
+    keywords: [
+      'Sialkot industrial export ERP software',
+      'Evonix Hisaab Pro offline POS',
+      'Leather ERP Sialkot',
+      'trusted software house in Sialkot',
+    ],
+  },
+
   'not-found': {
     title: 'Page Not Found | Evonix',
     description: 'The requested page could not be found on Evonix Technologies. Return to our software services, POS pricing, export ERP, or free business tools.',
@@ -1704,6 +1723,23 @@ function generateRouteStructuredData(pageId: NavPageId): object {
   } else if (pageId === 'doorstep-support') {
     breadcrumbItems.push({ name: 'Hardware & Shop', url: `${activeOrigin}/shop` });
     breadcrumbItems.push({ name: 'Doorstep Support', url: `${activeOrigin}/services/doorstep-support` });
+  } else if (pageId === 'topical-cluster' && typeof window !== 'undefined') {
+    const clusterEntry = getTopicalClusterBySlug(window.location.pathname);
+    if (clusterEntry) {
+      if (!clusterEntry.isPillar) {
+        const parentPillar = TOPICAL_CLUSTER_BY_SLUG[clusterEntry.pillarSlug];
+        if (parentPillar) {
+          breadcrumbItems.push({
+            name: parentPillar.breadcrumbLabel,
+            url: `${BASE_URL}/${parentPillar.slug}`,
+          });
+        }
+      }
+      breadcrumbItems.push({
+        name: clusterEntry.breadcrumbLabel,
+        url: `${BASE_URL}/${clusterEntry.slug}`,
+      });
+    }
   } else if (TOOL_BREADCRUMB_MAP[pageId]) {
     const toolMeta = TOOL_BREADCRUMB_MAP[pageId]!;
     breadcrumbItems.push({ name: 'Web Tools', url: `${BASE_URL}/tools` });
@@ -2332,6 +2368,50 @@ function generateRouteStructuredData(pageId: NavPageId): object {
         })),
       }
     );
+  } else if (pageId === 'topical-cluster' && typeof window !== 'undefined') {
+    const clusterEntry = getTopicalClusterBySlug(window.location.pathname);
+    if (clusterEntry) {
+      const pageUrl = `${BASE_URL}/${clusterEntry.slug}`;
+      graph.push(
+        {
+          '@type': 'WebPage',
+          '@id': `${pageUrl}#webpage`,
+          url: pageUrl,
+          name: clusterEntry.metaTitle,
+          description: clusterEntry.metaDescription,
+          breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+          publisher: { '@id': `${BASE_URL}/#organization` },
+        },
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${pageUrl}#software`,
+          name: clusterEntry.h1,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Windows 10, Windows 11, Web',
+          description: clusterEntry.metaDescription,
+          url: pageUrl,
+          provider: { '@id': `${BASE_URL}/#organization` },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+            description: 'Custom-Configured 15-Day Free Demo & Trial by Evonix Technologies',
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${pageUrl}#faq`,
+          mainEntity: clusterEntry.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: faq.a,
+            },
+          })),
+        }
+      );
+    }
   }
 
   return {
@@ -2375,6 +2455,16 @@ export function applyPageSEO(
         'Garments boutique POS software',
         'Mobile shop IMEI PTA status software',
       ];
+    } else {
+      const clusterEntry = getTopicalClusterBySlug(rawSubPath);
+      if (clusterEntry) {
+        meta.title = clusterEntry.metaTitle;
+        meta.description = clusterEntry.metaDescription;
+        meta.ogTitle = clusterEntry.metaTitle;
+        meta.ogDescription = clusterEntry.metaDescription;
+        meta.keywords = [clusterEntry.primaryKeyword, ...clusterEntry.secondaryKeywords];
+        canonicalUrl = `${BASE_URL}/${clusterEntry.slug}`;
+      }
     }
   }
   if (!overrideCanonicalUrl && typeof window !== 'undefined') {

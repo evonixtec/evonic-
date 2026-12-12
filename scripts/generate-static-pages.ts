@@ -11,6 +11,11 @@ import {
   SOFTWARE_PRODUCTS,
   EXPANDED_SERVICE_PILLARS,
 } from '../src/data/softwareProducts';
+import {
+  TOPICAL_CLUSTER_PAGES,
+  TOPICAL_CLUSTER_BY_SLUG,
+  PILLAR_CLUSTER_PAGES,
+} from '../src/data/topicalClusters';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const DOMAIN = 'https://www.evonixtec.com';
@@ -230,6 +235,10 @@ function buildSeoFooter(): string {
             <li><a href="/software-development-company-uae" class="text-white font-medium hover:text-red-300">Software Development UAE</a></li>
             <li><a href="/services/software-pos" class="text-slate-200 hover:text-white">POS Pricing</a></li>
             <li><a href="/sialkot-export-erp" class="text-slate-200 hover:text-white">Sialkot Export ERP Software</a></li>
+            <li><a href="/sialkot-industrial-export-erp" class="text-slate-200 hover:text-white">Sialkot Industrial Export ERP</a></li>
+            <li><a href="/evonix-hisaab-pro" class="text-slate-200 hover:text-white">Evonix Hisaab Pro POS</a></li>
+            <li><a href="/leather-erp-sialkot" class="text-slate-200 hover:text-white">Leather ERP Sialkot</a></li>
+            <li><a href="/software-house-in-sialkot" class="text-slate-200 hover:text-white">Software House in Sialkot</a></li>
             <li><a href="/portfolio" class="text-slate-200 hover:text-white">Portfolio</a></li>
             <li><a href="https://store.evonixtec.com" class="text-slate-200 hover:text-white">Hardware Store</a></li>
           </ul>
@@ -1155,6 +1164,326 @@ internationalLandingPages.forEach((lp) => {
             <a href="/contact" class="px-5 py-2.5 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get a Free Consultation &rarr;</a>
             <a href="https://wa.me/${COMPANY_INFO.contact.whatsapp}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">WhatsApp Desk</a>
           </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold text-slate-900">Industry Topic Hubs &amp; Specialized ERP Guides</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-sm">
+            ${PILLAR_CLUSTER_PAGES.map(
+              (p) => `
+              <a href="/${p.slug}" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <strong class="text-slate-900 block">${escapeHtml(p.breadcrumbLabel)}</strong>
+                <span class="text-xs text-slate-500 block">${escapeHtml(p.primaryKeyword)}</span>
+              </a>
+            `
+            ).join('')}
+          </div>
+        </section>
+      </div>
+    `,
+  });
+});
+
+// Dedicated SEO Topical Cluster Pillar (4) & Cluster (18) Pages — 22 Static Routes
+TOPICAL_CLUSTER_PAGES.forEach((tc) => {
+  const canonicalUrl = `${DOMAIN}/${tc.slug}`;
+  const parentPillar = TOPICAL_CLUSTER_BY_SLUG[tc.pillarSlug];
+  const childClusters = (tc.clusterSlugs || [])
+    .map((cs) => TOPICAL_CLUSTER_BY_SLUG[cs])
+    .filter(Boolean);
+  const relatedClusters = tc.relatedClusterSlugs
+    .map((rs) => TOPICAL_CLUSTER_BY_SLUG[rs])
+    .filter((entry) => Boolean(entry) && entry.slug !== tc.slug);
+  const otherPillars = PILLAR_CLUSTER_PAGES.filter((p) => p.slug !== tc.pillarSlug);
+
+  const breadcrumb = !tc.isPillar && parentPillar
+    ? [
+        { name: 'Home', url: '/' },
+        { name: parentPillar.breadcrumbLabel, url: `/${parentPillar.slug}` },
+        { name: tc.breadcrumbLabel, url: `/${tc.slug}` },
+      ]
+    : [
+        { name: 'Home', url: '/' },
+        { name: tc.breadcrumbLabel, url: `/${tc.slug}` },
+      ];
+
+  pages.push({
+    route: tc.slug,
+    title: tc.metaTitle,
+    description: tc.metaDescription,
+    canonical: canonicalUrl,
+    heading: tc.h1,
+    subheading: `${tc.kicker} · Evonix Technologies`,
+    breadcrumb,
+    schemaType: 'WebPage',
+    schemaJson: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Organization',
+          '@id': `${DOMAIN}/#organization`,
+          name: 'Evonix Technologies',
+          url: DOMAIN,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${DOMAIN}/icon-512.png`,
+            width: 512,
+            height: 512,
+          },
+          telephone: COMPANY_INFO.contact.phoneRaw,
+          email: COMPANY_INFO.contact.email,
+        },
+        {
+          '@type': 'WebPage',
+          '@id': `${canonicalUrl}#webpage`,
+          url: canonicalUrl,
+          name: tc.metaTitle,
+          description: tc.metaDescription,
+          publisher: { '@id': `${DOMAIN}/#organization` },
+        },
+        {
+          '@type': 'SoftwareApplication',
+          '@id': `${canonicalUrl}#software`,
+          name: tc.h1,
+          applicationCategory: 'BusinessApplication',
+          operatingSystem: 'Windows 10, Windows 11, Web',
+          description: tc.metaDescription,
+          url: canonicalUrl,
+          provider: { '@id': `${DOMAIN}/#organization` },
+          offers: {
+            '@type': 'Offer',
+            price: '0',
+            priceCurrency: 'USD',
+            description: 'Custom-Configured 15-Day Free Demo & Trial by Evonix Technologies',
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': `${canonicalUrl}#faq`,
+          mainEntity: tc.faqs.map((f) => ({
+            '@type': 'Question',
+            name: f.q,
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: f.a,
+            },
+          })),
+        },
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: breadcrumb.map((b, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: b.name,
+            item: b.url === '/' ? `${DOMAIN}/` : `${DOMAIN}${b.url}`,
+          })),
+        },
+      ],
+    },
+    bodyHtml: `
+      <div class="space-y-10 text-slate-700">
+        <section class="space-y-4">
+          ${tc.introParagraphs
+            .map(
+              (p) => `<p class="text-base leading-relaxed text-slate-700">${escapeHtml(p)}</p>`
+            )
+            .join('')}
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get Free Demo - Evonix Technologies &rarr;</a>
+            <a href="https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
+              tc.whatsappMessage
+            )}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 font-semibold text-sm">WhatsApp Solutions Desk</a>
+          </div>
+        </section>
+
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          ${tc.keyMetrics
+            .map(
+              (m) => `
+            <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
+              <div class="text-lg font-semibold text-[#C81E1E] font-mono">${escapeHtml(m.value)}</div>
+              <div class="text-xs text-slate-600 mt-1">${escapeHtml(m.label)}</div>
+            </div>
+          `
+            )
+            .join('')}
+        </section>
+
+        ${
+          tc.isPillar && childClusters.length > 0
+            ? `
+        <section class="space-y-4">
+          <h2 class="text-2xl font-semibold text-slate-900">Specialized Modules in ${escapeHtml(
+            tc.topicName
+          )}</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${childClusters
+              .map(
+                (child, idx) => `
+              <a href="/${child.slug}" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-2">
+                <div class="text-xs font-mono text-[#C81E1E]">${String(idx + 1).padStart(2, '0')}. ${escapeHtml(
+                  child.primaryKeyword
+                )}</div>
+                <h3 class="text-base font-semibold text-slate-900">${escapeHtml(child.breadcrumbLabel)}</h3>
+                <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(child.metaDescription)}</p>
+                <span class="text-xs font-semibold text-slate-900 inline-block pt-1">Read Module Guide &rarr;</span>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+        `
+            : ''
+        }
+
+        <section class="space-y-4">
+          <h2 class="text-2xl font-semibold text-slate-900">${escapeHtml(tc.capabilitiesTitle)}</h2>
+          <p class="text-sm text-slate-600">${escapeHtml(tc.capabilitiesLead)}</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${tc.capabilities
+              .map(
+                (cap) => `
+              <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] space-y-2.5">
+                <h3 class="text-base font-semibold text-slate-900">${escapeHtml(cap.number)}. ${escapeHtml(
+                  cap.title
+                )}</h3>
+                <p class="text-xs sm:text-sm text-slate-600">${escapeHtml(cap.description)}</p>
+                <ul class="space-y-1 text-xs text-slate-700">
+                  ${cap.points.map((pt) => `<li>&check; ${escapeHtml(pt)}</li>`).join('')}
+                </ul>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          <h2 class="text-xl font-semibold text-slate-900">${escapeHtml(tc.comparisonTitle)}</h2>
+          <div class="overflow-x-auto border border-[#E5E7EB] rounded-xl">
+            <table class="w-full text-left text-xs sm:text-sm border-collapse">
+              <thead>
+                <tr class="bg-[#FAFAF9] border-b border-[#E5E7EB]">
+                  <th class="py-3 px-4 font-semibold text-slate-700">Operational Area</th>
+                  <th class="py-3 px-4 font-semibold text-slate-700">Legacy Method</th>
+                  <th class="py-3 px-4 font-semibold text-[#C81E1E]">Evonix System</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E7EB]">
+                ${tc.comparisonRows
+                  .map(
+                    (row) => `
+                  <tr>
+                    <td class="py-3 px-4 font-semibold text-slate-900">${escapeHtml(row.area)}</td>
+                    <td class="py-3 px-4 text-slate-600">${escapeHtml(row.legacyMethod)}</td>
+                    <td class="py-3 px-4 font-medium text-slate-900">${escapeHtml(row.evonixSystem)}</td>
+                  </tr>
+                `
+                  )
+                  .join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="space-y-4">
+          ${
+            !tc.isPillar && parentPillar
+              ? `
+          <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-semibold text-[#C81E1E]">Main Pillar Hub · ${escapeHtml(tc.topicName)}</div>
+              <h2 class="text-lg font-semibold text-slate-900 mt-1">${escapeHtml(parentPillar.h1)}</h2>
+            </div>
+            <a href="/${parentPillar.slug}" class="px-5 py-2.5 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-semibold whitespace-nowrap">View Full ${escapeHtml(
+              parentPillar.breadcrumbLabel
+            )} Hub &rarr;</a>
+          </div>
+          `
+              : ''
+          }
+
+          ${
+            relatedClusters.length > 0
+              ? `
+          <div class="space-y-3">
+            <h2 class="text-lg font-semibold text-slate-900">Related Guides &amp; Connected Modules</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              ${relatedClusters
+                .map(
+                  (rel) => `
+                <a href="/${rel.slug}" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                  <div class="text-xs text-slate-500">${escapeHtml(rel.topicName)}</div>
+                  <div class="text-sm font-semibold text-slate-900">${escapeHtml(rel.breadcrumbLabel)}</div>
+                  <p class="text-xs text-slate-600">${escapeHtml(rel.metaDescription)}</p>
+                </a>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+          `
+              : ''
+          }
+
+          <div class="space-y-3">
+            <h3 class="text-sm font-semibold text-slate-900">All Evonix Industry Pillar Hubs</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              ${otherPillars
+                .map(
+                  (op) => `
+                <a href="/${op.slug}" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block">
+                  <div class="text-sm font-semibold text-slate-900">${escapeHtml(op.breadcrumbLabel)}</div>
+                  <div class="text-xs text-slate-500">${escapeHtml(op.primaryKeyword)}</div>
+                </a>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-lg font-semibold text-slate-900">Official Regulatory &amp; Trade References</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${tc.externalLinks
+              .slice(0, 2)
+              .map(
+                (ext) => `
+              <a href="${escapeHtml(ext.url)}" target="_blank" rel="noopener noreferrer" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] block space-y-1">
+                <div class="text-xs text-slate-500">${escapeHtml(ext.authority)}</div>
+                <div class="text-sm font-semibold text-slate-900">${escapeHtml(ext.label)} &nearr;</div>
+                <p class="text-xs text-slate-600">${escapeHtml(ext.note)}</p>
+              </a>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-xl font-semibold text-slate-900">Frequently Asked Questions</h2>
+          <div class="space-y-3">
+            ${tc.faqs
+              .map(
+                (f) => `
+              <details class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
+                <summary class="text-sm font-semibold text-slate-900 cursor-pointer">${escapeHtml(f.q)}</summary>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mt-2">${escapeHtml(f.a)}</p>
+              </details>
+            `
+              )
+              .join('')}
+          </div>
+        </section>
+
+        <section class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-semibold text-slate-900">See ${escapeHtml(tc.breadcrumbLabel)} Configured for Your Workflow</h2>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">Request a custom 15-day trial configured around your exact tax rules and operations.</p>
+          </div>
+          <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm whitespace-nowrap">Get Free Demo - Evonix Technologies &rarr;</a>
         </section>
       </div>
     `,

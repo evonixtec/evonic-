@@ -48,6 +48,7 @@ export type NavPageId =
   | 'uae-einvoicing-2027-checker'
   | 'fbr-tier1-pos-checker'
   | 'hisaab-pro-computer-it'
+  | 'topical-cluster'
   | 'starter'
   | 'not-found';
 

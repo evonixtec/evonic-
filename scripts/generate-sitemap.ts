@@ -5,6 +5,7 @@ import { LOCAL_CITIES } from '../src/data/localClusters';
 import { toolsRegistry } from '../src/data/toolsRegistry';
 import { STORE_CATEGORIES } from '../src/data/storeCategories';
 import { COMPREHENSIVE_STORE_PRODUCTS } from '../src/data/storeProducts';
+import { TOPICAL_CLUSTER_PAGES } from '../src/data/topicalClusters';
 
 const DOMAIN_MAIN = 'https://www.evonixtec.com';
 const DOMAIN_TOOLS = 'https://tools.evonixtec.com';
@@ -66,6 +67,12 @@ const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/portfolio/websites`, changefreq: 'monthly', priority: '0.80', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/portfolio/software`, changefreq: 'monthly', priority: '0.80', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/sialkot-export-erp`, changefreq: 'weekly', priority: '0.90', lastmod: PRIORITY_REFRESH_LASTMOD },
+  ...TOPICAL_CLUSTER_PAGES.map((tc) => ({
+    loc: `${DOMAIN_MAIN}/${tc.slug}`,
+    changefreq: 'weekly',
+    priority: tc.isPillar ? '0.95' : '0.90',
+    lastmod: CURRENT_TIMESTAMP,
+  })),
   { loc: `${DOMAIN_MAIN}/guides`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/about`, changefreq: 'weekly', priority: '0.85', lastmod: PRIORITY_REFRESH_LASTMOD },
   { loc: `${DOMAIN_MAIN}/contact`, changefreq: 'daily', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
