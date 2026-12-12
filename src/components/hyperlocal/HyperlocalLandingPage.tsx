@@ -137,29 +137,6 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
               'category': item.category,
               'image': item.images?.[0] ? `https://www.evonixtec.com${item.images[0]}` : 'https://www.evonixtec.com/og-image.jpg',
               'description': item.description,
-              'aggregateRating': {
-                '@type': 'AggregateRating',
-                'ratingValue': '4.9',
-                'reviewCount': '148',
-                'bestRating': '5',
-                'worstRating': '1',
-              },
-              'review': [
-                {
-                  '@type': 'Review',
-                  'author': {
-                    '@type': 'Person',
-                    'name': 'Tariq Mahmood',
-                  },
-                  'datePublished': '2025-10-15',
-                  'reviewBody': 'Genuine commercial quality POS hardware with fast on-site delivery in Sialkot. Tested before payment.',
-                  'reviewRating': {
-                    '@type': 'Rating',
-                    'ratingValue': '5',
-                    'bestRating': '5',
-                  },
-                },
-              ],
               'offers': {
                 '@type': 'Offer',
                 'url': pageHostUrl,

@@ -5,72 +5,2222 @@
   "rewrites": [
     {
       "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "tools.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
       "destination": "/sitemap-tools.xml"
     },
     {
       "source": "/sitemap.xml",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "/sitemap-store.xml"
     },
     {
-      "source": "/etsy-trend-finder",
-      "destination": "/etsy-trend-finder/index.html"
+      "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/robots-store.txt"
     },
     {
-      "source": "/etsy-fee-calculator",
-      "destination": "/etsy-fee-calculator/index.html"
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/index.html"
     },
     {
-      "source": "/tools/shopify-fee-calculator",
-      "destination": "/tools/shopify-fee-calculator/index.html"
+      "source": "/pos-terminals",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/pos-terminals/index.html"
     },
     {
-      "source": "/tools/temu-seller-calculator",
-      "destination": "/tools/temu-seller-calculator/index.html"
+      "source": "/printers",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/printers/index.html"
     },
     {
-      "source": "/tools/ebay-fee-calculator",
-      "destination": "/tools/ebay-fee-calculator/index.html"
+      "source": "/laptops",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/laptops/index.html"
     },
     {
-      "source": "/sialkot-export-erp",
-      "destination": "/sialkot-export-erp/index.html"
+      "source": "/desktops",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/desktops/index.html"
+    },
+    {
+      "source": "/ram-upgrades",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/ram-upgrades/index.html"
+    },
+    {
+      "source": "/ssd-storage",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/ssd-storage/index.html"
+    },
+    {
+      "source": "/hardware-repair",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/hardware-repair/index.html"
+    },
+    {
+      "source": "/laptop-repairing-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/laptop-repairing-sialkot/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-hp-840-g8",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-hp-840-g8/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-hp-850-g7",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-hp-850-g7/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-hp-zbook-firefly",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-hp-zbook-firefly/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-hp-probook-450-g9",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-hp-probook-450-g9/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-hp-830-g6",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-hp-830-g6/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-dell-7420",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-dell-7420/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-dell-5430",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-dell-5430/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-dell-7490",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-dell-7490/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-dell-3561",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-dell-3561/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-dell-xps-13",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-dell-xps-13/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-lenovo-t14-gen2",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-lenovo-t14-gen2/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-lenovo-x1-carbon",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-lenovo-x1-carbon/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-lenovo-l14-gen3",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-lenovo-l14-gen3/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-lenovo-t490",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-lenovo-t490/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-lenovo-yoga-7i",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-lenovo-yoga-7i/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-sony-sx14",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-sony-sx14/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-sony-fe15",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-sony-fe15/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-apple-air-m2",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-apple-air-m2/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-apple-pro-14",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-apple-pro-14/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-asus-zenbook-14",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-asus-zenbook-14/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-asus-expertbook",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-asus-expertbook/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-acer-swift-3",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-acer-swift-3/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-dell-latitude-3420",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-dell-latitude-3420/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-hp-elitebook-840-g7",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-hp-elitebook-840-g7/index.html"
+    },
+    {
+      "source": "/product/prod-laptop-lenovo-thinkpad-e14",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-laptop-lenovo-thinkpad-e14/index.html"
+    },
+    {
+      "source": "/product/prod-pc-dell-optiplex-7080",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-dell-optiplex-7080/index.html"
+    },
+    {
+      "source": "/product/prod-pc-dell-optiplex-5070-sff",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-dell-optiplex-5070-sff/index.html"
+    },
+    {
+      "source": "/product/prod-pc-hp-prodesk-600-g6",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-hp-prodesk-600-g6/index.html"
+    },
+    {
+      "source": "/product/prod-pc-hp-elitedesk-800-g4",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-hp-elitedesk-800-g4/index.html"
+    },
+    {
+      "source": "/product/prod-pc-lenovo-thinkcentre-m720q",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-lenovo-thinkcentre-m720q/index.html"
+    },
+    {
+      "source": "/product/prod-pc-hp-all-in-one-24",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-hp-all-in-one-24/index.html"
+    },
+    {
+      "source": "/product/prod-pc-dell-precision-3640-cad",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-dell-precision-3640-cad/index.html"
+    },
+    {
+      "source": "/product/prod-pc-apple-mac-mini-m2",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-apple-mac-mini-m2/index.html"
+    },
+    {
+      "source": "/product/prod-pc-dell-optiplex-3060-sff",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-dell-optiplex-3060-sff/index.html"
+    },
+    {
+      "source": "/product/prod-pc-custom-ryzen-cad-tower",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pc-custom-ryzen-cad-tower/index.html"
+    },
+    {
+      "source": "/product/prod-prn-80mm-thermal-lan",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-80mm-thermal-lan/index.html"
+    },
+    {
+      "source": "/product/prod-prn-58mm-mini-usb",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-58mm-mini-usb/index.html"
+    },
+    {
+      "source": "/product/prod-prn-4inch-barcode-waybill",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-4inch-barcode-waybill/index.html"
+    },
+    {
+      "source": "/product/prod-prn-workgroup-duplex-laser",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-workgroup-duplex-laser/index.html"
+    },
+    {
+      "source": "/product/prod-prn-mfp-allinone-laser",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-mfp-allinone-laser/index.html"
+    },
+    {
+      "source": "/product/prod-prn-epson-slip-matrix",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-epson-slip-matrix/index.html"
+    },
+    {
+      "source": "/product/prod-prn-bluetooth-80mm-portable",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-bluetooth-80mm-portable/index.html"
+    },
+    {
+      "source": "/product/prod-prn-color-ink-tank-wifi",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-color-ink-tank-wifi/index.html"
+    },
+    {
+      "source": "/product/prod-prn-desktop-barcode-2inch",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-desktop-barcode-2inch/index.html"
+    },
+    {
+      "source": "/product/prod-prn-network-heavy-duplex-45ppm",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-prn-network-heavy-duplex-45ppm/index.html"
+    },
+    {
+      "source": "/product/prod-pos-terminal-touch-15",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-terminal-touch-15/index.html"
+    },
+    {
+      "source": "/product/prod-pos-dual-screen-terminal",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-dual-screen-terminal/index.html"
+    },
+    {
+      "source": "/product/prod-pos-scanner-2d-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-scanner-2d-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-pos-scanner-wireless-handheld",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-scanner-wireless-handheld/index.html"
+    },
+    {
+      "source": "/product/prod-pos-cash-drawer-heavy",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-cash-drawer-heavy/index.html"
+    },
+    {
+      "source": "/product/prod-pos-scanner-1d-laser-usb",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-scanner-1d-laser-usb/index.html"
+    },
+    {
+      "source": "/product/prod-pos-pole-display-vfd",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-pole-display-vfd/index.html"
+    },
+    {
+      "source": "/product/prod-pos-mini-android-terminal",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-mini-android-terminal/index.html"
+    },
+    {
+      "source": "/product/prod-pos-thermal-paper-bulk",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-thermal-paper-bulk/index.html"
+    },
+    {
+      "source": "/product/prod-pos-cash-drawer-roller",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-pos-cash-drawer-roller/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr4-16gb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr4-16gb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr4-8gb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr4-8gb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr4-32gb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr4-32gb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr5-16gb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr5-16gb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr5-32gb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr5-32gb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr3-8gb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr3-8gb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr4-16gb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr4-16gb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr4-8gb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr4-8gb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr4-32gb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr4-32gb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr5-16gb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr5-16gb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr5-32gb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr5-32gb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-ram-ddr3-8gb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ram-ddr3-8gb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-nvme-1tb-gen4",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-nvme-1tb-gen4/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-nvme-512gb-gen4",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-nvme-512gb-gen4/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-nvme-256gb-gen3",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-nvme-256gb-gen3/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-nvme-2tb-gen4",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-nvme-2tb-gen4/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-sata-512gb-25",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-sata-512gb-25/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-sata-256gb-25",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-sata-256gb-25/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-sata-1tb-25",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-sata-1tb-25/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-sata-128gb-entry",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-sata-128gb-entry/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-nvme-128gb-m2",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-nvme-128gb-m2/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-portable-1tb-usbc",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-portable-1tb-usbc/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-portable-500gb-usbc",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-portable-500gb-usbc/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-m2-sata-256gb",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-m2-sata-256gb/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-nvme-heatsink-thermal",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-nvme-heatsink-thermal/index.html"
+    },
+    {
+      "source": "/product/prod-ssd-external-enclosure-nvme",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-ssd-external-enclosure-nvme/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-seagate-1tb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-seagate-1tb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-seagate-2tb-desktop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-seagate-2tb-desktop/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-wd-purple-4tb-cctv",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-wd-purple-4tb-cctv/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-wd-blue-1tb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-wd-blue-1tb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-wd-blue-500gb-laptop",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-wd-blue-500gb-laptop/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-external-2tb-wd-elements",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-external-2tb-wd-elements/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-external-1tb-transcend-shock",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-external-1tb-transcend-shock/index.html"
+    },
+    {
+      "source": "/product/prod-hdd-caddy-laptop-sata",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-hdd-caddy-laptop-sata/index.html"
+    },
+    {
+      "source": "/product/prod-kb-hp-elitebook-replacement",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-kb-hp-elitebook-replacement/index.html"
+    },
+    {
+      "source": "/product/prod-kb-dell-latitude-replacement",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-kb-dell-latitude-replacement/index.html"
+    },
+    {
+      "source": "/product/prod-kb-lenovo-thinkpad-replacement",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-kb-lenovo-thinkpad-replacement/index.html"
+    },
+    {
+      "source": "/product/prod-kb-wireless-combo-logitech",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-kb-wireless-combo-logitech/index.html"
+    },
+    {
+      "source": "/product/prod-kb-dell-pro-wireless-km5221",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-kb-dell-pro-wireless-km5221/index.html"
+    },
+    {
+      "source": "/product/prod-mouse-wireless-silent-click",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-mouse-wireless-silent-click/index.html"
+    },
+    {
+      "source": "/product/prod-mouse-usb-heavy-office",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-mouse-usb-heavy-office/index.html"
+    },
+    {
+      "source": "/product/prod-kb-mechanical-rgb-office",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-kb-mechanical-rgb-office/index.html"
+    },
+    {
+      "source": "/product/prod-kb-silicone-keyboard-cover",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-kb-silicone-keyboard-cover/index.html"
+    },
+    {
+      "source": "/product/prod-mouse-pad-extra-large-desk",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-mouse-pad-extra-large-desk/index.html"
+    },
+    {
+      "source": "/product/prod-part-charger-65w-usbc",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-charger-65w-usbc/index.html"
+    },
+    {
+      "source": "/product/prod-part-charger-dell-65w-pin",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-charger-dell-65w-pin/index.html"
+    },
+    {
+      "source": "/product/prod-part-charger-hp-65w-bluepin",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-charger-hp-65w-bluepin/index.html"
+    },
+    {
+      "source": "/product/prod-part-charger-dell-130w-pin",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-charger-dell-130w-pin/index.html"
+    },
+    {
+      "source": "/product/prod-part-battery-dell-latitude-7490",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-battery-dell-latitude-7490/index.html"
+    },
+    {
+      "source": "/product/prod-part-battery-hp-elitebook-840-g5",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-battery-hp-elitebook-840-g5/index.html"
+    },
+    {
+      "source": "/product/prod-part-thermal-paste-arctic-mx4",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-thermal-paste-arctic-mx4/index.html"
+    },
+    {
+      "source": "/product/prod-part-thermal-cooling-cleaning-kit",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-thermal-cooling-cleaning-kit/index.html"
+    },
+    {
+      "source": "/product/prod-part-hub-usbc-7in1",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-hub-usbc-7in1/index.html"
+    },
+    {
+      "source": "/product/prod-part-cable-hdmi-4k-braided",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/product/prod-part-cable-hdmi-4k-braided/index.html"
+    },
+    {
+      "source": "/blog/thermal-receipt-printer-skipping-lines-faded-print-fix",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/thermal-receipt-printer-skipping-lines-faded-print-fix/index.html"
+    },
+    {
+      "source": "/blog/laptop-fan-loud-sudden-shutdown-thermal-paste-guide",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/laptop-fan-loud-sudden-shutdown-thermal-paste-guide/index.html"
+    },
+    {
+      "source": "/blog/desktop-pc-wont-turn-on-after-power-cut-bench-checks",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/desktop-pc-wont-turn-on-after-power-cut-bench-checks/index.html"
+    },
+    {
+      "source": "/blog/doorstep-laptop-repair-daska-road-sialkot-surgical-export",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/doorstep-laptop-repair-daska-road-sialkot-surgical-export/index.html"
+    },
+    {
+      "source": "/blog/thermal-receipt-printer-repair-rangpura-sialkot-retail",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/thermal-receipt-printer-repair-rangpura-sialkot-retail/index.html"
+    },
+    {
+      "source": "/blog/laptop-broken-hinge-chassis-repair-rangpura-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/laptop-broken-hinge-chassis-repair-rangpura-sialkot/index.html"
+    },
+    {
+      "source": "/blog/macbook-display-retina-screen-replacement-daska-road-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/macbook-display-retina-screen-replacement-daska-road-sialkot/index.html"
+    },
+    {
+      "source": "/blog/laptop-nvme-ssd-ram-speedup-daska-road-sialkot-factories",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/laptop-nvme-ssd-ram-speedup-daska-road-sialkot-factories/index.html"
+    },
+    {
+      "source": "/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories/index.html"
+    },
+    {
+      "source": "/blog/liquid-damage-ultrasonic-cleaning-laptop-rangpura-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/liquid-damage-ultrasonic-cleaning-laptop-rangpura-sialkot/index.html"
+    },
+    {
+      "source": "/blog/annual-it-maintenance-contract-amc-sialkot-factories",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/annual-it-maintenance-contract-amc-sialkot-factories/index.html"
+    },
+    {
+      "source": "/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot/index.html"
+    },
+    {
+      "source": "/blog/xprinter-black-copper-thermal-receipt-printer-cutter-repair-guide",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/xprinter-black-copper-thermal-receipt-printer-cutter-repair-guide/index.html"
+    },
+    {
+      "source": "/blog/hp-laserjet-thermal-printer-repeating-defect-distance-repair-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/hp-laserjet-thermal-printer-repeating-defect-distance-repair-sialkot/index.html"
+    },
+    {
+      "source": "/blog/diagnosing-laptop-motherboard-short-circuits-chip-level",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/diagnosing-laptop-motherboard-short-circuits-chip-level/index.html"
+    },
+    {
+      "source": "/blog/thermal-paste-replacement-heatsink-cleaning-prevent-throttling",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/thermal-paste-replacement-heatsink-cleaning-prevent-throttling/index.html"
+    },
+    {
+      "source": "/blog/liquid-spill-emergency-protocol-water-damaged-laptops",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/liquid-spill-emergency-protocol-water-damaged-laptops/index.html"
+    },
+    {
+      "source": "/blog/thermal-receipt-printer-troubleshooting-jams-faded-print",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/thermal-receipt-printer-troubleshooting-jams-faded-print/index.html"
+    },
+    {
+      "source": "/blog/laser-printer-maintenance-drums-toner-fuser-rollers",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/laser-printer-maintenance-drums-toner-fuser-rollers/index.html"
+    },
+    {
+      "source": "/blog/ssd-vs-hdd-upgrades-10x-speed-transformation-old-pcs",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/ssd-vs-hdd-upgrades-10x-speed-transformation-old-pcs/index.html"
+    },
+    {
+      "source": "/blog/laptop-screen-replacement-30pin-vs-40pin-edp-panels",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/laptop-screen-replacement-30pin-vs-40pin-edp-panels/index.html"
+    },
+    {
+      "source": "/blog/fixing-corrupted-bios-uefi-hardware-programmer-flashing",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/fixing-corrupted-bios-uefi-hardware-programmer-flashing/index.html"
+    },
+    {
+      "source": "/blog/power-ic-dc-jack-repair-laptops-wont-turn-on",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/power-ic-dc-jack-repair-laptops-wont-turn-on/index.html"
+    },
+    {
+      "source": "/blog/ram-compatibility-dual-channel-optimization-workstations",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/ram-compatibility-dual-channel-optimization-workstations/index.html"
+    },
+    {
+      "source": "/blog/diagnosing-laptop-battery-failure-cells-bms-calibration",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/diagnosing-laptop-battery-failure-cells-bms-calibration/index.html"
+    },
+    {
+      "source": "/blog/industrial-pc-cnc-controller-maintenance-factories",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/industrial-pc-cnc-controller-maintenance-factories/index.html"
+    },
+    {
+      "source": "/blog/network-printer-setup-static-ip-print-server-routing",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/network-printer-setup-static-ip-print-server-routing/index.html"
+    },
+    {
+      "source": "/blog/hard-drive-data-recovery-rescuing-inaccessible-files",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/hard-drive-data-recovery-rescuing-inaccessible-files/index.html"
+    },
+    {
+      "source": "/blog/overcoming-blue-screen-of-death-hardware-vs-drivers",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/overcoming-blue-screen-of-death-hardware-vs-drivers/index.html"
+    },
+    {
+      "source": "/blog/laptop-hinge-repair-structural-plastic-reinforcement",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/laptop-hinge-repair-structural-plastic-reinforcement/index.html"
+    },
+    {
+      "source": "/blog/gpu-reballing-vs-reflowing-permanent-bga-repair",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/gpu-reballing-vs-reflowing-permanent-bga-repair/index.html"
+    },
+    {
+      "source": "/blog/static-electricity-esd-protection-cleanroom-repair-labs",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/static-electricity-esd-protection-cleanroom-repair-labs/index.html"
+    },
+    {
+      "source": "/blog/preventative-maintenance-checklist-corporate-office-it",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/preventative-maintenance-checklist-corporate-office-it/index.html"
+    },
+    {
+      "source": "/blog/zero-charge-diagnostic-policy-why-lab-testing-must-precede-quotes",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/blog/zero-charge-diagnostic-policy-why-lab-testing-must-precede-quotes/index.html"
+    },
+    {
+      "source": "/locations/sialkot/pos-hardware",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/locations/sialkot/pos-hardware/index.html"
     },
     {
       "source": "/about",
       "destination": "/about/index.html"
     },
     {
-      "source": "/installation-guide",
-      "destination": "/installation-guide/index.html"
+      "source": "/blog/5-new-calculators-coming-soon",
+      "destination": "/blog/5-new-calculators-coming-soon/index.html"
     },
     {
-      "source": "/tools/stripe-fee-calculator",
-      "destination": "/tools/stripe-fee-calculator/index.html"
+      "source": "/blog/accounting-tax-compliance-secp-fbr-invoices",
+      "destination": "/blog/accounting-tax-compliance-secp-fbr-invoices/index.html"
     },
     {
-      "source": "/tools/amazon-fba-calculator",
-      "destination": "/tools/amazon-fba-calculator/index.html"
-    },
-    {
-      "source": "/tools/invoice-generator",
-      "destination": "/tools/invoice-generator/index.html"
-    },
-    {
-      "source": "/tools/ai-visibility-checker",
-      "destination": "/tools/ai-visibility-checker/index.html"
+      "source": "/blog/ai-trip-planner-complete-vacation-itinerary-guide-2026",
+      "destination": "/blog/ai-trip-planner-complete-vacation-itinerary-guide-2026/index.html"
     },
     {
       "source": "/blog/automated-audit-trails-preventing-employee-theft",
       "destination": "/blog/automated-audit-trails-preventing-employee-theft/index.html"
     },
     {
-      "source": "/blog/diagnosing-laptop-motherboard-short-circuits-chip-level",
-      "destination": "/blog/diagnosing-laptop-motherboard-short-circuits-chip-level/index.html"
+      "source": "/blog/automated-daily-cloud-backups-disaster-recovery",
+      "destination": "/blog/automated-daily-cloud-backups-disaster-recovery/index.html"
     },
     {
-      "source": "/((?!api(?:/|$)|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
+      "source": "/blog/barcode-generation-thermal-docket-printing-pos",
+      "destination": "/blog/barcode-generation-thermal-docket-printing-pos/index.html"
+    },
+    {
+      "source": "/blog/bespoke-enterprise-software-vs-commercial-erps",
+      "destination": "/blog/bespoke-enterprise-software-vs-commercial-erps/index.html"
+    },
+    {
+      "source": "/blog/best-hotels-in-dubai-2026-luxury-budget-burj-khalifa",
+      "destination": "/blog/best-hotels-in-dubai-2026-luxury-budget-burj-khalifa/index.html"
+    },
+    {
+      "source": "/blog/building-accessible-wcag-websites-without-sacrificing-aesthetics",
+      "destination": "/blog/building-accessible-wcag-websites-without-sacrificing-aesthetics/index.html"
+    },
+    {
+      "source": "/blog/building-high-concurrency-rest-graphql-apis",
+      "destination": "/blog/building-high-concurrency-rest-graphql-apis/index.html"
+    },
+    {
+      "source": "/blog/cloud-database-migration-spreadsheets-to-sql",
+      "destination": "/blog/cloud-database-migration-spreadsheets-to-sql/index.html"
+    },
+    {
+      "source": "/blog/core-web-vitals-optimization-95-pagespeed-scores",
+      "destination": "/blog/core-web-vitals-optimization-95-pagespeed-scores/index.html"
+    },
+    {
+      "source": "/blog/corporate-identity-design-logos-that-stand-test-of-decades",
+      "destination": "/blog/corporate-identity-design-logos-that-stand-test-of-decades/index.html"
+    },
+    {
+      "source": "/blog/custom-crm-automating-whatsapp-lead-followups",
+      "destination": "/blog/custom-crm-automating-whatsapp-lead-followups/index.html"
+    },
+    {
+      "source": "/blog/custom-erp-vs-off-the-shelf-software-comparison",
+      "destination": "/blog/custom-erp-vs-off-the-shelf-software-comparison/index.html"
+    },
+    {
+      "source": "/blog/custom-export-erp-software-daska-road-sialkot-surgical",
+      "destination": "/blog/custom-export-erp-software-daska-road-sialkot-surgical/index.html"
+    },
+    {
+      "source": "/blog/custom-leather-export-website-development-rangpura-sialkot",
+      "destination": "/blog/custom-leather-export-website-development-rangpura-sialkot/index.html"
+    },
+    {
+      "source": "/blog/custom-pharmacy-pos-batch-tracking-expiry-alerts",
+      "destination": "/blog/custom-pharmacy-pos-batch-tracking-expiry-alerts/index.html"
+    },
+    {
+      "source": "/blog/custom-web-animations-enhance-ux-without-lag",
+      "destination": "/blog/custom-web-animations-enhance-ux-without-lag/index.html"
+    },
+    {
+      "source": "/blog/dark-mode-vs-light-mode-design-dual-theme-mastery",
+      "destination": "/blog/dark-mode-vs-light-mode-design-dual-theme-mastery/index.html"
+    },
+    {
+      "source": "/blog/designing-engaging-social-media-ad-creatives-high-ctr",
+      "destination": "/blog/designing-engaging-social-media-ad-creatives-high-ctr/index.html"
+    },
+    {
+      "source": "/blog/developing-cross-platform-mobile-apps-field-sales",
+      "destination": "/blog/developing-cross-platform-mobile-apps-field-sales/index.html"
+    },
+    {
+      "source": "/blog/driving-digital-efficiency-upcoming-software-utility-pipeline-evonix-technologies",
+      "destination": "/blog/driving-digital-efficiency-upcoming-software-utility-pipeline-evonix-technologies/index.html"
+    },
+    {
+      "source": "/blog/end-to-end-encryption-financial-transactional-software",
+      "destination": "/blog/end-to-end-encryption-financial-transactional-software/index.html"
+    },
+    {
+      "source": "/blog/essential-elements-high-converting-b2b-portfolio-website",
+      "destination": "/blog/essential-elements-high-converting-b2b-portfolio-website/index.html"
+    },
+    {
+      "source": "/blog/essential-typography-rules-web-designers",
+      "destination": "/blog/essential-typography-rules-web-designers/index.html"
+    },
+    {
+      "source": "/blog/etsy-fee-calculator-payoneer-profit-blueprint-2026",
+      "destination": "/blog/etsy-fee-calculator-payoneer-profit-blueprint-2026/index.html"
+    },
+    {
+      "source": "/blog/export-product-catalog-graphic-design-rangpura-sialkot",
+      "destination": "/blog/export-product-catalog-graphic-design-rangpura-sialkot/index.html"
+    },
+    {
+      "source": "/blog/export-seo-ranking-first-page-google-daska-road-sialkot",
+      "destination": "/blog/export-seo-ranking-first-page-google-daska-road-sialkot/index.html"
+    },
+    {
+      "source": "/blog/factory-to-retail-pos-sync-daska-road-sialkot",
+      "destination": "/blog/factory-to-retail-pos-sync-daska-road-sialkot/index.html"
+    },
+    {
+      "source": "/blog/fast-loading-websites-win-international-buyers-sialkot",
+      "destination": "/blog/fast-loading-websites-win-international-buyers-sialkot/index.html"
+    },
+    {
+      "source": "/blog/figma-to-production-code-streamlining-handoff",
+      "destination": "/blog/figma-to-production-code-streamlining-handoff/index.html"
+    },
+    {
+      "source": "/blog/future-of-ai-in-pos-software-predictive-stocking",
+      "destination": "/blog/future-of-ai-in-pos-software-predictive-stocking/index.html"
+    },
+    {
+      "source": "/blog/high-performance-landing-pages-structure-speed-seo",
+      "destination": "/blog/high-performance-landing-pages-structure-speed-seo/index.html"
+    },
+    {
+      "source": "/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide",
+      "destination": "/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide/index.html"
+    },
+    {
+      "source": "/blog/industrial-cctv-lan-networking-daska-road-sialkot-factories",
+      "destination": "/blog/industrial-cctv-lan-networking-daska-road-sialkot-factories/index.html"
+    },
+    {
+      "source": "/blog/integrating-secure-payment-gateways-local-banks",
+      "destination": "/blog/integrating-secure-payment-gateways-local-banks/index.html"
+    },
+    {
+      "source": "/blog/microservices-vs-monolithic-architecture-growing-tech",
+      "destination": "/blog/microservices-vs-monolithic-architecture-growing-tech/index.html"
+    },
+    {
+      "source": "/blog/mobile-first-web-architecture-international-exporters",
+      "destination": "/blog/mobile-first-web-architecture-international-exporters/index.html"
+    },
+    {
+      "source": "/blog/modern-ecommerce-ui-patterns-high-volume-stores",
+      "destination": "/blog/modern-ecommerce-ui-patterns-high-volume-stores/index.html"
+    },
+    {
+      "source": "/blog/modern-react-vite-web-development-sialkot-b2b-export-manufacturers",
+      "destination": "/blog/modern-react-vite-web-development-sialkot-b2b-export-manufacturers/index.html"
+    },
+    {
+      "source": "/blog/modern-ui-ux-design-principles-conversion-rates",
+      "destination": "/blog/modern-ui-ux-design-principles-conversion-rates/index.html"
+    },
+    {
+      "source": "/blog/modern-web-security-frontend-developers-forms-data",
+      "destination": "/blog/modern-web-security-frontend-developers-forms-data/index.html"
+    },
+    {
+      "source": "/blog/multilingual-export-website-design-rangpura-sialkot-europe",
+      "destination": "/blog/multilingual-export-website-design-rangpura-sialkot-europe/index.html"
+    },
+    {
+      "source": "/blog/nextjs-vs-vite-react-choosing-frontend-framework-2025",
+      "destination": "/blog/nextjs-vs-vite-react-choosing-frontend-framework-2025/index.html"
+    },
+    {
+      "source": "/blog/offline-first-pos-architecture-retail-supermarkets",
+      "destination": "/blog/offline-first-pos-architecture-retail-supermarkets/index.html"
+    },
+    {
+      "source": "/blog/offline-first-pos-software-why-shops-need-it",
+      "destination": "/blog/offline-first-pos-software-why-shops-need-it/index.html"
+    },
+    {
+      "source": "/blog/pos-software-in-sialkot",
+      "destination": "/blog/pos-software-in-sialkot/index.html"
+    },
+    {
+      "source": "/blog/power-of-color-psychology-in-brand-identity",
+      "destination": "/blog/power-of-color-psychology-in-brand-identity/index.html"
+    },
+    {
+      "source": "/blog/ransomware-protection-cloud-backup-rangpura-sialkot-companies",
+      "destination": "/blog/ransomware-protection-cloud-backup-rangpura-sialkot-companies/index.html"
+    },
+    {
+      "source": "/blog/real-time-multi-branch-inventory-synchronization",
+      "destination": "/blog/real-time-multi-branch-inventory-synchronization/index.html"
+    },
+    {
+      "source": "/blog/responsive-web-design-best-practices-2025",
+      "destination": "/blog/responsive-web-design-best-practices-2025/index.html"
+    },
+    {
+      "source": "/blog/restaurant-management-kds-waiter-tablets-pos",
+      "destination": "/blog/restaurant-management-kds-waiter-tablets-pos/index.html"
+    },
+    {
+      "source": "/blog/retail-pos-software-rangpura-bazar-sialkot-garments",
+      "destination": "/blog/retail-pos-software-rangpura-bazar-sialkot-garments/index.html"
+    },
+    {
+      "source": "/blog/role-based-access-control-securing-corporate-software",
+      "destination": "/blog/role-based-access-control-securing-corporate-software/index.html"
+    },
+    {
+      "source": "/blog/role-of-micro-interactions-in-modern-web-usability",
+      "destination": "/blog/role-of-micro-interactions-in-modern-web-usability/index.html"
+    },
+    {
+      "source": "/blog/saas-dashboard-ui-design-reducing-cognitive-load",
+      "destination": "/blog/saas-dashboard-ui-design-reducing-cognitive-load/index.html"
+    },
+    {
+      "source": "/blog/sambrial-dry-port-edi-ransomware-proof-nas-backup-sialkot",
+      "destination": "/blog/sambrial-dry-port-edi-ransomware-proof-nas-backup-sialkot/index.html"
+    },
+    {
+      "source": "/blog/sialkot-export-barcode-shipping-label-compliance-tsc-zebra",
+      "destination": "/blog/sialkot-export-barcode-shipping-label-compliance-tsc-zebra/index.html"
+    },
+    {
+      "source": "/blog/sialkot-export-factory-erp-customs-weboc-power-surge-protection",
+      "destination": "/blog/sialkot-export-factory-erp-customs-weboc-power-surge-protection/index.html"
+    },
+    {
+      "source": "/blog/sialkot-surgical-instruments-mdr-udi-barcode-software-guide",
+      "destination": "/blog/sialkot-surgical-instruments-mdr-udi-barcode-software-guide/index.html"
+    },
+    {
+      "source": "/blog/speeding-up-slow-database-queries-transactional-systems",
+      "destination": "/blog/speeding-up-slow-database-queries-transactional-systems/index.html"
+    },
+    {
+      "source": "/blog/sports-goods-b2b-ecommerce-portal-daska-road-sialkot",
+      "destination": "/blog/sports-goods-b2b-ecommerce-portal-daska-road-sialkot/index.html"
+    },
+    {
+      "source": "/blog/svg-vs-png-vs-webp-image-optimization-guide",
+      "destination": "/blog/svg-vs-png-vs-webp-image-optimization-guide/index.html"
+    },
+    {
+      "source": "/blog/tested-best-app-to-book-cheap-dubai-hotels-saved-150",
+      "destination": "/blog/tested-best-app-to-book-cheap-dubai-hotels-saved-150/index.html"
+    },
+    {
+      "source": "/blog/ui-ux-design-b2b-export-portals-rangpura-sialkot",
+      "destination": "/blog/ui-ux-design-b2b-export-portals-rangpura-sialkot/index.html"
+    },
+    {
+      "source": "/blog/warehouse-logistics-rfid-barcode-tracking-systems",
+      "destination": "/blog/warehouse-logistics-rfid-barcode-tracking-systems/index.html"
+    },
+    {
+      "source": "/blog/what-are-ai-tools-complete-list-future-guide-2026",
+      "destination": "/blog/what-are-ai-tools-complete-list-future-guide-2026/index.html"
+    },
+    {
+      "source": "/blog/what-is-niche-meaning-detail-complete-guide-2026",
+      "destination": "/blog/what-is-niche-meaning-detail-complete-guide-2026/index.html"
+    },
+    {
+      "source": "/blog/wholesale-pos-barcode-inventory-rangpura-sialkot",
+      "destination": "/blog/wholesale-pos-barcode-inventory-rangpura-sialkot/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact/index.html"
+    },
+    {
+      "source": "/cow-goat-leather-types",
+      "destination": "/cow-goat-leather-types/index.html"
+    },
+    {
+      "source": "/custom-software-development-sialkot",
+      "destination": "/custom-software-development-sialkot/index.html"
+    },
+    {
+      "source": "/data-safety",
+      "destination": "/data-safety/index.html"
+    },
+    {
+      "source": "/disclaimer",
+      "destination": "/disclaimer/index.html"
+    },
+    {
+      "source": "/etsy-fee-calculator",
+      "destination": "/etsy-fee-calculator/index.html"
+    },
+    {
+      "source": "/etsy-trend-finder",
+      "destination": "/etsy-trend-finder/index.html"
+    },
+    {
+      "source": "/evonix-hisaab-pro",
+      "destination": "/evonix-hisaab-pro/index.html"
+    },
+    {
+      "source": "/fbr-digital-invoicing-software",
+      "destination": "/fbr-digital-invoicing-software/index.html"
+    },
+    {
+      "source": "/general-trading-software-pakistan",
+      "destination": "/general-trading-software-pakistan/index.html"
+    },
+    {
+      "source": "/guides",
+      "destination": "/guides/index.html"
+    },
+    {
+      "source": "/installation-guide",
+      "destination": "/installation-guide/index.html"
+    },
+    {
+      "source": "/jacket-belt-wallet-bom-software",
+      "destination": "/jacket-belt-wallet-bom-software/index.html"
+    },
+    {
+      "source": "/khata-software-in-urdu",
+      "destination": "/khata-software-in-urdu/index.html"
+    },
+    {
+      "source": "/leather-cutting-wastage-report",
+      "destination": "/leather-cutting-wastage-report/index.html"
+    },
+    {
+      "source": "/leather-erp-sialkot",
+      "destination": "/leather-erp-sialkot/index.html"
+    },
+    {
+      "source": "/leather-goods-manufacturing-erp",
+      "destination": "/leather-goods-manufacturing-erp/index.html"
+    },
+    {
+      "source": "/leather-stock-sq-ft-management",
+      "destination": "/leather-stock-sq-ft-management/index.html"
+    },
+    {
+      "source": "/locations",
+      "destination": "/locations/index.html"
+    },
+    {
+      "source": "/locations/daska",
+      "destination": "/locations/daska/index.html"
+    },
+    {
+      "source": "/locations/daska/hardware-maintenance",
+      "destination": "/locations/daska/hardware-maintenance/index.html"
+    },
+    {
+      "source": "/locations/daska/it-consultancy",
+      "destination": "/locations/daska/it-consultancy/index.html"
+    },
+    {
+      "source": "/locations/daska/laptop-repair",
+      "destination": "/locations/daska/laptop-repair/index.html"
+    },
+    {
+      "source": "/locations/daska/pos-systems",
+      "destination": "/locations/daska/pos-systems/index.html"
+    },
+    {
+      "source": "/locations/daska/web-development",
+      "destination": "/locations/daska/web-development/index.html"
+    },
+    {
+      "source": "/locations/sambrial",
+      "destination": "/locations/sambrial/index.html"
+    },
+    {
+      "source": "/locations/sambrial/hardware-maintenance",
+      "destination": "/locations/sambrial/hardware-maintenance/index.html"
+    },
+    {
+      "source": "/locations/sambrial/it-consultancy",
+      "destination": "/locations/sambrial/it-consultancy/index.html"
+    },
+    {
+      "source": "/locations/sambrial/laptop-repair",
+      "destination": "/locations/sambrial/laptop-repair/index.html"
+    },
+    {
+      "source": "/locations/sambrial/pos-systems",
+      "destination": "/locations/sambrial/pos-systems/index.html"
+    },
+    {
+      "source": "/locations/sambrial/web-development",
+      "destination": "/locations/sambrial/web-development/index.html"
+    },
+    {
+      "source": "/locations/sialkot/pos-hardware",
+      "destination": "/locations/sialkot/pos-hardware/index.html"
+    },
+    {
+      "source": "/locations/wazirabad",
+      "destination": "/locations/wazirabad/index.html"
+    },
+    {
+      "source": "/locations/wazirabad/hardware-maintenance",
+      "destination": "/locations/wazirabad/hardware-maintenance/index.html"
+    },
+    {
+      "source": "/locations/wazirabad/it-consultancy",
+      "destination": "/locations/wazirabad/it-consultancy/index.html"
+    },
+    {
+      "source": "/locations/wazirabad/laptop-repair",
+      "destination": "/locations/wazirabad/laptop-repair/index.html"
+    },
+    {
+      "source": "/locations/wazirabad/pos-systems",
+      "destination": "/locations/wazirabad/pos-systems/index.html"
+    },
+    {
+      "source": "/locations/wazirabad/web-development",
+      "destination": "/locations/wazirabad/web-development/index.html"
+    },
+    {
+      "source": "/mobile-policy",
+      "destination": "/mobile-policy/index.html"
+    },
+    {
+      "source": "/offline-first-software-company",
+      "destination": "/offline-first-software-company/index.html"
+    },
+    {
+      "source": "/offline-pos-software-sialkot",
+      "destination": "/offline-pos-software-sialkot/index.html"
+    },
+    {
+      "source": "/pharmacy-pos-expiry-alert",
+      "destination": "/pharmacy-pos-expiry-alert/index.html"
+    },
+    {
+      "source": "/piece-rate-worker-payroll-software",
+      "destination": "/piece-rate-worker-payroll-software/index.html"
+    },
+    {
+      "source": "/portfolio",
+      "destination": "/portfolio/index.html"
+    },
+    {
+      "source": "/portfolio/software",
+      "destination": "/portfolio/software/index.html"
+    },
+    {
+      "source": "/portfolio/websites",
+      "destination": "/portfolio/websites/index.html"
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy-policy/index.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/products/index.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services/index.html"
+    },
+    {
+      "source": "/services/custom-software-development",
+      "destination": "/services/custom-software-development/index.html"
+    },
+    {
+      "source": "/services/erp-pos-software",
+      "destination": "/services/erp-pos-software/index.html"
+    },
+    {
+      "source": "/services/erp-pos-software/computer-it-printers",
+      "destination": "/services/erp-pos-software/computer-it-printers/index.html"
+    },
+    {
+      "source": "/services/software-pos",
+      "destination": "/services/software-pos/index.html"
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "/services/web-development/index.html"
+    },
+    {
+      "source": "/services/web-ecommerce-development",
+      "destination": "/services/web-ecommerce-development/index.html"
+    },
+    {
+      "source": "/sialkot-export-erp",
+      "destination": "/sialkot-export-erp/index.html"
+    },
+    {
+      "source": "/sialkot-industrial-export-erp",
+      "destination": "/sialkot-industrial-export-erp/index.html"
+    },
+    {
+      "source": "/software-development-company-uae",
+      "destination": "/software-development-company-uae/index.html"
+    },
+    {
+      "source": "/software-house-in-sialkot",
+      "destination": "/software-house-in-sialkot/index.html"
+    },
+    {
+      "source": "/source-code-ownership",
+      "destination": "/source-code-ownership/index.html"
+    },
+    {
+      "source": "/sports-goods-production-software",
+      "destination": "/sports-goods-production-software/index.html"
+    },
+    {
+      "source": "/starter",
+      "destination": "/starter/index.html"
+    },
+    {
+      "source": "/surgical-instruments-batch-software",
+      "destination": "/surgical-instruments-batch-software/index.html"
+    },
+    {
+      "source": "/tannery-drum-yield",
+      "destination": "/tannery-drum-yield/index.html"
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms-and-conditions/index.html"
+    },
+    {
+      "source": "/tools",
+      "destination": "/tools/index.html"
+    },
+    {
+      "source": "/tools/ai-trip-planner",
+      "destination": "/tools/ai-trip-planner/index.html"
+    },
+    {
+      "source": "/tools/ai-visibility-checker",
+      "destination": "/tools/ai-visibility-checker/index.html"
+    },
+    {
+      "source": "/tools/amazon-fba-calculator",
+      "destination": "/tools/amazon-fba-calculator/index.html"
+    },
+    {
+      "source": "/tools/amazon-fbm-calculator",
+      "destination": "/tools/amazon-fbm-calculator/index.html"
+    },
+    {
+      "source": "/tools/barcode-label-studio",
+      "destination": "/tools/barcode-label-studio/index.html"
+    },
+    {
+      "source": "/tools/ce-ukca-compliance-generator",
+      "destination": "/tools/ce-ukca-compliance-generator/index.html"
+    },
+    {
+      "source": "/tools/developer-cost-calculator",
+      "destination": "/tools/developer-cost-calculator/index.html"
+    },
+    {
+      "source": "/tools/ebay-fee-calculator",
+      "destination": "/tools/ebay-fee-calculator/index.html"
+    },
+    {
+      "source": "/tools/ecommerce-margin-calculator",
+      "destination": "/tools/ecommerce-margin-calculator/index.html"
+    },
+    {
+      "source": "/tools/export-cbm-calculator",
+      "destination": "/tools/export-cbm-calculator/index.html"
+    },
+    {
+      "source": "/tools/factory-network-tester",
+      "destination": "/tools/factory-network-tester/index.html"
+    },
+    {
+      "source": "/tools/fbr-tier1-pos-checker",
+      "destination": "/tools/fbr-tier1-pos-checker/index.html"
+    },
+    {
+      "source": "/tools/hs-code-lookup",
+      "destination": "/tools/hs-code-lookup/index.html"
+    },
+    {
+      "source": "/tools/invoice-generator",
+      "destination": "/tools/invoice-generator/index.html"
+    },
+    {
+      "source": "/tools/live-repair-tracker",
+      "destination": "/tools/live-repair-tracker/index.html"
+    },
+    {
+      "source": "/tools/printer-diagnostics",
+      "destination": "/tools/printer-diagnostics/index.html"
+    },
+    {
+      "source": "/tools/schema-generator",
+      "destination": "/tools/schema-generator/index.html"
+    },
+    {
+      "source": "/tools/shopify-fee-calculator",
+      "destination": "/tools/shopify-fee-calculator/index.html"
+    },
+    {
+      "source": "/tools/stripe-fee-calculator",
+      "destination": "/tools/stripe-fee-calculator/index.html"
+    },
+    {
+      "source": "/tools/temu-seller-calculator",
+      "destination": "/tools/temu-seller-calculator/index.html"
+    },
+    {
+      "source": "/tools/tiktok-shop-fee-calculator",
+      "destination": "/tools/tiktok-shop-fee-calculator/index.html"
+    },
+    {
+      "source": "/tools/trend-intelligence-suite",
+      "destination": "/tools/trend-intelligence-suite/index.html"
+    },
+    {
+      "source": "/tools/uae-einvoicing-2027-checker",
+      "destination": "/tools/uae-einvoicing-2027-checker/index.html"
+    },
+    {
+      "source": "/tools/uk-eu-vat-calculator",
+      "destination": "/tools/uk-eu-vat-calculator/index.html"
+    },
+    {
+      "source": "/tools/us-duty-nexus-estimator",
+      "destination": "/tools/us-duty-nexus-estimator/index.html"
+    },
+    {
+      "source": "/warranty-policy",
+      "destination": "/warranty-policy/index.html"
+    },
+    {
+      "source": "/weboc-packing-list-software",
+      "destination": "/weboc-packing-list-software/index.html"
+    },
+    {
+      "source": "/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|404\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
       "destination": "/index.html"
     }
   ],
@@ -107,67 +2257,122 @@
     },
     {
       "source": "/etsy-trend-finder",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/etsy-trend-finder",
       "permanent": true
     },
     {
       "source": "/etsy-trend-finder",
-      "has": [{ "type": "host", "value": "evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/etsy-trend-finder",
       "permanent": true
     },
     {
       "source": "/etsy-fee-calculator",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
       "permanent": true
     },
     {
       "source": "/etsy-fee-calculator",
-      "has": [{ "type": "host", "value": "evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
       "permanent": true
     },
     {
       "source": "/tools",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/tools/",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/tools/:slug+",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/:slug+",
       "permanent": true
     },
     {
       "source": "/ai-trip-planner",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/ai-trip-planner",
       "permanent": true
     },
     {
       "source": "/ai-trip-planner/",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/ai-trip-planner",
       "permanent": true
     },
     {
       "source": "/export-barcode-studio",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/export-barcode-studio",
       "permanent": true
     },
     {
       "source": "/export-barcode-studio/",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://tools.evonixtec.com/export-barcode-studio",
       "permanent": true
     },
@@ -212,48 +2417,68 @@
       "permanent": true
     },
     {
-      "source": "/locations/:city/hardware-maintenance",
-      "destination": "https://store.evonixtec.com/hardware-repair",
-      "permanent": true
-    },
-    {
-      "source": "/locations/:city/laptop-repair",
-      "destination": "https://store.evonixtec.com/laptop-repairing-sialkot",
-      "permanent": true
-    },
-    {
       "source": "/shop",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/shop",
-      "has": [{ "type": "host", "value": "evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/shop/:path*",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/:path*",
       "permanent": true
     },
     {
       "source": "/store",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/store",
-      "has": [{ "type": "host", "value": "evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/store/:path*",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/:path*",
       "permanent": true
     },
@@ -379,133 +2604,243 @@
     },
     {
       "source": "/services/doorstep-support",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/services/doorstep-support/:path*",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/doorstep-support",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/live-repair-tracker",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/repair-tracker",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/printer-diagnostics",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/printers",
       "permanent": true
     },
     {
       "source": "/printer-troubleshooter",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/printers",
       "permanent": true
     },
     {
       "source": "/bench-intake-pass",
-      "has": [{ "type": "host", "value": "www.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/services/doorstep-support",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/doorstep-support",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/live-repair-tracker",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/repair-tracker",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/bench-intake-pass",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/thermal-hotspot-inspector",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/hardware-repair",
       "permanent": true
     },
     {
       "source": "/printer-diagnostics",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/printers",
       "permanent": true
     },
     {
       "source": "/printer-troubleshooter",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/printers",
       "permanent": true
     },
     {
       "source": "/pos-hardware",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/pos-terminals",
       "permanent": true
     },
     {
       "source": "/shop",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/store",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/products",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
       "source": "/products/:slug",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/product/:slug",
       "permanent": true
     },
     {
       "source": "/category/:slug",
-      "has": [{ "type": "host", "value": "store.evonixtec.com" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
       "destination": "https://store.evonixtec.com/:slug",
       "permanent": true
     },

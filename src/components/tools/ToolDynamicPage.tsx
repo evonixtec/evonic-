@@ -147,12 +147,18 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
                 {
                   '@type': 'ListItem',
                   position: 1,
-                  name: 'Evonix Tools',
-                  item: 'https://tools.evonixtec.com/',
+                  name: 'Home',
+                  item: 'https://www.evonixtec.com/',
                 },
                 {
                   '@type': 'ListItem',
                   position: 2,
+                  name: 'Web Tools',
+                  item: 'https://www.evonixtec.com/tools',
+                },
+                {
+                  '@type': 'ListItem',
+                  position: 3,
                   name: 'Etsy Trend & Keyword Finder',
                   item: 'https://tools.evonixtec.com/etsy-trend-finder',
                 },
@@ -188,15 +194,9 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
               },
               provider: {
                 '@type': 'Organization',
-                name: 'evonix technologies',
-                url: 'https://www.evonixtec.com',
-              },
-              aggregateRating: {
-                '@type': 'AggregateRating',
-                ratingValue: '4.9',
-                reviewCount: '128',
-                bestRating: '5',
-                worstRating: '1',
+                '@id': 'https://www.evonixtec.com/#organization',
+                name: 'Evonix Technologies',
+                url: 'https://www.evonixtec.com/',
               },
             },
             {
@@ -206,7 +206,7 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
                   '@type': 'ListItem',
                   position: 1,
                   name: 'Home',
-                  item: 'https://www.evonixtec.com',
+                  item: 'https://www.evonixtec.com/',
                 },
                 {
                   '@type': 'ListItem',
@@ -269,20 +269,10 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4 text-xs text-slate-400"
         >
-          <ol
-            itemScope
-            itemType="https://schema.org/BreadcrumbList"
-            className="flex items-center gap-2 flex-wrap"
-          >
-            <li
-              itemProp="itemListElement"
-              itemScope
-              itemType="https://schema.org/ListItem"
-              className="flex items-center gap-2"
-            >
+          <ol className="flex items-center gap-2 flex-wrap">
+            <li className="flex items-center gap-2">
               <a
-                itemProp="item"
-                href="https://www.evonixtec.com"
+                href="https://www.evonixtec.com/"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
                     e.preventDefault();
@@ -291,19 +281,12 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
                 }}
                 className="hover:text-white transition-colors cursor-pointer"
               >
-                <span itemProp="name">Home</span>
+                <span>Home</span>
               </a>
-              <meta itemProp="position" content="1" />
               <span aria-hidden="true" className="text-slate-600">/</span>
             </li>
-            <li
-              itemProp="itemListElement"
-              itemScope
-              itemType="https://schema.org/ListItem"
-              className="flex items-center gap-2"
-            >
+            <li className="flex items-center gap-2">
               <a
-                itemProp="item"
                 href="https://www.evonixtec.com/tools"
                 onClick={(e) => {
                   if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -314,27 +297,19 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
                 className="hover:text-white transition-colors cursor-pointer flex items-center gap-1"
               >
                 <Grid className="w-3.5 h-3.5 text-blue-400" />
-                <span itemProp="name">Web Tools</span>
+                <span>Web Tools</span>
               </a>
-              <meta itemProp="position" content="2" />
               <span aria-hidden="true" className="text-slate-600">/</span>
             </li>
-            <li
-              itemProp="itemListElement"
-              itemScope
-              itemType="https://schema.org/ListItem"
-              className="flex items-center"
-            >
+            <li className="flex items-center">
               <a
-                itemProp="item"
                 href={canonicalUrl}
                 aria-current="page"
                 onClick={(e) => e.preventDefault()}
                 className="text-blue-400 font-semibold cursor-default"
               >
-                <span itemProp="name">{tool.name}</span>
+                <span>{tool.name}</span>
               </a>
-              <meta itemProp="position" content="3" />
             </li>
           </ol>
 
@@ -628,7 +603,7 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
               onClick={onNavigateToolsHub}
               className="text-xs font-semibold text-teal-400 hover:text-teal-300 transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>View All 25+ Business Tools</span>
+              <span>View All 28 Business Tools</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { ALL_BLOGS, HARDWARE_STORE_BLOGS } from '../src/data/blogs';
+import { ALL_BLOGS, B2B_BLOGS, HARDWARE_STORE_BLOGS } from '../src/data/blogs';
 import { LOCAL_CITIES, CLUSTER_SERVICES, getClusterData } from '../src/data/localClusters';
 import { COMPANY_INFO, SERVICES, PORTFOLIO_DATA, FAQ_ITEMS } from '../src/data/content';
 import { toolsRegistry } from '../src/data/toolsRegistry';
@@ -112,15 +112,20 @@ function escapeHtml(str: string | undefined | null): string {
     .replace(/'/g, '&#39;');
 }
 
-function formatConciseTitle(rawTitle: string, suffix = ' | Evonix', maxTotal = 52): string {
+function formatConciseTitle(rawTitle: string, suffix = ' | Evonix', maxTotal = 58): string {
   const clean = (rawTitle || '').trim();
   const decodeSafeLen = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').length;
-  if (clean.length <= maxTotal && decodeSafeLen(clean) < 55) return clean;
+  if (clean.length <= maxTotal && decodeSafeLen(clean) <= 60) return clean;
   const budget = Math.max(16, maxTotal - suffix.length);
   let trimmed = clean.slice(0, budget).replace(/\s+\S*$/, '').trim() || clean.slice(0, budget);
-  trimmed = trimmed.replace(/[&\-–—:,|/]+$/, '').trim();
-  while (decodeSafeLen(trimmed + suffix) >= 55 && trimmed.length > 14) {
-    trimmed = trimmed.replace(/\s+\S*$/, '').replace(/[&\-–—:,|/]+$/, '').trim();
+  while ((trimmed.match(/\(/g)?.length || 0) > (trimmed.match(/\)/g)?.length || 0)) {
+    const lastOpen = trimmed.lastIndexOf('(');
+    if (lastOpen <= 0) break;
+    trimmed = trimmed.slice(0, lastOpen).trim();
+  }
+  trimmed = trimmed.replace(/[&\-–—:,|/(\[]+$/, '').trim();
+  while (decodeSafeLen(trimmed + suffix) > 60 && trimmed.length > 14) {
+    trimmed = trimmed.replace(/\s+\S*$/, '').replace(/[&\-–—:,|/(\[]+$/, '').trim();
   }
   return `${trimmed}${suffix}`;
 }
@@ -202,7 +207,7 @@ function buildSeoHeader(_currentRoute: string): string {
 
 // Generate shared footer with semantic <nav> blocks matching Google Sitelinks structure
 function buildSeoFooter(): string {
-  const topBlogs = ALL_BLOGS.slice(0, 6);
+  const topBlogs = B2B_BLOGS.slice(0, 6);
   const citySlugs = Object.keys(LOCAL_CITIES) as (keyof typeof LOCAL_CITIES)[];
 
   return `
@@ -267,8 +272,8 @@ function buildSeoFooter(): string {
             <li><a href="/blog/high-performance-landing-pages-structure-speed-seo" class="text-slate-200 hover:text-white line-clamp-1">High-Performance Landing Pages: Speed &amp; SEO</a></li>
             <li><a href="/blog/essential-elements-high-converting-b2b-portfolio-website" class="text-slate-200 hover:text-white line-clamp-1">High-Converting B2B Portfolio Websites</a></li>
             <li><a href="/blog/export-seo-ranking-first-page-google-daska-road-sialkot" class="text-slate-200 hover:text-white line-clamp-1">Export SEO for Daska Road Sialkot Factories</a></li>
-            <li><a href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="text-slate-200 hover:text-white line-clamp-1">Laser Printer Fuser Repair in Sialkot Factories</a></li>
-            <li><a href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="text-slate-200 hover:text-white line-clamp-1">Dell &amp; HP Type-C Charging IC Repair Sialkot</a></li>
+            <li><a href="https://store.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="text-slate-200 hover:text-white line-clamp-1">Laser Printer Fuser Repair in Sialkot Factories</a></li>
+            <li><a href="https://store.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="text-slate-200 hover:text-white line-clamp-1">Dell &amp; HP Type-C Charging IC Repair Sialkot</a></li>
             ${topBlogs.slice(0, 2).map((b) => `
               <li><a href="/blog/${b.slug}" class="text-slate-200 hover:text-white line-clamp-1">${escapeHtml(b.title)}</a></li>
             `).join('')}
@@ -294,11 +299,11 @@ function buildSeoFooter(): string {
   `;
 }
 
-// Build standard breadcrumb HTML with full Schema.org BreadcrumbList Microdata
+// Build standard clean breadcrumb HTML (JSON-LD BreadcrumbList lives strictly in <head>)
 function buildBreadcrumbsHtml(crumbs: { name: string; url: string }[]): string {
   return `
     <nav aria-label="Breadcrumb" class="mb-6">
-      <ol itemscope itemtype="https://schema.org/BreadcrumbList" class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+      <ol class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
         ${crumbs
           .filter((c) => c && c.name && c.name.trim().length > 0)
           .map((c, idx, arr) => {
@@ -308,23 +313,20 @@ function buildBreadcrumbsHtml(crumbs: { name: string; url: string }[]): string {
               ? rawUrl
               : `${DOMAIN}${rawUrl.startsWith('/') ? '' : '/'}${rawUrl === '/' ? '' : rawUrl}`;
             const cleanUrl = fullUrl.endsWith('/') && fullUrl !== `${DOMAIN}/` ? fullUrl.slice(0, -1) : fullUrl;
-            const pos = idx + 1;
             if (isLast) {
               return `
-                <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class="flex items-center">
-                  <a itemprop="item" href="${cleanUrl}" aria-current="page" class="text-[#C81E1E] font-semibold">
-                    <span itemprop="name">${escapeHtml(c.name)}</span>
+                <li class="flex items-center">
+                  <a href="${cleanUrl}" aria-current="page" class="text-[#C81E1E] font-semibold">
+                    <span>${escapeHtml(c.name)}</span>
                   </a>
-                  <meta itemprop="position" content="${pos}" />
                 </li>
               `;
             }
             return `
-              <li itemscope itemtype="https://schema.org/ListItem" itemprop="itemListElement" class="flex items-center gap-2">
-                <a itemprop="item" href="${cleanUrl}" class="hover:text-slate-900 transition-colors">
-                  <span itemprop="name">${escapeHtml(c.name)}</span>
+              <li class="flex items-center gap-2">
+                <a href="${cleanUrl}" class="hover:text-slate-900 transition-colors">
+                  <span>${escapeHtml(c.name)}</span>
                 </a>
-                <meta itemprop="position" content="${pos}" />
                 <span class="mx-1 text-slate-400" aria-hidden="true">/</span>
               </li>
             `;
@@ -605,10 +607,10 @@ pages.push({
           <a href="/blog/export-seo-ranking-first-page-google-daska-road-sialkot" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500 text-teal-400 font-semibold block">
             Export SEO: Ranking #1 on Google for Daska Road Exporters &rarr;
           </a>
-          <a href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500 text-teal-400 font-semibold block">
+          <a href="https://store.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500 text-teal-400 font-semibold block">
             Heavy-Duty Laser Printer Fuser Repair on Daska Road, Sialkot &rarr;
           </a>
-          <a href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500 text-teal-400 font-semibold block">
+          <a href="https://store.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="p-3.5 rounded-xl bg-slate-950 border border-slate-800 hover:border-teal-500 text-teal-400 font-semibold block">
             Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair &rarr;
           </a>
         </div>
@@ -793,8 +795,8 @@ const subServices = [
       <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 mt-6">
         <h2 class="text-xl font-bold text-white">POS Hardware &amp; Printer Maintenance Guides</h2>
         <ul class="space-y-2 text-sm text-teal-400">
-          <li>&bull; <a href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="hover:underline">HP &amp; Canon Laser Printer Fuser Repair on Daska Road, Sialkot</a></li>
-          <li>&bull; <a href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="hover:underline">Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair in Sialkot</a></li>
+          <li>&bull; <a href="https://store.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="hover:underline">HP &amp; Canon Laser Printer Fuser Repair on Daska Road, Sialkot</a></li>
+          <li>&bull; <a href="https://store.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="hover:underline">Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair in Sialkot</a></li>
         </ul>
       </div>
     `
@@ -1536,23 +1538,26 @@ pages.push({
   });
 });
 
-// Shop Subcategories
+// Shop Subcategories (301 Redirects to store.evonixtec.com via vercel.json)
 const shopCategoryPages = [
   {
     route: 'shop/laptops',
-    title: 'Business Laptops in Sialkot | Evonix',
+    target: 'https://store.evonixtec.com/laptops',
+    title: 'Business Laptops in Sialkot | Evonix Store',
     description: 'Certified Grade-A business laptops (Dell Latitude, Lenovo ThinkPad, HP EliteBook) tested with 90-day warranty in Sialkot.',
     heading: 'Business Laptops in Sialkot',
   },
   {
     route: 'shop/printers',
-    title: 'Thermal Receipt & Barcode Printers | Evonix',
+    target: 'https://store.evonixtec.com/printers',
+    title: 'Thermal Receipt & Barcode Printers | Evonix Store',
     description: 'Heavy-duty 80mm ESC/POS thermal receipt printers and 4x6 direct thermal barcode label printers for retail and exporters in Sialkot.',
     heading: 'Thermal Receipt & Barcode Printers',
   },
   {
     route: 'shop/pos-terminals',
-    title: 'Touchscreen POS Billing Machines | Evonix',
+    target: 'https://store.evonixtec.com/pos-terminals',
+    title: 'Touchscreen POS Billing Machines | Evonix Store',
     description: 'Commercial touchscreen POS terminals, heavy cash drawers, and high-speed barcode scanners with on-site setup in Sialkot.',
     heading: 'Touchscreen POS Terminals & Billing Machines',
   }
@@ -1563,36 +1568,17 @@ shopCategoryPages.forEach((sc) => {
     route: sc.route,
     title: sc.title,
     description: sc.description,
-    canonical: `${DOMAIN}/${sc.route}`,
+    canonical: sc.target,
+    isRedirect: true,
+    redirectTo: sc.target,
     heading: sc.heading,
-    breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Hardware Store', url: '/shop' }, { name: sc.heading, url: `/${sc.route}` }],
-    schemaType: 'CollectionPage',
-    schemaJson: {
-      '@context': 'https://schema.org',
-      '@type': 'CollectionPage',
-      name: sc.title,
-      description: sc.description,
-      url: `${DOMAIN}/${sc.route}`,
-    },
+    breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Evonix Store', url: 'https://store.evonixtec.com/' }, { name: sc.heading, url: sc.target }],
     bodyHtml: `
       <div class="space-y-6 text-slate-300">
         <p class="text-base sm:text-lg text-slate-200">${escapeHtml(sc.description)}</p>
-
-        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-          <h2 class="text-lg font-bold text-white">IT Hardware &amp; Repair Guides</h2>
-          <ul class="space-y-2 text-sm text-teal-400">
-            <li>&bull; <a href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="hover:underline">HP &amp; Canon Laser Printer Fuser Repair on Daska Road, Sialkot</a></li>
-            <li>&bull; <a href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="hover:underline">Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair in Sialkot</a></li>
-          </ul>
-        </div>
-
-        <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/30">
-          <h3 class="text-xl font-bold text-white mb-2">Got a question? Call us.</h3>
-          <p class="text-sm text-slate-300 mb-4">We reply in 2 hours with stock availability and doorstep delivery.</p>
-          <a href="tel:${COMPANY_INFO.contact.phoneRaw}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm">
-            Call ${COMPANY_INFO.contact.phoneDisplay}
-          </a>
-        </div>
+        <a href="${sc.target}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm">
+          Open ${escapeHtml(sc.heading)} on store.evonixtec.com &rarr;
+        </a>
       </div>
     `
   });
@@ -1670,29 +1656,6 @@ pages.push({
             category: 'Thermal Printers',
             image: 'https://www.evonixtec.com/images/shop/printer_thermal_receipt.webp',
             description: 'Heavy-duty 80mm direct thermal POS receipt printer for retail pharmacies, supermarkets, and export billing counters. Ultra-fast 260mm/s print speed, 1.5M cut guillotine auto-cutter, dual USB and LAN Ethernet connectivity.',
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.9',
-              reviewCount: '148',
-              bestRating: '5',
-              worstRating: '1',
-            },
-            review: [
-              {
-                '@type': 'Review',
-                author: {
-                  '@type': 'Person',
-                  name: 'Tariq Mahmood',
-                },
-                datePublished: '2025-10-15',
-                reviewBody: 'Genuine commercial quality POS hardware with fast on-site delivery in Sialkot. Tested before payment.',
-                reviewRating: {
-                  '@type': 'Rating',
-                  ratingValue: '5',
-                  bestRating: '5',
-                },
-              },
-            ],
             offers: {
               '@type': 'Offer',
               url: 'https://www.evonixtec.com/locations/sialkot/pos-hardware',
@@ -1763,29 +1726,6 @@ pages.push({
             category: 'Barcode Scanners',
             image: 'https://www.evonixtec.com/images/shop/barcode_scanner_handheld.webp',
             description: 'Wireless dual-mode 2.4G + Bluetooth 5.0 industrial barcode scanner with 100-meter range. Decodes crumpled, smeared, faded, or smartphone screen 1D/2D barcodes.',
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.9',
-              reviewCount: '148',
-              bestRating: '5',
-              worstRating: '1',
-            },
-            review: [
-              {
-                '@type': 'Review',
-                author: {
-                  '@type': 'Person',
-                  name: 'Tariq Mahmood',
-                },
-                datePublished: '2025-10-15',
-                reviewBody: 'Genuine commercial quality POS hardware with fast on-site delivery in Sialkot. Tested before payment.',
-                reviewRating: {
-                  '@type': 'Rating',
-                  ratingValue: '5',
-                  bestRating: '5',
-                },
-              },
-            ],
             offers: {
               '@type': 'Offer',
               url: 'https://www.evonixtec.com/locations/sialkot/pos-hardware',
@@ -1856,29 +1796,6 @@ pages.push({
             category: 'Touch Terminals',
             image: 'https://www.evonixtec.com/images/shop/pos_touch_terminal.webp',
             description: 'Commercial 15.6-inch capacitive 10-point multi-touch billing terminal for supermarket checkout lanes, hospital pharmacies, and busy fast-food counters. Powered by Intel Core i5 with 8GB RAM and 128GB high-speed SSD.',
-            aggregateRating: {
-              '@type': 'AggregateRating',
-              ratingValue: '4.9',
-              reviewCount: '148',
-              bestRating: '5',
-              worstRating: '1',
-            },
-            review: [
-              {
-                '@type': 'Review',
-                author: {
-                  '@type': 'Person',
-                  name: 'Tariq Mahmood',
-                },
-                datePublished: '2025-10-15',
-                reviewBody: 'Genuine commercial quality POS hardware with fast on-site delivery in Sialkot. Tested before payment.',
-                reviewRating: {
-                  '@type': 'Rating',
-                  ratingValue: '5',
-                  bestRating: '5',
-                },
-              },
-            ],
             offers: {
               '@type': 'Offer',
               url: 'https://www.evonixtec.com/locations/sialkot/pos-hardware',
@@ -2011,8 +1928,8 @@ pages.push({
       <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 mt-6">
         <h2 class="text-lg font-bold text-white">Hardware &amp; Printer Repair Field Guides</h2>
         <ul class="space-y-2 text-sm text-teal-400">
-          <li>&bull; <a href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="hover:underline">HP &amp; Canon Laser Printer Fuser Repair on Daska Road, Sialkot</a></li>
-          <li>&bull; <a href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="hover:underline">Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair in Sialkot</a></li>
+          <li>&bull; <a href="https://store.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="hover:underline">HP &amp; Canon Laser Printer Fuser Repair on Daska Road, Sialkot</a></li>
+          <li>&bull; <a href="https://store.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="hover:underline">Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair in Sialkot</a></li>
         </ul>
       </div>
     </div>
@@ -2022,40 +1939,42 @@ pages.push({
 // ==========================================
 // Central Online Tools Directory Hub (/tools)
 // ==========================================
+const allRegisteredTools = Object.values(toolsRegistry);
+const totalToolCount = allRegisteredTools.length;
+
 pages.push({
   route: 'tools',
-  title: 'Free Business & Export Tools | Evonix',
-  description: '100% free enterprise workstation portal for online sellers, exporters, and manufacturers. 26 browser tools with zero signup and complete client privacy.',
+  title: `Free Business & Export Tools (${totalToolCount}) | Evonix`,
+  description: `100% free enterprise workstation portal for online sellers, exporters, and manufacturers. ${totalToolCount} browser tools with zero signup and complete client privacy.`,
   canonical: `${DOMAIN}/tools`,
   heading: 'Free E-Commerce, Export & Trade Calculators',
-  subheading: '26 Free Online Workstations for Global Sellers, Exporters & POS Retailers',
+  subheading: `${totalToolCount} Free Online Workstations for Global Sellers, Exporters & POS Retailers`,
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Free Tools', url: '/tools' }],
   bodyHtml: `
     <div class="space-y-6 text-slate-300">
       <p class="text-base sm:text-lg text-slate-200">
-        Our dedicated workstation portal for sellers, exporters, and freelancers. 100% free browser tools with zero signup and complete client-side data privacy.
+        Our dedicated workstation portal for sellers, exporters, and freelancers. ${totalToolCount} free browser tools with zero signup and complete client-side data privacy.
       </p>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
-        <a href="https://tools.evonixtec.com/etsy-trend-finder" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
-          <h3 class="text-white font-bold text-base">Free Etsy Trend &amp; Keyword Finder (2026–2027)</h3>
-          <p class="text-xs text-slate-400 mt-1">Find rising Etsy trends, breakout buyer keywords, Page-1 competition scores, and 13-tag SEO kits in real time.</p>
-        </a>
-        <a href="https://tools.evonixtec.com/etsy-fee-calculator" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
-          <h3 class="text-white font-bold text-base">Etsy Fee &amp; Profit Calculator (USD, GBP, EUR, AED &amp; Payoneer)</h3>
-          <p class="text-xs text-slate-400 mt-1">Calculate exact $0.20 listing renewal fees, 6.5% transaction cut, payment processing, and net profit margins.</p>
-        </a>
-        <a href="/tools/invoice-generator" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
-          <h3 class="text-white font-bold text-base">Free POS Thermal Receipt &amp; Invoice Generator</h3>
-          <p class="text-xs text-slate-400 mt-1">Generate instant retail billing invoices and thermal receipts online for 80mm ESC/POS printers.</p>
-        </a>
-        <a href="/tools/export-cbm-calculator" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
-          <h3 class="text-white font-bold text-base">B2B Industrial CBM &amp; Freight Engine</h3>
-          <p class="text-xs text-slate-400 mt-1">Precision cubic meters cargo space allocator and volumetric shipping weight engine.</p>
-        </a>
-        <a href="/tools/ebay-fee-calculator" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block">
-          <h3 class="text-white font-bold text-base">eBay Fee &amp; Profit Calculator 2026</h3>
-          <p class="text-xs text-slate-400 mt-1">Calculate eBay marketplace final value fees, promoted ads, and international net payouts.</p>
-        </a>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-6">
+        ${allRegisteredTools
+          .map((t) => {
+            const href =
+              t.slug === 'etsy-trend-finder'
+                ? 'https://tools.evonixtec.com/etsy-trend-finder'
+                : t.slug === 'etsy-fee-calculator'
+                ? 'https://tools.evonixtec.com/etsy-fee-calculator'
+                : t.slug === 'sialkot-export-erp'
+                ? '/sialkot-export-erp'
+                : `/tools/${t.slug}`;
+            return `
+          <a href="${href}" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block space-y-1.5">
+            <span class="text-[11px] font-mono font-semibold text-teal-400 uppercase block">${escapeHtml(t.category)}</span>
+            <h2 class="text-white font-bold text-base">${escapeHtml(t.name)}</h2>
+            <p class="text-xs text-slate-400">${escapeHtml(t.metaDescription)}</p>
+          </a>
+        `;
+          })
+          .join('')}
       </div>
     </div>
   `
@@ -2074,7 +1993,7 @@ pages.push({
   bodyHtml: `<p class="text-slate-300">Redirecting to Free Tools Hub...</p>`
 });
 
-// All 25+ Consolidated Tools under /tools/[slug]
+// All 28 Consolidated Tools under /tools/[slug]
 Object.values(toolsRegistry).forEach((tool) => {
   // Canonical Sialkot Export ERP lives at /sialkot-export-erp — avoid competing /tools/sialkot-export-erp duplicate
   if (tool.slug === 'sialkot-export-erp') {
@@ -2102,6 +2021,8 @@ Object.values(toolsRegistry).forEach((tool) => {
 
   const toolTitle = isEtsyTrend
     ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools'
+    : isEtsyFee
+    ? 'Etsy Fee & Profit Calculator (USD, GBP, EUR) | Evonix Tools'
     : tool.slug === 'invoice-generator'
     ? 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools'
     : formatConciseTitle(tool.metaTitle || tool.name);
@@ -2150,41 +2071,25 @@ Object.values(toolsRegistry).forEach((tool) => {
           {
             '@type': 'ListItem',
             position: 1,
-            name: isEtsySubdomainTool ? 'Evonix Tools' : 'Home',
-            item: isEtsySubdomainTool ? 'https://tools.evonixtec.com/' : DOMAIN,
+            name: 'Home',
+            item: `${DOMAIN}/`,
           },
-          ...(isEtsyTrend
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: 'Etsy Trend & Keyword Finder',
-                  item: 'https://tools.evonixtec.com/etsy-trend-finder',
-                },
-              ]
-            : isEtsyFee
-            ? [
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: 'Etsy Fee & Profit Calculator',
-                  item: 'https://tools.evonixtec.com/etsy-fee-calculator',
-                },
-              ]
-            : [
-                {
-                  '@type': 'ListItem',
-                  position: 2,
-                  name: 'Web Tools',
-                  item: `${DOMAIN}/tools`,
-                },
-                {
-                  '@type': 'ListItem',
-                  position: 3,
-                  name: tool.name,
-                  item: `${DOMAIN}/tools/${tool.slug}`,
-                },
-              ]),
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: 'Web Tools',
+            item: `${DOMAIN}/tools`,
+          },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: isEtsyTrend
+              ? 'Etsy Trend & Keyword Finder'
+              : isEtsyFee
+              ? 'Etsy Fee & Profit Calculator'
+              : tool.name,
+            item: toolCanonical,
+          },
         ],
       },
       ...(tool.faqs && tool.faqs.length > 0
@@ -2217,15 +2122,23 @@ Object.values(toolsRegistry).forEach((tool) => {
     ogLocale: isEtsySubdomainTool ? 'en_US' : undefined,
     ogTitle: isEtsyTrend
       ? 'Free Etsy Trend & Keyword Finder (2026–2027) — Evonix Tools'
+      : isEtsyFee
+      ? toolTitle
       : undefined,
     ogDescription: isEtsyTrend
       ? 'Find high-demand, low-competition Etsy niches using live Google Trends momentum, Etsy buyer autocomplete, and instant 13-tag SEO generation.'
+      : isEtsyFee
+      ? tool.metaDescription
       : undefined,
     twitterTitle: isEtsyTrend
       ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Evonix Tools'
+      : isEtsyFee
+      ? toolTitle
       : undefined,
     twitterDescription: isEtsyTrend
       ? 'Analyze Etsy search demand, Page-1 competition, and generate 13 SEO tags in seconds—no signup required.'
+      : isEtsyFee
+      ? tool.metaDescription
       : undefined,
     ogImage: isEtsyTrend
       ? 'https://tools.evonixtec.com/images/etsy-trend-finder-og.jpg'
@@ -2236,12 +2149,14 @@ Object.values(toolsRegistry).forEach((tool) => {
     subheading: `${tool.category} · ${tool.targetAudience}`,
     breadcrumb: isEtsyTrend
       ? [
-          { name: 'Evonix Tools', url: 'https://tools.evonixtec.com/' },
+          { name: 'Home', url: `${DOMAIN}/` },
+          { name: 'Web Tools', url: `${DOMAIN}/tools` },
           { name: 'Etsy Trend & Keyword Finder', url: 'https://tools.evonixtec.com/etsy-trend-finder' },
         ]
       : isEtsyFee
       ? [
-          { name: 'Evonix Tools', url: 'https://tools.evonixtec.com/' },
+          { name: 'Home', url: `${DOMAIN}/` },
+          { name: 'Web Tools', url: `${DOMAIN}/tools` },
           { name: 'Etsy Fee & Profit Calculator', url: 'https://tools.evonixtec.com/etsy-fee-calculator' },
         ]
       : [
@@ -2419,30 +2334,30 @@ Object.values(toolsRegistry).forEach((tool) => {
         </div>
 
         <div class="space-y-4">
-          <h2 class="text-xl font-bold text-white">Core Technical Capabilities</h2>
+          <h2 class="text-xl font-bold text-white">${escapeHtml(tool.name)} &mdash; Technical Scope &amp; Workflow</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-              <h3 class="text-base font-bold text-teal-400">Instant Mathematical Precision</h3>
+              <h3 class="text-base font-bold text-teal-400">Built for ${escapeHtml(tool.category)}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Uses validated formulas updated for 2026 marketplace policies, international freight metrics, and tax compliance standards.
+                Designed specifically for ${escapeHtml(tool.targetAudience)} needing repeatable calculations without spreadsheets.
               </p>
             </div>
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-              <h3 class="text-base font-bold text-teal-400">Zero Database Privacy</h3>
+              <h3 class="text-base font-bold text-teal-400">${escapeHtml(tool.howItWorks?.title || `${tool.name} Ruleset`)}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Nothing is uploaded to remote servers. No cookies, no tracking pixels, and no account signup required.
+                ${escapeHtml(tool.howItWorks?.rates?.[0] || tool.howToSteps?.[0] || tool.metaDescription)}
               </p>
             </div>
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-              <h3 class="text-base font-bold text-teal-400">Mobile &amp; Desktop Friendly</h3>
+              <h3 class="text-base font-bold text-teal-400">Margin &amp; Output Precision</h3>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Fully responsive layout built to run on phones, tablets, shop counter touchscreens, and factory office laptops.
+                ${escapeHtml(tool.howItWorks?.rates?.[1] || tool.howToSteps?.[1] || 'Processes every input locally in your browser with instant updates as figures change.')}
               </p>
             </div>
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-              <h3 class="text-base font-bold text-teal-400">Export &amp; Local Market Ready</h3>
+              <h3 class="text-base font-bold text-teal-400">${escapeHtml(tool.hardwareCta?.headline || 'Client-Side Browser Privacy')}</h3>
               <p class="text-xs text-slate-300 leading-relaxed">
-                Built with direct support for Pakistani exporters, cross-border sellers on TikTok Shop / Amazon / Etsy, and local retail outlets.
+                ${escapeHtml(tool.hardwareCta?.subtext || 'All calculations execute on your device with zero login required and zero remote data retention.')}
               </p>
             </div>
           </div>
@@ -2529,7 +2444,7 @@ Object.values(toolsRegistry).forEach((tool) => {
         <div class="pt-8 border-t border-slate-800 space-y-4 text-left">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-lg font-bold text-white">Related E-Commerce &amp; Seller Financial Tools</h2>
-            <a href="/tools" class="text-xs font-semibold text-teal-400 hover:text-teal-300">View All 25+ Business Tools &rarr;</a>
+            <a href="/tools" class="text-xs font-semibold text-teal-400 hover:text-teal-300">View All ${totalToolCount} Business Tools &rarr;</a>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <a href="/tools/stripe-fee-calculator" class="p-3.5 rounded-xl border border-slate-800 bg-slate-900/60 hover:border-teal-500/40 text-left block">
@@ -2585,24 +2500,24 @@ Object.values(toolsRegistry).forEach((tool) => {
   }
 });
 
-// Micro Invoice Generator Canonical Page
+// Micro Invoice Generator Alias (Redirects cleanly to canonical /tools/invoice-generator)
 pages.push({
   route: 'tools/micro-invoice-generator',
   title: 'Micro-Invoice & Barcode Generator | Evonix',
   description: 'Free client-side zero-database micro-invoice generator with Code128 vector barcode and multi-currency formatting for Pakistani exporters.',
-  canonical: `${DOMAIN}/tools/micro-invoice-generator`,
+  canonical: `${DOMAIN}/tools/invoice-generator`,
+  isRedirect: true,
+  redirectTo: 'tools/invoice-generator',
   heading: 'Global Micro-Invoice Generator & Code128 Studio',
-  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Tools Hub', url: '/tools' }, { name: 'Micro-Invoice Generator', url: '/tools/micro-invoice-generator' }],
+  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Web Tools', url: '/tools' }, { name: 'Free Online Invoice Generator', url: '/tools/invoice-generator' }],
   bodyHtml: `
     <div class="space-y-6 text-slate-300">
       <p class="text-base sm:text-lg text-slate-200">
-        Generate compliant commercial invoices and export packing lists directly in your browser. 100% private with no database storage.
+        Redirecting to our canonical Online Invoice &amp; Thermal Receipt Generator.
       </p>
-
-      <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 text-sm">
-        <p class="text-white font-bold">Got a question? Call us. We reply in 2 hours.</p>
-        <p class="text-slate-400">On-site IT and cross-border ecommerce consulting in Sialkot.</p>
-      </div>
+      <a href="/tools/invoice-generator" class="inline-block px-6 py-3 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm">
+        Open Invoice Generator &rarr;
+      </a>
     </div>
   `
 });
@@ -3155,13 +3070,6 @@ pages.push({
           priceCurrency: 'USD',
         },
         description: 'Free AI travel itinerary generator. Enter your destination, budget, and days to generate an instant day-wise vacation schedule with food spots & costs.',
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '128',
-          bestRating: '5',
-          worstRating: '1',
-        },
       },
       {
         '@type': 'BreadcrumbList',
@@ -3419,38 +3327,76 @@ const enterpriseLocationServices: (keyof typeof CLUSTER_SERVICES)[] = Object.key
 
 citySlugs.forEach((city) => {
   const cityData = LOCAL_CITIES[city];
+  const cityCanonical = `${DOMAIN}/locations/${city}`;
+  const cityFaqs = enterpriseLocationServices
+    .map((svc) => getClusterData(city, svc).localFaqs?.[0])
+    .filter((f): f is { q: string; a: string } => Boolean(f));
   pages.push({
     route: `locations/${city}`,
-    title: `${cityData.name} IT Services & Software | Evonix`,
-    description: `Rapid 30-45 minute on-site IT support and software engineering for businesses in ${cityData.name}.`,
-    canonical: `${DOMAIN}/locations/${city}`,
+    title: formatConciseTitle(`${cityData.name} IT Services, ERP & POS | Evonix`, ' | Evonix', 58),
+    description: `${cityData.tagline} Offline POS, custom software, and hardware support serving ${cityData.name} from our Sialkot engineering hub.`,
+    canonical: cityCanonical,
     heading: `${cityData.name} IT Services & Industrial Support`,
-    subheading: `${cityData.urduName} · Dispatch ETA: ${cityData.dispatchEtaMinutes}`,
+    subheading: `${cityData.urduName} · Typical Dispatch ETA: ${cityData.dispatchEtaMinutes}`,
     breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Locations', url: '/locations' }, { name: cityData.name, url: `/locations/${city}` }],
+    schemaType: 'WebPage',
+    schemaJson: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'Service',
+          name: `${cityData.name} Industrial IT, ERP & POS Services`,
+          provider: { '@id': `${DOMAIN}/#organization` },
+          areaServed: { '@type': 'City', name: cityData.name },
+          url: cityCanonical,
+          description: `${cityData.tagline} ${cityData.localSolutionNote}`,
+        },
+        ...(cityFaqs.length > 0
+          ? [
+              {
+                '@type': 'FAQPage',
+                mainEntity: cityFaqs.map((f) => ({
+                  '@type': 'Question',
+                  name: f.q,
+                  acceptedAnswer: { '@type': 'Answer', text: f.a },
+                })),
+              },
+            ]
+          : []),
+        {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: `${DOMAIN}/` },
+            { '@type': 'ListItem', position: 2, name: 'Locations', item: `${DOMAIN}/locations` },
+            { '@type': 'ListItem', position: 3, name: cityData.name, item: cityCanonical },
+          ],
+        },
+      ],
+    },
     bodyHtml: `
       <div class="space-y-8 text-slate-300">
         <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
           <h2 class="text-xl font-bold text-white">Industrial IT Support in ${escapeHtml(cityData.name)}</h2>
           <p class="text-base text-slate-200 leading-relaxed">${escapeHtml(cityData.tagline)}</p>
           <p class="text-sm text-slate-400 leading-relaxed">
-            Our certified field engineers maintain an active mobile patrol across the Sialkot-${escapeHtml(cityData.name)} industrial corridor. We provide guaranteed on-site arrival within ${escapeHtml(cityData.dispatchEtaMinutes)} for factories and commercial offices.
+            Our field engineering team operates across the Sialkot&ndash;${escapeHtml(cityData.name)} industrial corridor (${escapeHtml(cityData.distanceFromHQLab)} from our Kotli Behram workshop, typical on-site arrival ${escapeHtml(cityData.dispatchEtaMinutes)}).
           </p>
           <div class="flex flex-wrap gap-2 pt-2 text-xs font-semibold">
             <span class="px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/20">Postal Code: ${escapeHtml(cityData.postalCode)}</span>
             <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Distance: ${escapeHtml(cityData.distanceFromHQLab)}</span>
-            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Response: ${escapeHtml(cityData.dispatchEtaMinutes)}</span>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Typical ETA: ${escapeHtml(cityData.dispatchEtaMinutes)}</span>
           </div>
         </div>
 
         <div class="space-y-4">
-          <h2 class="text-xl font-bold text-white">Local Technical Challenges &amp; Solutions</h2>
+          <h2 class="text-xl font-bold text-white">Local Technical Challenges &amp; Engineering Focus</h2>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-              <h3 class="text-base font-bold text-red-400">Common Local Issues</h3>
+              <h3 class="text-base font-bold text-red-400">Common Operational Bottlenecks</h3>
               <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(cityData.infraChallenge)}</p>
             </div>
             <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-              <h3 class="text-base font-bold text-teal-400">Our On-Site Fix</h3>
+              <h3 class="text-base font-bold text-teal-400">How Evonix Solves This</h3>
               <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(cityData.localSolutionNote)}</p>
             </div>
           </div>
@@ -3469,39 +3415,46 @@ citySlugs.forEach((city) => {
         </div>
 
         <div class="space-y-4">
-          <h2 class="text-xl font-bold text-white">Available Services in ${escapeHtml(cityData.name)}</h2>
+          <h2 class="text-xl font-bold text-white">5 Dedicated Services in ${escapeHtml(cityData.name)}</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            ${enterpriseLocationServices.map(svc => `
+            ${enterpriseLocationServices.map(svc => {
+              const c = getClusterData(city, svc);
+              return `
               <a href="/locations/${city}/${svc}" class="p-4 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-200 hover:text-teal-400 text-sm font-semibold transition-colors block space-y-1">
-                <div class="text-teal-400 font-bold">${escapeHtml(CLUSTER_SERVICES[svc].shortName)}</div>
-                <div class="text-xs text-slate-400 line-clamp-2">${escapeHtml(CLUSTER_SERVICES[svc].summary)}</div>
+                <div class="text-teal-400 font-bold">${escapeHtml(CLUSTER_SERVICES[svc].shortName)} in ${escapeHtml(cityData.name)}</div>
+                <div class="text-xs text-slate-400 line-clamp-2">${escapeHtml(c.headline)}</div>
               </a>
-            `).join('')}
-            <a href="https://store.evonixtec.com/hardware-repair" class="p-4 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-200 hover:text-teal-400 text-sm font-semibold transition-colors block space-y-1">
-              <div class="text-teal-400 font-bold">Hardware Maintenance &amp; Repair &rarr;</div>
-              <div class="text-xs text-slate-400">Thermal printer repair, barcode scanners, and touch terminal servicing.</div>
-            </a>
-            <a href="https://store.evonixtec.com/laptop-repairing-sialkot" class="p-4 rounded-xl bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-200 hover:text-teal-400 text-sm font-semibold transition-colors block space-y-1">
-              <div class="text-teal-400 font-bold">Chip-Level Laptop Repair &rarr;</div>
-              <div class="text-xs text-slate-400">Component-level motherboard micro-soldering with 90-day warranty.</div>
-            </a>
+            `;
+            }).join('')}
           </div>
         </div>
 
-        ${cityData.verifiedClients && cityData.verifiedClients.length > 0 ? `
+        ${cityData.industrialScenarios && cityData.industrialScenarios.length > 0 ? `
           <div class="space-y-4 pt-4 border-t border-slate-800">
-            <h2 class="text-xl font-bold text-white">Verified Client Case Studies in ${escapeHtml(cityData.name)}</h2>
+            <h2 class="text-xl font-bold text-white">Core Sector Coverage in ${escapeHtml(cityData.name)}</h2>
             <div class="space-y-4">
-              ${cityData.verifiedClients.map(vc => `
+              ${cityData.industrialScenarios.map(sc => `
                 <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
                   <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="font-bold text-white text-base">${escapeHtml(vc.name)}</h3>
-                    <span class="text-xs text-teal-400">${escapeHtml(vc.industry)}</span>
+                    <h3 class="font-bold text-white text-base">${escapeHtml(sc.title)}</h3>
+                    <span class="text-xs text-teal-400">${escapeHtml(sc.sector)}</span>
                   </div>
-                  <p class="text-xs text-slate-400">Service: ${escapeHtml(vc.serviceProvided)}</p>
-                  <blockquote class="text-xs text-slate-300 italic border-l-2 border-teal-500 pl-3 leading-relaxed">
-                    &ldquo;${escapeHtml(vc.quote)}&rdquo;
-                  </blockquote>
+                  <p class="text-xs text-slate-400">${escapeHtml(sc.serviceScope)}</p>
+                  <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(sc.workflowSummary)}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        ${cityFaqs.length > 0 ? `
+          <div class="space-y-4 pt-4 border-t border-slate-800">
+            <h2 class="text-xl font-bold text-white">${escapeHtml(cityData.name)} Frequently Asked Questions</h2>
+            <div class="space-y-3 text-sm text-slate-300">
+              ${cityFaqs.map(f => `
+                <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-1.5">
+                  <h3 class="font-bold text-white">${escapeHtml(f.q)}</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(f.a)}</p>
                 </div>
               `).join('')}
             </div>
@@ -3511,7 +3464,7 @@ citySlugs.forEach((city) => {
         <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/30 space-y-2">
           <h3 class="text-lg font-bold text-white">Got a question? Call us. We reply in 2 hours.</h3>
           <p class="text-sm text-slate-300">
-            Direct field technician dispatch in ${escapeHtml(cityData.name)}. Zero callout fee for commercial diagnostics.
+            Direct engineering consultation &amp; on-site deployment support in ${escapeHtml(cityData.name)}.
           </p>
           <div class="pt-2 flex flex-wrap gap-4 items-center">
             <a href="tel:+923263240002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
@@ -3529,11 +3482,12 @@ citySlugs.forEach((city) => {
   enterpriseLocationServices.forEach((svc) => {
     const serviceData = CLUSTER_SERVICES[svc];
     const cluster = getClusterData(city, svc);
+    const subCanonical = `${DOMAIN}/locations/${city}/${svc}`;
     pages.push({
       route: `locations/${city}/${svc}`,
-      title: formatConciseTitle(`${serviceData.name} in ${cityData.name}`),
-      description: `${serviceData.summary} Expert on-site engineering team serving ${cityData.name}.`,
-      canonical: `${DOMAIN}/locations/${city}/${svc}`,
+      title: cluster.metaTitle,
+      description: cluster.metaDescription,
+      canonical: subCanonical,
       heading: `${serviceData.name} in ${cityData.name}`,
       subheading: cluster.subheadline,
       breadcrumb: [
@@ -3542,6 +3496,37 @@ citySlugs.forEach((city) => {
         { name: cityData.name, url: `/locations/${city}` },
         { name: serviceData.name, url: `/locations/${city}/${svc}` }
       ],
+      schemaType: 'WebPage',
+      schemaJson: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Service',
+            name: `${serviceData.name} in ${cityData.name}`,
+            provider: { '@id': `${DOMAIN}/#organization` },
+            areaServed: { '@type': 'City', name: cityData.name },
+            url: subCanonical,
+            description: cluster.metaDescription,
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: cluster.localFaqs.map((f) => ({
+              '@type': 'Question',
+              name: f.q,
+              acceptedAnswer: { '@type': 'Answer', text: f.a },
+            })),
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: `${DOMAIN}/` },
+              { '@type': 'ListItem', position: 2, name: 'Locations', item: `${DOMAIN}/locations` },
+              { '@type': 'ListItem', position: 3, name: cityData.name, item: `${DOMAIN}/locations/${city}` },
+              { '@type': 'ListItem', position: 4, name: serviceData.name, item: subCanonical },
+            ],
+          },
+        ],
+      },
       bodyHtml: `
         <div class="space-y-8 text-slate-300">
           <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
@@ -3572,7 +3557,7 @@ citySlugs.forEach((city) => {
               <span class="text-white font-bold">${escapeHtml(serviceData.startingPrice)}</span>
             </div>
             <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800 space-y-1">
-              <span class="text-slate-400 block font-semibold">Hardware Warranty</span>
+              <span class="text-slate-400 block font-semibold">Service Coverage</span>
               <span class="text-white font-bold">${escapeHtml(serviceData.warranty)}</span>
             </div>
           </div>
@@ -3594,7 +3579,7 @@ citySlugs.forEach((city) => {
           <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/30 space-y-2">
             <h3 class="text-lg font-bold text-white">Got a question? Call us. We reply in 2 hours.</h3>
             <p class="text-sm text-slate-300">
-              Direct field technician dispatch in ${escapeHtml(cityData.name)}. Guaranteed arrival in ${escapeHtml(cityData.dispatchEtaMinutes)}.
+              Direct field engineering team serving ${escapeHtml(cityData.name)} (${escapeHtml(cityData.dispatchEtaMinutes)} typical dispatch ETA).
             </p>
             <div class="pt-2 flex flex-wrap gap-4 items-center">
               <a href="tel:+923263240002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
@@ -3611,22 +3596,27 @@ citySlugs.forEach((city) => {
   });
 });
 
-// Guides & Blogs Hub
+// Guides & Blogs Hub (70 B2B/Software Guides; Hardware Repair articles live on store.evonixtec.com)
 pages.push({
   route: 'guides',
   title: 'Retail & Technical Guides | Evonix',
-  description: 'Practical technical guides by Evonix engineers covering offline POS management, Sialkot factory ERPs, thermal printers, and retail workflows.',
+  description: 'Practical technical guides by Evonix engineers covering offline POS management, Sialkot factory ERPs, web architecture, and retail workflows.',
   canonical: `${DOMAIN}/guides`,
-  heading: 'Tech Blogs, Hardware Guides & Case Studies',
-  subheading: '90+ Technical Articles by Dubai-Certified Engineers in Sialkot',
+  heading: 'Tech Blogs, ERP Blueprints & Retail Guides',
+  subheading: `${B2B_BLOGS.length} Software, ERP, POS & Export Articles by Evonix Engineers`,
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Guides & Blogs', url: '/guides' }],
   bodyHtml: `
     <div class="space-y-8 text-slate-300">
-      <p class="text-base sm:text-lg text-slate-200">
-        Practical diagnostics, component-level repairs, software blueprints, and local Sialkot factory case studies.
-      </p>
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <p class="text-base sm:text-lg text-slate-200 max-w-2xl">
+          Practical diagnostics, software blueprints, ERP workflows, and export SEO playbooks.
+        </p>
+        <a href="https://store.evonixtec.com/hardware-repair" class="px-4 py-2 rounded-lg bg-slate-900 border border-slate-700 text-teal-400 text-xs font-bold hover:border-teal-500">
+          Hardware &amp; Printer Repair Guides (Evonix Store) &rarr;
+        </a>
+      </div>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        ${ALL_BLOGS.map(b => `
+        ${B2B_BLOGS.map(b => `
           <article class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 flex flex-col justify-between">
             <div>
               <span class="text-xs font-bold text-teal-400 uppercase">${escapeHtml(b.categoryLabel || b.category)}</span>
@@ -3647,9 +3637,36 @@ pages.push({
 });
 
 // ==========================================
-// 2. All 94 Technical Field Blogs
+// 2. B2B Blogs on www (70) + Hardware Blog Redirects to store.evonixtec.com (34)
 // ==========================================
 ALL_BLOGS.forEach((blog) => {
+  const isStoreBlog = blog.category === 'hardware-repair';
+  if (isStoreBlog) {
+    const storeBlogUrl = `https://store.evonixtec.com/blog/${blog.slug}`;
+    pages.push({
+      route: `blog/${blog.slug}`,
+      title: formatConciseTitle(blog.title, ' | Evonix Store', 58),
+      description: blog.metaDescription || blog.excerpt || blog.title,
+      canonical: storeBlogUrl,
+      isRedirect: true,
+      redirectTo: storeBlogUrl,
+      heading: blog.title,
+      breadcrumb: [
+        { name: 'Evonix Store', url: 'https://store.evonixtec.com/' },
+        { name: 'Hardware Repair', url: 'https://store.evonixtec.com/hardware-repair' },
+        { name: blog.title, url: storeBlogUrl }
+      ],
+      bodyHtml: `
+        <div class="space-y-4 text-slate-300">
+          <p class="text-base text-slate-200">This hardware repair guide is published on the Evonix Hardware Store portal.</p>
+          <a href="${storeBlogUrl}" class="inline-block px-5 py-2.5 rounded-lg bg-teal-500 text-slate-950 font-bold text-sm">
+            Read on store.evonixtec.com &rarr;
+          </a>
+        </div>
+      `
+    });
+    return;
+  }
   const contentHtml = formatMarkdownToHtml(blog.content);
   const blogPostingNode = {
     '@type': 'BlogPosting',
@@ -3900,22 +3917,27 @@ aliasRedirects.forEach((ar) => {
   });
 });
 
-// Also create aliases for all blogs (blogs/slug, guides/slug, guidelines/slug) with canonical to blog/slug
+// Also create aliases for all blogs (blogs/slug, guides/slug, guidelines/slug) pointing to primary canonical URL
 ALL_BLOGS.forEach((b) => {
+  const isStoreBlog = b.category === 'hardware-repair';
+  const targetCanonical = isStoreBlog
+    ? `https://store.evonixtec.com/blog/${b.slug}`
+    : `${DOMAIN}/blog/${b.slug}`;
+  const targetRedirect = isStoreBlog ? targetCanonical : `blog/${b.slug}`;
   ['blogs', 'guides', 'guidelines'].forEach((prefix) => {
     pages.push({
       route: `${prefix}/${b.slug}`,
       title: formatConciseTitle(b.title),
       description: b.excerpt || b.title,
-      canonical: `${DOMAIN}/blog/${b.slug}`,
+      canonical: targetCanonical,
       heading: b.title,
-      breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Guides', url: '/guides' }, { name: b.title, url: `/blog/${b.slug}` }],
+      breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Guides', url: '/guides' }, { name: b.title, url: targetCanonical }],
       isRedirect: true,
-      redirectTo: `blog/${b.slug}`,
+      redirectTo: targetRedirect,
       bodyHtml: `
         <div class="text-center py-12 space-y-4">
           <p class="text-slate-400">Redirecting to primary canonical article...</p>
-          <a href="/blog/${b.slug}" class="text-teal-400 font-bold hover:underline">Click here if not redirected &rarr;</a>
+          <a href="${targetCanonical}" class="text-teal-400 font-bold hover:underline">Click here if not redirected &rarr;</a>
         </div>
       `
     });
@@ -4082,15 +4104,50 @@ function generateStaticPages() {
 
     // Meta refresh for redirects
     if (page.isRedirect && page.redirectTo) {
+      const refreshTarget = page.redirectTo.startsWith('http') ? page.redirectTo : `/${page.redirectTo}`;
       modifiedHtml = modifiedHtml.replace(
         '</head>',
-        `  <meta http-equiv="refresh" content="0; url=/${page.redirectTo}" />\n</head>`
+        `  <meta http-equiv="refresh" content="0; url=${refreshTarget}" />\n</head>`
       );
     }
 
-    // Schema.org JSON-LD injection
-    if (page.schemaJson) {
-      const schemaScript = `\n  <script type="application/ld+json">\n${JSON.stringify(page.schemaJson, null, 2)}\n  </script>\n</head>`;
+    // Schema.org JSON-LD injection (+ automatic BreadcrumbList for every non-redirect page without one)
+    const buildBreadcrumbJsonLdNode = (crumbs: { name: string; url: string }[]) => ({
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs
+        .filter((c) => c && c.name && c.name.trim().length > 0)
+        .map((c, idx) => {
+          const rawUrl = (c.url || '/').trim() || '/';
+          const fullUrl = rawUrl.startsWith('http')
+            ? rawUrl
+            : `${DOMAIN}${rawUrl.startsWith('/') ? '' : '/'}${rawUrl === '/' ? '' : rawUrl}`;
+          return {
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: c.name,
+            item: fullUrl,
+          };
+        }),
+    });
+
+    const hasBreadcrumbs = !page.isRedirect && page.breadcrumb && page.breadcrumb.length > 0;
+    let finalSchema: any = page.schemaJson;
+    if (hasBreadcrumbs) {
+      const bcNode = buildBreadcrumbJsonLdNode(page.breadcrumb);
+      if (!finalSchema) {
+        finalSchema = { '@context': 'https://schema.org', ...bcNode };
+      } else if (!JSON.stringify(finalSchema).includes('"BreadcrumbList"')) {
+        if (Array.isArray(finalSchema['@graph'])) {
+          finalSchema = { ...finalSchema, '@graph': [...finalSchema['@graph'], bcNode] };
+        } else {
+          const { '@context': _ctx, ...rest } = finalSchema;
+          finalSchema = { '@context': 'https://schema.org', '@graph': [rest, bcNode] };
+        }
+      }
+    }
+
+    if (finalSchema) {
+      const schemaScript = `\n  <script type="application/ld+json">\n${JSON.stringify(finalSchema, null, 2)}\n  </script>\n</head>`;
       modifiedHtml = modifiedHtml.replace('</head>', schemaScript);
     }
 
@@ -4416,10 +4473,34 @@ function generateStaticPages() {
         `<meta name="twitter:image" content="${sp.ogImage}" />`
       );
     }
-    if (sp.schemaJson) {
+    let finalStoreSchema: any = sp.schemaJson;
+    if (sp.breadcrumb && sp.breadcrumb.length > 0) {
+      const storeBcNode = {
+        '@type': 'BreadcrumbList',
+        itemListElement: sp.breadcrumb
+          .filter((c) => c && c.name && c.name.trim().length > 0)
+          .map((c, idx) => ({
+            '@type': 'ListItem',
+            position: idx + 1,
+            name: c.name,
+            item: c.url.startsWith('http') ? c.url : `${STORE_DOMAIN}${c.url.startsWith('/') ? '' : '/'}${c.url}`,
+          })),
+      };
+      if (!finalStoreSchema) {
+        finalStoreSchema = { '@context': 'https://schema.org', ...storeBcNode };
+      } else if (!JSON.stringify(finalStoreSchema).includes('"BreadcrumbList"')) {
+        if (Array.isArray(finalStoreSchema['@graph'])) {
+          finalStoreSchema = { ...finalStoreSchema, '@graph': [...finalStoreSchema['@graph'], storeBcNode] };
+        } else {
+          const { '@context': _ctx, ...rest } = finalStoreSchema;
+          finalStoreSchema = { '@context': 'https://schema.org', '@graph': [rest, storeBcNode] };
+        }
+      }
+    }
+    if (finalStoreSchema) {
       storeHtml = storeHtml.replace(
         '</head>',
-        `\n  <script type="application/ld+json">\n${JSON.stringify(sp.schemaJson, null, 2)}\n  </script>\n</head>`
+        `\n  <script type="application/ld+json">\n${JSON.stringify(finalStoreSchema, null, 2)}\n  </script>\n</head>`
       );
     }
 
@@ -4505,6 +4586,146 @@ function generateStaticPages() {
     </div>`
   );
   fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf-8');
+
+  // Pre-render semantic Option-A editorial homepage HTML inside root dist/index.html
+  let homeHtml = baseHtml;
+  const homeBody = `
+    <div id="root">
+      <div class="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
+        ${buildSeoHeader('')}
+        <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 space-y-14">
+          <section class="space-y-5 max-w-4xl">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C81E1E]">Evonix Technologies &middot; UAE, Saudi Arabia, UK, USA &amp; Sialkot, Pakistan</p>
+            <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
+              Enterprise software, POS systems, and industrial ERP built to last.
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
+              20+ years of corporate IT architecture in Dubai combined with dedicated on-site engineering in Sialkot. We build custom software, 45 offline-first Evonix Hisaab Pro POS &amp; ERP editions, high-speed business websites, and ${totalToolCount} free browser calculators.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get Free Demo - Evonix Technologies &rarr;</a>
+              <a href="/products" class="px-6 py-3 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Browse 45 Offline ERP/POS Systems</a>
+              <a href="https://store.evonixtec.com/" class="px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Visit Hardware Store</a>
+            </div>
+          </section>
+
+          <section aria-label="Core Metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
+              <div class="text-2xl font-bold text-[#C81E1E] font-mono">20+ Years</div>
+              <div class="text-xs text-slate-600 mt-1">Dubai Enterprise IT &amp; Data Center Heritage</div>
+            </div>
+            <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
+              <div class="text-2xl font-bold text-[#C81E1E] font-mono">45 Systems</div>
+              <div class="text-xs text-slate-600 mt-1">Evonix Hisaab Pro Offline POS &amp; ERP Suites</div>
+            </div>
+            <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
+              <div class="text-2xl font-bold text-[#C81E1E] font-mono">${totalToolCount} Tools</div>
+              <div class="text-xs text-slate-600 mt-1">Free Browser Calculators &amp; Export Utilities</div>
+            </div>
+            <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
+              <div class="text-2xl font-bold text-[#C81E1E] font-mono">100% Offline</div>
+              <div class="text-xs text-slate-600 mt-1">Native Windows SQL Desktop Architecture</div>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="text-2xl font-bold text-slate-900">Core Software &amp; ERP Engineering Services</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              <a href="/services/custom-software-development" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">Custom Software Development</h3>
+                <p class="text-xs text-slate-600">Bespoke Windows desktop applications, cloud SaaS, and business automation with full source code ownership.</p>
+              </a>
+              <a href="/services/erp-pos-software" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">Evonix Hisaab Pro &mdash; ERP &amp; Offline POS</h3>
+                <p class="text-xs text-slate-600">7 dedicated industry editions for pharmacies, mobile shops, garments, auto parts, and retail chains.</p>
+              </a>
+              <a href="/services/web-ecommerce-development" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">Web &amp; E-Commerce Development</h3>
+                <p class="text-xs text-slate-600">High-converting B2B portals, technical SEO storefronts, and ERP inventory integration.</p>
+              </a>
+              <a href="/software-development-company-uae" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">UAE Software &amp; VAT 5% Solutions</h3>
+                <p class="text-xs text-slate-600">Dedicated UTC+4 support for Dubai, Sharjah, and Abu Dhabi including 2027 PINT-AE E-Invoicing readiness.</p>
+              </a>
+              <a href="/sialkot-export-erp" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">Sialkot Export Manufacturing ERP</h3>
+                <p class="text-xs text-slate-600">Surgical batch traceability, WeBOC packing lists, hide square-footage BOMs, and piece-rate payroll.</p>
+              </a>
+              <a href="/services/software-pos" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">POS Software Pricing &amp; Licensing</h3>
+                <p class="text-xs text-slate-600">Transparent annual and one-time lifetime Windows POS licensing with FBR digital invoicing support.</p>
+              </a>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="text-2xl font-bold text-slate-900">Industry Topic Hubs &amp; Export Architecture</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              ${PILLAR_CLUSTER_PAGES.map(
+                (p) => `
+                <a href="/${p.slug}" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                  <div class="text-sm font-bold text-slate-900">${escapeHtml(p.breadcrumbLabel)}</div>
+                  <div class="text-xs text-slate-600">${escapeHtml(p.primaryKeyword)}</div>
+                </a>
+              `
+              ).join('')}
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h2 class="text-2xl font-bold text-slate-900">Free Online Seller &amp; Export Tools (${totalToolCount})</h2>
+              <a href="/tools" class="text-sm font-semibold text-[#C81E1E] hover:underline">Explore All ${totalToolCount} Tools &rarr;</a>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <a href="https://tools.evonixtec.com/etsy-fee-calculator" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Etsy Fee &amp; Profit Calculator</div>
+                <div class="text-xs text-slate-600">USD, GBP, EUR, Offsite Ads &amp; Payoneer payouts.</div>
+              </a>
+              <a href="/tools/amazon-fba-calculator" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Amazon FBA Calculator</div>
+                <div class="text-xs text-slate-600">Referral rates, pick &amp; pack fees &amp; net ROI.</div>
+              </a>
+              <a href="/tools/stripe-fee-calculator" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Stripe Fee Calculator</div>
+                <div class="text-xs text-slate-600">Domestic 2.9% + $0.30 &amp; cross-border rates.</div>
+              </a>
+              <a href="/tools/invoice-generator" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Online Invoice Generator</div>
+                <div class="text-xs text-slate-600">Instant A4 PDF &amp; 80mm thermal receipts.</div>
+              </a>
+            </div>
+          </section>
+
+          <section class="space-y-4">
+            <h2 class="text-2xl font-bold text-slate-900">Regional Sialkot, Daska, Sambrial &amp; Wazirabad Coverage</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <a href="/locations/sialkot/pos-hardware" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Sialkot POS Hardware Depot</div>
+                <div class="text-xs text-slate-600">Kotli Behram lab, 80mm thermal printers &amp; scanners.</div>
+              </a>
+              <a href="/locations/daska" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Daska IT &amp; Industrial Support</div>
+                <div class="text-xs text-slate-600">Foundry ERP, surgical automation &amp; POS billing.</div>
+              </a>
+              <a href="/locations/sambrial" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Sambrial Dry Port IT Support</div>
+                <div class="text-xs text-slate-600">Export cargo software, WeBOC prep &amp; label printing.</div>
+              </a>
+              <a href="/locations/wazirabad" class="p-4 rounded-xl bg-white border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+                <div class="text-sm font-bold text-slate-900">Wazirabad Cutlery ERP &amp; POS</div>
+                <div class="text-xs text-slate-600">Export cutlery manufacturing &amp; retail store software.</div>
+              </a>
+            </div>
+          </section>
+        </main>
+        ${buildSeoFooter()}
+      </div>
+    </div>
+  `.trim();
+  homeHtml = homeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
+  homeHtml = homeHtml.replace('<div id="root"></div>', homeBody);
+  fs.writeFileSync(path.join(DIST_DIR, 'index.html'), homeHtml, 'utf-8');
 
   // Auto-sync EVERY non-redirect pre-rendered route (www + store) into vercel.json rewrites before the SPA fallback
   const distRoot = path.resolve(process.cwd(), 'dist');

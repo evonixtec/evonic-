@@ -411,26 +411,6 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
     isMobileCore: true,
   },
 
-  {
-    id: 'installation-guide',
-    navTarget: 'installation-guide',
-    name: 'Evonix Hisaab Pro Installation & Setup Guide',
-    shortName: 'Hardware Setup',
-    category: 'diagnostics-lab',
-    categoryLabel: 'Diagnostics Lab',
-    regionFocus: 'Global',
-    description: 'Step by step installation manual for our offline desktop tools with zero fees under our launch offer.',
-    highlights: [
-      'Offline desktop software installation walk-through for Windows and Mac',
-      'Special launch offer: 100% free unlocked access without fees',
-      'Zero monthly subscription fees and lifetime local data storage',
-      'Instant local calculation without requiring internet connectivity',
-    ],
-    techSpec: 'Offline HWID Cryptographic Engine · Windows & Mac Binaries',
-    icon: <Wrench className="w-6 h-6 text-purple-600" />,
-    accentColor: 'border-purple-200 hover:border-purple-400 group-hover:bg-purple-50/50',
-  },
-
   // 3. B2B INDUSTRIAL CBM & FREIGHT ENGINE (Core Mobile Tool #3)
   {
     id: 'cbm-calculator',

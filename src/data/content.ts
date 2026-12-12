@@ -40,7 +40,7 @@ export const COMPANY_INFO = {
   stats: [
     { value: '20+', label: 'Years Dubai & Global Experience' },
     { value: '100%', label: 'Client-Side Privacy Guarantee' },
-    { value: '22+', label: 'Cross-Border Workstation Tools' },
+    { value: '28', label: 'Cross-Border Workstation Tools' },
     { value: '500+', label: 'Enterprises & Exporters Served' },
   ],
 };

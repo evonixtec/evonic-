@@ -463,7 +463,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80'
                   }`}
                 >
-                  All Tools (22+)
+                  All Tools (28)
                 </button>
 
                 <a
@@ -516,7 +516,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   href={getToolsDomainUrl()}
                   className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 group"
                 >
-                  <span>Free Tools (22+)</span>
+                  <span>Free Tools (28)</span>
                   <span className="text-[9px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">Tools</span>
                 </a>
               </>

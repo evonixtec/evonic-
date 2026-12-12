@@ -341,8 +341,9 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     slug: 'etsy-fee-calculator',
     name: 'Etsy Fee & Profit Calculator',
     h1: 'Etsy Seller Fee & Profit Margin Calculator',
-    metaTitle: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix Tools',
-    metaDescription: 'Calculate Etsy $0.20 listing renewals, 6.5% transaction fee, payment processing, 15% or 12% Offsite Ads ($100 cap), and net profit margin in USD, GBP, EUR, AED, and Payoneer.',
+    metaTitle: 'Etsy Fee & Profit Calculator (USD, GBP, EUR) | Evonix Tools',
+    ogTitle: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix Tools',
+    metaDescription: 'Calculate Etsy $0.20 listing renewals, 6.5% transaction fee, regional Etsy Payments processing, 15% or 12% Offsite Ads ($100 cap), and Payoneer net profit.',
     category: 'Finance & Tax',
     targetAudience: 'Global Etsy sellers across US, UK, EU, UAE, Canada, Australia, and cross-border exporters.',
     hardwareCta: {
@@ -351,24 +352,90 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       buttonText: 'View Shipping Printers',
       targetUrl: 'https://store.evonixtec.com',
     },
+    howItWorks: {
+      title: 'Official Etsy Fee Schedule & Profit Formula',
+      explanation:
+        'Etsy deducts a flat $0.20 USD listing fee per item, a 6.5% transaction fee applied to the total buyer charge (item retail price plus buyer-paid shipping and gift wrap), and regional Etsy Payments processing fees based on your bank country. If a buyer purchases through an Etsy Offsite Ad click within 30 days, an additional 15% fee (for shops under $10,000 trailing 12-month sales) or mandatory 12% fee ($10,000+ trailing sales, capped at $100 per order) applies.',
+      formula:
+        'Net Profit = (Item Price + Shipping Charged) - $0.20 Listing - 6.5% * Total Order - Etsy Payments Processing - Optional Regulatory Operating Fee - Optional Offsite Ads Fee - Item Cost - Actual Courier Cost - Remittance FX Spread.',
+      rates: [
+        'Listing Fee: $0.20 USD (billed per item sold / auto-renewed for 4 months).',
+        'Transaction Fee: 6.5% of total order payment (Item Price + Shipping + Gift Wrap).',
+        'Etsy Payments Processing: US 3.0% + $0.25 | UK 4.0% + £0.20 | EU/DE/FR/NL 4.0% + €0.30 | UAE Cross-Border ~4.5% + fixed.',
+        'Offsite Ads Fee: 15% (< $10k annual revenue) or 12% (>= $10k annual revenue, mandatory, capped at $100 USD per order).',
+        'Payoneer Cross-Border Payout: ~0.5% incoming receive + ~2.0% currency conversion margin + $1.50 local bank withdrawal.',
+      ],
+    },
     howToSteps: [
-      'Enter item sale price and shipping fee charged to customer.',
-      'Input actual production cost and courier shipping expenditure.',
-      'Toggle country presets and Offsite Ads rate (15% with $100 cap).',
-      'View gross Etsy payout, Payoneer FX spread, and net take-home bank deposit.',
+      'Select your Etsy seller bank country (US, UK, EU, UAE, or International Payoneer) to load local processing rates.',
+      'Enter item selling price, buyer shipping charge, production COGS, and actual courier cost.',
+      'Toggle Offsite Ads (15% standard or 12% high-volume tier) and multi-currency display (USD, GBP, EUR, AED, PKR).',
+      'Inspect item-by-item deductions, break-even listing price, and exact net take-home margin.',
     ],
+    editorialSections: {
+      introHeading: '2026–2027 Etsy Seller Fee Breakdown & Margin Analysis',
+      introParagraphs: [
+        'Etsy deducts a $0.20 USD listing fee per item plus a 6.5% transaction fee across the total buyer order amount—including both item price and shipping or gift-wrap charges.',
+        'Worked Example ($45 Leather Item + $10 Shipping, US Seller): Total buyer payment = $55.00. Standard deductions are $0.20 (listing) + $3.58 (6.5% transaction fee) + $1.90 (3.0% + $0.25 US payment processing) = $5.68 (10.3% effective marketplace cut). After $16.00 COGS and $9.50 actual postage, net profit equals $23.82 (43.3% margin). If purchased via a 15% Offsite Ad, Etsy deducts an extra $8.25, lowering net profit to $15.57.',
+      ],
+      tableTitle: 'Official Regional Etsy Fee & Processing Rates Comparison',
+      tableHeaders: ['Seller Bank Region', 'Listing & Transaction Fee', 'Etsy Payments Processing', 'Offsite Ads Tier (<$10k / >=$10k)'],
+      tableRows: [
+        ['United States (USD)', '$0.20 + 6.5% (Item + Ship)', '3.0% + $0.25 per order', '15% optional / 12% ($100 cap)'],
+        ['United Kingdom (GBP)', '$0.20 USD eq. + 6.5%', '4.0% + £0.20 (+1% Regulatory Opt.)', '15% optional / 12% ($100 cap)'],
+        ['European Union (EUR)', '$0.20 USD eq. + 6.5%', '4.0% + €0.30', '15% optional / 12% ($100 cap)'],
+        ['UAE & Cross-Border', '$0.20 USD + 6.5%', '~4.5% + fixed FX / Payoneer', '15% optional / 12% ($100 cap)'],
+      ],
+      scheduleHeading: 'How Etsy Fees & Cross-Border Payouts Compound',
+      scheduleParagraphs: [
+        'Sellers shipping internationally from hubs like Sialkot, Lahore, Dubai, or Manchester face stacked deductions: Etsy platform fees, regional payment processing, potential Offsite Ads attribution over a 30-day click window, and remittance currency spreads.',
+      ],
+      scheduleBulletPoints: [
+        {
+          title: '6.5% Shipping Fee Inclusion',
+          desc: 'Etsy applies both its 6.5% transaction fee and payment processing percentage to buyer-paid postage—always price shipping margins carefully.',
+        },
+        {
+          title: 'Offsite Ads $100 Order Cap',
+          desc: 'Whether billed at 15% (under $10k annual sales) or mandatory 12% ($10k+), Etsy caps Offsite Ads deductions at $100 USD per single order.',
+        },
+        {
+          title: 'Payoneer FX Remittance Check',
+          desc: 'Include ~0.5% incoming receive and ~2.0% FX spread when modeling USD payouts settled to local PKR or AED bank accounts.',
+        },
+      ],
+      strategiesHeading: 'Proven Strategies to Protect Net Etsy Profit Margins',
+      strategies: [
+        {
+          title: 'Bake Offsite Ads Headroom Into High-Ticket Items',
+          desc: 'Keep gross pre-fee product margin above 50% on popular listings so an occasional 12%–15% Offsite Ad attribution remains comfortably profitable.',
+        },
+        {
+          title: 'Bundle Multi-Unit & Gift Sets',
+          desc: 'Raising average order value lowers the percentage impact of the $0.20 listing fee and fixed $0.25–£0.20 payment processing charge per checkout.',
+        },
+        {
+          title: 'Use Standardized 4x6 Thermal Label Printing',
+          desc: 'Print Etsy, DHL, and FedEx labels via direct 4x6 thermal printers to eliminate ink cartridge costs and speed up fulfillment.',
+        },
+        {
+          title: 'Cross-Check Break-Even Prices in Multiple Currencies',
+          desc: 'Model USD, GBP, EUR, and AED retail prices side by side so currency fluctuations do not silently erode wholesale or handmade craft margins.',
+        },
+      ],
+    },
     faqs: [
       {
-        q: 'How does the Etsy Offsite Ads fee calculator 2027 work?',
-        a: 'Etsy charges a 15% Offsite Ads fee if your shop has earned under $10,000 USD over the preceding 12 months (mandatory when opted in), or a mandatory 12% rate once annual sales exceed $10,000 USD, capped at $100 per order. Our calculator models both tiers so you can price custom orders profitably into 2027.',
+        q: 'How does the Etsy Offsite Ads fee work for shops under vs. over $10,000?',
+        a: 'Etsy charges a 15% Offsite Ads fee if your shop earned under $10,000 USD over the preceding 12 months (optional opt-out available), or a mandatory 12% rate once annual sales exceed $10,000 USD, capped at $100 USD per order.',
       },
       {
-        q: 'What base Etsy seller fees apply on each 2026/2027 transaction?',
-        a: 'Standard Etsy deductions include a $0.20 USD listing fee per item, a 6.5% transaction fee applied to both item price and customer shipping, plus regional Etsy Payments processing fees (typically 3% to 4.5% plus a fixed per-order amount depending on your bank country).',
+        q: 'What base Etsy seller fees apply on every order?',
+        a: 'Standard Etsy deductions include a $0.20 USD listing fee per item, a 6.5% transaction fee applied to both item price and customer shipping, plus regional Etsy Payments processing fees (US 3% + $0.25, UK 4% + £0.20, EU 4% + €0.30).',
       },
       {
         q: 'How does Payoneer deduct fees on cross-border Etsy payouts?',
-        a: 'Payoneer typically applies a 0.5% receiving charge, an approximate 2.0% currency conversion spread below interbank rates, and a $1.50 local bank withdrawal fee depending on account corridor.',
+        a: 'Payoneer typically applies a ~0.5% receiving charge (where applicable), an approximate 2.0% currency conversion spread below interbank rates, and a $1.50 local bank withdrawal fee depending on account corridor.',
       },
       {
         q: 'Does Etsy charge the 6.5% transaction fee on shipping charges?',

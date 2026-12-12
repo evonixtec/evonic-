@@ -312,7 +312,7 @@ export const Hero: React.FC<HeroProps> = ({
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
                 <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                  {previewMode === 'erp' ? 'Offline-First SQL' : '26 Free Tools'}
+                  {previewMode === 'erp' ? 'Offline-First SQL' : '28 Free Tools'}
                 </span>
               </div>
             </div>

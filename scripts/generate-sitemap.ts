@@ -79,7 +79,6 @@ const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/locations`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/locations/sialkot/pos-hardware`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/installation-guide`, changefreq: 'weekly', priority: '0.85', lastmod: PRIORITY_REFRESH_LASTMOD },
-  { loc: `${DOMAIN_MAIN}/tools/micro-invoice-generator`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
   // All canonical tools hosted on www.evonixtec.com/tools/[slug]
   // (Excludes Etsy tools whose single canonical host is tools.evonixtec.com, and sialkot-export-erp whose canonical URL is /sialkot-export-erp)
   ...Object.values(toolsRegistry)
@@ -100,8 +99,13 @@ const mainCoreRoutes = [
 ];
 
 const citySlugs = Object.keys(LOCAL_CITIES) as (keyof typeof LOCAL_CITIES)[];
-// Agency 200-OK location services only (hardware repair routes live on store.evonixtec.com)
-const enterpriseLocationServices = ['it-consultancy', 'web-development', 'pos-systems'];
+const enterpriseLocationServices = [
+  'it-consultancy',
+  'hardware-maintenance',
+  'web-development',
+  'pos-systems',
+  'laptop-repair',
+];
 
 const mainLocationRoutes: { loc: string; changefreq: string; priority: string; lastmod: string }[] = [];
 
@@ -131,6 +135,7 @@ const policyRoutes = [
   { loc: `${DOMAIN_MAIN}/warranty-policy`, changefreq: 'monthly', priority: '0.6', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/mobile-policy`, changefreq: 'monthly', priority: '0.6', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/data-safety`, changefreq: 'monthly', priority: '0.6', lastmod: CURRENT_TIMESTAMP },
+  { loc: `${DOMAIN_MAIN}/disclaimer`, changefreq: 'monthly', priority: '0.6', lastmod: CURRENT_TIMESTAMP },
 ];
 
 // All technical blogs and field guides

@@ -29,7 +29,7 @@ const OFFICIAL_SQUARE_LOGO = {
 };
 
 export const ORGANIZATION_SCHEMA = {
-  '@type': ['Organization', 'ProfessionalService'],
+  '@type': ['Organization', 'LocalBusiness', 'ProfessionalService'],
   '@id': `${BASE_URL}/#organization`,
   name: 'Evonix Technologies',
   alternateName: ['Evonix', 'Evonix Tech', 'EvonixTec'],
@@ -38,55 +38,13 @@ export const ORGANIZATION_SCHEMA = {
   image: `${BASE_URL}/logo-192x192.png`,
   telephone: '+923263240002',
   email: 'info@evonixtec.com',
-  sameAs: [
-    'https://evonixtec.com',
-    'https://www.linkedin.com/company/evonix-technologies',
-    'https://www.facebook.com/profile.php?id=61595290703138',
-    'https://www.instagram.com/evonixtechnologies',
-  ],
-};
-
-export const SITE_NAVIGATION_SCHEMA = {
-  '@type': 'SiteNavigationElement',
-  '@id': `${BASE_URL}/#site-navigation`,
-  name: [
-    'Software Services',
-    'POS Software Pricing',
-    'Sialkot Export ERP',
-    'Free Business Tools',
-    'Retail & Tech Guides',
-    'Client Portfolio',
-  ],
-  url: [
-    `${BASE_URL}/services`,
-    `${BASE_URL}/services/software-pos`,
-    `${BASE_URL}/sialkot-export-erp`,
-    `${BASE_URL}/tools`,
-    `${BASE_URL}/guides`,
-    `${BASE_URL}/portfolio`,
-  ],
-};
-
-/**
- * Common LocalBusiness schema for Evonix Technologies in Sialkot
- */
-export const LOCAL_BUSINESS_SCHEMA = {
-  '@type': 'LocalBusiness',
-  '@id': `${BASE_URL}/#business`,
-  name: 'Evonix Technologies',
-  alternateName: 'evonix technologies',
-  logo: OFFICIAL_SQUARE_LOGO,
-  image: `${BASE_URL}/logo-192x192.png`,
-  url: `${BASE_URL}/`,
-  telephone: '+92 326 324 0002',
-  email: 'info@evonixtec.com',
   priceRange: 'PKR 50000 - PKR 1500000',
   currenciesAccepted: 'PKR, USD, AED, EUR',
   paymentAccepted: 'Bank Transfer, Wire, Credit Card, Raast',
-  hasMap: 'https://maps.google.com/?q=Kotli+Behram+Sialkot+Pakistan',
+  hasMap: 'https://maps.google.com/?q=evonix+technologies+Kotli+Behram+Sialkot',
   address: {
     '@type': 'PostalAddress',
-    streetAddress: 'Kotli Behram, Sialkot, Pakistan',
+    streetAddress: 'Kotli Behram',
     addressLocality: 'Sialkot',
     addressRegion: 'Punjab',
     postalCode: '51310',
@@ -126,9 +84,41 @@ export const LOCAL_BUSINESS_SCHEMA = {
     'Export Manufacturing Supply Chain Software',
     'WeBOC Customs & Tax Integration',
   ],
+  sameAs: [
+    'https://www.linkedin.com/company/evonix-technologies',
+    'https://www.facebook.com/profile.php?id=61595290703138',
+    'https://www.instagram.com/evonixtechnologies',
+    'https://maps.google.com/?q=evonix+technologies+Kotli+Behram+Sialkot',
+  ],
   description:
     'Premier B2B enterprise software engineering agency and cloud consultancy in Sialkot, delivering high-performance custom web applications, industrial ERP systems, and private AI automation backed by 20+ years Dubai international experience.',
 };
+
+export const SITE_NAVIGATION_SCHEMA = {
+  '@type': 'SiteNavigationElement',
+  '@id': `${BASE_URL}/#site-navigation`,
+  name: [
+    'Software Services',
+    'POS Software Pricing',
+    'Sialkot Export ERP',
+    'Free Business Tools',
+    'Retail & Tech Guides',
+    'Client Portfolio',
+  ],
+  url: [
+    `${BASE_URL}/services`,
+    `${BASE_URL}/services/software-pos`,
+    `${BASE_URL}/sialkot-export-erp`,
+    `${BASE_URL}/tools`,
+    `${BASE_URL}/guides`,
+    `${BASE_URL}/portfolio`,
+  ],
+};
+
+/**
+ * Unified alias pointing to primary Organization + LocalBusiness entity
+ */
+export const LOCAL_BUSINESS_SCHEMA = ORGANIZATION_SCHEMA;
 
 /**
  * Builds a valid Schema.org BreadcrumbList object (guarantees non-empty full URL on every ListItem)
@@ -178,7 +168,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     category: 'Software Development',
     description:
       'High-conversion B2B export websites, React + Vite single-page applications, and multi-currency e-commerce portals built with Dubai engineering standards for Sialkot surgical, leather, and sports manufacturers.',
-    provider: { '@id': `${BASE_URL}/#business` },
+    provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: { '@type': 'City', name: 'Sialkot' },
     termsOfService: `${BASE_URL}/terms-and-conditions`,
     offers: {
@@ -206,7 +196,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     category: 'Enterprise Software',
     description:
       'Offline-first retail POS software, multi-counter supermarket billing, and surgical/sports factory ERP systems with LAN synchronization and thermal receipt printer support in Sialkot.',
-    provider: { '@id': `${BASE_URL}/#business` },
+    provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: { '@type': 'City', name: 'Sialkot' },
     termsOfService: `${BASE_URL}/terms-and-conditions`,
     offers: {
@@ -225,7 +215,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     category: 'Enterprise Software',
     description:
       'High-throughput distributed systems, event-driven microservices, sub-second latency transactional databases, and resilient API gateways engineered to Dubai standards.',
-    provider: { '@id': `${BASE_URL}/#business` },
+    provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Paris Road Sialkot' },
       { '@type': 'AdministrativeArea', name: 'Sialkot Cantt' },
@@ -248,7 +238,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     category: 'AI Solutions',
     description:
       'Private enterprise LLM integration, intelligent document extraction, export invoice validation, and predictive manufacturing workflow automation.',
-    provider: { '@id': `${BASE_URL}/#business` },
+    provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: { '@type': 'City', name: 'Sialkot' },
     offers: {
       '@type': 'Offer',
@@ -266,7 +256,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     category: 'Industrial IT Infrastructure',
     description:
       'Immutable Synology NAS ransomware backups, isolated grounding for GEPCO generator surges, WeBOC customs filing network hardening, and factory-wide SD-WAN dual-fiber failover in Sialkot.',
-    provider: { '@id': `${BASE_URL}/#business` },
+    provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Daska Road Sialkot' },
       { '@type': 'AdministrativeArea', name: 'Sambrial Dry Port' },
@@ -288,7 +278,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     category: 'IT Consulting',
     description:
       'Executive IT consultancy for Sialkot export manufacturing factories (surgical, sports goods, leather). Strategic enterprise architecture, WeBOC customs network hardening, high-availability SD-WAN dual-fiber failover, and digital automation built to Dubai standards.',
-    provider: { '@id': `${BASE_URL}/#business` },
+    provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: [
       { '@type': 'City', name: 'Sialkot' },
       { '@type': 'AdministrativeArea', name: 'Daska Road' },
@@ -321,7 +311,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     category: 'Hardware Maintenance Services',
     description:
       'Preventative hardware maintenance services and Annual Maintenance Contracts (AMC) for Sialkot industrial sectors. Multi-user workstations, accounts servers, 80mm POS thermal printers, barcode scanners, and chip-level PCB diagnostics with rapid 60-minute doorstep field dispatch.',
-    provider: { '@id': `${BASE_URL}/#business` },
+    provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: [
       { '@type': 'City', name: 'Sialkot' },
       { '@type': 'AdministrativeArea', name: 'Paris Road Sialkot' },
@@ -542,7 +532,7 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
       priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: 'https://schema.org/InStock',
-      seller: { '@id': `${BASE_URL}/#business` },
+      seller: { '@id': `${BASE_URL}/#organization` },
       hasMerchantReturnPolicy: DEFAULT_MERCHANT_RETURN_POLICY,
       shippingDetails: DEFAULT_SHIPPING_DETAILS,
       warranty: '1 Year Sialkot On-Site Warranty',
@@ -574,7 +564,7 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
       priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: 'https://schema.org/InStock',
-      seller: { '@id': `${BASE_URL}/#business` },
+      seller: { '@id': `${BASE_URL}/#organization` },
       hasMerchantReturnPolicy: DEFAULT_MERCHANT_RETURN_POLICY,
       shippingDetails: DEFAULT_SHIPPING_DETAILS,
     },
@@ -605,14 +595,14 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
       priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/NewCondition',
       availability: 'https://schema.org/InStock',
-      seller: { '@id': `${BASE_URL}/#business` },
+      seller: { '@id': `${BASE_URL}/#organization` },
       hasMerchantReturnPolicy: DEFAULT_MERCHANT_RETURN_POLICY,
       shippingDetails: DEFAULT_SHIPPING_DETAILS,
     },
   },
   {
     '@type': 'Product',
-    '@id': `${BASE_URL}/shop#business-laptop-core-i7`,
+    '@id': `${BASE_URL}/shop#organization-laptop-core-i7`,
     name: 'Dell Latitude / HP EliteBook Core i7 Business Workstation Laptop (Grade A+)',
     image: DEFAULT_OG_IMAGE,
     description:
@@ -636,7 +626,7 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
       priceValidUntil: '2027-12-31',
       itemCondition: 'https://schema.org/RefurbishedCondition',
       availability: 'https://schema.org/InStock',
-      seller: { '@id': `${BASE_URL}/#business` },
+      seller: { '@id': `${BASE_URL}/#organization` },
       hasMerchantReturnPolicy: DEFAULT_MERCHANT_RETURN_POLICY,
       shippingDetails: DEFAULT_SHIPPING_DETAILS,
     },
@@ -927,7 +917,7 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   tools: {
     title: 'Free Business Tools & Calculators | Evonix',
     description:
-      'Access 26+ free browser calculators for e-commerce margins, marketplace fees, export CBM freight, HS duties, and commercial invoicing.',
+      'Access 28 free browser calculators for e-commerce margins, marketplace fees, export CBM freight, HS duties, and commercial invoicing.',
     ogTitle: 'Free Business Tools & Calculators | Evonix',
     ogDescription:
       'Zero-database browser calculators for international exporters, e-commerce sellers, freelancers, and retail shops.',
@@ -1646,9 +1636,13 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     (window.location.hostname.toLowerCase() === 'store.evonixtec.com' ||
       window.location.hostname.toLowerCase().startsWith('store.'));
 
-  const activeOrigin = isToolsHost ? TOOLS_BASE_URL : isStoreHost ? STORE_BASE_URL : BASE_URL;
+  const activeOrigin = isStoreHost ? STORE_BASE_URL : BASE_URL;
   const toolUrl = (slug: string) =>
-    isToolsHost ? `${TOOLS_BASE_URL}/${slug}` : `${BASE_URL}/tools/${slug}`;
+    slug === 'etsy-trend-finder' || slug === 'etsy-fee-calculator'
+      ? `${TOOLS_BASE_URL}/${slug}`
+      : slug === 'sialkot-export-erp'
+        ? `${BASE_URL}/sialkot-export-erp`
+        : `${BASE_URL}/tools/${slug}`;
 
   const TOOL_BREADCRUMB_MAP: Partial<Record<NavPageId, { name: string; slug: string }>> = {
     invoice: { name: 'Global Micro-Invoice Generator', slug: 'invoice-generator' },
@@ -1702,7 +1696,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
   } else if (pageId === 'contact') {
     breadcrumbItems.push({ name: 'Contact & On-Site Support', url: `${BASE_URL}/contact` });
   } else if (pageId === 'tools') {
-    breadcrumbItems.push({ name: 'Web Tools', url: isToolsHost ? `${TOOLS_BASE_URL}/` : `${BASE_URL}/tools` });
+    breadcrumbItems.push({ name: 'Web Tools', url: `${BASE_URL}/tools` });
   } else if (pageId === 'locations') {
     breadcrumbItems.push({ name: 'Sialkot Regional Hubs', url: `${BASE_URL}/locations` });
   } else if (pageId === 'sialkot-pos-hardware') {
@@ -1748,9 +1742,8 @@ function generateRouteStructuredData(pageId: NavPageId): object {
 
   graph.push(buildBreadcrumbSchema(breadcrumbItems));
 
-  // 2. Core Organization, LocalBusiness & SiteNavigationElement
+  // 2. Unified Organization + LocalBusiness & SiteNavigationElement
   graph.push(ORGANIZATION_SCHEMA);
-  graph.push(LOCAL_BUSINESS_SCHEMA);
   graph.push(SITE_NAVIGATION_SCHEMA);
 
   // 3. Route-Specific Entities
@@ -1839,7 +1832,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       name: meta.title,
       description: meta.description,
       breadcrumb: { '@id': `${BASE_URL}/portfolio#breadcrumb` },
-      publisher: { '@id': `${BASE_URL}/#business` },
+      publisher: { '@id': `${BASE_URL}/#organization` },
     });
   } else if (pageId === 'about') {
     graph.push({
@@ -1870,7 +1863,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       name: meta.title,
       description: meta.description,
       breadcrumb: { '@id': `${BASE_URL}/guides#breadcrumb` },
-      publisher: { '@id': `${BASE_URL}/#business` },
+      publisher: { '@id': `${BASE_URL}/#organization` },
     });
     // Add Google Rich Result FAQ schema to guides
     graph.push(FAQ_PAGE_SCHEMA);
@@ -1882,7 +1875,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       name: meta.title,
       description: meta.description,
       breadcrumb: { '@id': `${BASE_URL}/contact#breadcrumb` },
-      mainEntity: { '@id': `${BASE_URL}/#business` },
+      mainEntity: { '@id': `${BASE_URL}/#organization` },
     });
   } else if (pageId === 'locations') {
     graph.push({
@@ -1892,7 +1885,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       name: meta.title,
       description: meta.description,
       breadcrumb: { '@id': `${BASE_URL}/locations#breadcrumb` },
-      publisher: { '@id': `${BASE_URL}/#business` },
+      publisher: { '@id': `${BASE_URL}/#organization` },
     });
   } else if (pageId === 'invoice') {
     graph.push({
@@ -1919,7 +1912,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
         'Local storage invoice history and cloning',
       ],
       breadcrumb: { '@id': `${BASE_URL}/invoice#breadcrumb` },
-      publisher: { '@id': `${BASE_URL}/#business` },
+      publisher: { '@id': `${BASE_URL}/#organization` },
     });
 
     graph.push({
@@ -2009,7 +2002,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
         '@type': 'Organization',
         name: 'evonix technologies',
       },
-      publisher: { '@id': `${BASE_URL}/#business` },
+      publisher: { '@id': `${BASE_URL}/#organization` },
       mainEntityOfPage: `${BASE_URL}/ai-tools-name-for-travel-itinerary`,
     });
     graph.push({
@@ -2508,7 +2501,7 @@ export function applyPageSEO(
 
   // Primary Meta & Robots Directives
   updateMetaTag('name', 'description', meta.description);
-  updateMetaTag('name', 'keywords', meta.keywords.join(', '));
+  document.querySelectorAll('meta[name="keywords"]').forEach((el) => el.remove());
   if (pageId === 'starter' || pageId === 'not-found') {
     updateMetaTag('name', 'robots', 'noindex, nofollow');
     updateMetaTag('name', 'googlebot', 'noindex, nofollow');
@@ -2587,17 +2580,7 @@ export function applyBlogPostSEO(blog: BlogPost) {
   document.title = pageTitle;
 
   updateMetaTag('name', 'description', pageDesc);
-  updateMetaTag(
-    'name',
-    'keywords',
-    [
-      ...blog.targetKeywords,
-      ...blog.tags,
-      'Sialkot IT guide',
-      'computer repair Sialkot',
-      'evonix Technologies',
-    ].join(', ')
-  );
+  document.querySelectorAll('meta[name="keywords"]').forEach((el) => el.remove());
 
   updateMetaTag('property', 'og:title', pageTitle);
   updateMetaTag('property', 'og:description', pageDesc);
@@ -2634,7 +2617,7 @@ export function applyBlogPostSEO(blog: BlogPost) {
       name: blog.author?.name || 'evonix Engineering Lead',
       jobTitle: blog.author?.role || 'Senior Diagnostic Engineer',
     },
-    publisher: { '@id': `${BASE_URL}/#business` },
+    publisher: { '@id': `${BASE_URL}/#organization` },
     mainEntityOfPage: {
       '@type': 'WebPage',
       '@id': canonicalUrl,
@@ -2646,7 +2629,7 @@ export function applyBlogPostSEO(blog: BlogPost) {
     keywords: blog.targetKeywords.join(', '),
   };
 
-  const graphElements: any[] = [breadcrumb, LOCAL_BUSINESS_SCHEMA, articleSchema];
+  const graphElements: any[] = [breadcrumb, ORGANIZATION_SCHEMA, articleSchema];
 
   // Nested FAQ Schema when blog includes FAQs
   if (blog.faqs && blog.faqs.length > 0) {

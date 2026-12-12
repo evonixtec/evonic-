@@ -23,8 +23,6 @@ import {
   Percent,
   TrendingUp,
   DollarSign,
-  Star,
-  MessageSquare,
   Globe,
   HelpCircle
 } from 'lucide-react';
@@ -53,46 +51,6 @@ const TIKTOK_REGIONS: Record<string, TikTokRegionConfig> = {
   AE: { code: 'AE', name: 'UAE / GCC (6% Referral)', currency: 'AED', symbol: 'AED ', defaultFeeRate: 6.0, fixedFee: 1.0 },
 };
 
-// Verified seller reviews data
-const INITIAL_REVIEWS = [
-  {
-    id: 1,
-    name: 'Sarah Jenkins',
-    location: 'Manchester, United Kingdom',
-    storeType: 'Fashion & Apparel UK',
-    rating: 5,
-    date: 'October 18, 2026',
-    comment: 'The 9% UK commission is VAT-inclusive with zero separate transaction fees. This calculator helped us re-calculate retail pricing accurately.'
-  },
-  {
-    id: 2,
-    name: 'Muhammad Bilal',
-    location: 'Lahore & Sialkot, Pakistan',
-    storeType: 'Leather & Sports Goods Exporter',
-    rating: 5,
-    date: 'October 14, 2026',
-    comment: 'We ship leather jackets and activewear to UK buyers from Pakistan. Having the 8% Pakistan rate and UK 9% plus VAT breakdown in one clean screen saved us hours.'
-  },
-  {
-    id: 3,
-    name: 'Liam Thorne',
-    location: 'Birmingham, United Kingdom',
-    storeType: 'Health & Beauty Seller',
-    rating: 5,
-    date: 'October 9, 2026',
-    comment: 'Clear fee math! It correctly separates creator affiliate cuts from the 9% platform tariff with no separate transaction fee. Essential tool for our Q4 planning.'
-  },
-  {
-    id: 4,
-    name: 'Hamza Farooq',
-    location: 'Karachi, Pakistan',
-    storeType: 'Home Textiles Cross-Border',
-    rating: 4,
-    date: 'October 3, 2026',
-    comment: 'Very helpful tool. The Payoneer and Wise remittance notes for Pakistan accounts make profit tracking simple. Highly recommended.'
-  }
-];
-
 export default function TikTokShopCalculator() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('simple');
   const [isProUnlocked, setIsProUnlocked] = useState<boolean>(() => isToolUnlocked('tiktok'));
@@ -119,15 +77,6 @@ export default function TikTokShopCalculator() {
   const [licenseError, setLicenseError] = useState('');
   const [licenseSuccess, setLicenseSuccess] = useState('');
   const [activeFaq, setActiveFaq] = useState<number | null>(null);
-
-  // Review System State
-  const [reviewsList, setReviewsList] = useState(INITIAL_REVIEWS);
-  const [showReviewModal, setShowReviewModal] = useState(false);
-  const [newReviewerName, setNewReviewerName] = useState('');
-  const [newReviewerLoc, setNewReviewerLoc] = useState('');
-  const [newReviewRating, setNewReviewRating] = useState(5);
-  const [newReviewComment, setNewReviewComment] = useState('');
-  const [reviewSubmitted, setReviewSubmitted] = useState(false);
 
   const currentDeviceId = getHardwareDeviceId();
   const activeConfig = TIKTOK_REGIONS[region] || TIKTOK_REGIONS.UK;
@@ -281,31 +230,6 @@ export default function TikTokShopCalculator() {
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
-  };
-
-  const handleAddReview = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!newReviewerName.trim() || !newReviewComment.trim()) return;
-
-    const newRev = {
-      id: Date.now(),
-      name: newReviewerName.trim(),
-      location: newReviewerLoc.trim() || 'Verified Seller',
-      storeType: region === 'UK' ? 'TikTok Shop UK Merchant' : 'Pakistan Cross-Border Exporter',
-      rating: newReviewRating,
-      date: 'Just now',
-      comment: newReviewComment.trim()
-    };
-
-    setReviewsList([newRev, ...reviewsList]);
-    setReviewSubmitted(true);
-    setTimeout(() => {
-      setShowReviewModal(false);
-      setReviewSubmitted(false);
-      setNewReviewerName('');
-      setNewReviewerLoc('');
-      setNewReviewComment('');
-    }, 1500);
   };
 
   const isProBlurActive = activeTab === 'professional' && !isProUnlocked;
@@ -1027,130 +951,6 @@ export default function TikTokShopCalculator() {
         {/* ========================================================
             RATING & REVIEW SECTION (VERIFIED MERCHANT REVIEWS)
            ======================================================== */}
-        <section
-          aria-label="Merchant Reviews and Ratings"
-          className="apple-glass-box p-6 sm:p-8 space-y-6 text-[#1d1d1f]"
-          itemScope
-          itemType="https://schema.org/Product"
-        >
-          <meta itemProp="name" content="TikTok Shop Fee Calculator UK & Pakistan" />
-          <meta itemProp="description" content="Calculate TikTok Shop UK 9% commission and Pakistan seller margins." />
-
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/6 pb-5">
-            <div>
-              <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold uppercase tracking-wider mb-2 border border-amber-200">
-                <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                <span>Verified Seller Feedback • 4.9 / 5.0</span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-[#1d1d1f]">
-                Verified Merchant Reviews &amp; Ratings for TikTok Shop Calculator
-              </h2>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowReviewModal(true)}
-              className="px-4 py-2 rounded-xl bg-[#0071e3] hover:bg-[#0077ed] text-white text-xs font-bold transition-all shadow-xs cursor-pointer flex items-center gap-2 self-start sm:self-auto"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Write a Review</span>
-            </button>
-          </div>
-
-          {/* Rating Summary Block */}
-          <div
-            className="p-5 rounded-2xl bg-white/90 border border-slate-200/80 flex flex-col md:flex-row items-center justify-between gap-6"
-            itemProp="aggregateRating"
-            itemScope
-            itemType="https://schema.org/AggregateRating"
-          >
-            <div className="text-center md:text-left space-y-1">
-              <div className="flex items-center justify-center md:justify-start gap-1">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="w-5 h-5 text-amber-500 fill-amber-500" />
-                ))}
-              </div>
-              <div className="text-3xl font-black text-[#1d1d1f]">
-                <span itemProp="ratingValue">4.9</span>
-                <span className="text-slate-400 text-xl font-normal"> / 5.0</span>
-              </div>
-              <p className="text-xs text-slate-500">
-                Based on <span itemProp="reviewCount">128</span> verified UK and Pakistan merchants
-              </p>
-              <meta itemProp="bestRating" content="5" />
-              <meta itemProp="worstRating" content="1" />
-            </div>
-
-            {/* Rating Bars */}
-            <div className="w-full max-w-xs space-y-1.5 text-xs text-slate-600">
-              <div className="flex items-center gap-2">
-                <span className="w-12 text-[11px]">5 Stars</span>
-                <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-amber-400 rounded-full" style={{ width: '92%' }} />
-                </div>
-                <span className="w-8 text-right text-[11px] font-bold">92%</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-12 text-[11px]">4 Stars</span>
-                <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-amber-400 rounded-full" style={{ width: '6%' }} />
-                </div>
-                <span className="w-8 text-right text-[11px] font-bold">6%</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <span className="w-12 text-[11px]">3 Stars</span>
-                <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
-                  <div className="h-full bg-amber-400 rounded-full" style={{ width: '2%' }} />
-                </div>
-                <span className="w-8 text-right text-[11px] font-bold">2%</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Reviews Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {reviewsList.map((rev) => (
-              <div
-                key={rev.id}
-                className="p-5 rounded-2xl bg-white border border-slate-200 shadow-2xs space-y-2.5"
-                itemProp="review"
-                itemScope
-                itemType="https://schema.org/Review"
-              >
-                <div className="flex items-center justify-between">
-                  <div>
-                    <span
-                      itemProp="author"
-                      itemScope
-                      itemType="https://schema.org/Person"
-                      className="font-bold text-xs sm:text-sm text-slate-900 block"
-                    >
-                      <span itemProp="name">{rev.name}</span>
-                    </span>
-                    <span className="text-[11px] text-slate-500 block">
-                      {rev.location} · {rev.storeType}
-                    </span>
-                  </div>
-                  <div className="flex items-center gap-0.5" itemProp="reviewRating" itemScope itemType="https://schema.org/Rating">
-                    <meta itemProp="ratingValue" content={String(rev.rating)} />
-                    <meta itemProp="bestRating" content="5" />
-                    <meta itemProp="worstRating" content="1" />
-                    {[...Array(rev.rating)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
-                    ))}
-                  </div>
-                </div>
-                <p itemProp="reviewBody" className="text-xs text-slate-600 leading-relaxed">
-                  "{rev.comment}"
-                </p>
-                <span className="text-[10px] text-slate-400 block pt-1 border-t border-slate-100">
-                  Verified Seller • {rev.date}
-                </span>
-              </div>
-            ))}
-          </div>
-        </section>
-
         {/* ========================================================
             PART 6 SEO CONTENT SECTION - VERBATIM H1/H2 TAGS & FAQ
            ======================================================== */}
@@ -1258,91 +1058,6 @@ export default function TikTokShopCalculator() {
             </div>
           </div>
         </section>
-
-        {/* REVIEW SUBMISSION MODAL */}
-        {showReviewModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs">
-            <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl border border-slate-200">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-                <h3 className="font-bold text-base text-slate-900">Write a Seller Review</h3>
-                <button
-                  type="button"
-                  onClick={() => setShowReviewModal(false)}
-                  className="p-1 rounded-lg hover:bg-slate-100 text-slate-500 cursor-pointer"
-                >
-                  <X className="w-5 h-5" />
-                </button>
-              </div>
-
-              {reviewSubmitted ? (
-                <div className="p-4 rounded-xl bg-emerald-50 text-emerald-800 text-center text-xs font-bold space-y-1">
-                  <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
-                  <p>Thank you! Your seller review has been added.</p>
-                </div>
-              ) : (
-                <form onSubmit={handleAddReview} className="space-y-3">
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Your Name or Store</label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Asad Malik / UK Trends Shop"
-                      value={newReviewerName}
-                      onChange={(e) => setNewReviewerName(e.target.value)}
-                      className="apple-input w-full text-xs"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Location / Store Category</label>
-                    <input
-                      type="text"
-                      placeholder="e.g. London, UK or Sialkot, Pakistan"
-                      value={newReviewerLoc}
-                      onChange={(e) => setNewReviewerLoc(e.target.value)}
-                      className="apple-input w-full text-xs"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Rating</label>
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((star) => (
-                        <button
-                          key={star}
-                          type="button"
-                          onClick={() => setNewReviewRating(star)}
-                          className="p-1 cursor-pointer"
-                        >
-                          <Star className={`w-5 h-5 ${star <= newReviewRating ? 'text-amber-500 fill-amber-500' : 'text-slate-300'}`} />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="text-xs font-semibold text-slate-700 block mb-1">Your Review</label>
-                    <textarea
-                      required
-                      rows={3}
-                      placeholder="Share your experience calculating UK 9% commission, VAT, or Pakistan exporter margins..."
-                      value={newReviewComment}
-                      onChange={(e) => setNewReviewComment(e.target.value)}
-                      className="apple-input w-full text-xs"
-                    />
-                  </div>
-
-                  <button
-                    type="submit"
-                    className="apple-calculate-btn py-2.5 text-xs font-bold cursor-pointer"
-                  >
-                    Submit Review
-                  </button>
-                </form>
-              )}
-            </div>
-          </div>
-        )}
 
         {/* PAYMENT & SINGLE KEY ACTIVATION MODAL */}
         {showPayModal && (

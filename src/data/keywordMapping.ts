@@ -510,7 +510,7 @@ export const SEO_KEYWORD_MAPPING_MATRIX: KeywordMapEntry[] = [
     priorityScore: 0.9,
     auditChecks: {
       titleLength: { count: 59, passed: true, recommendation: 'Sub-60 character high CTR local title.' },
-      descLength: { count: 151, passed: true, recommendation: 'Lists exact response time guarantee for Daska.' },
+      descLength: { count: 151, passed: true, recommendation: 'Lists estimated dispatch response window for Daska.' },
       keywordInTitle: true,
       schemaValid: true,
       canonicalSet: true,
@@ -538,7 +538,7 @@ export const SEO_KEYWORD_MAPPING_MATRIX: KeywordMapEntry[] = [
     ],
     pageTitle: 'IT Services & WeBOC Support Sambrial Dry Port | evonix',
     metaDescription:
-      'Specialized IT support for Sambrial Dry Port Trust (SDPT), freight clearing agents, and SIAL Airport cargo offices. Guaranteed 25-35 min field arrival.',
+      'Specialized IT support for Sambrial Dry Port Trust (SDPT), freight clearing agents, and SIAL Airport cargo offices. Priority 25-35 min estimated dispatch.',
     schemaType: 'LocalBusiness, Service',
     healthScore: 99,
     priorityScore: 0.9,

@@ -133,7 +133,6 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
           priceRange: 'PKR 1,500 - 350,000',
           address: {
             '@type': 'PostalAddress',
-            streetAddress: `${currentCity.name} Service Corridor`,
             addressLocality: currentCity.name,
             addressRegion: 'Punjab',
             postalCode: currentCity.postalCode,
@@ -155,8 +154,9 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
           name: `${currentService.shortName} in ${currentCity.name}`,
           serviceType: currentService.name,
           provider: {
-            '@type': 'LocalBusiness',
-            name: 'evonix technologies',
+            '@type': 'Organization',
+            '@id': 'https://www.evonixtec.com/#organization',
+            name: 'Evonix Technologies',
           },
           areaServed: {
             '@type': 'City',
@@ -214,17 +214,19 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
     document.title = cluster.metaTitle;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute('content', cluster.metaDescription);
-    const selfCanonical = `https://www.evonixtec.com/locations/${currentCity.slug}`;
+    const selfCanonical = initialService
+      ? `https://www.evonixtec.com/locations/${currentCity.slug}/${currentService.slug}`
+      : `https://www.evonixtec.com/locations/${currentCity.slug}`;
     updateCanonicalLink(selfCanonical);
 
     return () => {
       // Keep script alive or update on next render
     };
-  }, [currentCity, currentService, cluster]);
+  }, [currentCity, currentService, cluster, initialService]);
 
   const handleCityChange = (city: LocalCity['slug']) => {
     setSelectedCity(city);
-    const newPath = `/location/${city}/${selectedService}`;
+    const newPath = `/locations/${city}/${selectedService}`;
     if (typeof window !== 'undefined' && window.history.pushState) {
       window.history.pushState({}, '', newPath);
     }
@@ -232,7 +234,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
 
   const handleServiceChange = (service: ClusterService['slug']) => {
     setSelectedService(service);
-    const newPath = `/location/${selectedCity}/${service}`;
+    const newPath = `/locations/${selectedCity}/${service}`;
     if (typeof window !== 'undefined' && window.history.pushState) {
       window.history.pushState({}, '', newPath);
     }
@@ -277,7 +279,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
             </div>
             <div className="flex items-center gap-2 text-xs font-medium text-slate-600">
               <Clock className="w-4 h-4 text-emerald-600" />
-              <span>Guaranteed Rapid Dispatch Across Sialkot-Daska-Sambrial-Wazirabad</span>
+              <span>Scheduled On-Site Dispatch Across Sialkot–Daska–Sambrial–Wazirabad</span>
             </div>
           </div>
 
@@ -557,19 +559,19 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
               </div>
             </div>
 
-            {/* Verified Client Case Studies in this Specific Location */}
+            {/* Industrial Workflows & Technical Scenarios for this Location */}
             <div className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-4">
               <div className="border-b border-slate-100 pb-3">
                 <span className="text-xs font-bold text-emerald-600 uppercase tracking-wider">
-                  Local Proof of Execution
+                  Regional Deployment Workflows
                 </span>
                 <h3 className="text-lg font-black text-slate-900 mt-0.5">
-                  Verified Industrial Clients in {currentCity.name}
+                  Core Technical Scenarios in {currentCity.name}
                 </h3>
               </div>
 
               <div className="space-y-4">
-                {currentCity.verifiedClients.map((client, idx) => (
+                {currentCity.industrialScenarios.map((scenario, idx) => (
                   <div
                     key={idx}
                     className="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-2"
@@ -577,18 +579,18 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
                     <div className="flex items-center justify-between flex-wrap gap-2">
                       <div className="font-extrabold text-slate-900 text-sm flex items-center gap-1.5">
                         <Building2 className="w-4 h-4 text-red-600" />
-                        <span>{client.name}</span>
+                        <span>{scenario.title}</span>
                       </div>
                       <span className="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">
-                        {client.industry}
+                        {scenario.sector}
                       </span>
                     </div>
                     <div className="text-xs text-red-600 font-semibold">
-                      Scope: {client.serviceProvided}
+                      Scope: {scenario.serviceScope}
                     </div>
-                    <blockquote className="text-xs text-slate-600 italic border-l-2 border-red-500 pl-3 leading-relaxed">
-                      "{client.quote}"
-                    </blockquote>
+                    <p className="text-xs text-slate-600 border-l-2 border-red-500 pl-3 leading-relaxed">
+                      {scenario.workflowSummary}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -652,7 +654,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
                   Book Engineer to {currentCity.name}
                 </h3>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Direct van dispatch with mobile bench tools arriving in <strong className="text-emerald-600 font-bold">{currentCity.dispatchEtaMinutes}</strong>.
+                  Estimated mobile engineer dispatch window: <strong className="text-emerald-600 font-bold">{currentCity.dispatchEtaMinutes}</strong>.
                 </p>
               </div>
 
@@ -666,7 +668,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
                       type="text"
                       required
                       aria-label="Your Name or Factory Representative"
-                      placeholder="e.g. Tariq Mehmood / Director"
+                      placeholder="e.g. Ahmed Raza / Operations Manager"
                       value={dispatchName}
                       onChange={(e) => setDispatchName(e.target.value)}
                       className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-red-500 focus:ring-1 focus:ring-red-500 text-xs font-semibold text-slate-900"
@@ -771,7 +773,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
 
                   <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 flex items-center gap-2">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
-                    <span>Free on-site assessment. Written cost approval before replacement.</span>
+                    <span>Transparent site assessment with written cost approval before parts replacement.</span>
                   </div>
 
                   <button
