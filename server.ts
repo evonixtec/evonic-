@@ -222,7 +222,27 @@ async function startServer(): Promise<void> {
       return;
     }
 
-    // Host-aware /sitemap.xml routing for subdomains
+    // Host-aware /robots.txt & /sitemap.xml routing for subdomains and main site
+    if (req.path === '/robots.txt') {
+      const baseDir = IS_PROD
+        ? path.resolve(process.cwd(), 'dist')
+        : path.resolve(process.cwd(), 'public');
+      if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
+        const storeRobots = path.resolve(baseDir, 'robots-store.txt');
+        if (fs.existsSync(storeRobots)) {
+          res.type('text/plain; charset=utf-8').sendFile(storeRobots);
+          return;
+        }
+      }
+      const wwwRobots = ['robots-www.txt', 'robots.txt']
+        .map((file) => path.resolve(baseDir, file))
+        .find((p) => fs.existsSync(p));
+      if (wwwRobots) {
+        res.type('text/plain; charset=utf-8').sendFile(wwwRobots);
+        return;
+      }
+    }
+
     if (req.path === '/sitemap.xml') {
       const baseDir = IS_PROD
         ? path.resolve(process.cwd(), 'dist')
@@ -240,8 +260,10 @@ async function startServer(): Promise<void> {
           return;
         }
       } else {
-        const mainSitemap = path.resolve(baseDir, 'sitemap.xml');
-        if (fs.existsSync(mainSitemap)) {
+        const mainSitemap = ['sitemap-www.xml', 'sitemap.xml']
+          .map((file) => path.resolve(baseDir, file))
+          .find((p) => fs.existsSync(p));
+        if (mainSitemap) {
           res.type('application/xml').sendFile(mainSitemap);
           return;
         }
@@ -466,6 +488,10 @@ async function startServer(): Promise<void> {
       const cleanPath = req.path.replace(/^\/+|\/+$/g, '');
       const notFoundHtml = path.resolve(distDir, '404.html');
 
+      const wwwHomeHtml = ['www-home.html', 'index.html']
+        .map((file) => path.resolve(distDir, file))
+        .find((p) => fs.existsSync(p)) || path.resolve(distDir, 'index.html');
+
       const sendTrue404 = () => {
         res.status(404);
         res.setHeader('X-Robots-Tag', 'noindex, nofollow');
@@ -473,7 +499,7 @@ async function startServer(): Promise<void> {
           res.sendFile(notFoundHtml);
           return;
         }
-        res.sendFile(path.resolve(distDir, 'index.html'));
+        res.sendFile(wwwHomeHtml);
       };
 
       // Serve store.evonixtec.com self-canonical pre-rendered HTML files when hosted on store subdomain
@@ -508,7 +534,7 @@ async function startServer(): Promise<void> {
           return;
         }
       }
-      res.sendFile(path.resolve(distDir, 'index.html'));
+      res.sendFile(wwwHomeHtml);
     });
   }
 

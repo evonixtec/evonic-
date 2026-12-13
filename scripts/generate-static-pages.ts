@@ -4725,7 +4725,26 @@ function generateStaticPages() {
   `.trim();
   homeHtml = homeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
   homeHtml = homeHtml.replace('<div id="root"></div>', homeBody);
-  fs.writeFileSync(path.join(DIST_DIR, 'index.html'), homeHtml, 'utf-8');
+  const rootIndexPath = path.join(DIST_DIR, 'index.html');
+  const wwwHomePath = path.join(DIST_DIR, 'www-home.html');
+  fs.writeFileSync(wwwHomePath, homeHtml, 'utf-8');
+  if (fs.existsSync(rootIndexPath)) {
+    fs.rmSync(rootIndexPath, { force: true });
+  }
+
+  // Move root robots.txt and sitemap.xml out of static root filenames so Vercel evaluates
+  // host-specific rewrites (store.evonixtec.com / tools.evonixtec.com) before static file lookup.
+  const rootRobotsPath = path.join(DIST_DIR, 'robots.txt');
+  const wwwRobotsPath = path.join(DIST_DIR, 'robots-www.txt');
+  if (fs.existsSync(rootRobotsPath)) {
+    fs.renameSync(rootRobotsPath, wwwRobotsPath);
+  }
+
+  const rootSitemapPath = path.join(DIST_DIR, 'sitemap.xml');
+  const wwwSitemapPath = path.join(DIST_DIR, 'sitemap-www.xml');
+  if (fs.existsSync(rootSitemapPath)) {
+    fs.renameSync(rootSitemapPath, wwwSitemapPath);
+  }
 
   // Auto-sync EVERY non-redirect pre-rendered route (www + store) into vercel.json rewrites before the SPA fallback
   const distRoot = path.resolve(process.cwd(), 'dist');
@@ -4764,15 +4783,28 @@ function generateStaticPages() {
         destination: '/sitemap-store.xml',
       },
       {
+        source: '/sitemap.xml',
+        destination: '/sitemap-www.xml',
+      },
+      {
         source: '/robots.txt',
         has: [{ type: 'host', value: 'store.evonixtec.com' }],
         destination: '/robots-store.txt',
+      },
+      {
+        source: '/robots.txt',
+        destination: '/robots-www.txt',
       },
     ];
 
     const storeHostRewrites = [
       {
         source: '/',
+        has: [{ type: 'host', value: 'store.evonixtec.com' }],
+        destination: '/store-site/index.html',
+      },
+      {
+        source: '/index.html',
         has: [{ type: 'host', value: 'store.evonixtec.com' }],
         destination: '/store-site/index.html',
       },
@@ -4790,16 +4822,22 @@ function generateStaticPages() {
       destination: `/${route}/index.html`,
     }));
 
+    const wwwRootRewrite = {
+      source: '/',
+      destination: '/www-home.html',
+    };
+
     // Exclude /api/* and unmatched /product/* or /blog/* slugs so invalid dynamic slugs return true HTTP 404 via 404.html
     const spaFallbackRewrite = {
       source:
-        '/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|404\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
-      destination: '/index.html',
+        '/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
+      destination: '/www-home.html',
     };
 
     vercelConfig.rewrites = [
       ...hostStaticRewrites,
       ...storeHostRewrites,
+      wwwRootRewrite,
       ...routeRewrites,
       spaFallbackRewrite,
     ];

@@ -24,6 +24,10 @@
       "destination": "/sitemap-store.xml"
     },
     {
+      "source": "/sitemap.xml",
+      "destination": "/sitemap-www.xml"
+    },
+    {
       "source": "/robots.txt",
       "has": [
         {
@@ -34,7 +38,21 @@
       "destination": "/robots-store.txt"
     },
     {
+      "source": "/robots.txt",
+      "destination": "/robots-www.txt"
+    },
+    {
       "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "/store-site/index.html"
+    },
+    {
+      "source": "/index.html",
       "has": [
         {
           "type": "host",
@@ -1564,6 +1582,10 @@
       "destination": "/store-site/locations/sialkot/pos-hardware/index.html"
     },
     {
+      "source": "/",
+      "destination": "/www-home.html"
+    },
+    {
       "source": "/about",
       "destination": "/about/index.html"
     },
@@ -2220,8 +2242,8 @@
       "destination": "/weboc-packing-list-software/index.html"
     },
     {
-      "source": "/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|llms|og-image\\.jpg|404\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
-      "destination": "/index.html"
+      "source": "/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
+      "destination": "/www-home.html"
     }
   ],
   "redirects": [
