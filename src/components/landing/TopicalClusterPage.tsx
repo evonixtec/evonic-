@@ -1,12 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Check,
+  CheckCircle2,
   ExternalLink,
+  Factory,
+  Globe,
   Layers,
   MessageSquare,
   Phone,
+  Scissors,
   ShieldCheck,
+  Sparkles,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/content';
 import {
@@ -27,6 +32,8 @@ export const TopicalClusterPage: React.FC<TopicalClusterPageProps> = ({
   onOpenQuote,
   onNavigatePage,
 }) => {
+  const [activeErpTab, setActiveErpTab] = useState<'surgical' | 'leather' | 'sports' | 'customs'>('surgical');
+
   const page: TopicalClusterPageEntry =
     TOPICAL_CLUSTER_BY_SLUG[slug] || TOPICAL_CLUSTER_BY_SLUG['sialkot-industrial-export-erp'];
 
@@ -146,6 +153,25 @@ export const TopicalClusterPage: React.FC<TopicalClusterPageProps> = ({
                 <MessageSquare className="w-4 h-4 text-[#C81E1E] shrink-0" />
                 <span>WhatsApp Solutions Desk</span>
               </a>
+
+              {page.slug === 'sialkot-industrial-export-erp' && (
+                <>
+                  <a
+                    href="/products"
+                    onClick={(e) => handleInternalClick(e, 'products')}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-900 border border-[#E5E7EB] font-semibold text-sm transition-colors whitespace-nowrap"
+                  >
+                    <span>Browse 7 Editions / 45 Systems</span>
+                  </a>
+                  <a
+                    href="/"
+                    onClick={(e) => handleInternalClick(e, 'home')}
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-900 border border-[#E5E7EB] font-semibold text-sm transition-colors whitespace-nowrap"
+                  >
+                    <span>Evonix Home</span>
+                  </a>
+                </>
+              )}
             </div>
           </div>
 
@@ -157,7 +183,7 @@ export const TopicalClusterPage: React.FC<TopicalClusterPageProps> = ({
                   Operational Benchmarks
                 </span>
                 <span className="font-mono text-[11px] text-slate-500">
-                  Sialkot &amp; UAE Ready
+                  Sialkot &amp; Export Ready
                 </span>
               </div>
 
@@ -251,6 +277,354 @@ export const TopicalClusterPage: React.FC<TopicalClusterPageProps> = ({
                   </div>
                 </a>
               ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 3B. Merged Vertical ERP Suite & Worked Sialkot Factory Scenarios (only on /sialkot-industrial-export-erp) */}
+      {page.slug === 'sialkot-industrial-export-erp' && (
+        <section className="bg-white border-b border-[#E5E7EB] py-14 sm:py-16 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto space-y-12 text-left">
+            {/* 4-Tab Industry Edition Selector (Merged from Sialkot Export ERP) */}
+            <div className="space-y-6">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-xs font-semibold text-[#C81E1E]">
+                  Interactive Floor Modules · Pick Your Factory Vertical
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                  Dedicated Workflows for Surgical, Leather, Sports &amp; WeBOC Customs
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Sialkot Export ERP Verticals">
+                {[
+                  { id: 'surgical' as const, label: 'Surgical & Dental Instruments' },
+                  { id: 'leather' as const, label: 'Leather Garments & Goods' },
+                  { id: 'sports' as const, label: 'Sportswear & Martial Arts' },
+                  { id: 'customs' as const, label: 'WeBOC Customs & Cargo' },
+                ].map((tab) => {
+                  const active = activeErpTab === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setActiveErpTab(tab.id)}
+                      className={`px-4 py-2.5 rounded-lg text-xs sm:text-sm font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[#C81E1E] text-white'
+                          : 'bg-[#FAFAF9] text-slate-700 border border-[#E5E7EB] hover:border-slate-300'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-6 sm:p-8">
+                {activeErpTab === 'surgical' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div className="lg:col-span-7 space-y-3">
+                      <div className="flex items-center gap-2.5">
+                        <Scissors className="w-5 h-5 text-[#C81E1E]" />
+                        <h3 className="text-lg sm:text-xl font-semibold text-slate-900">
+                          Surgical &amp; Dental Instruments ERP
+                        </h3>
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        Built for Daska Road, Small Industrial Estate (SIE), Shahabpura, and Hunterpura manufacturing units
+                      </p>
+                      <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Tracks raw AISI 410, 420, and 316L steel billets by heat-lot number through forging, milling, and passivation.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Generates FDA 21 CFR &amp; EU MDR Batch History Records (DHR) alongside laser-marking serial logs.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Issues daily piece-rate job cards to outside grinding and electro-polishing contractors with weight reconciliation.</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+                      <div className="text-xs font-semibold text-slate-900">Key Export Deliverables</div>
+                      <ul className="space-y-1.5 text-xs text-slate-600">
+                        <li>• Direct laser-marking lot &amp; UDI barcode generator</li>
+                        <li>• Ultrasonic passivation &amp; Rockwell QC inspection sign-off</li>
+                        <li>• One-click USD/EUR buyer packing lists &amp; invoices</li>
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={() => onOpenQuote('Sialkot Industrial Export ERP — Surgical Demo')}
+                        className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Request Surgical ERP Demo</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeErpTab === 'leather' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div className="lg:col-span-7 space-y-3">
+                      <div className="flex items-center gap-2.5">
+                        <Layers className="w-5 h-5 text-[#C81E1E]" />
+                        <h3 className="text-lg sm:text-xl font-semibold text-slate-900">
+                          Leather Garments &amp; Motorbike Gear ERP
+                        </h3>
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        Built for Leather Industrial Zone, Roras Road, and Defence Road export units
+                      </p>
+                      <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Tracks hide sq.ft yield, dye-lot shade isolation, and cutting-room wastage per jacket pattern (XS–5XL).</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Reserves YKK zippers, Cordura panels, Kevlar lining, and CE armor inserts automatically when a buyer PO opens.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Calculates exact stitcher piece-rate wages per completed garment bundle and size-ratio carton.</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+                      <div className="text-xs font-semibold text-slate-900">Key Export Deliverables</div>
+                      <ul className="space-y-1.5 text-xs text-slate-600">
+                        <li>• Real-time sq.ft hide ledger &amp; off-cut salvage tracking</li>
+                        <li>• EU/UK carton barcode stickers &amp; assortment ratios</li>
+                        <li>• Container weight &amp; CBM breakdown per shipment</li>
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={() => onOpenQuote('Sialkot Industrial Export ERP — Leather Demo')}
+                        className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Request Leather ERP Demo</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeErpTab === 'sports' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div className="lg:col-span-7 space-y-3">
+                      <div className="flex items-center gap-2.5">
+                        <Factory className="w-5 h-5 text-[#C81E1E]" />
+                        <h3 className="text-lg sm:text-xl font-semibold text-slate-900">
+                          Sportswear, Football &amp; Martial Arts ERP
+                        </h3>
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        Built for sublimation apparel plants, match-ball factories, and village stitching centers
+                      </p>
+                      <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Eliminates fabric GSM and dye-roll mix-ups across sublimation printing, heat transfer, and embroidery runs.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Tracks panel sets, latex bladders, and thread issued to outside stitching centers with balance lockouts.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Manages OEM club size/name/number matrices (XS–4XL) with 48-hour inflation QC hold verification.</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+                      <div className="text-xs font-semibold text-slate-900">Key Export Deliverables</div>
+                      <ul className="space-y-1.5 text-xs text-slate-600">
+                        <li>• Roll-to-roll fabric &amp; PU/Rexine sheet yield logs</li>
+                        <li>• Teamwear size &amp; jersey numbering matrices</li>
+                        <li>• Direct outer carton shipping label printing</li>
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={() => onOpenQuote('Sialkot Industrial Export ERP — Sports Goods Demo')}
+                        className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Request Sports ERP Demo</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                {activeErpTab === 'customs' && (
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <div className="lg:col-span-7 space-y-3">
+                      <div className="flex items-center gap-2.5">
+                        <Globe className="w-5 h-5 text-[#C81E1E]" />
+                        <h3 className="text-lg sm:text-xl font-semibold text-slate-900">
+                          WeBOC Customs, Form-E &amp; Cargo Documentation
+                        </h3>
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        Built for Sambrial Dry Port, SIAL Airport air cargo, and Karachi sea export dispatches
+                      </p>
+                      <ul className="space-y-2 pt-2 text-xs sm:text-sm text-slate-700">
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Compiles WeBOC Goods Declaration (GD) item summaries grouped cleanly by 8-digit PCT / HS code.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Computes carton gross/net weights, 20ft/40ft CBM totals, and air volumetric charges automatically.</span>
+                        </li>
+                        <li className="flex items-start gap-2">
+                          <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                          <span>Reconciles State Bank PSW Financial Instrument (Form-E) numbers, FBR digital invoices, and DLTL rebate records.</span>
+                        </li>
+                      </ul>
+                    </div>
+                    <div className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+                      <div className="text-xs font-semibold text-slate-900">Key Export Deliverables</div>
+                      <ul className="space-y-1.5 text-xs text-slate-600">
+                        <li>• Dual-currency invoices (USD, EUR, GBP, AED, PKR)</li>
+                        <li>• Clearing-agent Excel &amp; buyer PDF packing manifests</li>
+                        <li>• 100% offline LAN execution during internet drops</li>
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={() => onOpenQuote('Sialkot Industrial Export ERP — WeBOC Customs Demo')}
+                        className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Request WeBOC Suite Demo</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Real Worked Factory Examples & System Screenshots */}
+            <div className="pt-8 border-t border-[#E5E7EB] space-y-6">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-xs font-semibold text-[#C81E1E]">
+                  Real Sialkot Floor Scenarios &amp; System Previews
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                  How Sialkot Exporters Run Real Batches, Payroll &amp; WeBOC Exports
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+                  <div className="aspect-video w-full rounded-lg overflow-hidden border border-[#E5E7EB] bg-white">
+                    <img
+                      src="/images/service_software_pos_1790044733191.webp"
+                      alt="Evonix Technologies offline factory ERP and production terminal in Sialkot"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="font-mono text-[11px] text-[#C81E1E] font-semibold">
+                    Example 01 · Surgical Batch Lot H-420-881
+                  </div>
+                  <h3 className="text-base font-semibold text-slate-900">
+                    1,200 Forceps Across 3 Outside Vendors
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    A Daska Road surgical unit issues 1,200 raw AISI 420 blanks on barcode Gate Pass #GP-904, reconciles 14 forging rejects on return, and exports a single-click EU MDR Batch History Record PDF for its German buyer.
+                  </p>
+                </div>
+
+                <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+                  <div className="aspect-video w-full rounded-lg overflow-hidden border border-[#E5E7EB] bg-white">
+                    <img
+                      src="/images/blogs/weboc_customs_server.svg"
+                      alt="WeBOC customs goods declaration and commercial invoice workflow diagram by Evonix Technologies"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="font-mono text-[11px] text-[#C81E1E] font-semibold">
+                    Example 02 · Karigar Saturday Payroll Math
+                  </div>
+                  <h3 className="text-base font-semibold text-slate-900">
+                    Zero-Dispute Piece-Rate Wage Slip
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Master polisher ticket #KT-409 records 420 QC-passed pieces × Rs 18.50/pc = Rs 7,770 gross − Rs 1,500 Peshgi advance deduction = Rs 6,270 net payout printed on an Urdu/English thermal slip with zero duplicate claims.
+                  </p>
+                </div>
+
+                <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 space-y-3">
+                  <div className="aspect-video w-full rounded-lg overflow-hidden border border-[#E5E7EB] bg-white">
+                    <img
+                      src="/images/Compute_industrial_cargo.webp"
+                      alt="Sambrial Dry Port export carton packing list and CBM shipping console"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="font-mono text-[11px] text-[#C81E1E] font-semibold">
+                    Example 03 · Sambrial Dry Port WeBOC Rollup
+                  </div>
+                  <h3 className="text-base font-semibold text-slate-900">
+                    24 Cartons · 312.5 kg · 1.44 CBM in 90 Sec
+                  </h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">
+                    Scanning finished cartons compiles exact net weight (298.0 kg), gross weight (312.5 kg), 1.44 CBM volume, and HS Code 9018.9000 subtotals into a dual-currency EUR/USD invoice ready for the clearing agent.
+                  </p>
+                </div>
+              </div>
+
+              {/* Direct Internal Links to Homepage, Products & Core Services */}
+              <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="space-y-1">
+                  <div className="text-sm font-semibold text-slate-900">
+                    Explore Evonix Technologies Products &amp; Engineering Services
+                  </div>
+                  <p className="text-xs text-slate-600">
+                    Compare factory ERP editions, offline POS plans, and custom software solutions built in Sialkot.
+                  </p>
+                </div>
+                <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                  <a
+                    href="/"
+                    onClick={(e) => handleInternalClick(e, 'home')}
+                    className="px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] text-slate-900 hover:text-[#C81E1E] transition-colors"
+                  >
+                    Software House Homepage &rarr;
+                  </a>
+                  <a
+                    href="/products"
+                    onClick={(e) => handleInternalClick(e, 'products')}
+                    className="px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] text-slate-900 hover:text-[#C81E1E] transition-colors"
+                  >
+                    All 7 Editions · 45 Configurations (/products) &rarr;
+                  </a>
+                  <a
+                    href="/leather-erp-sialkot"
+                    onClick={(e) => handleInternalClick(e, 'topical-cluster', 'leather-erp-sialkot')}
+                    className="px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] text-slate-900 hover:text-[#C81E1E] transition-colors"
+                  >
+                    Leather ERP Sialkot &rarr;
+                  </a>
+                  <a
+                    href="/services/erp-pos-software"
+                    onClick={(e) => handleInternalClick(e, 'erp-pos-software')}
+                    className="px-3.5 py-2 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] text-slate-900 hover:text-[#C81E1E] transition-colors"
+                  >
+                    ERP &amp; POS Software &rarr;
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -416,7 +790,7 @@ export const TopicalClusterPage: React.FC<TopicalClusterPageProps> = ({
           {/* Cross-Pillar Navigation */}
           <div className="pt-6 border-t border-[#E5E7EB] space-y-4">
             <h3 className="text-sm font-semibold text-slate-900">
-              All Evonix Industry Pillar Hubs
+              All Evonix Technologies Industry Pillar Hubs
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {otherPillars.map((op) => (
@@ -531,7 +905,7 @@ export const TopicalClusterPage: React.FC<TopicalClusterPageProps> = ({
                 <span>{COMPANY_INFO.contact.phoneDisplay}</span>
               </a>
               <span aria-hidden="true">·</span>
-              <span>Kotli Behram, Sialkot &amp; Dubai Desk</span>
+              <span>Kotli Behram, Sialkot · Pakistan, UAE &amp; UK</span>
             </div>
           </div>
 

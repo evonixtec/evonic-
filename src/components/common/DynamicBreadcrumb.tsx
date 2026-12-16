@@ -53,7 +53,6 @@ const PAGE_TITLES: Record<string, string> = {
   'hs-code-lookup': 'HS Code & Duty Lookup',
   'hex-code-lookup': 'HS Code & Duty Lookup',
   'ai-trip-planner': 'AI Trip Planner',
-  'ai-travel-tools': 'Travel Tech Directory',
   'ebay-fee-calculator': 'eBay Fee Calculator',
   'tiktok-shop-fee-calculator': 'TikTok Shop Calc',
   'amazon-fba-calculator': 'Amazon FBA Calc',
@@ -65,8 +64,13 @@ const PAGE_TITLES: Record<string, string> = {
   'etsy-fee-calculator': 'Etsy Fee Calc',
   'installation-guide': 'Installation Manual',
   admin: 'Admin Portal',
-  'doorstep-support': 'Doorstep IT Support',
-  'sialkot-export-erp': 'Sialkot Export ERP',
+  'doorstep-support': 'Hardware Repair & Lab Support',
+  'sialkot-industrial-export-erp': 'Sialkot Industrial Export ERP',
+  'erp-pos-software': 'ERP & POS Software',
+  'custom-software-development': 'Custom Software Development',
+  'web-ecommerce-development': 'Web & E-Commerce Development',
+  'software-development-company-uae': 'Software Development Company UAE',
+  products: 'Software Products',
   guidelines: 'IT Guidelines',
   'trend-intelligence-suite': 'Trend Intelligence',
   'uae-einvoicing-2027-checker': 'UAE E-Invoicing 2027 Checker',
@@ -85,7 +89,6 @@ const TOOL_CATEGORIES: Record<string, string> = {
   'hs-code-lookup': 'Business & Export',
   'hex-code-lookup': 'Business & Export',
   'schema-generator': 'AEO SEO & Development',
-  'sialkot-export-erp': 'Enterprise ERP',
   'ecommerce-calculator': 'E-Commerce & Ads',
   'ebay-fee-calculator': 'E-Commerce & Export',
   'tiktok-shop-fee-calculator': 'E-Commerce & Ads',
@@ -102,7 +105,6 @@ const TOOL_CATEGORIES: Record<string, string> = {
   'printer-diagnostics': 'Diagnostics Lab',
   'factory-network-tester': 'Diagnostics Lab',
   'ai-trip-planner': 'Travel Tech',
-  'ai-travel-tools': 'Travel Tech',
   'doorstep-support': 'Hardware Care',
   'installation-guide': 'Documentation',
   'uae-einvoicing-2027-checker': 'UAE Compliance & Tax',
@@ -125,7 +127,7 @@ function getCanonicalOrigin(): string {
 function getToolBreadcrumbPath(toolIdOrSlug: string, origin: string): string {
   const resolved = resolveToolSlug(toolIdOrSlug);
   const canonicalSlug = resolved ? resolved.slug : toolIdOrSlug.replace(/^\/+|\/+$/g, '');
-  if (origin === 'https://tools.evonixtec.com') {
+  if (origin === 'https://tools.evonixtec.com' && canonicalSlug === 'etsy-trend-finder') {
     return `/${canonicalSlug}`;
   }
   return `/tools/${canonicalSlug}`;
@@ -208,8 +210,31 @@ export const DynamicBreadcrumb: React.FC<DynamicBreadcrumbProps> = ({
       return list;
     }
 
-    // Sub-service pages (e.g. doorstep support, sialkot ERP)
-    if (activePage === 'doorstep-support' || activePage === 'sialkot-export-erp') {
+    // Sub-service pages (e.g. hardware repair, sialkot ERP, canonical services)
+    if (
+      activePage === 'doorstep-support' ||
+      activePage === 'sialkot-industrial-export-erp'
+    ) {
+      list.push({
+        label: 'Services',
+        page: 'services',
+        path: '/services',
+      });
+      const canonicalPath =
+        activePage === 'doorstep-support' ? '/hardware-repair' : '/sialkot-industrial-export-erp';
+      list.push({
+        label: currentTitle || PAGE_TITLES[activePage] || activePage,
+        path: canonicalPath,
+        isCurrent: true,
+      });
+      return list;
+    }
+
+    if (
+      activePage === 'erp-pos-software' ||
+      activePage === 'custom-software-development' ||
+      activePage === 'web-ecommerce-development'
+    ) {
       list.push({
         label: 'Services',
         page: 'services',
@@ -217,7 +242,7 @@ export const DynamicBreadcrumb: React.FC<DynamicBreadcrumbProps> = ({
       });
       list.push({
         label: currentTitle || PAGE_TITLES[activePage] || activePage,
-        path: `/${activePage}`,
+        path: `/services/${activePage}`,
         isCurrent: true,
       });
       return list;
@@ -380,20 +405,13 @@ export const DynamicBreadcrumb: React.FC<DynamicBreadcrumbProps> = ({
         aria-label="Breadcrumb"
         className={`flex items-center overflow-x-auto no-scrollbar py-1 max-w-full text-xs ${className}`}
       >
-        <ol
-          itemScope
-          itemType="https://schema.org/BreadcrumbList"
-          className="flex items-center gap-1.5 sm:gap-2 flex-nowrap"
-        >
+        <ol className="flex items-center gap-1.5 sm:gap-2 flex-nowrap">
           {items.map((item, index) => {
             const isLast = index === items.length - 1 || item.isCurrent;
             const itemUrl = resolveItemUrl(item, Boolean(isLast));
             return (
               <li
                 key={`${item.label}-${index}`}
-                itemProp="itemListElement"
-                itemScope
-                itemType="https://schema.org/ListItem"
                 className="flex items-center gap-1.5 sm:gap-2 shrink-0"
               >
                 {index > 0 && (
@@ -404,18 +422,16 @@ export const DynamicBreadcrumb: React.FC<DynamicBreadcrumbProps> = ({
                 )}
                 {isLast ? (
                   <a
-                    itemProp="item"
                     href={itemUrl}
                     aria-current="page"
                     onClick={(e) => e.preventDefault()}
                     title={item.label}
                     className={`max-w-[150px] sm:max-w-[240px] md:max-w-none truncate ${currentColor} cursor-default`}
                   >
-                    <span itemProp="name">{item.label}</span>
+                    <span>{item.label}</span>
                   </a>
                 ) : (
                   <a
-                    itemProp="item"
                     href={itemUrl}
                     onClick={(e) => {
                       if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -427,10 +443,9 @@ export const DynamicBreadcrumb: React.FC<DynamicBreadcrumbProps> = ({
                     className={`inline-flex items-center gap-1 transition-colors cursor-pointer max-w-[120px] sm:max-w-[180px] md:max-w-none truncate ${linkColor}`}
                   >
                     {item.icon}
-                    <span itemProp="name">{item.label}</span>
+                    <span>{item.label}</span>
                   </a>
                 )}
-                <meta itemProp="position" content={String(index + 1)} />
               </li>
             );
           })}

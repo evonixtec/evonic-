@@ -61,8 +61,8 @@ export const Hero: React.FC<HeroProps> = ({
   const metrics = [
     {
       value: '20+ Years',
-      label: 'UAE & International Engineering',
-      note: 'Founded on Dubai corporate standards since 2004',
+      label: 'Enterprise Engineering Experience',
+      note: 'Custom software, ERP & POS systems serving Pakistan, UAE & UK',
     },
     {
       value: '500+',
@@ -91,20 +91,20 @@ export const Hero: React.FC<HeroProps> = ({
           {/* Left Column: Editorial Proposition */}
           <div className="lg:col-span-7 flex flex-col justify-center space-y-6 text-left">
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
-              <span className="text-[#C81E1E] font-semibold">Dubai Engineering Heritage</span>
+              <span className="text-[#C81E1E] font-semibold">Evonix Technologies</span>
               <span aria-hidden="true">·</span>
-              <span>Sialkot Operations</span>
+              <span>Kotli Behram, Sialkot</span>
               <span aria-hidden="true">·</span>
-              <span>Est. 2004</span>
+              <span>Pakistan, UAE &amp; UK</span>
             </div>
 
-            <h1 className="text-[2.25rem] sm:text-[3rem] lg:text-[3.5rem] font-semibold tracking-[-0.03em] text-slate-900 leading-[1.08] max-w-2xl">
-              Enterprise software, POS systems, and industrial ERP built to{' '}
-              <span className="text-[#C81E1E]">last.</span>
+            <h1 className="text-[2.25rem] sm:text-[3rem] lg:text-[3.25rem] font-semibold tracking-[-0.03em] text-slate-900 leading-[1.08] max-w-2xl">
+              Software House in Sialkot:{' '}
+              <span className="text-[#C81E1E]">Custom Software, POS &amp; ERP Systems</span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-[1.6] font-normal">
-              We apply twenty years of UAE software architecture to custom web platforms, retail POS systems, and Sialkot export ERPs with written 99.9% uptime SLAs.
+              We build custom software, Evonix Hisaab Pro ERP/POS (7 industry editions, available in 45 configurations), and high-speed websites for businesses in Sialkot, Pakistan, UAE &amp; UK.
             </p>
 
             {/* Primary CTA & Clean Secondary Actions */}
@@ -301,18 +301,18 @@ export const Hero: React.FC<HeroProps> = ({
               {/* Preview Card Footer Link */}
               <div className="pt-4 mt-5 border-t border-[#E5E7EB] flex items-center justify-between text-xs">
                 <a
-                  href={previewMode === 'erp' ? '/sialkot-export-erp' : 'https://tools.evonixtec.com/etsy-fee-calculator'}
+                  href={previewMode === 'erp' ? '/sialkot-industrial-export-erp' : '/tools/etsy-fee-calculator'}
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigate(previewMode === 'erp' ? 'sialkot-export-erp' : 'etsy-fee-calculator');
+                    onNavigate(previewMode === 'erp' ? 'sialkot-industrial-export-erp' : 'etsy-fee-calculator');
                   }}
                   className="font-semibold text-[#C81E1E] hover:text-[#A6171E] inline-flex items-center gap-1"
                 >
-                  <span>{previewMode === 'erp' ? 'Open Sialkot Export ERP' : 'Open Full Calculators'}</span>
+                  <span>{previewMode === 'erp' ? 'Open Sialkot Export ERP' : 'Open Etsy Fee Calculator'}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
                 <span className="font-mono text-[11px] text-slate-500 tabular-nums">
-                  {previewMode === 'erp' ? 'Offline-First SQL' : '28 Free Tools'}
+                  {previewMode === 'erp' ? 'Offline-First SQL' : '27 Free Tools'}
                 </span>
               </div>
             </div>

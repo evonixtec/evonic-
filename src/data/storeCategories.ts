@@ -32,11 +32,11 @@ export const STORE_CATEGORIES: StoreCategoryDef[] = [
   {
     slug: 'laptops',
     categoryName: 'Laptops & PCs',
-    label: 'Dubai Imported Laptops',
-    title: 'Dubai Imported Business Laptops | Evonix Store',
+    label: 'Commercial Business Laptops',
+    title: 'Certified Commercial Business Laptops | Evonix Store',
     description:
-      'Certified HP EliteBook, Dell Latitude, and Lenovo ThinkPad Core i5 & i7 laptops imported direct from Dubai with written Sialkot warranty.',
-    heading: 'Certified Business Laptops — Direct Dubai Import',
+      'Certified HP EliteBook, Dell Latitude, and Lenovo ThinkPad Core i5 & i7 bench-tested commercial laptops with written Sialkot warranty.',
+    heading: 'Certified Business Laptops — Commercial Grade',
     subheading: '40-Point Bench Tested HP, Dell & Lenovo Laptops with Written Warranty',
   },
   {

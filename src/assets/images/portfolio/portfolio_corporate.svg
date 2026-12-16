@@ -28,12 +28,12 @@
   <text x="70" y="56" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">ENTERPRISE TRADE</text>
 
   <!-- Watermark Logo -->
-  <text x="760" y="56" fill="rgba(255,255,255,0.4)" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="end">evonix technologies</text>
+  <text x="760" y="56" fill="rgba(255,255,255,0.4)" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="end">Evonix Technologies</text>
 
   <!-- Footer Information Strip -->
   <rect x="0" y="405" width="800" height="75" fill="rgba(15, 23, 42, 0.85)" />
   <line x1="0" y1="405" x2="800" y2="405" stroke="#059669" stroke-width="2" opacity="0.8"/>
   <text x="40" y="435" fill="#ffffff" font-family="sans-serif" font-size="16" font-weight="700">International B2B Trading Portal</text>
   <text x="40" y="458" fill="#94a3b8" font-family="sans-serif" font-size="12">Global Supply Chain Architecture, RFQ Engines &amp; Portals</text>
-  <text x="760" y="445" fill="#059669" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="end">DUBAI HERITAGE • SIALKOT</text>
+  <text x="760" y="445" fill="#059669" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="end">SIALKOT LAB • ENTERPRISE</text>
 </svg>

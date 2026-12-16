@@ -81,11 +81,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         title: s.title,
         categoryLabel: `Service ${s.number}`,
         description: s.summary,
-        tags: [...s.deliverables, ...s.features, 'Dubai Standard', 'Sialkot IT'],
+        tags: [...s.deliverables, ...s.features, 'Enterprise Engineering', 'Sialkot IT'],
         targetSection: 'services',
         targetElementId: `service-card-${s.id}`,
         priceOrHighlight: s.id === 'onsite-service' ? 'Doorstep in Sialkot' : 'Custom Quote',
-        whatsappMessage: `Hi evonix technologies, I am inquiring about your service: ${s.title}`,
+        whatsappMessage: `Hi Evonix Technologies, I am inquiring about your service: ${s.title}`,
       });
     });
 
@@ -95,13 +95,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         id: `port-${p.id}`,
         type: 'portfolio',
         title: p.title,
-        categoryLabel: 'Portfolio: Dubai Websites',
+        categoryLabel: 'Portfolio: Web Platforms',
         description: p.description,
-        tags: [...p.tags, ...p.deliverables, p.industry, 'Dubai UAE Clients'],
+        tags: [...p.tags, ...p.deliverables, p.industry, 'UAE & UK Clients'],
         targetSection: 'portfolio',
         targetElementId: `portfolio-item-${p.id}`,
-        priceOrHighlight: '15+ Yrs Dubai Track Record',
-        whatsappMessage: `Hi evonix technologies, I would like to learn more about your portfolio case study: ${p.title}`,
+        priceOrHighlight: 'UAE & UK Client Portfolio',
+        whatsappMessage: `Hi Evonix Technologies, I would like to learn more about your portfolio case study: ${p.title}`,
       });
     });
 
@@ -115,8 +115,8 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         tags: [...p.tags, ...p.deliverables, p.industry, 'Retail POS', 'Restaurant KDS'],
         targetSection: 'portfolio',
         targetElementId: `portfolio-item-${p.id}`,
-        priceOrHighlight: 'Dubai Enterprise Proven',
-        whatsappMessage: `Hi evonix technologies, I would like to book a private case study demo for: ${p.title}`,
+        priceOrHighlight: 'Production ERP & POS',
+        whatsappMessage: `Hi Evonix Technologies, I would like to book a private case study demo for: ${p.title}`,
       });
     });
 
@@ -132,7 +132,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'shop',
         targetElementId: `shop-product-${p.id}`,
         priceOrHighlight: p.priceEstimate,
-        whatsappMessage: `Hi evonix technologies, I would like to inquire about purchasing: ${p.name} (${p.category})`,
+        whatsappMessage: `Hi Evonix Technologies, I would like to inquire about purchasing: ${p.name} (${p.category})`,
       });
     });
 
@@ -164,11 +164,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         title: t.name,
         categoryLabel: `Tech: ${t.category}`,
         description: t.role,
-        tags: [...t.tags, 'Technologies We Use', 'Dubai Standard Tech'],
+        tags: [...t.tags, 'Technologies We Use', 'Enterprise Engineering'],
         targetSection: 'technologies',
         targetElementId: `tech-badge-${t.id}`,
         priceOrHighlight: 'Enterprise Stack',
-        whatsappMessage: `Hi evonix technologies, I would like to build a project using ${t.name}.`,
+        whatsappMessage: `Hi Evonix Technologies, I would like to build a project using ${t.name}.`,
       });
     });
 
@@ -180,11 +180,11 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         title: f.question,
         categoryLabel: `FAQ: ${f.highlightBadge || 'Q&A'}`,
         description: f.answer,
-        tags: [f.category, f.highlightBadge || 'FAQ', 'Dubai Transition', 'Doorstep', 'Pricing', 'Warranty'],
+        tags: [f.category, f.highlightBadge || 'FAQ', 'Sialkot HQ', 'UAE Delivery', 'Pricing', 'Warranty'],
         targetSection: 'faq',
         targetElementId: f.id,
         priceOrHighlight: f.highlightBadge || 'Verified Answer',
-        whatsappMessage: `Hi evonix technologies, I have a question regarding: ${f.question}`,
+        whatsappMessage: `Hi Evonix Technologies, I have a question regarding: ${f.question}`,
       });
     });
 
@@ -193,38 +193,38 @@ export const SearchModal: React.FC<SearchModalProps> = ({
       {
         id: 'reach-map',
         type: 'technology',
-        title: 'Global Reach: Dubai to Sialkot Technology Corridor',
+        title: 'Global Reach: Sialkot HQ & UAE/UK Operations',
         categoryLabel: 'Global Reach (D3.js Visualization)',
-        description: 'Interactive map visualization bridging 20+ years of Dubai enterprise experience with our modern Sialkot tech center.',
-        tags: ['Global Reach', 'Dubai', 'Sialkot', 'UAE', 'Pakistan', 'Map', 'Expansion', 'D3', 'Bridge'],
+        description: 'Interactive map connecting our Kotli Behram, Sialkot engineering headquarters with client deployments across Pakistan, UAE, UK, and USA.',
+        tags: ['Global Reach', 'Sialkot', 'UAE', 'UK', 'Pakistan', 'Map', 'Export ERP'],
         targetSection: 'reach',
         targetElementId: 'reach',
-        priceOrHighlight: '20+ Yrs UAE Bridge',
-        whatsappMessage: 'Hi evonix technologies, I am inquiring about your Dubai enterprise experience and Sialkot operations.',
+        priceOrHighlight: 'Sialkot HQ & UAE Desk',
+        whatsappMessage: 'Hi Evonix Technologies, I am inquiring about your software and ERP delivery across Sialkot and the UAE.',
       },
       {
         id: 'reach-dubai',
         type: 'technology',
-        title: 'Dubai Hub (UAE) – 20+ Years Enterprise DNA',
+        title: 'UAE & GCC Operations – Dubai, Sharjah & Abu Dhabi',
         categoryLabel: 'Global Reach: UAE Operations',
-        description: '2004 foundation in Dubai delivering banking-grade portals, cloud ERPs, and high-concurrency systems across GCC.',
+        description: 'Delivering UAE VAT 5% compliant POS systems, bilingual corporate sites, and PINT-AE ready cloud ERPs across Dubai, Sharjah, and Abu Dhabi.',
         tags: ['Dubai', 'UAE', 'Gulf', 'GCC', 'Abu Dhabi', 'Sharjah', 'Cloud ERP'],
         targetSection: 'reach',
         targetElementId: 'reach',
-        priceOrHighlight: '2004 – 2024+',
-        whatsappMessage: 'Hi evonix technologies, I would like to inquire about your Dubai legacy and enterprise cloud architecture.',
+        priceOrHighlight: 'UTC+4 Coverage',
+        whatsappMessage: 'Hi Evonix Technologies, I would like to inquire about software or ERP development for our UAE business.',
       },
       {
         id: 'reach-sialkot',
         type: 'technology',
-        title: 'Sialkot Tech Center – Pakistan Direct Expansion',
-        categoryLabel: 'Global Reach: Pakistan Hub',
-        description: 'SECP registered corporate tech center providing doorstep IT visits, export e-commerce for sports & surgical manufacturers, and genuine hardware lab.',
-        tags: ['Sialkot', 'Pakistan', 'Doorstep', 'SECP', 'Export ERP', 'Surgical', 'Sports Goods', 'Hardware Lab'],
+        title: 'Sialkot Headquarters – Kotli Behram, Pakistan',
+        categoryLabel: 'Global Reach: Pakistan HQ',
+        description: 'SECP registered software house in Kotli Behram, Sialkot building custom export ERPs, Evonix Hisaab Pro POS, and B2B websites.',
+        tags: ['Sialkot', 'Pakistan', 'Kotli Behram', 'SECP', 'Export ERP', 'Surgical', 'Sports Goods'],
         targetSection: 'reach',
         targetElementId: 'reach',
-        priceOrHighlight: 'Direct Expansion',
-        whatsappMessage: 'Hi evonix technologies, I would like to book a doorstep IT service or discuss software development in Sialkot.',
+        priceOrHighlight: 'Sialkot Headquarters',
+        whatsappMessage: 'Hi Evonix Technologies, I would like to discuss software or ERP development in Sialkot.',
       },
       {
         id: 'rma-tracker',
@@ -236,7 +236,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'live-repair-tracker',
         priceOrHighlight: 'Live Tracking',
-        whatsappMessage: 'Assalam-o-Alaikum evonix, I want to track my repair ticket status or submit a laptop.',
+        whatsappMessage: 'Assalam-o-Alaikum Evonix Technologies, I want to track my repair ticket status or submit a laptop.',
       },
       {
         id: 'hardware-gallery',
@@ -248,7 +248,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'hardware-repair-gallery',
         priceOrHighlight: 'Interactive Slider',
-        whatsappMessage: 'Assalam-o-Alaikum evonix, I saw your before/after micro-soldering gallery and have a hardware repair inquiry.',
+        whatsappMessage: 'Assalam-o-Alaikum Evonix Technologies, I saw your before/after micro-soldering gallery and have a hardware repair inquiry.',
       },
       {
         id: 'industrial-erp',
@@ -260,7 +260,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'sialkot-industrial-solutions',
         priceOrHighlight: 'Export Grade',
-        whatsappMessage: 'Assalam-o-Alaikum evonix, I would like to request an industrial ERP demo for my factory in Sialkot.',
+        whatsappMessage: 'Assalam-o-Alaikum Evonix Technologies, I would like to request an industrial ERP demo for my factory in Sialkot.',
       },
       {
         id: 'ebay-fee-calculator',
@@ -272,7 +272,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'ebay-fee-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your eBay Fee & Profit Calculator and would like to consult on my e-commerce business.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your eBay Fee & Profit Calculator and would like to consult on my e-commerce business.',
       },
       {
         id: 'schema-generator-tool',
@@ -284,7 +284,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'schema-generator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Advanced JSON-LD Schema Markup Generator and would like technical SEO consultation.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Advanced JSON-LD Schema Markup Generator and would like technical SEO consultation.',
       },
       {
         id: 'hs-code-lookup-tool',
@@ -296,7 +296,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'hs-code-lookup',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Global HS Code & Duty Lookup Engine and would like export consultation.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Global HS Code & Duty Lookup Engine and would like export consultation.',
       },
       {
         id: 'ecommerce-margin-calculator',
@@ -308,7 +308,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'ecommerce-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your E-Commerce Margin Calculator and would like to consult on our online business.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your E-Commerce Margin Calculator and would like to consult on our online business.',
       },
       {
         id: 'zero-database-invoice-hub',
@@ -337,7 +337,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'invoice-hub',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Global Micro-Invoice Generator for freelance and business billing.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Global Micro-Invoice Generator for freelance and business billing.',
       },
       {
         id: 'export-cbm-cargo-calculator',
@@ -349,19 +349,19 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'cbm-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Export CBM Calculator for our factory freight planning.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Export CBM Calculator for our factory freight planning.',
       },
       {
         id: 'dedicated-developer-cost-calculator',
         type: 'service',
         title: 'Dedicated Developer Cost Calculator (USA vs Offshore Savings)',
         categoryLabel: 'Free Serverless Tool',
-        description: 'Instant software developer rate calculator. Compare senior engineer rates in USA ($80/hr) vs evonix ($22/hr), saving up to 72% with zero recruiter fees and strict NDAs.',
+        description: 'Instant software developer rate calculator comparing USA ($80/hr) vs Evonix Technologies ($22/hr) offshore engineering teams with zero recruiter fees and strict NDAs.',
         tags: ['Developer Cost', 'Hire Developer', 'Cost to Hire Developer in India', 'Pune', 'Offshore', 'Software Engineer', 'Savings', 'Calculator', 'Remote Team'],
         targetSection: 'services',
         targetElementId: 'developer-cost-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am estimating dedicated software developer hiring costs using your calculator.',
+        whatsappMessage: 'Hello Evonix Technologies, I am estimating dedicated software developer hiring costs using your calculator.',
       },
       {
         id: 'ai-trip-planner-tool',
@@ -373,19 +373,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'ai-trip-planner',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your AI Trip Planner tool to generate a travel itinerary.',
-      },
-      {
-        id: 'ai-travel-tools-guide',
-        type: 'blog',
-        title: '10 Best AI Tools Name for Travel Itinerary (2026 Ultimate Guide)',
-        categoryLabel: 'Editorial Guide & Benchmarks',
-        description: 'Detailed comparison of top AI travel tools: Wonderplan, Roam Around, Curiosio, Mindtrip, iPlan.ai, Tripnotes, and Evonixtec AI Trip Planner.',
-        tags: ['Travel Itinerary', 'AI Tools', 'Travel Guide', 'Best AI Tools for Travel', 'Wonderplan', 'Roam Around', 'Itinerary AI', 'Blog', 'Guide'],
-        targetSection: 'blogs',
-        targetElementId: 'ai-travel-tools',
-        priceOrHighlight: 'Comprehensive Guide',
-        whatsappMessage: 'Hello evonix, I read your 10 Best AI Tools for Travel Itinerary guide.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your AI Trip Planner tool to generate a travel itinerary.',
       },
       {
         id: 'tiktok-shop-fee-calculator',
@@ -397,7 +385,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'tiktok-shop-fee-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your TikTok Shop Fee Calculator and would like to consult on my e-commerce brand.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your TikTok Shop Fee Calculator and would like to consult on my e-commerce brand.',
       },
       {
         id: 'amazon-fba-calculator',
@@ -409,7 +397,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'amazon-fba-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Amazon FBA Calculator and would like to discuss cross-border export fulfillment.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Amazon FBA Calculator and would like to discuss cross-border export fulfillment.',
       },
       {
         id: 'shopify-fee-calculator',
@@ -421,7 +409,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'shopify-fee-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Shopify Fee Calculator and would like to build an online store.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Shopify Fee Calculator and would like to build an online store.',
       },
       {
         id: 'stripe-fee-calculator',
@@ -433,7 +421,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'stripe-fee-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Stripe Fee Calculator and would like to consult on international payment setups.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Stripe Fee Calculator and would like to consult on international payment setups.',
       },
       {
         id: 'temu-seller-calculator',
@@ -445,7 +433,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'temu-seller-calculator',
         priceOrHighlight: '100% Free Tool',
-        whatsappMessage: 'Hello evonix, I am using your Temu Seller Calculator and would like to consult on export manufacturing.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Temu Seller Calculator and would like to consult on export manufacturing.',
       },
       {
         id: 'trend-intelligence-suite',
@@ -457,7 +445,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'trend-intelligence-suite',
         priceOrHighlight: 'V15 Pro Engine',
-        whatsappMessage: 'Hello evonix, I am using your Trend Intelligence Suite and want to activate Pro license.',
+        whatsappMessage: 'Hello Evonix Technologies, I am using your Trend Intelligence Suite and want to activate Pro license.',
       },
       {
         id: 'sialkot-export-erp-suite',
@@ -467,9 +455,9 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         description: 'Complete production workflow, job cards, WeBOC customs packing lists, MDR UDI barcode marking, and offline resilience.',
         tags: ['ERP', 'Sialkot Export ERP', 'Surgical ERP', 'Leather Software', 'Sports Goods', 'Factory Management', 'Customs WeBOC'],
         targetSection: 'services',
-        targetElementId: 'sialkot-export-erp',
+        targetElementId: 'sialkot-industrial-export-erp',
         priceOrHighlight: 'Industrial Grade',
-        whatsappMessage: 'Hello evonix, I would like to schedule an on-site demo of the Sialkot Export ERP Suite.',
+        whatsappMessage: 'Hello Evonix Technologies, I would like to schedule an on-site demo of the Sialkot Export ERP Suite.',
       },
       {
         id: 'desktop-installation-guide',
@@ -481,7 +469,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'services',
         targetElementId: 'installation-guide',
         priceOrHighlight: 'Documentation',
-        whatsappMessage: 'Hello evonix, I need assistance with desktop POS installation.',
+        whatsappMessage: 'Hello Evonix Technologies, I need assistance with desktop POS installation.',
       }
     );
 
@@ -491,7 +479,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         id: `testimonial-${test.id}`,
         type: 'portfolio',
         title: `${test.clientName} (${test.flag} ${test.location}) – ${test.company}`,
-        categoryLabel: `Client Review: ${test.region === 'dubai' ? 'Dubai Enterprise' : 'Sialkot Business'}`,
+        categoryLabel: `Client Review: ${test.region === 'dubai' ? 'UAE Client' : 'Sialkot Business'}`,
         description: `"${test.quote.slice(0, 140)}..." – Scope: ${test.projectContext.serviceType}`,
         tags: [
           'Review',
@@ -506,12 +494,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         ],
         targetSection: 'testimonials',
         targetElementId: 'testimonials',
-        priceOrHighlight: `${test.rating}.0 ★ Verified`,
-        whatsappMessage: `Hi evonix technologies, I saw the client review from ${test.company} and would like to discuss a similar project.`,
+        priceOrHighlight: 'Verified Client',
+        whatsappMessage: `Hi Evonix Technologies, I saw the client review from ${test.company} and would like to discuss a similar project.`,
       });
     });
 
-    // 8. 60 SEO Technical Blogs & Guides
+    // 8. SEO Technical Blogs & Guides
     ALL_BLOGS.forEach((b) => {
       items.push({
         id: `blog-${b.id}`,
@@ -523,7 +511,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
         targetSection: 'blogs',
         targetElementId: 'blogs',
         priceOrHighlight: b.readTime,
-        whatsappMessage: `Hi evonix technologies, I am reading your article: ${b.title}`,
+        whatsappMessage: `Hi Evonix Technologies, I am reading your article: ${b.title}`,
       });
     });
 
@@ -607,12 +595,12 @@ export const SearchModal: React.FC<SearchModalProps> = ({
   const popularSearches = [
     'POS Systems',
     'Website Development',
-    'Laptop Repair',
+    'Export ERP',
+    'Evonix Hisaab Pro',
+    'Sialkot Software House',
+    'UAE Software Delivery',
     'Thermal Printer',
-    'On-Site Sialkot',
-    'Dubai Clients',
-    'SSD Upgrade',
-    'Restaurant Software',
+    'Etsy Fee Calculator',
   ];
 
   if (!isOpen) return null;
@@ -756,7 +744,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
             }`}
           >
             <Globe className="w-3.5 h-3.5" />
-            Dubai & UAE Portfolio (7)
+            Portfolio & Case Studies (7)
           </button>
           <button
             onClick={() => {
@@ -923,7 +911,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({
 
                       <a
                         href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
-                          item.whatsappMessage || `Hi evonix technologies, inquiring about: ${item.title}`
+                          item.whatsappMessage || `Hi Evonix Technologies, inquiring about: ${item.title}`
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

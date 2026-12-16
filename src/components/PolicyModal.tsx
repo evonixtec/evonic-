@@ -141,7 +141,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policyType, onClose })
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-500 font-mono mt-0.5">
-                  Evonix Technologies (SECP SMC-Pvt Ltd) • Sialkot & Dubai • Version 2026.10
+                  Evonix Technologies (SECP SMC-Pvt Ltd) • Kotli Behram, Sialkot, Pakistan • Version 2026.10
                 </p>
               </div>
             </div>

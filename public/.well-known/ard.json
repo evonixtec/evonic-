@@ -5,7 +5,7 @@
       "identifier": "urn:air:evonixtec.com:tools:invoice-generator",
       "displayName": "Global Micro-Invoice Generator",
       "type": "text/html",
-      "url": "https://www.evonixtec.com/invoice",
+      "url": "https://www.evonixtec.com/tools/invoice-generator",
       "description": "Client-side commercial and tax invoice generator with Code128 barcodes and multi-currency support.",
       "representativeQueries": [
         "Create export commercial invoice",
@@ -21,7 +21,7 @@
       "identifier": "urn:air:evonixtec.com:tools:cbm-calculator",
       "displayName": "B2B Industrial CBM & Freight Engine",
       "type": "text/html",
-      "url": "https://www.evonixtec.com/cbm-calculator",
+      "url": "https://www.evonixtec.com/tools/export-cbm-calculator",
       "description": "Volumetric weight and container stuffing calculator for air and sea freight consignments.",
       "representativeQueries": [
         "Calculate CBM cargo volume",
@@ -37,7 +37,7 @@
       "identifier": "urn:air:evonixtec.com:tools:ecommerce-calculator",
       "displayName": "E-Commerce Margin & COD Simulator",
       "type": "text/html",
-      "url": "https://www.evonixtec.com/ecommerce-calculator",
+      "url": "https://www.evonixtec.com/tools/ecommerce-margin-calculator",
       "description": "Courier cash-on-delivery tariffs, RTO loss simulation, and target CAC/ROAS margin solver.",
       "representativeQueries": [
         "Calculate e-commerce COD profit margin",
@@ -53,7 +53,7 @@
       "identifier": "urn:air:evonixtec.com:tools:repair-tracker",
       "displayName": "Live RMA Bench Repair Tracker",
       "type": "text/html",
-      "url": "https://www.evonixtec.com/live-repair-tracker",
+      "url": "https://www.evonixtec.com/tools/live-repair-tracker",
       "description": "Real-time hardware maintenance and motherboard diagnostic repair status lookup.",
       "representativeQueries": [
         "Track hardware repair ticket status",
@@ -69,7 +69,7 @@
       "identifier": "urn:air:evonixtec.com:tools:printer-diagnostics",
       "displayName": "Thermal Receipt Printer Diagnostic Engine",
       "type": "text/html",
-      "url": "https://www.evonixtec.com/printer-diagnostics",
+      "url": "https://www.evonixtec.com/tools/printer-diagnostics",
       "description": "Diagnostic wizard for ESC/POS, TSC, and Zebra barcode and receipt printers.",
       "representativeQueries": [
         "Fix thermal receipt printer cutter jam",
@@ -83,16 +83,15 @@
     {
       "@context": "https://schema.org",
       "identifier": "urn:air:evonixtec.com:tools:ai-trip-planner",
-      "displayName": "Evonixtec AI Trip Planner & Travel Tools",
+      "displayName": "Evonix Technologies AI Trip Planner",
       "type": "text/html",
       "url": "https://www.evonixtec.com/tools/ai-trip-planner",
-      "description": "Interactive day-by-day vacation itinerary planner and hotel booking deals for Dubai, Tokyo, and global destinations.",
+      "description": "Interactive day-by-day vacation itinerary planner for Tokyo, London, Paris, Istanbul, and global destinations.",
       "representativeQueries": [
         "Plan vacation itinerary with AI",
-        "AI tools for travel itinerary and hotels",
-        "Dubai hotel booking alliance discount"
+        "Day-by-day travel schedule generator"
       ],
-      "tags": ["travel", "itinerary", "vacation", "hotels", "ai-planner"],
+      "tags": ["travel", "itinerary", "vacation", "ai-planner"],
       "capabilities": ["ItineraryGeneration", "TravelPlanning"],
       "version": "2.0.0",
       "updatedAt": "2026-11-12T00:00:00Z"

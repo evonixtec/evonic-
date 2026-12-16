@@ -43,23 +43,23 @@ const HUBS: Record<'dubai' | 'sialkot', HubInfo> = {
     city: 'Dubai',
     country: 'United Arab Emirates',
     flag: '🇦🇪',
-    role: 'Enterprise Legacy & Cloud Infrastructure Origin',
-    established: '2004 – 20+ Years Enterprise Service',
+    role: 'GCC Regional Client & Cloud Operations Hub',
+    established: 'Active UAE, GCC & International Delivery',
     coordinates: [55.2708, 25.2048],
     coordsLabel: '25.2048° N, 55.2708° E',
-    badge: '20+ Years UAE Proven',
+    badge: 'UAE & GCC Operations',
     description:
-      'Where evonix technologies laid its foundational engineering DNA. Over two decades of delivering high-concurrency cloud ERPs, fintech portals, and hospitality management systems across Dubai Internet City, Business Bay, and Abu Dhabi.',
+      'Supporting Evonix Technologies clients across the UAE and GCC with high-concurrency cloud ERPs, fintech portals, VAT-ready POS platforms, and bilingual business websites in Dubai, Sharjah, and Abu Dhabi.',
     highlights: [
-      'UAE Banking & Commercial grade cybersecurity auditing',
-      'Over 100+ mission-critical portals & ERP deployments',
-      'International ISO & Gulf data privacy protocols',
-      'Continuous 24/7 global cloud infrastructure management',
+      'UAE VAT 5% & PINT-AE e-invoicing readiness',
+      'Custom cloud ERPs, B2B portals & mobile platforms',
+      'Full GCC business hours (UTC+4) engineering overlap',
+      'Continuous 24/7 cloud infrastructure management',
     ],
     metrics: [
-      { label: 'GCC Experience', value: '20+ Years' },
-      { label: 'Uptime Standard', value: '99.99%' },
-      { label: 'Client Retention', value: '96%' },
+      { label: 'Delivery Hours', value: 'UTC+4 Overlap' },
+      { label: 'Uptime SLA', value: '99.9%' },
+      { label: 'Primary Market', value: 'UAE & GCC' },
     ],
     accentColor: '#38bdf8', // Cyan
   },
@@ -68,23 +68,23 @@ const HUBS: Record<'dubai' | 'sialkot', HubInfo> = {
     city: 'Sialkot',
     country: 'Punjab, Pakistan',
     flag: '🇵🇰',
-    role: 'Corporate Tech Center, Doorstep IT & Export Systems',
-    established: '2024 Expansion – SECP Registered SMC',
+    role: 'Primary Software House, ERP/POS Hub & Hardware Lab',
+    established: 'Kotli Behram HQ – SECP Registered SMC',
     coordinates: [74.5229, 32.4945],
     coordsLabel: '32.4945° N, 74.5229° E',
-    badge: 'Direct Sialkot Expansion',
+    badge: 'Sialkot Headquarters',
     description:
-      'Bringing authentic Dubai enterprise engineering directly to Pakistan. Custom export web platforms for sports & surgical manufacturers, offline-first retail POS setups, and certified doorstep hardware & chip-level repair lab.',
+      'Headquartered in Kotli Behram, Sialkot. Building custom export ERP software for surgical, sports & leather manufacturers, offline-first Evonix Hisaab Pro POS setups, and fast e-commerce websites for Pakistan, UAE & UK.',
     highlights: [
       'SECP Registered Single Member Company (IT Sector)',
-      'Doorstep technician dispatch across Sialkot in 2-4 hours',
-      'Turnkey POS & barcode systems for retail shops & supermarkets',
-      'Zero-Charge-If-Unresolved transparent hardware guarantee',
+      'On-site deployment across Sialkot, Daska, Sambrial & Wazirabad',
+      'Evonix Hisaab Pro offline POS across 7 editions (45 configurations)',
+      '100% source code & local database ownership options',
     ],
     metrics: [
-      { label: 'Doorstep Response', value: '2-4 Hours' },
-      { label: 'Service Guarantee', value: 'PKR 0 Risk' },
-      { label: 'Local Sialkot Lab', value: 'Fully Equipped' },
+      { label: 'Support Response', value: '< 2 Hours' },
+      { label: 'Free Trial', value: '14 Days' },
+      { label: 'Sialkot Office', value: 'Kotli Behram' },
     ],
     accentColor: '#34d399', // Emerald
   },
@@ -120,9 +120,9 @@ const MILESTONES = [
   },
   {
     year: '2024+',
-    title: 'Sialkot Tech Center Expansion',
-    location: 'Sialkot, Pakistan',
-    description: 'Officially launched evonix technologies in Sialkot with SECP incorporation, transferring 20+ years of Dubai expertise to local businesses and exporters.',
+    title: 'Evonix Technologies Sialkot HQ',
+    location: 'Kotli Behram, Sialkot',
+    description: 'Established Evonix Technologies in Sialkot with SECP registration, delivering custom software, Evonix Hisaab Pro POS, and export ERP systems across Pakistan, UAE, UK, and USA.',
   },
 ];
 
@@ -485,8 +485,8 @@ export const GlobalReach: React.FC<GlobalReachProps> = ({ onOpenQuote, onNavigat
       const labelY = isDubai ? -22 : -24;
       const labelG = hubG.append('g').attr('transform', `translate(0, ${labelY})`);
 
-      const labelText = isDubai ? 'DUBAI HUB (20+ Yrs)' : 'SIALKOT TECH CENTER';
-      const labelWidth = isDubai ? 130 : 142;
+      const labelText = isDubai ? 'UAE & GCC DESK' : 'SIALKOT HQ';
+      const labelWidth = isDubai ? 120 : 108;
 
       labelG
         .append('rect')
@@ -527,15 +527,15 @@ export const GlobalReach: React.FC<GlobalReachProps> = ({ onOpenQuote, onNavigat
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700">
             <Globe2 className="w-3.5 h-3.5 text-red-600" />
-            <span>International Technology Corridor</span>
+            <span>Sialkot HQ · Pakistan, UAE &amp; UK Delivery</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Global Reach: Dubai to Sialkot
+            Global Reach: Sialkot HQ &amp; UAE Delivery
           </h2>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Bridging 20+ years of high-concurrency enterprise IT experience in the United Arab Emirates with our modern tech center in Sialkot, Pakistan.
+            Built in Kotli Behram, Sialkot—delivering Evonix Hisaab Pro ERP/POS, custom export software, and cloud websites for businesses across Pakistan, the UAE, and the UK.
           </p>
 
           {/* View Mode Switcher */}
@@ -561,7 +561,7 @@ export const GlobalReach: React.FC<GlobalReachProps> = ({ onOpenQuote, onNavigat
               }`}
             >
               <Clock className="w-3.5 h-3.5" />
-              <span>20-Year Evolution (2004–2026)</span>
+              <span>Engineering Timeline</span>
             </button>
 
             <button
@@ -573,7 +573,7 @@ export const GlobalReach: React.FC<GlobalReachProps> = ({ onOpenQuote, onNavigat
               }`}
             >
               <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Dubai Standard Parity</span>
+              <span>Engineering Parity</span>
             </button>
           </div>
         </div>
@@ -847,31 +847,31 @@ export const GlobalReach: React.FC<GlobalReachProps> = ({ onOpenQuote, onNavigat
           </div>
         )}
 
-        {/* Tab 3: Dubai Standard Parity Comparison */}
+        {/* Tab 3: Engineering Quality Parity Comparison */}
         {activeTab === 'standards' && (
           <div className="max-w-5xl mx-auto rounded-3xl bg-slate-900/70 border border-slate-800 p-6 sm:p-10 shadow-2xl backdrop-blur-xl">
             <div className="text-center max-w-2xl mx-auto mb-10 space-y-2">
-              <h3 className="text-2xl font-bold text-white">100% Quality Parity: No Dilution</h3>
+              <h3 className="text-2xl font-bold text-white">100% Quality Parity Across Every Market</h3>
               <p className="text-xs sm:text-sm text-slate-400">
-                Comparing what was built for corporate UAE clients with what evonix delivers to Sialkot businesses today.
+                The same engineering standards Evonix Technologies delivers to UAE and UK clients applied across Sialkot businesses today.
               </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Dubai Corporate Benchmark */}
+              {/* UAE & International Benchmark */}
               <div className="p-6 rounded-2xl bg-slate-950/90 border border-cyan-800/40 space-y-4">
                 <div className="flex items-center gap-2.5 text-cyan-400 font-bold text-sm">
                   <span>🇦🇪</span>
-                  <span>DUBAI & UAE BENCHMARK</span>
+                  <span>UAE &amp; GLOBAL CLIENT DELIVERY</span>
                 </div>
                 <ul className="space-y-3 text-xs text-slate-300">
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
-                    <span><strong>High Concurrency Cloud:</strong> Built for multi-branch hotels and banking portals handling tens of thousands of active sessions.</span>
+                    <span><strong>High Concurrency Cloud:</strong> Built for multi-branch retail chains and business portals handling high daily transaction volumes.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
-                    <span><strong>Original Component Sourcing:</strong> Direct enterprise distributor supply chains across Dubai computer plazas (Al Ain Centre).</span>
+                    <span><strong>40-Point Bench Hardware Verification:</strong> Every workstation, terminal, and peripheral passes stress testing before delivery.</span>
                   </li>
                   <li className="flex items-start gap-2">
                     <CheckCircle2 className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
@@ -913,17 +913,17 @@ export const GlobalReach: React.FC<GlobalReachProps> = ({ onOpenQuote, onNavigat
 
             <div className="mt-8 p-4 rounded-2xl bg-gradient-to-r from-cyan-950/50 via-slate-900 to-emerald-950/50 border border-slate-800 text-center">
               <p className="text-xs text-slate-300">
-                Experience the Dubai difference in Sialkot today. Book an on-site technician or request a tailored software consultation.
+                Work directly with our Sialkot software engineering team. Book a live Evonix Hisaab Pro demo or request a custom project consultation.
               </p>
               <div className="mt-3 flex justify-center gap-3">
                 <button
-                  onClick={() => onOpenQuote && onOpenQuote('On-Site Home & Office Service')}
+                  onClick={() => onOpenQuote && onOpenQuote('Sialkot On-Site Software Consultation')}
                   className="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold transition-all cursor-pointer"
                 >
-                  Book Sialkot Doorstep Visit
+                  Book Sialkot Consultation
                 </button>
                 <button
-                  onClick={() => onOpenQuote && onOpenQuote('Dubai Standard Web / Software Project')}
+                  onClick={() => onOpenQuote && onOpenQuote('Custom Web / ERP Software Project')}
                   className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-semibold transition-all cursor-pointer"
                 >
                   Request Web / ERP Proposal

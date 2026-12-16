@@ -4,14 +4,14 @@ export const FRESH_HUMAN_BLOGS: BlogPost[] = [
   {
     id: 'blog-pos-software-in-sialkot',
     slug: 'pos-software-in-sialkot',
-    title: 'POS Software in Sialkot - Price, Features & Installation in 2026 | EVONIX Tech Guide',
+    title: 'POS Software in Sialkot - Price, Features & Installation in 2026 | Evonix Technologies Guide',
     category: 'software-dev',
     categoryLabel: 'Point of Sale & Retail Automation',
-    excerpt: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 15000 - 85000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 0002',
+    excerpt: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 15,000 - 85,000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 0002',
     readTime: '5 min read',
     publishedDate: '2026-10-17T10:00:00+00:00',
     author: {
-      name: 'Raza - Lead POS Engineer at EVONIXTEC',
+      name: 'Raza - Lead POS Engineer at Evonix Technologies',
       role: 'Enterprise POS Systems Specialist',
     },
     tags: [
@@ -25,8 +25,8 @@ export const FRESH_HUMAN_BLOGS: BlogPost[] = [
       'Rangpura',
       'Shahabpura'
     ],
-    metaTitle: 'POS Software in Sialkot - Price, Features & Installation 2026 | EVONIXTEC',
-    metaDescription: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 1500 - 85000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 0002',
+    metaTitle: 'POS Software in Sialkot - Price, Features & Installation 2026 | Evonix Technologies',
+    metaDescription: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 15,000 - 85,000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 0002',
     targetKeywords: [
       'POS software in Sialkot',
       'billing software Sialkot',
@@ -41,9 +41,9 @@ export const FRESH_HUMAN_BLOGS: BlogPost[] = [
       { label: 'Barcode Hardware Shop', targetSection: 'shop', anchorText: 'Barcode Printer and Scanner Shop in Sialkot' }
     ],
     content: `
-# POS Software in Sialkot - Price, Features & Installation in 2026 | EVONIX Tech Guide
+# POS Software in Sialkot - Price, Features & Installation in 2026 | Evonix Technologies Guide
 
-**Key Summary:** Looking for POS software in Sialkot? EVONIXTEC provides offline POS billing, barcode inventory, and touch POS setup for retail, leather, hardware and wholesale shops in Kotli Behram, Rangpura, Shahabpura with same-day installation.
+**Key Summary:** Looking for POS software in Sialkot? Evonix Technologies provides offline POS billing, barcode inventory, and touch POS setup for retail, leather, hardware and wholesale shops in Kotli Behram, Rangpura, Shahabpura with same-day installation.
 
 ## The Chaos of Manual Khata System in Sialkot Shops
 
@@ -51,9 +51,9 @@ In Sialkot markets like Rangpura, Kotli Behram, Shahabpura, and Sialkot Cantt, t
 
 For leather traders who sell by square-footage, hardware shops selling by meter, and mobile shops tracking IMEI, a normal billing software fails.
 
-## Professional POS Solution Engineered by EVONIXTEC
+## Professional POS Solution Engineered by Evonix Technologies
 
-Founded with 20+ years of enterprise experience in Dubai, UAE, EVONIXTEC brings international engineering standards to Sialkot.
+Founded with 20+ years of enterprise IT engineering across the UAE and Pakistan, Evonix Technologies brings structured software reliability to Sialkot.
 
 **What You Get in Our Sialkot POS Package:**
 
@@ -67,11 +67,11 @@ Founded with 20+ years of enterprise experience in Dubai, UAE, EVONIXTEC brings 
 
 **5. Credit Ledger & WhatsApp Reminders:** Built-in customer udhar khata with auto SMS and WhatsApp reminders for outstanding market credit.
 
-**6. Profit & Supplier Reports:** Know which batch gave you more profit and which supplier gave you cheaper rate. Check our field guides on [Garments Shop POS Software in Sialkot](/blog/retail-pos-software-rangpura-bazar-sialkot-garments) and [Sialkot Export Factory ERP](/sialkot-export-erp).
+**6. Profit & Supplier Reports:** Know which batch gave you more profit and which supplier gave you cheaper rate. Check our field guides on [Garments Shop POS Software in Sialkot](/blog/retail-pos-software-rangpura-bazar-sialkot-garments) and [Sialkot Industrial Export ERP](/sialkot-industrial-export-erp).
 
 ### POS Software Price in Sialkot 2026
 
-At EVONIXTEC, we have transparent pricing for every shop size:
+At Evonix Technologies, we have transparent pricing for every shop size:
 
 * **Starter Package (Small Retail):** PKR 15,000 - Includes offline billing software + training
 * **Professional Package (Leather/Hardware):** PKR 35,000 - Includes software + barcode printer + scanner
@@ -97,20 +97,20 @@ Want to see how we help sports industry? Read [Sports Goods Shop POS Software Si
 
 Many local traders ask us on WhatsApp **how to start an etsy shop** alongside their counter sales. Some wonder if they need a paid **etsy course** or if an **etsy uk only Account open** is better for GBP payouts.
 
-Others ask if sourcing from **ali express** is acceptable, or whether international buyers feel **is etsy safe to buy from**. We always advise sellers to focus on genuine local crafting, use an **etsy uk only** focus if targeting Britain, and calculate exact margins using our [Free Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator). Check our complete [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
+Others ask if sourcing from **ali express** is acceptable, or whether international buyers feel **is etsy safe to buy from**. We always advise sellers to focus on genuine local crafting, use an **etsy uk only** focus if targeting Britain, and calculate exact margins using our [Free Etsy Fee Calculator](https://www.evonixtec.com/tools/etsy-fee-calculator). Check our complete [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
 
-### Verified Client Testimonial (Kotli Behram, Sialkot)
+### Verified Client Feedback (Kotli Behram, Sialkot)
 
-"EVONIXTEC installed touch POS and barcode system in our hardware store in Kotli Behram. Earlier we had daily stock mismatches. Now billing is 3 times faster and we know exactly how much stock is left batch-wise."
+"Evonix Technologies installed touch POS and barcode system in our hardware store in Kotli Behram. Earlier we had daily stock mismatches. Now billing is 3 times faster and we know exactly how much stock is left batch-wise."
 
-Client: Sheikh Zubair, Owner, Zubair Leather Accessories, Rangpura, Sialkot (★★★★★ 5.0)
-Also Served: Ahmed Traders, Kotli Behram (★★★★★ 5.0)
+Client: Sheikh Zubair, Owner, Zubair Leather Accessories, Rangpura, Sialkot
+Also Served: Ahmed Traders, Kotli Behram
 
-### Why Choose EVONIXTEC for POS in Sialkot?
+### Why Choose Evonix Technologies for POS in Sialkot?
 
 * **Same Day Installation:** We install in Kotli Behram, Rangpura, Shahabpura, Daska Road, Sambrial within 24 hours.
 * **Local Support:** We are in Sialkot, not in Lahore or Karachi. Call and we are at your shop.
-* **20+ Years Dubai Experience:** Enterprise grade engineering, not local student software.
+* **20+ Years UAE Experience:** Enterprise-grade engineering, not local student software.
 * **Free Training & Data Migration:** We transfer your old khata data to new software for free.
 
 ### FAQs - POS Software in Sialkot
@@ -132,7 +132,7 @@ Yes, we have [Surgical Instruments POS with export packing list](/blog/sialkot-s
 Stop losing money on manual khata. Get professional POS billing system in Sialkot today.
 
 **Call for Free Demo:** +92 326 324 0002
-**Visit Us:** EVONIX Technologies, Kotli Behram, Sialkot, Punjab 51310, PK
+**Visit Us:** Evonix Technologies, Kotli Behram, Sialkot, Punjab 51310, PK
 **Email:** info@evonixtec.com
 **Hours:** Mon-Sat: 09:00-20:00
 
@@ -140,7 +140,7 @@ Related Services: [Barcode Printer and Scanner Shop in Sialkot](/shop) | [Wholes
 
 ---
 **Author Bio:**
-Written by **Raza - Lead POS Engineer at EVONIXTEC**. With 20+ years of enterprise POS experience from Dubai, UAE, Raza has implemented 500+ POS systems across Sialkot's leather, hardware, and retail markets. Specializes in offline billing architecture and rugged hardware integration.
+Written by **Raza - Lead POS Engineer at Evonix Technologies**. With 20+ years of enterprise POS experience in the UAE and Pakistan, Raza has implemented POS systems across Sialkot's leather, hardware, and retail markets, specializing in offline billing architecture and rugged hardware integration.
 `
   },
   {
@@ -213,10 +213,10 @@ Enjoy 100% free access across all tools on Evonix. No payment, credit card, or l
   {
     id: 'blog-upcoming-software-pipeline-2026',
     slug: 'driving-digital-efficiency-upcoming-software-utility-pipeline-evonix-technologies',
-    title: 'Driving Digital Efficiency: Announcing the Complete Upcoming Software Utility Pipeline at evonix technologies',
+    title: 'Driving Digital Efficiency: Announcing the Complete Upcoming Software Utility Pipeline at Evonix Technologies',
     category: 'software-dev',
     categoryLabel: 'Enterprise Software & Utilities',
-    excerpt: 'Following our zero-database invoice generator, evonix technologies announces a 9-tool software pipeline for exporters, developers, and online stores.',
+    excerpt: 'Following our zero-database invoice generator, Evonix Technologies announces a 9-tool software pipeline for exporters, developers, and online stores.',
     readTime: '4 min read',
     publishedDate: '2026-10-02',
     author: {
@@ -230,22 +230,22 @@ Enjoy 100% free access across all tools on Evonix. No payment, credit card, or l
       'Export CBM Calculator',
       'SECP Name Checker',
       'Zero-Database Utilities',
-      'evonix technologies'
+      'Evonix Technologies'
     ],
-    metaTitle: 'Upcoming Software Utility Pipeline Announcement | evonix technologies',
-    metaDescription: 'evonix technologies announces 9 serverless business tools including an AI prompt builder, export CBM carton calculator, and SECP name search engine.',
+    metaTitle: 'Upcoming Software Utility Pipeline Announcement | Evonix Technologies',
+    metaDescription: 'Evonix Technologies announces 9 serverless business tools including an AI prompt builder, export CBM carton calculator, and SECP name search engine.',
     targetKeywords: [
-      'evonix technologies software pipeline',
+      'Evonix Technologies software pipeline',
       'zero database tools sialkot',
       'export packing cbm calculator',
       'secp company name search tool'
     ],
     internalLinks: [
       { label: 'Try Live Invoice Hub', targetSection: 'services', anchorText: 'Open Zero-Database Invoice Hub' },
-      { label: 'Contact Tech Lab', targetSection: 'contact', anchorText: 'Talk to evonix technologies team' },
+      { label: 'Contact Tech Lab', targetSection: 'contact', anchorText: 'Talk to Evonix Technologies team' },
     ],
     content: `
-At evonix technologies, we build clean and practical software tools. We want to remove everyday administrative headaches for local businesses, remote workers, and busy digital agencies.
+At Evonix Technologies, we build clean and practical software tools. We want to remove everyday administrative headaches for local businesses, remote workers, and busy digital agencies.
 
 Following our zero-database invoice generator launch, our engineering team is expanding the entire platform. Here is the full roadmap of what we are releasing over the next 10 to 15 days.
 
@@ -284,7 +284,7 @@ A thermal printing and barcode generator engineered for Sialkot export packing a
 A quick graphic tool that turns customer reviews and WhatsApp messages into attractive marketing cards ready to post online without touching Photoshop.
 
 **9. E-Commerce Profit & Courier Shipping Margin Calculator (Production Ready)**
-A dedicated cash-flow utility designed for independent digital sellers to run comprehensive unit-economics checks, factoring in product cost prices, target sales margins, courier shipping fees, and COD management deductions in real-time. Live now on evonix technologies under Margin Calc.
+A dedicated cash-flow utility designed for independent digital sellers to run comprehensive unit-economics checks, factoring in product cost prices, target sales margins, courier shipping fees, and COD management deductions in real-time. Live now on Evonix Technologies under Margin Calc.
 
 ---
 
@@ -292,7 +292,7 @@ A dedicated cash-flow utility designed for independent digital sellers to run co
 
 Every single tool runs serverless directly in your browser. There are no tracking scripts, no password sign-ups, and zero databases saving your private records.
 
-We will roll out these modules step by step over the next two weeks. You can check out our live tools matrix anytime on the evonix technologies website.
+We will roll out these modules step by step over the next two weeks. You can check out our live tools matrix anytime on the Evonix Technologies website.
     `,
   },
   {
@@ -309,7 +309,7 @@ We will roll out these modules step by step over the next two weeks. You can che
       role: 'Hardware Bench Technician',
     },
     tags: ['Thermal Printer', 'Receipt Printer', 'POS Hardware', 'Printer Repair', 'Sialkot Retail'],
-    metaTitle: 'Thermal Receipt Printer Faded Lines Fix | evonix Blog',
+    metaTitle: 'Thermal Receipt Printer Faded Lines Fix | Evonix Technologies Blog',
     metaDescription: 'Easy steps to fix faint thermal receipts, paper jams, and dirty thermal heads on Xprinter, Rongta, and Epson POS printers in retail shops.',
     targetKeywords: ['thermal printer repair sialkot', 'receipt printer faded print fix', 'pos machine printer jam'],
     internalLinks: [
@@ -348,7 +348,7 @@ If the printer makes grinding noises or the auto-cutter gets stuck halfway, the 
       role: 'Lead Systems Engineer',
     },
     tags: ['Laptop Overheating', 'Thermal Paste', 'Laptop Servicing', 'Motherboard Care', 'Sialkot Cantt'],
-    metaTitle: 'Why Laptops Overheat & Shut Down Suddenly | evonix Blog',
+    metaTitle: 'Why Laptops Overheat & Shut Down Suddenly | Evonix Technologies Blog',
     metaDescription: 'Simple guide explaining laptop fan noise, heat shutdowns, and why replacing dried factory thermal paste saves your Core i5 and i7 motherboard.',
     targetKeywords: ['laptop overheating fix sialkot', 'laptop fan cleaning service', 'laptop thermal paste replacement'],
     internalLinks: [
@@ -388,7 +388,7 @@ Between your CPU chip and the copper heatsink sits a thin layer of thermal compo
       role: 'Chief Hardware Engineer',
     },
     tags: ['Desktop PC', 'Power Supply', 'Load Shedding', 'Factory IT', 'Hardware Repair'],
-    metaTitle: 'Desktop PC Dead After Power Cut? Simple Fixes | evonix Blog',
+    metaTitle: 'Desktop PC Dead After Power Cut? Simple Fixes | Evonix Technologies Blog',
     metaDescription: 'Step-by-step troubleshooting for office and factory desktop computers that refuse to power on after generator changeover or voltage spikes.',
     targetKeywords: ['desktop pc not turning on sialkot', 'computer power supply repair', 'factory computer maintenance sialkot'],
     internalLinks: [
@@ -431,7 +431,7 @@ Always ensure your office and billing PCs are connected through a grounded AVR (
       role: 'Lead Systems Engineer',
     },
     tags: ['POS Software', 'Offline First', 'Retail Billing', 'Software Development', 'Web Architecture'],
-    metaTitle: 'Why Retail POS Needs Offline-First Architecture | evonix Blog',
+    metaTitle: 'Why Retail POS Needs Offline-First Architecture | Evonix Technologies Blog',
     metaDescription: 'Learn why cloud-only POS systems cause long queues during internet outages and how local offline IndexedDB sync solves retail downtime.',
     targetKeywords: ['pos software sialkot', 'offline billing system pakistan', 'retail software development sialkot'],
     internalLinks: [
@@ -447,7 +447,7 @@ If your point-of-sale system is built on standard cloud-only software, your cash
 Traditional web developers often build apps that send an HTTP request to an overseas cloud server for every single barcode scanned. If a fiber line gets cut down the street or 4G signals fluctuate, your entire business comes to a screeching halt.
 
 ### What is Modern "Offline-First" Architecture?
-At evonix, when we design custom retail and inventory systems for local merchants, we use modern client-side storage technologies (like browser IndexedDB paired with Service Workers):
+At Evonix Technologies, when we design custom retail and inventory systems for local merchants, we use modern client-side storage technologies (like browser IndexedDB paired with Service Workers):
 
 1. **Instant Local Execution:** When the cashier scans an item, the price lookup, tax computation, and receipt generation happen directly on the local machine in less than 5 milliseconds. No internet needed.
 2. **Local Queueing:** Every sales invoice is signed with a unique cryptographic transaction ID and stored securely in local encrypted storage.
@@ -470,7 +470,7 @@ Your staff never notices whether the internet was up or down, lines keep moving,
       role: 'Lead Systems Engineer',
     },
     tags: ['Web Design', 'Export Website', 'Page Speed', 'SEO Performance', 'Sialkot Exporters'],
-    metaTitle: 'Fast Websites Win Foreign Orders for Exporters | evonix Blog',
+    metaTitle: 'Fast Websites Win Foreign Orders for Exporters | Evonix Technologies Blog',
     metaDescription: 'Why Sialkot surgical, sportswear, and leather exporters lose overseas buyers due to slow WordPress plugins, and how clean React builds rank #1 on Google.',
     targetKeywords: ['website development sialkot', 'best software house in sialkot', 'export company website design'],
     internalLinks: [
@@ -491,113 +491,6 @@ Google’s Core Web Vitals research shows that if a mobile page takes longer tha
 3. **Semantic Schema Markup:** Structured data (Schema.org LocalBusiness, Product catalogs, and GPS coordinates) allows Google to display your products directly in rich search results with star ratings and verified credentials.
 
 Building a fast, clean website is not expensive—it simply requires thoughtful engineering instead of slapping together heavy pre-made themes. Talk to our team to see how your current site scores on Google PageSpeed Insights.
-    `,
-  },
-  {
-    id: 'blog-tested-best-app-cheap-dubai-hotels',
-    slug: 'tested-best-app-to-book-cheap-dubai-hotels-saved-150',
-    title: 'I Tested The Best App to Book Cheap Dubai Hotels - I Saved $150',
-    category: 'software-dev',
-    categoryLabel: 'Travel Tech & App Testing',
-    excerpt: 'I love testing travel tech. Last week I tested 5 hotel booking apps for Dubai. Trip.com came out cheapest with a special alliance discount.',
-    readTime: '2 min read',
-    publishedDate: '2026-10-09',
-    author: {
-      name: 'Faraz Raza',
-      role: 'Systems & Travel Tech Reviewer',
-    },
-    tags: [
-      'Dubai Hotels',
-      'Travel Tech',
-      'Trip.com',
-      'Hotel Booking Apps',
-      'Dubai Travel Guide'
-    ],
-    metaTitle: 'I Tested The Best App to Book Cheap Dubai Hotels - I Saved $150',
-    metaDescription: 'Tested 5 hotel booking apps for Dubai. Trip.com came out cheapest with instant booking, free breakfast, and an alliance discount saving $150.',
-    targetKeywords: [
-      'best app to book cheap dubai hotels',
-      'dubai hotel booking app test',
-      'trip com dubai alliance discount'
-    ],
-    internalLinks: [
-      { label: 'Free AI Trip Planner', targetSection: 'tools', anchorText: 'Open Free AI Trip Planner' },
-      { label: '10 Best AI Travel Tools', targetSection: 'guides', anchorText: 'Read 10 Best AI Travel Tools' },
-    ],
-    content: `
-I love testing travel tech. Last week I tested 5 hotel booking apps for Dubai.
-
-The cheapest and fastest was Trip.com - they have a special alliance discount.
-
-Here is the exact link I used to book: [My Tested Dubai Hotel Booking Link - 60% Off](https://www.trip.com/hotels/list?city=220&display=Dubai&optionId=220&optionType=City&optionName=Dubai&Allianceid=10929626&SID=332911573&trip_sub1=&trip_sub3=D20154955)
-
-The booking was instant, and I got free breakfast.
-
-If you are planning for Dubai, read my full location guide on which area is best to stay on my travel blog [AllSharq.com - Dubai Travel Guide](https://allsharq.com).
-    `,
-  },
-  {
-    id: 'blog-best-hotels-in-dubai-2026',
-    slug: 'best-hotels-in-dubai-2026-luxury-budget-burj-khalifa',
-    title: 'Best Hotels in Dubai 2026: Luxury & Budget Stays Near Burj Khalifa',
-    category: 'software-dev',
-    categoryLabel: 'Travel Tech & Hotel Booking',
-    excerpt: 'Planning your trip to Dubai in 2026? Verified hotel deals near Burj Khalifa, Dubai Mall, and Marina with free cancellation and up to 60% discount.',
-    readTime: '3 min read',
-    publishedDate: '2026-10-09',
-    author: {
-      name: 'Faraz Raza',
-      role: 'Dubai IT Infrastructure & Travel Specialist',
-    },
-    tags: [
-      'Dubai Hotels',
-      'Burj Khalifa',
-      'Trip.com Deals',
-      'Dubai Marina',
-      'Budget Hotels Dubai'
-    ],
-    metaTitle: 'Best Hotels in Dubai 2026: Luxury & Budget Stays Near Burj Khalifa',
-    metaDescription: 'Find verified hotel deals in Dubai for 2026 near Burj Khalifa and Marina. Enjoy up to 60% discount, free cancellation, and best price guarantee.',
-    targetKeywords: [
-      'best hotels in dubai 2026',
-      'cheap hotels near burj khalifa',
-      'dubai hotel deals trip com',
-      'budget stays in deira dubai'
-    ],
-    internalLinks: [
-      { label: 'Free AI Trip Planner', targetSection: 'tools', anchorText: 'Open Free AI Trip Planner' },
-      { label: '10 Best AI Travel Tools', targetSection: 'guides', anchorText: 'Read 10 Best AI Travel Tools' },
-    ],
-    content: `
-Planning your dream trip to Dubai in 2026? Whether you want luxury penthouses at Downtown Dubai overlooking the dancing fountains or budget-friendly comfortable stays in historic Deira, Dubai has great accommodations for every traveler.
-
-We have partnered to bring you verified hotel deals with **free cancellation** and **best price guarantee**.
-
-👉 **[Click Here to Check Best Dubai Hotel Prices on Trip.com (Up to 60% OFF)](https://www.trip.com/hotels/list?city=220&display=Dubai&optionId=220&optionType=City&optionName=Dubai&Allianceid=10929626&SID=332911573&trip_sub1=&trip_sub3=D20154955)**
-
-### Why Book Through Our Dubai Partner Portal?
-- **Up to 60% OFF:** Special seasonal rates on top 4-star and 5-star properties.
-- **Iconic Locations:** Walking distance to Burj Khalifa, Dubai Mall, Museum of the Future & Dubai Marina.
-- **100% Free Cancellation:** Flexible dates on select rooms with zero stress.
-- **24/7 Global Customer Support:** Round-the-clock booking assistance in multiple languages.
-
-### Top Neighborhoods to Book in Dubai:
-1. **Downtown Dubai & Burj Khalifa:** Perfect for first-time visitors, luxury shoppers, and skyline photography.
-2. **Dubai Marina & JBR:** Best for beaches, rooftop lounges, and yacht cruises.
-3. **Deira & Bur Dubai:** Best for culture, gold souks, and high-value budget hotel rooms under AED 200/night.
-4. **Palm Jumeirah:** World-famous island resorts like Atlantis The Royal.
-
----
-
-### 💡 Smart Tourist Tech Tip Before You Fly:
-Dubai is a cashless, app-powered smart city. Before arriving, make sure your phone has essential transport apps (Careem & Nol Pay), a UK Type G plug adapter, and a heat-safe power bank.
-
-For the complete technical breakdown, read our travel tools guide:
-👉 **[Read 10 Best AI Tools for Travel Itinerary on Evonixtec.com](/ai-tools-name-for-travel-itinerary)**
-
-*(In case of an unexpected phone drop or battery failure in UAE, you can also get same-day 20-minute express repairs at [Al Sharq Mobile Lab](https://allsharq.com) in Muwaileh near the Dubai border).*
-
-👉 **[Lock In Your Dubai Hotel Room Now - Save Up to 60% on Trip.com](https://www.trip.com/hotels/list?city=220&display=Dubai&optionId=220&optionType=City&optionName=Dubai&Allianceid=10929626&SID=332911573&trip_sub1=&trip_sub3=D20154955)**
     `,
   },
   {
@@ -622,7 +515,7 @@ For the complete technical breakdown, read our travel tools guide:
       'Etsy Pakistan Sellers',
       'Net Profit Calculator'
     ],
-    metaTitle: 'Etsy Fee Calculator 2026 - Payoneer Net Payout & Profit Formula | EVONIX',
+    metaTitle: 'Etsy Fee Calculator 2026 - Payoneer Net Payout & Profit Formula | Evonix Technologies',
     metaDescription: 'Calculate exact Etsy fees, $0.20 listing, 6.5% transaction, payment processing, 15% offsite ads cap ($100), and Payoneer bank deductions. Free live tool.',
     targetKeywords: [
       'etsy fee calculator',
@@ -631,7 +524,7 @@ For the complete technical breakdown, read our travel tools guide:
       'etsy profit calculator',
       'etsy offsite ads fee cap'
     ],
-    imageUrl: '/images/etsy-fee-calculator-2026.png',
+    imageUrl: '/images/etsy-fee-calculator-2026.webp',
     imageAlt: 'Etsy Fee Pro Calculator and Payoneer Cross Border Profit Blueprint 2026',
     internalLinks: [
       {
@@ -688,7 +581,7 @@ That is only part of the story. In real life, fees add up fast.
 
 When you sell an item, Etsy takes four to five different fees. If you sell from Pakistan or outside the US, Payoneer takes another cut too.
 
-👉 **[Launch Live EtsyFeePro Calculator & Check Your Real Payout](https://tools.evonixtec.com/etsy-fee-calculator)**
+👉 **[Launch Live EtsyFeePro Calculator & Check Your Real Payout](https://www.evonixtec.com/tools/etsy-fee-calculator)**
 
 ---
 
@@ -716,7 +609,7 @@ There is good news though. Etsy has an official rule: this ad fee has a maximum 
 
 Even if you sell a luxury leather jacket for $1,200, Etsy will only take $100 for ads, not $180.
 
-Our [EtsyFeePro Calculator](https://tools.evonixtec.com/etsy-fee-calculator) automatically checks this $100 cap for you.
+Our [EtsyFeePro Calculator](https://www.evonixtec.com/tools/etsy-fee-calculator) automatically checks this $100 cap for you.
 
 ---
 
@@ -760,7 +653,7 @@ Always use this simple formula:
 
 **Target Selling Price = (Product Cost + Real Courier Cost + $0.20) / (1 - Total Fee Percentage - Desired Profit Margin)**
 
-You can find your target price in seconds using our [Free EtsyFeePro Calculator](https://tools.evonixtec.com/etsy-fee-calculator).
+You can find your target price in seconds using our [Free EtsyFeePro Calculator](https://www.evonixtec.com/tools/etsy-fee-calculator).
 
 ---
 

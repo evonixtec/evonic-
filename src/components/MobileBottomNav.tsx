@@ -117,7 +117,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           {/* 3. WhatsApp Center Action */}
           <a
             href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
-              'Hello evonix technologies, I am reaching out from your website for tech support in Kotli Behram, Sialkot.'
+              'Hello Evonix Technologies, I am reaching out from your website for tech support in Kotli Behram, Sialkot.'
             )}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -164,7 +164,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                 <div>
                   <div className="flex items-center gap-1.5">
                     <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-blue-600 text-white uppercase tracking-wide">
-                      tools.evonixtec.com
+                      evonixtec.com/tools
                     </span>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
                       100% Free
@@ -240,7 +240,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
                 }}
                 className="text-red-600 font-bold hover:underline cursor-pointer"
               >
-                Browse All 12 Tools &rarr;
+                Browse All 27 Tools &rarr;
               </button>
             </div>
           </div>

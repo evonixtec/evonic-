@@ -296,7 +296,7 @@ export const GoogleReviewsSection: React.FC<GoogleReviewsSectionProps> = ({
                 Scan &amp; Review on Google
               </h3>
               <p className="text-xs text-[#86868b]">
-                Scan with your phone camera to leave your honest Google review for evonix technologies Sialkot.
+                Scan with your phone camera to leave your honest Google review for Evonix Technologies Sialkot.
               </p>
             </div>
 

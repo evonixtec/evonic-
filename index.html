@@ -17,8 +17,8 @@
     <meta name="format-detection" content="telephone=no" />
     <meta http-equiv="X-Content-Type-Options" content="nosniff" />
     <meta http-equiv="Content-Security-Policy" content="connect-src 'self' https://formsubmit.co https://*.googleapis.com https://open.er-api.com https://vitals.vercel-insights.com" />
-    <title>Evonix Technologies | Custom Software, ERP/POS &amp; Web Development Company</title>
-    <meta name="description" content="Official site of Evonix Technologies. We build custom web &amp; e-commerce platforms, Evonix Hisaab Pro ERP/POS, and AI business automation for UAE, UK, USA &amp; Pakistan." />
+    <title>Software House in Sialkot | ERP, POS &amp; Web | Evonix</title>
+    <meta name="description" content="Software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS and websites for Pakistan, UAE &amp; UK. Get a free demo." />
     <link rel="canonical" id="canonical-url" href="https://www.evonixtec.com/" />
     <script>
       (function() {
@@ -34,17 +34,49 @@
           var h = window.location.hostname.toLowerCase();
           var p = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '') || '';
           
-          // Keep standalone Etsy tools natively on tools.evonixtec.com; redirect legacy root paths if needed
+          // Keep only Etsy Trend Finder natively on tools.evonixtec.com; route tools to /tools/*, store pages to store, and agency pages to www
           var isNativeToolsRoute =
             p === '/etsy-trend-finder' ||
-            p === '/etsy-fee-calculator' ||
-            p === '/tools/etsy-trend-finder' ||
-            p === '/tools/etsy-fee-calculator';
+            p === '/tools/etsy-trend-finder';
 
           if ((h === 'tools.evonixtec.com' || h.startsWith('tools.')) && !isNativeToolsRoute) {
-            var toolTarget = p ? (p.startsWith('/tools/') ? p : ('/tools' + p)) : '/tools';
-            window.location.replace('https://www.evonixtec.com' + toolTarget + window.location.search);
-            return;
+            var q = window.location.search || '';
+            if (!p) {
+              window.location.replace('https://www.evonixtec.com/tools' + q);
+              return;
+            }
+            if (p === '/ai-tools-name-for-travel-itinerary' || p === '/ai-travel-tools') {
+              // Let deleted/spam route render 404 NotFoundPage rather than redirecting to /tools/*
+            } else if (p === '/sialkot-export-erp') {
+              window.location.replace('https://www.evonixtec.com/sialkot-industrial-export-erp' + q);
+              return;
+            } else if (p === '/services/software-pos' || p === '/pos-software-sialkot') {
+              window.location.replace('https://www.evonixtec.com/services/erp-pos-software' + q);
+              return;
+            } else if (p === '/services/web-development') {
+              window.location.replace('https://www.evonixtec.com/services/web-ecommerce-development' + q);
+              return;
+            } else if (
+              p === '/shop' || p.indexOf('/shop/') === 0 || p.indexOf('/product/') === 0 ||
+              p === '/doorstep-support' || p === '/services/doorstep-support' ||
+              p === '/laptop-repairing-sialkot' || p === '/pos-terminals' || p === '/printers' ||
+              p === '/laptops' || p === '/desktops' || p === '/ram-upgrades' ||
+              p === '/ssd-storage' || p === '/hardware-repair'
+            ) {
+              var storePath = p === '/services/doorstep-support' ? '/doorstep-support' : p;
+              window.location.replace('https://store.evonixtec.com' + storePath + q);
+              return;
+            } else if (
+              p.indexOf('/tools/') === 0 ||
+              /^\/(invoice|invoice-generator|micro-invoice-generator|ecommerce-calculator|ecommerce-margin-calculator|cbm-calculator|export-cbm-calculator|developer-cost-calculator|ai-visibility-checker|export-barcode-studio|barcode-label-studio|live-repair-tracker|printer-diagnostics|factory-network-tester|uk-eu-vat-calculator|us-duty-nexus-estimator|ce-ukca-compliance-generator|ai-trip-planner|ebay-fee-calculator|tiktok-shop-fee-calculator|amazon-fba-calculator|shopify-fee-calculator|stripe-fee-calculator|temu-seller-calculator|etsy-fee-calculator|etsy-calculator|amazon-fbm-calculator|trend-intelligence-suite|schema-generator|hs-code-lookup|hex-code-lookup|uae-einvoicing-2027-checker|fbr-tier1-pos-checker)(\/|$)/.test(p)
+            ) {
+              var toolTarget = p.indexOf('/tools/') === 0 ? p : ('/tools' + p);
+              window.location.replace('https://www.evonixtec.com' + toolTarget + q);
+              return;
+            } else {
+              window.location.replace('https://www.evonixtec.com' + p + q);
+              return;
+            }
           }
 
           var base = 'https://www.evonixtec.com';
@@ -58,8 +90,8 @@
             base = 'https://tools.evonixtec.com';
             canonicalPath = '/etsy-trend-finder';
           } else if (p === '/etsy-fee-calculator' || p === '/tools/etsy-fee-calculator') {
-            base = 'https://tools.evonixtec.com';
-            canonicalPath = '/etsy-fee-calculator';
+            base = 'https://www.evonixtec.com';
+            canonicalPath = '/tools/etsy-fee-calculator';
           } else if ((h === 'tools.evonixtec.com' || h.startsWith('tools.')) && p.startsWith('/tools/')) {
             canonicalPath = p.replace(/^\/tools/, '');
           }
@@ -71,21 +103,16 @@
     </script>
     <!-- Vercel Web Analytics & Speed Insights -->
     <script defer src="/_vercel/insights/script.js"></script>
-    <!-- Brand Nano Taglines & Identity Directives -->
-    <meta name="tagline" content="Dubai Precision Engineering • Enterprise Solutions" />
-    <meta name="brand" content="evonix technologies" />
-    <meta name="author" content="evonix technologies" />
-    <meta name="application-name" content="evonix Enterprise" />
-    <meta name="apple-mobile-web-app-title" content="evonix" />
-    <!-- Robots & Crawler Directives: Universal Indexation for Google & Bing -->
+    <!-- Brand Identity Directives -->
+    <meta name="tagline" content="Software House in Sialkot · Enterprise Software, ERP &amp; POS Engineering" />
+    <meta name="brand" content="Evonix Technologies" />
+    <meta name="author" content="Evonix Technologies" />
+    <meta name="application-name" content="Evonix Technologies" />
+    <meta name="apple-mobile-web-app-title" content="Evonix" />
+    <!-- Robots & Crawler Directives -->
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <!-- AI Search Bot & LLM Answer Engine Directives (Google-Extended, GPTBot, Perplexity) -->
-    <meta name="google-extended" content="index, follow" />
-    <meta name="gptbot" content="index, follow" />
-    <meta name="applebot" content="index, follow" />
-    <meta name="perplexitybot" content="index, follow" />
     <meta name="theme-color" content="#dc2626" />
     <!-- Site Verifications (Google Search Console, Bing Webmaster Tools, IndexNow, Pinterest) -->
     <meta name="google-site-verification" content="googlef7905f63d2db9f7f" />
@@ -95,8 +122,8 @@
     <!-- Open Graph / Social Sharing (High-Resolution 1200x630 JPG) -->
     <meta property="og:url" content="https://www.evonixtec.com/" />
     <meta property="og:site_name" content="Evonix Technologies" />
-    <meta property="og:title" content="Evonix Technologies | Custom Software, ERP/POS &amp; Web Development Company" />
-    <meta property="og:description" content="Official site of Evonix Technologies. We build custom web &amp; e-commerce platforms, Evonix Hisaab Pro ERP/POS, and AI business automation for UAE, UK, USA &amp; Pakistan." />
+    <meta property="og:title" content="Software House in Sialkot | ERP, POS &amp; Web | Evonix" />
+    <meta property="og:description" content="Software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS and websites for Pakistan, UAE &amp; UK. Get a free demo." />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_PK" />
     <meta property="og:locale:alternate" content="en_US" />
@@ -106,19 +133,14 @@
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="evonix technologies Dubai-Standard Engineering and Enterprise Solutions" />
+    <meta property="og:image:alt" content="Evonix Technologies software house in Sialkot" />
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@evonixtechnologies" />
     <meta name="twitter:creator" content="@evonixtechnologies" />
-    <meta name="twitter:title" content="Evonix Technologies | Custom Software, ERP/POS &amp; Web Development Company" />
-    <meta name="twitter:description" content="Official site of Evonix Technologies. We build custom web &amp; e-commerce platforms, Evonix Hisaab Pro ERP/POS, and AI business automation for UAE, UK, USA &amp; Pakistan." />
+    <meta name="twitter:title" content="Software House in Sialkot | ERP, POS &amp; Web | Evonix" />
+    <meta name="twitter:description" content="Software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS and websites for Pakistan, UAE &amp; UK. Get a free demo." />
     <meta name="twitter:image" content="https://www.evonixtec.com/og-image.jpg" />
-    <!-- Sialkot Local Geotargeting Meta Tags -->
-    <meta name="geo.region" content="PK-PB" />
-    <meta name="geo.placename" content="Sialkot" />
-    <meta name="geo.position" content="32.4945;74.5229" />
-    <meta name="ICBM" content="32.4945, 74.5229" />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -161,11 +183,11 @@
             "height": 192
           },
           "image": "https://www.evonixtec.com/logo-192x192.png",
-          "description": "Evonix Technologies delivers custom web software, offline retail POS systems, and Sialkot export ERP platforms engineered to UAE corporate standards.",
+          "description": "Software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS, and websites for Pakistan, UAE, UK and USA.",
           "telephone": "+923263240002",
           "email": "info@evonixtec.com",
           "priceRange": "PKR 50000 - PKR 1500000",
-          "hasMap": "https://maps.google.com/?q=evonix+technologies+Kotli+Behram+Sialkot",
+          "hasMap": "https://maps.google.com/?q=Evonix+Technologies+Kotli+Behram+Sialkot",
           "address": {
             "@type": "PostalAddress",
             "streetAddress": "Kotli Behram",
@@ -181,8 +203,13 @@
           },
           "areaServed": [
             { "@type": "City", "name": "Sialkot" },
+            { "@type": "City", "name": "Daska" },
+            { "@type": "City", "name": "Sambrial" },
+            { "@type": "City", "name": "Wazirabad" },
             { "@type": "Country", "name": "Pakistan" },
-            { "@type": "Country", "name": "United Arab Emirates" }
+            { "@type": "Country", "name": "United Arab Emirates" },
+            { "@type": "Country", "name": "United Kingdom" },
+            { "@type": "Country", "name": "United States" }
           ],
           "knowsAbout": [
             "Enterprise Software Engineering",
@@ -196,7 +223,7 @@
             "https://www.linkedin.com/company/evonix-technologies",
             "https://www.facebook.com/profile.php?id=61595290703138",
             "https://www.instagram.com/evonixtechnologies",
-            "https://maps.google.com/?q=evonix+technologies+Kotli+Behram+Sialkot"
+            "https://maps.google.com/?q=Evonix+Technologies+Kotli+Behram+Sialkot"
           ],
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
@@ -210,16 +237,16 @@
           "@id": "https://www.evonixtec.com/#site-navigation",
           "name": [
             "Software Services",
-            "POS Software Pricing",
-            "Sialkot Export ERP",
+            "ERP & POS Software",
+            "Sialkot Industrial Export ERP",
             "Free Business Tools",
             "Retail & Tech Guides",
             "Client Portfolio"
           ],
           "url": [
             "https://www.evonixtec.com/services",
-            "https://www.evonixtec.com/services/software-pos",
-            "https://www.evonixtec.com/sialkot-export-erp",
+            "https://www.evonixtec.com/services/erp-pos-software",
+            "https://www.evonixtec.com/sialkot-industrial-export-erp",
             "https://www.evonixtec.com/tools",
             "https://www.evonixtec.com/guides",
             "https://www.evonixtec.com/portfolio"
@@ -233,10 +260,10 @@
     <div id="root"></div>
     <noscript>
       <div style="max-width:800px;margin:24px auto;padding:24px;font-family:sans-serif;line-height:1.6;color:#1e293b;">
-        <h1 style="font-size:26px;color:#0f172a;">Evonix Technologies | Dubai-Standard Software &amp; AI Solutions</h1>
-        <p>Premier B2B software engineering agency, industrial ERP developer, and enterprise solutions provider based in Sialkot, Pakistan with 15+ years of UAE engineering heritage.</p>
-        <h2 style="font-size:20px;color:#0f172a;">Enterprise Services &amp; 28 Free Business Tools</h2>
-        <p>Providing high-throughput web applications, retail POS billing software, export compliance platforms, and free online calculators for sellers, exporters, and manufacturers.</p>
+        <h1 style="font-size:26px;color:#0f172a;">Software House in Sialkot: Custom Software, POS &amp; ERP Systems</h1>
+        <p>Evonix Technologies is a software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS (7 industry editions, available in 45 configurations), and B2B websites for Pakistan, UAE, UK and USA.</p>
+        <h2 style="font-size:20px;color:#0f172a;">Enterprise Services &amp; 26 Free Business Tools</h2>
+        <p>Providing custom web applications, retail POS billing software, industrial export ERP systems, and free online calculators for sellers, exporters, and manufacturers.</p>
       </div>
     </noscript>
     <script type="module" src="/src/main.tsx"></script>

@@ -33,7 +33,7 @@ export const EvonixMark: React.FC<{
   className?: string;
   size?: number | string;
   title?: string;
-}> = ({ className = 'w-9 h-9', size, title = 'evonix official emblem' }) => {
+}> = ({ className = 'w-9 h-9', size, title = 'Evonix Technologies emblem' }) => {
   return (
     <img
       src="/logo.png"

@@ -179,7 +179,7 @@ export const AiTripPlannerTool: React.FC<{
 
   const handleCopyText = () => {
     if (!itinerary) return;
-    const text = `EVONIXTEC AI TRIP ITINERARY: ${itinerary.destination} (${itinerary.days} Days)\n` +
+    const text = `EVONIX TECHNOLOGIES AI TRIP ITINERARY: ${itinerary.destination} (${itinerary.days} Days)\n` +
       `Budget: ${itinerary.budgetLevel} | Style: ${itinerary.travelType}\n` +
       `Total Estimated Cost: $${itinerary.totalEstimatedCost}\n\n` +
       itinerary.dailyPlans.map(d => (
@@ -189,7 +189,7 @@ export const AiTripPlannerTool: React.FC<{
         `- Evening: ${d.evening.title} - ${d.evening.desc} (Dinner: ${d.evening.dinnerSpot})\n`
       )).join('\n') +
       `\nTransit Tip: ${itinerary.localTransitAdvice}\n` +
-      `Created with Evonixtec AI Trip Planner: https://www.evonixtec.com/tools/ai-trip-planner`;
+      `Created with Evonix Technologies AI Trip Planner: https://www.evonixtec.com/tools/ai-trip-planner`;
 
     navigator.clipboard.writeText(text);
     setCopied(true);
@@ -198,7 +198,7 @@ export const AiTripPlannerTool: React.FC<{
 
   const handleShareWhatsApp = () => {
     if (!itinerary) return;
-    const text = `Check out my ${itinerary.days}-Day AI travel plan for ${itinerary.destination} made on Evonixtec: https://www.evonixtec.com/tools/ai-trip-planner`;
+    const text = `Check out my ${itinerary.days}-Day AI travel plan for ${itinerary.destination} made on Evonix Technologies: https://www.evonixtec.com/tools/ai-trip-planner`;
     window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
   };
 
@@ -209,7 +209,7 @@ export const AiTripPlannerTool: React.FC<{
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400 text-xs font-bold uppercase tracking-wider mb-2">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Evonixtec AI Trip Planner &bull; 100% Free</span>
+            <span>Evonix Technologies AI Trip Planner &bull; 100% Free</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-white">
             Instant AI Travel Itinerary Generator

@@ -97,7 +97,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
 
   const handleSendDispatchWhatsApp = () => {
     if (!generatedDispatchToken) return;
-    const text = `*evonix ON-SITE FIELD DISPATCH PASS*\n` +
+    const text = `*EVONIX TECHNOLOGIES ON-SITE FIELD DISPATCH PASS*\n` +
       `Token: *${generatedDispatchToken}*\n` +
       `City: *${currentCity.name}* (Zone: ${dispatchZone || currentCity.keyCommercialHubs[0]})\n` +
       `Service: *${currentService.shortName}*\n` +
@@ -126,7 +126,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
         {
           '@type': 'LocalBusiness',
           '@id': `https://www.evonixtec.com/locations/${currentCity.slug}#localbusiness`,
-          name: `evonix technologies – ${currentCity.name} Hub`,
+          name: `Evonix Technologies – ${currentCity.name} Hub`,
           image: 'https://www.evonixtec.com/og-image.jpg',
           telephone: currentCity.phoneContact,
           url: `https://www.evonixtec.com/locations/${currentCity.slug}/${currentService.slug}`,
@@ -390,7 +390,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
                 </span>
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-xs">
                   <Globe className="w-3.5 h-3.5 text-amber-400" />
-                  20+ Yrs Dubai Heritage
+                  20+ Yrs Engineering Experience
                 </span>
               </div>
 
@@ -432,7 +432,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
 
                 <a
                   href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
-                    `Hello evonix technologies, I need urgent ${currentService.shortName} at our facility in ${currentCity.name}.`
+                    `Hello Evonix Technologies, I need urgent ${currentService.shortName} at our facility in ${currentCity.name}.`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -544,7 +544,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
                     <Cpu className="w-4 h-4 text-red-600" />
                     Laboratory & Mobile Tooling Station:
                   </span>
-                  <span className="text-slate-500 text-[11px] font-semibold">Dubai Standard Certified</span>
+                  <span className="text-slate-500 text-[11px] font-semibold">40-Point Bench Certified</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {currentService.equipmentUsed.map((equip, idx) => (

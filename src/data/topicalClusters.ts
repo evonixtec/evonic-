@@ -239,15 +239,23 @@ export const TOPICAL_CLUSTER_PAGES: TopicalClusterPageEntry[] = [
     faqs: [
       {
         q: 'Can Sialkot industrial export ERP run offline if our factory internet drops?',
-        a: 'Yes. Evonix builds offline-first Windows LAN ERP systems hosted on your own factory server PC so forging, stitching, packing, and accounts never freeze during internet outages.',
+        a: 'Yes. Evonix Technologies builds offline-first Windows LAN ERP systems hosted on your own factory server PC so forging, stitching, packing, and accounts never freeze during internet outages.',
       },
       {
         q: 'Does it support separate modules for surgical, leather, and sports goods?',
         a: 'Yes. Each industry cluster has tailored workflows—batch & UDI lot tracking for surgical instruments, sq-ft hide grading for leather garments, and panel/bladder BOMs for sports balls.',
       },
       {
+        q: 'Does your export documentation and commercial invoice software support USD, EUR, GBP, and WeBOC manifests?',
+        a: 'Yes. Commercial invoices and master carton packing lists export cleanly in USD, EUR, GBP, and AED with 8-digit HS codes, net/gross weights, CBM totals, and buyer SKU references mapped to WeBOC customs filings at Sambrial Dry Port and SIAL Airport.',
+      },
+      {
         q: 'Can we track outside sub-contractors (thekedar) and returnable gate passes?',
         a: 'Yes. You can issue raw or semi-finished material on outward gate passes, track expected return dates, deduct rejections, and settle contractor bills automatically.',
+      },
+      {
+        q: 'Is FBR digital invoicing and export rebate (DLTL) documentation included?',
+        a: 'Yes. Every export and domestic dispatch records tax statuses, State Bank Form-E / PSW Financial Instrument references, and supporting shipping bills to simplify FBR digital invoicing and DLTL export rebate filings.',
       },
       {
         q: 'How do we test the ERP with our own buyer PO and article codes?',
@@ -2749,23 +2757,23 @@ export const TOPICAL_CLUSTER_PAGES: TopicalClusterPageEntry[] = [
       'enterprise software engineering Sialkot UAE',
       'local IT company Sialkot',
     ],
-    metaTitle: 'Software House in Sialkot — 20+ Yrs Heritage | Evonix Technologies',
+    metaTitle: 'Software House in Sialkot — Custom ERP & POS | Evonix Technologies',
     metaDescription:
-      'Trusted software house in Sialkot with source code ownership, 20+ years UAE corporate IT heritage, offline-first ERPs, and direct engineering support on Paris Road & Cantt.',
+      'Trusted software house in Sialkot with source code ownership, offline-first Evonix Hisaab Pro ERP & POS, and local engineering support from Kotli Behram for Pakistan, UAE & UK.',
     breadcrumbLabel: 'Software House in Sialkot',
     kicker: 'Pillar Hub 04 · Engineering Trust, Code Ownership & Reliability',
     h1: 'Trusted Software House in Sialkot with Source Code Ownership & Offline-First Systems',
     introParagraphs: [
-      'Choosing a trusted software house in Sialkot with source code ownership protects your factory or retail chain from the most common IT disaster in Pakistan: paying months for custom software only to discover the vendor vanished, locked the database, or refused to hand over the source code. Backed by over 20 years of enterprise IT delivery in Dubai and Sialkot, Evonix Technologies runs a permanent engineering office and hardware lab serving local exporters and international clients.',
-      'Whether you need bespoke manufacturing software, offline-first Windows POS systems, or high-speed B2B web platforms, you get transparent milestones, clean maintainable code, and a 15-day custom-configured trial before commitment.',
+      'Choosing a trusted software house in Sialkot with source code ownership protects your factory or retail chain from the most common IT disaster in Pakistan: paying months for custom software only to discover the vendor vanished, locked the database, or refused to hand over the source code. From our Kotli Behram, Sialkot engineering office, Evonix Technologies serves local exporters and international clients in the UAE, UK, and USA.',
+      'Whether you need bespoke manufacturing software, offline-first Windows POS systems, or high-speed B2B web platforms, you get transparent milestones, clean maintainable code, and a 14-day trial before commitment.',
     ],
     keyMetrics: [
-      { value: '20+ Yrs', label: 'UAE & Pakistan Enterprise Heritage' },
+      { value: 'Kotli Behram', label: 'Permanent Sialkot Engineering Office' },
       { value: '100% IP', label: 'Full Source Code Ownership Options' },
-      { value: 'Sialkot Lab', label: 'Permanent Local Office & Hardware Desk' },
+      { value: '7 Editions', label: 'Available in 45 Configurations' },
       { value: '< 2 Hrs', label: 'Direct Engineer Response SLA' },
     ],
-    capabilitiesTitle: 'Why Sialkot exporters and UAE firms trust Evonix Technologies',
+    capabilitiesTitle: 'Why Sialkot exporters and international firms trust Evonix Technologies',
     capabilitiesLead:
       'Real engineers, written intellectual property protection, and software that survives real factory floors.',
     capabilities: [
@@ -2793,9 +2801,9 @@ export const TOPICAL_CLUSTER_PAGES: TopicalClusterPageEntry[] = [
       },
       {
         number: '03',
-        title: 'Dubai Corporate Standards at Sialkot Speed',
+        title: 'Structured Engineering & Direct Communication',
         description:
-          'Two decades supporting UAE corporations translates into disciplined sprint milestones, security hygiene, and clear documentation.',
+          'Every project follows disciplined sprint milestones, security hygiene, and clear documentation tailored for Sialkot, UAE, and UK teams.',
         points: [
           'Role-based access control and audit trails built in by default',
           'Weekly working demos—never months of silence before launch',
@@ -2824,7 +2832,7 @@ export const TOPICAL_CLUSTER_PAGES: TopicalClusterPageEntry[] = [
       {
         area: 'Accountability',
         legacyMethod: 'Remote freelancers stop replying once final cheque clears',
-        evonixSystem: 'Permanent Sialkot engineering office & 20+ yr track record',
+        evonixSystem: 'SECP registered office in Kotli Behram, Sialkot',
       },
       {
         area: 'Infrastructure Fit',

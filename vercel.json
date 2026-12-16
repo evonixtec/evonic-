@@ -39,7 +39,27 @@
     },
     {
       "source": "/robots.txt",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "/robots-tools.txt"
+    },
+    {
+      "source": "/robots.txt",
       "destination": "/robots-www.txt"
+    },
+    {
+      "source": "/etsy-trend-finder",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "/etsy-trend-finder/index.html"
     },
     {
       "source": "/",
@@ -1618,10 +1638,6 @@
       "destination": "/blog/bespoke-enterprise-software-vs-commercial-erps/index.html"
     },
     {
-      "source": "/blog/best-hotels-in-dubai-2026-luxury-budget-burj-khalifa",
-      "destination": "/blog/best-hotels-in-dubai-2026-luxury-budget-burj-khalifa/index.html"
-    },
-    {
       "source": "/blog/building-accessible-wcag-websites-without-sacrificing-aesthetics",
       "destination": "/blog/building-accessible-wcag-websites-without-sacrificing-aesthetics/index.html"
     },
@@ -1846,10 +1862,6 @@
       "destination": "/blog/svg-vs-png-vs-webp-image-optimization-guide/index.html"
     },
     {
-      "source": "/blog/tested-best-app-to-book-cheap-dubai-hotels-saved-150",
-      "destination": "/blog/tested-best-app-to-book-cheap-dubai-hotels-saved-150/index.html"
-    },
-    {
       "source": "/blog/ui-ux-design-b2b-export-portals-rangpura-sialkot",
       "destination": "/blog/ui-ux-design-b2b-export-portals-rangpura-sialkot/index.html"
     },
@@ -1888,10 +1900,6 @@
     {
       "source": "/disclaimer",
       "destination": "/disclaimer/index.html"
-    },
-    {
-      "source": "/etsy-fee-calculator",
-      "destination": "/etsy-fee-calculator/index.html"
     },
     {
       "source": "/etsy-trend-finder",
@@ -2078,20 +2086,8 @@
       "destination": "/services/erp-pos-software/computer-it-printers/index.html"
     },
     {
-      "source": "/services/software-pos",
-      "destination": "/services/software-pos/index.html"
-    },
-    {
-      "source": "/services/web-development",
-      "destination": "/services/web-development/index.html"
-    },
-    {
       "source": "/services/web-ecommerce-development",
       "destination": "/services/web-ecommerce-development/index.html"
-    },
-    {
-      "source": "/sialkot-export-erp",
-      "destination": "/sialkot-export-erp/index.html"
     },
     {
       "source": "/sialkot-industrial-export-erp",
@@ -2170,6 +2166,10 @@
       "destination": "/tools/ecommerce-margin-calculator/index.html"
     },
     {
+      "source": "/tools/etsy-fee-calculator",
+      "destination": "/tools/etsy-fee-calculator/index.html"
+    },
+    {
       "source": "/tools/export-cbm-calculator",
       "destination": "/tools/export-cbm-calculator/index.html"
     },
@@ -2242,7 +2242,7 @@
       "destination": "/weboc-packing-list-software/index.html"
     },
     {
-      "source": "/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
+      "source": "/((?!api(?:/|$)|ai-tools-name-for-travel-itinerary(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-tools\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)",
       "destination": "/www-home.html"
     }
   ],
@@ -2250,11 +2250,6 @@
     {
       "source": "/etsy-trend-finder/",
       "destination": "https://tools.evonixtec.com/etsy-trend-finder",
-      "permanent": true
-    },
-    {
-      "source": "/etsy-fee-calculator/",
-      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
       "permanent": true
     },
     {
@@ -2268,57 +2263,62 @@
       "permanent": true
     },
     {
-      "source": "/tools/etsy-fee-calculator",
-      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "source": "/etsy-trend-finder",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-trend-finder",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-fee-calculator",
+      "destination": "https://www.evonixtec.com/tools/etsy-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/etsy-fee-calculator/",
+      "destination": "https://www.evonixtec.com/tools/etsy-fee-calculator",
       "permanent": true
     },
     {
       "source": "/tools/etsy-fee-calculator/",
-      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
+      "destination": "https://www.evonixtec.com/tools/etsy-fee-calculator",
       "permanent": true
     },
     {
-      "source": "/etsy-trend-finder",
+      "source": "/tools/etsy-fee-calculator",
       "has": [
         {
           "type": "host",
-          "value": "www.evonixtec.com"
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/tools/etsy-fee-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/etsy-trend-finder",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
         }
       ],
       "destination": "https://tools.evonixtec.com/etsy-trend-finder",
-      "permanent": true
-    },
-    {
-      "source": "/etsy-trend-finder",
-      "has": [
-        {
-          "type": "host",
-          "value": "evonixtec.com"
-        }
-      ],
-      "destination": "https://tools.evonixtec.com/etsy-trend-finder",
-      "permanent": true
-    },
-    {
-      "source": "/etsy-fee-calculator",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.evonixtec.com"
-        }
-      ],
-      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
-      "permanent": true
-    },
-    {
-      "source": "/etsy-fee-calculator",
-      "has": [
-        {
-          "type": "host",
-          "value": "evonixtec.com"
-        }
-      ],
-      "destination": "https://tools.evonixtec.com/etsy-fee-calculator",
       "permanent": true
     },
     {
@@ -2329,7 +2329,7 @@
           "value": "store.evonixtec.com"
         }
       ],
-      "destination": "https://tools.evonixtec.com/",
+      "destination": "https://www.evonixtec.com/tools",
       "permanent": true
     },
     {
@@ -2340,7 +2340,29 @@
           "value": "store.evonixtec.com"
         }
       ],
-      "destination": "https://tools.evonixtec.com/",
+      "destination": "https://www.evonixtec.com/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/tools",
+      "permanent": true
+    },
+    {
+      "source": "/tools/",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/tools",
       "permanent": true
     },
     {
@@ -2351,7 +2373,7 @@
           "value": "store.evonixtec.com"
         }
       ],
-      "destination": "https://tools.evonixtec.com/:slug+",
+      "destination": "https://www.evonixtec.com/tools/:slug+",
       "permanent": true
     },
     {
@@ -2362,7 +2384,7 @@
           "value": "store.evonixtec.com"
         }
       ],
-      "destination": "https://tools.evonixtec.com/ai-trip-planner",
+      "destination": "https://www.evonixtec.com/tools/ai-trip-planner",
       "permanent": true
     },
     {
@@ -2373,7 +2395,7 @@
           "value": "store.evonixtec.com"
         }
       ],
-      "destination": "https://tools.evonixtec.com/ai-trip-planner",
+      "destination": "https://www.evonixtec.com/tools/ai-trip-planner",
       "permanent": true
     },
     {
@@ -2384,7 +2406,7 @@
           "value": "store.evonixtec.com"
         }
       ],
-      "destination": "https://tools.evonixtec.com/export-barcode-studio",
+      "destination": "https://www.evonixtec.com/tools/barcode-label-studio",
       "permanent": true
     },
     {
@@ -2395,12 +2417,90 @@
           "value": "store.evonixtec.com"
         }
       ],
-      "destination": "https://tools.evonixtec.com/export-barcode-studio",
+      "destination": "https://www.evonixtec.com/tools/barcode-label-studio",
+      "permanent": true
+    },
+    {
+      "source": "/sialkot-export-erp",
+      "destination": "https://www.evonixtec.com/sialkot-industrial-export-erp",
+      "permanent": true
+    },
+    {
+      "source": "/sialkot-export-erp/",
+      "destination": "https://www.evonixtec.com/sialkot-industrial-export-erp",
       "permanent": true
     },
     {
       "source": "/tools/sialkot-export-erp",
-      "destination": "/sialkot-export-erp",
+      "destination": "https://www.evonixtec.com/sialkot-industrial-export-erp",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-pos",
+      "destination": "https://www.evonixtec.com/services/erp-pos-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-pos/",
+      "destination": "https://www.evonixtec.com/services/erp-pos-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/software-pos/computer-it-printers",
+      "destination": "https://www.evonixtec.com/services/erp-pos-software/computer-it-printers",
+      "permanent": true
+    },
+    {
+      "source": "/pos-software-sialkot",
+      "destination": "https://www.evonixtec.com/services/erp-pos-software",
+      "permanent": true
+    },
+    {
+      "source": "/pos-software-sialkot/",
+      "destination": "https://www.evonixtec.com/services/erp-pos-software",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development",
+      "destination": "https://www.evonixtec.com/services/web-ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/services/web-development/",
+      "destination": "https://www.evonixtec.com/services/web-ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/laptop-repairing-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/laptop-repairing-sialkot",
+      "permanent": true
+    },
+    {
+      "source": "/laptop-repairing-sialkot/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/laptop-repairing-sialkot",
+      "permanent": true
+    },
+    {
+      "source": "/laptop-repairing-sialkot",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/laptop-repairing-sialkot",
       "permanent": true
     },
     {
@@ -2426,11 +2526,6 @@
     {
       "source": "/blog/structuring-entity-schema-node-mapping-generative-ai-visibility",
       "destination": "/guides",
-      "permanent": true
-    },
-    {
-      "source": "/pos-software-sialkot",
-      "destination": "/services/software-pos",
       "permanent": true
     },
     {
@@ -2461,6 +2556,17 @@
       "permanent": true
     },
     {
+      "source": "/shop",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/",
+      "permanent": true
+    },
+    {
       "source": "/shop/:path*",
       "has": [
         {
@@ -2469,6 +2575,17 @@
         }
       ],
       "destination": "https://store.evonixtec.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/",
       "permanent": true
     },
     {
@@ -2570,6 +2687,16 @@
       "permanent": true
     },
     {
+      "source": "/tools/invoice",
+      "destination": "https://www.evonixtec.com/tools/invoice-generator",
+      "permanent": true
+    },
+    {
+      "source": "/tools/micro-invoice-generator",
+      "destination": "https://www.evonixtec.com/tools/invoice-generator",
+      "permanent": true
+    },
+    {
       "source": "/export-barcode-studio",
       "destination": "https://www.evonixtec.com/tools/barcode-label-studio",
       "permanent": true
@@ -2620,8 +2747,85 @@
       "permanent": true
     },
     {
-      "source": "/ai-tools-name-for-travel-itinerary",
-      "destination": "https://www.evonixtec.com/tools/ai-trip-planner",
+      "source": "/tools/about",
+      "destination": "https://www.evonixtec.com/about",
+      "permanent": true
+    },
+    {
+      "source": "/tools/contact",
+      "destination": "https://www.evonixtec.com/contact",
+      "permanent": true
+    },
+    {
+      "source": "/tools/privacy-policy",
+      "destination": "https://www.evonixtec.com/privacy-policy",
+      "permanent": true
+    },
+    {
+      "source": "/tools/terms-and-conditions",
+      "destination": "https://www.evonixtec.com/terms-and-conditions",
+      "permanent": true
+    },
+    {
+      "source": "/tools/locations",
+      "destination": "https://www.evonixtec.com/locations",
+      "permanent": true
+    },
+    {
+      "source": "/tools/locations/:path*",
+      "destination": "https://www.evonixtec.com/locations/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/tools/services/doorstep-support",
+      "destination": "https://store.evonixtec.com/hardware-repair",
+      "permanent": true
+    },
+    {
+      "source": "/tools/services/web-development",
+      "destination": "https://www.evonixtec.com/services/web-ecommerce-development",
+      "permanent": true
+    },
+    {
+      "source": "/tools/services/software-pos",
+      "destination": "https://www.evonixtec.com/services/erp-pos-software",
+      "permanent": true
+    },
+    {
+      "source": "/tools/services/:path*",
+      "destination": "https://www.evonixtec.com/services/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug(thermal-receipt-printer-skipping-lines-faded-print-fix|laptop-fan-loud-sudden-shutdown-thermal-paste-guide|desktop-pc-wont-turn-on-after-power-cut-bench-checks|doorstep-laptop-repair-daska-road-sialkot-surgical-export|thermal-receipt-printer-repair-rangpura-sialkot-retail|laptop-broken-hinge-chassis-repair-rangpura-sialkot|macbook-display-retina-screen-replacement-daska-road-sialkot|laptop-nvme-ssd-ram-speedup-daska-road-sialkot-factories|heavy-duty-laser-printer-repair-daska-road-sialkot-factories|liquid-damage-ultrasonic-cleaning-laptop-rangpura-sialkot|annual-it-maintenance-contract-amc-sialkot-factories|dell-latitude-hp-elitebook-type-c-charging-repair-sialkot|xprinter-black-copper-thermal-receipt-printer-cutter-repair-guide|hp-laserjet-thermal-printer-repeating-defect-distance-repair-sialkot|diagnosing-laptop-motherboard-short-circuits-chip-level|thermal-paste-replacement-heatsink-cleaning-prevent-throttling|liquid-spill-emergency-protocol-water-damaged-laptops|thermal-receipt-printer-troubleshooting-jams-faded-print|laser-printer-maintenance-drums-toner-fuser-rollers|ssd-vs-hdd-upgrades-10x-speed-transformation-old-pcs|laptop-screen-replacement-30pin-vs-40pin-edp-panels|fixing-corrupted-bios-uefi-hardware-programmer-flashing|power-ic-dc-jack-repair-laptops-wont-turn-on|ram-compatibility-dual-channel-optimization-workstations|diagnosing-laptop-battery-failure-cells-bms-calibration|industrial-pc-cnc-controller-maintenance-factories|network-printer-setup-static-ip-print-server-routing|hard-drive-data-recovery-rescuing-inaccessible-files|overcoming-blue-screen-of-death-hardware-vs-drivers|laptop-hinge-repair-structural-plastic-reinforcement|gpu-reballing-vs-reflowing-permanent-bga-repair|static-electricity-esd-protection-cleanroom-repair-labs|preventative-maintenance-checklist-corporate-office-it|zero-charge-diagnostic-policy-why-lab-testing-must-precede-quotes)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:slug(thermal-receipt-printer-skipping-lines-faded-print-fix|laptop-fan-loud-sudden-shutdown-thermal-paste-guide|desktop-pc-wont-turn-on-after-power-cut-bench-checks|doorstep-laptop-repair-daska-road-sialkot-surgical-export|thermal-receipt-printer-repair-rangpura-sialkot-retail|laptop-broken-hinge-chassis-repair-rangpura-sialkot|macbook-display-retina-screen-replacement-daska-road-sialkot|laptop-nvme-ssd-ram-speedup-daska-road-sialkot-factories|heavy-duty-laser-printer-repair-daska-road-sialkot-factories|liquid-damage-ultrasonic-cleaning-laptop-rangpura-sialkot|annual-it-maintenance-contract-amc-sialkot-factories|dell-latitude-hp-elitebook-type-c-charging-repair-sialkot|xprinter-black-copper-thermal-receipt-printer-cutter-repair-guide|hp-laserjet-thermal-printer-repeating-defect-distance-repair-sialkot|diagnosing-laptop-motherboard-short-circuits-chip-level|thermal-paste-replacement-heatsink-cleaning-prevent-throttling|liquid-spill-emergency-protocol-water-damaged-laptops|thermal-receipt-printer-troubleshooting-jams-faded-print|laser-printer-maintenance-drums-toner-fuser-rollers|ssd-vs-hdd-upgrades-10x-speed-transformation-old-pcs|laptop-screen-replacement-30pin-vs-40pin-edp-panels|fixing-corrupted-bios-uefi-hardware-programmer-flashing|power-ic-dc-jack-repair-laptops-wont-turn-on|ram-compatibility-dual-channel-optimization-workstations|diagnosing-laptop-battery-failure-cells-bms-calibration|industrial-pc-cnc-controller-maintenance-factories|network-printer-setup-static-ip-print-server-routing|hard-drive-data-recovery-rescuing-inaccessible-files|overcoming-blue-screen-of-death-hardware-vs-drivers|laptop-hinge-repair-structural-plastic-reinforcement|gpu-reballing-vs-reflowing-permanent-bga-repair|static-electricity-esd-protection-cleanroom-repair-labs|preventative-maintenance-checklist-corporate-office-it|zero-charge-diagnostic-policy-why-lab-testing-must-precede-quotes)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tools/blog/:slug(thermal-receipt-printer-skipping-lines-faded-print-fix|laptop-fan-loud-sudden-shutdown-thermal-paste-guide|desktop-pc-wont-turn-on-after-power-cut-bench-checks|doorstep-laptop-repair-daska-road-sialkot-surgical-export|thermal-receipt-printer-repair-rangpura-sialkot-retail|laptop-broken-hinge-chassis-repair-rangpura-sialkot|macbook-display-retina-screen-replacement-daska-road-sialkot|laptop-nvme-ssd-ram-speedup-daska-road-sialkot-factories|heavy-duty-laser-printer-repair-daska-road-sialkot-factories|liquid-damage-ultrasonic-cleaning-laptop-rangpura-sialkot|annual-it-maintenance-contract-amc-sialkot-factories|dell-latitude-hp-elitebook-type-c-charging-repair-sialkot|xprinter-black-copper-thermal-receipt-printer-cutter-repair-guide|hp-laserjet-thermal-printer-repeating-defect-distance-repair-sialkot|diagnosing-laptop-motherboard-short-circuits-chip-level|thermal-paste-replacement-heatsink-cleaning-prevent-throttling|liquid-spill-emergency-protocol-water-damaged-laptops|thermal-receipt-printer-troubleshooting-jams-faded-print|laser-printer-maintenance-drums-toner-fuser-rollers|ssd-vs-hdd-upgrades-10x-speed-transformation-old-pcs|laptop-screen-replacement-30pin-vs-40pin-edp-panels|fixing-corrupted-bios-uefi-hardware-programmer-flashing|power-ic-dc-jack-repair-laptops-wont-turn-on|ram-compatibility-dual-channel-optimization-workstations|diagnosing-laptop-battery-failure-cells-bms-calibration|industrial-pc-cnc-controller-maintenance-factories|network-printer-setup-static-ip-print-server-routing|hard-drive-data-recovery-rescuing-inaccessible-files|overcoming-blue-screen-of-death-hardware-vs-drivers|laptop-hinge-repair-structural-plastic-reinforcement|gpu-reballing-vs-reflowing-permanent-bga-repair|static-electricity-esd-protection-cleanroom-repair-labs|preventative-maintenance-checklist-corporate-office-it|zero-charge-diagnostic-policy-why-lab-testing-must-precede-quotes)",
+      "destination": "https://store.evonixtec.com/blog/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/tools/blog/:slug*",
+      "destination": "https://www.evonixtec.com/blog/:slug*",
       "permanent": true
     },
     {
@@ -2867,17 +3071,6 @@
       "permanent": true
     },
     {
-      "source": "/hex-code-lookup",
-      "has": [
-        {
-          "type": "host",
-          "value": "tools.evonixtec.com"
-        }
-      ],
-      "destination": "https://www.evonixtec.com/tools/hs-code-lookup",
-      "permanent": true
-    },
-    {
       "source": "/tools/:slug+",
       "has": [
         {
@@ -2889,7 +3082,73 @@
       "permanent": true
     },
     {
-      "source": "/:slug((?!etsy-trend-finder$|etsy-fee-calculator$|sitemap\\.xml$|sitemap-tools\\.xml$|robots\\.txt$|llms\\.txt$|llms-full\\.txt$|google[a-z0-9]+\\.html$|BingSiteAuth\\.xml$|pinterest-[a-z0-9_]+\\.html$|api(?:/|$)|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|og-image\\.jpg).+)",
+      "source": "/blog/:slug*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/blog/:slug*",
+      "permanent": true
+    },
+    {
+      "source": "/locations",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/locations",
+      "permanent": true
+    },
+    {
+      "source": "/locations/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/locations/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/services/doorstep-support",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/hardware-repair",
+      "permanent": true
+    },
+    {
+      "source": "/services/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/services/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/:path(about|contact|privacy-policy|terms-and-conditions|warranty-policy|mobile-policy|data-safety|disclaimer|guides|products|portfolio|installation-guide|sialkot-industrial-export-erp|evonix-hisaab-pro|leather-erp-sialkot|software-house-in-sialkot)",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/:path",
+      "permanent": true
+    },
+    {
+      "source": "/:slug(invoice-generator|export-cbm-calculator|barcode-label-studio|ecommerce-margin-calculator|developer-cost-calculator|ai-visibility-checker|ebay-fee-calculator|tiktok-shop-fee-calculator|amazon-fba-calculator|amazon-fbm-calculator|shopify-fee-calculator|stripe-fee-calculator|temu-seller-calculator|uk-eu-vat-calculator|us-duty-nexus-estimator|ce-ukca-compliance-generator|hs-code-lookup|schema-generator|factory-network-tester|live-repair-tracker|printer-diagnostics|trend-intelligence-suite|ai-trip-planner|uae-einvoicing-2027-checker|fbr-tier1-pos-checker)",
       "has": [
         {
           "type": "host",
@@ -2933,6 +3192,24 @@
         {
           "key": "Cache-Control",
           "value": "no-store"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap.xml",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
+    },
+    {
+      "source": "/sitemap-(.*).xml",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
         }
       ]
     },

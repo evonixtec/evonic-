@@ -276,7 +276,7 @@ Storage & Placement: ${fmt(unitStorageFee)}
 Total Amazon Fees: ${fmt(totalAmazonFeesPerUnit)}
 Net Profit: ${fmt(unitNetProfit)} (${profitMargin.toFixed(1)}%)
 Break-Even ACoS: ${breakEvenAcos.toFixed(1)}%
-Calculated via EVONIX Technologies: https://www.evonixtec.com/amazon-fba-fee-calculator`;
+Calculated via Evonix Technologies: https://www.evonixtec.com/tools/amazon-fba-calculator`;
 
     navigator.clipboard.writeText(summaryText);
     setCopied(true);

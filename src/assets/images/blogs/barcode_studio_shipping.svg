@@ -80,8 +80,8 @@
   <circle cx="56" cy="51" r="5" fill="#ef4444" />
   <text x="70" y="56" fill="#f8fafc" font-family="sans-serif" font-size="12" font-weight="700">EXPORT BARCODE STUDIO • GS1-128</text>
 
-  <!-- Watermark Logo (evonix technologies in small letters) -->
-  <text x="760" y="56" fill="rgba(255,255,255,0.4)" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="end">evonix technologies</text>
+  <!-- Watermark Logo (Evonix Technologies in small letters) -->
+  <text x="760" y="56" fill="rgba(255,255,255,0.4)" font-family="sans-serif" font-size="14" font-weight="700" text-anchor="end">Evonix Technologies</text>
 
   <!-- Bottom Information Bar -->
   <rect x="0" y="405" width="800" height="75" fill="rgba(15, 23, 42, 0.9)" />

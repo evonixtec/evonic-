@@ -190,7 +190,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
   const [devMonths, setDevMonths] = useState<number>(12);
   const [devTechStack, setDevTechStack] = useState<string>('Full-Stack (React & Node.js)');
   const [devOnshoreRate, setDevOnshoreRate] = useState<number>(80); // USA/UK $80/hr
-  const [devOffshoreRate, setDevOffshoreRate] = useState<number>(22); // evonix $22/hr
+  const [devOffshoreRate, setDevOffshoreRate] = useState<number>(22); // Evonix Technologies $22/hr
 
   const handleDevTierChange = (tier: DevTier) => {
     setDevTier(tier);
@@ -244,7 +244,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
   };
 
   const whatsappMessage = encodeURIComponent(
-    `Hello evonix technologies, I customized my software scope on your website:\n` +
+    `Hello Evonix Technologies, I customized my software scope on your website:\n` +
     `• Business Sector: ${currentSector.name}\n` +
     `• System Architecture: ${currentTier.title}\n` +
     `• Active Features (${selectedCount}):\n` +
@@ -577,7 +577,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                     </div>
                     <div className="p-3 rounded-xl bg-white/80 border border-slate-200/80">
                       <span className="text-[10px] text-[#86868b] font-bold uppercase tracking-wider block">Engineering Standard</span>
-                      <span className="font-bold text-[#1d1d1f] block mt-0.5">Dubai Enterprise</span>
+                      <span className="font-bold text-[#1d1d1f] block mt-0.5">Enterprise Production SLA</span>
                     </div>
                   </div>
 
@@ -802,12 +802,12 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                     </div>
 
                     <div className="p-2 rounded-xl bg-slate-50 border border-slate-200">
-                      <span className="text-[10px] font-bold text-emerald-600 block">evonix Global</span>
+                      <span className="text-[10px] font-bold text-emerald-600 block">Evonix Technologies</span>
                       <div className="flex items-center mt-1">
                         <span className="text-xs text-slate-400 mr-1">$</span>
                         <input
                           type="number"
-                          aria-label="evonix Global offshore hourly rate in USD"
+                          aria-label="Evonix Technologies offshore hourly rate in USD"
                           value={devOffshoreRate}
                           onChange={(e) => setDevOffshoreRate(Math.max(1, parseFloat(e.target.value) || 0))}
                           className="w-full bg-white px-1.5 py-0.5 rounded border border-slate-300 text-xs font-bold text-slate-900"
@@ -861,7 +861,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
 
                     <div className="p-4 rounded-2xl bg-white/90 border border-[#0071e3]/30 shadow-xs">
                       <span className="text-[11px] font-bold text-[#0071e3] uppercase tracking-wider block">
-                        evonix Global Delivery
+                        Evonix Technologies Global Delivery
                       </span>
                       <div className="text-2xl font-black text-[#0071e3] mt-1">
                         ${devOffshoreTotal.toLocaleString()}
@@ -926,7 +926,7 @@ export const ProjectCostCalculator: React.FC<ProjectCostCalculatorProps> = ({
                   <div className="flex flex-col sm:flex-row items-center gap-2">
                     <a
                       href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
-                        `Hello evonix, I used your Developer Cost Calculator: ${devTeamSize}x ${devTier.toUpperCase()} (${devTechStack}) for ${devMonths} months. Hourly: $${devOffshoreRate}/hr. Net Savings: $${devNetSavings.toLocaleString()}. Please share available developer profiles.`
+                        `Hello Evonix Technologies, I used your Developer Cost Calculator: ${devTeamSize}x ${devTier.toUpperCase()} (${devTechStack}) for ${devMonths} months. Hourly: $${devOffshoreRate}/hr. Net Savings: $${devNetSavings.toLocaleString()}. Please share available developer profiles.`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"

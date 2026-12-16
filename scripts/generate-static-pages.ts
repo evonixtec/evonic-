@@ -232,14 +232,12 @@ function buildSeoFooter(): string {
         <nav aria-label="Core Services Navigation">
           <h3 class="text-white font-bold text-base mb-3">Core Solutions</h3>
           <ul class="space-y-2 text-xs text-slate-200">
-            <li><a href="/products" class="text-white font-semibold hover:text-red-300">Our Products (45 Systems)</a></li>
+            <li><a href="/products" class="text-white font-semibold hover:text-red-300">Our Products (7 Editions / 45 Configs)</a></li>
             <li><a href="/services" class="text-slate-200 hover:text-white">Software Services</a></li>
             <li><a href="/services/custom-software-development" class="text-white font-medium hover:text-red-300">Custom Software Development</a></li>
             <li><a href="/services/erp-pos-software" class="text-white font-medium hover:text-red-300">ERP &amp; Offline POS Software</a></li>
             <li><a href="/services/web-ecommerce-development" class="text-white font-medium hover:text-red-300">Web &amp; E-Commerce Development</a></li>
             <li><a href="/software-development-company-uae" class="text-white font-medium hover:text-red-300">Software Development UAE</a></li>
-            <li><a href="/services/software-pos" class="text-slate-200 hover:text-white">POS Pricing</a></li>
-            <li><a href="/sialkot-export-erp" class="text-slate-200 hover:text-white">Sialkot Export ERP Software</a></li>
             <li><a href="/sialkot-industrial-export-erp" class="text-slate-200 hover:text-white">Sialkot Industrial Export ERP</a></li>
             <li><a href="/evonix-hisaab-pro" class="text-slate-200 hover:text-white">Evonix Hisaab Pro POS</a></li>
             <li><a href="/leather-erp-sialkot" class="text-slate-200 hover:text-white">Leather ERP Sialkot</a></li>
@@ -382,11 +380,11 @@ const pages: StaticPageDef[] = [];
 // ==========================================
 pages.push({
   route: 'about',
-  title: 'About Evonix Technologies | Dubai Heritage',
-  description: 'Evonix Technologies brings 20+ years of UAE IT consultancy, custom software engineering, and hardware lab testing to Sialkot businesses.',
+  title: 'About Evonix Technologies | Software House in Sialkot',
+  description: 'Evonix Technologies delivers custom software, offline-first ERP/POS systems, and web development from Kotli Behram, Sialkot for Pakistan, UAE & UK businesses.',
   canonical: `${DOMAIN}/about`,
   heading: 'About Evonix Technologies',
-  subheading: '20+ Years Dubai Corporate IT Experience, Now Serving Sialkot & Punjab',
+  subheading: 'Software Engineering Hub in Sialkot Serving Pakistan, UAE, UK & USA',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'About Evonix Technologies', url: '/about' }],
   bodyHtml: `
     <div class="space-y-6 text-slate-300">
@@ -404,15 +402,15 @@ pages.push({
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
         <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
-          <h3 class="text-lg font-bold text-teal-400 mb-2">Dubai Enterprise Proven</h3>
+          <h3 class="text-lg font-bold text-teal-400 mb-2">20+ Years Enterprise Systems Experience</h3>
           <p class="text-sm text-slate-400">
-            Two decades managing enterprise data centers, corporate point of sale setups, and industrial hardware maintenance in Dubai.
+            Two decades architecting enterprise business software, corporate point of sale deployments, and industrial ERP systems across Pakistan and the GCC.
           </p>
         </div>
         <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
           <h3 class="text-lg font-bold text-teal-400 mb-2">Sialkot Physical Lab</h3>
           <p class="text-sm text-slate-400">
-            Dedicated chip-level motherboard testing bench, micro-soldering station, and quick on-site field dispatch across Sialkot.
+            Dedicated engineering office, hardware testing bench, and quick on-site field dispatch from Kotli Behram, Sialkot.
           </p>
         </div>
       </div>
@@ -430,10 +428,10 @@ pages.push({
 
 pages.push({
   route: 'contact',
-  title: 'Contact Evonix | Sialkot IT Consultants',
-  description: 'Got a question? Call us at +92 326 324 0002. We reply in 2 hours with doorstep IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
+  title: 'Contact Evonix Technologies | Sialkot IT Consultants',
+  description: 'Got a question? Call us at +92 326 324 0002. We reply in 2 hours with software demos and IT support across Kotli Behram, Paris Road, and Sialkot.',
   canonical: `${DOMAIN}/contact`,
-  heading: 'Contact EVONIX Technologies',
+  heading: 'Contact Evonix Technologies',
   subheading: 'Got a question? Call us. We reply in 2 hours.',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact' }],
   bodyHtml: `
@@ -472,7 +470,7 @@ pages.push({
     'Browse 45 ready-to-deploy offline-first ERP, POS, healthcare, e-commerce, education, and business software systems by Evonix Technologies. Start a 15-day free trial.',
   canonical: `${DOMAIN}/products`,
   heading: 'Every Business, One Software Partner',
-  subheading: '45 Ready-to-Deploy Offline-First ERP, POS & Business Management Systems',
+  subheading: '7 Dedicated Industry Editions — Available in 45 Ready-to-Deploy Configurations',
   breadcrumb: [
     { name: 'Home', url: '/' },
     { name: 'Our Products', url: '/products' },
@@ -512,7 +510,7 @@ pages.push({
   bodyHtml: `
     <div class="space-y-8 text-slate-700">
       <p class="text-base sm:text-lg leading-relaxed">
-        From retail shops and pharmacies to export factories and e-commerce stores &mdash; browse 45 ready-to-deploy offline-first ERP, POS, and management systems. Every product starts with a 100% Free 15-Day Evaluation Trial on your Windows PC.
+        From retail shops and pharmacies to export factories and e-commerce stores &mdash; explore 7 industry editions available in 45 configurations of ready-to-deploy offline-first ERP, POS, and management systems. Need factory-floor manufacturing and WeBOC workflows? Explore <a href="/sialkot-industrial-export-erp" class="text-[#C81E1E] font-semibold hover:underline">Sialkot Industrial Export ERP</a> or return to <a href="/" class="text-[#C81E1E] font-semibold hover:underline">Evonix Technologies</a>.
       </p>
 
       <div class="flex flex-wrap gap-2 text-xs font-semibold">
@@ -589,9 +587,9 @@ pages.push({
       <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 my-8">
         <h2 class="text-xl font-bold text-white mb-4">Direct Sub-Service Landings</h2>
         <div class="flex flex-wrap gap-3">
-          <a href="/services/web-development" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Web Development</a>
-          <a href="/services/software-pos" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Software &amp; POS Systems</a>
-          <a href="/sialkot-export-erp" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Sialkot Export ERP Software</a>
+          <a href="/services/web-ecommerce-development" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Web &amp; E-Commerce Development</a>
+          <a href="/services/erp-pos-software" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">ERP &amp; Offline POS Software</a>
+          <a href="/sialkot-industrial-export-erp" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Sialkot Industrial Export ERP</a>
         </div>
       </div>
 
@@ -619,95 +617,114 @@ pages.push({
         <p class="text-xs font-semibold text-[#C81E1E]">UAE Ministry of Finance &amp; FTA E-Invoicing 2027 Readiness</p>
         <h2 class="text-xl font-bold text-slate-900">UAE E-Invoicing 2027 ERP &amp; PINT-AE XML Integration</h2>
         <p class="text-sm text-slate-600 leading-relaxed">
-          Evonix engineers upgrade Dubai, Sharjah, and cross-border B2B ERPs for mandatory Peppol 5-corner PINT-AE structured XML e-invoicing: Phase 1 (AED 50M+, go-live Jan 1, 2027), Phase 2 SMEs (&lt;AED 50M, ASP by Mar 31, 2027, go-live Jul 1, 2027), and Government entities (Oct 1, 2027).
+          Evonix Technologies engineers upgrade Dubai, Sharjah, and cross-border B2B ERPs for mandatory Peppol 5-corner PINT-AE structured XML e-invoicing: Phase 1 (AED 50M+, go-live Jan 1, 2027), Phase 2 SMEs (&lt;AED 50M, ASP by Mar 31, 2027, go-live Jul 1, 2027), and Government entities (Oct 1, 2027).
         </p>
       </div>
     </div>
   `
 });
 
-// Sub Services
-const subServices = [
+// Consolidated duplicate routes (/services/web-development -> /services/web-ecommerce-development and /services/software-pos -> /services/erp-pos-software) are handled via 301 redirects in vercel.json.
+
+// ==========================================
+// 1B. International & Enterprise Commercial Landing Pages (4 New High-Intent Routes)
+// ==========================================
+const internationalLandingPages = [
   {
-    route: 'services/web-development',
-    title: 'Custom Web Development Services | Evonix',
-    description: 'High-speed B2B export websites, React web applications, and multi-currency portals for Sialkot businesses.',
-    heading: 'Custom Website & Web Application Engineering',
-    features: ['Modern React & TypeScript SPAs', 'Clean Mobile Responsive Grids', 'Fast Core Web Vitals (95+ score)', 'Direct WhatsApp Lead Capture'],
-    extraHtml: `
-      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 mt-6">
-        <h2 class="text-xl font-bold text-white">Recommended Web &amp; Export SEO Guides</h2>
-        <ul class="space-y-2 text-sm text-teal-400">
-          <li>&bull; <a href="/blog/high-performance-landing-pages-structure-speed-seo" class="hover:underline">High-Performance Landing Pages: Structure, Speed &amp; SEO</a></li>
-          <li>&bull; <a href="/blog/essential-elements-high-converting-b2b-portfolio-website" class="hover:underline">Essential Elements of a High-Converting B2B Portfolio Website</a></li>
-          <li>&bull; <a href="/blog/export-seo-ranking-first-page-google-daska-road-sialkot" class="hover:underline">Export SEO Blueprint for Daska Road Sialkot Exporters</a></li>
-        </ul>
-      </div>
-    `
+    route: 'services/custom-software-development',
+    title: 'Custom Software Development Company | UAE, UK, USA & Pakistan — Evonix Technologies',
+    description:
+      'Bespoke desktop, cloud, and AI-powered business software engineered by Evonix Technologies. Serving enterprises across Dubai, Sharjah, Saudi Arabia, UK, USA & Sialkot.',
+    heading: 'Custom Software Development for Growing Businesses Worldwide',
+    subheading: 'Bespoke Windows Desktop Apps, Cloud SaaS Platforms & AI Business Automation',
+    breadcrumb: [
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services' },
+      { name: 'Custom Software Development', url: '/services/custom-software-development' },
+    ],
+    serviceName: 'Custom Software Development',
+    serviceType: 'Custom Software Engineering, Windows Desktop Apps & Cloud SaaS',
+    areaServed: ['United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States', 'Pakistan'],
+    highlights: [
+      'Tailored business process automation replacing manual spreadsheets',
+      'Offline-first Windows desktop applications with LAN multi-user sync',
+      'Cloud SaaS platforms and B2B portals with clean REST APIs',
+      'Timezone-aligned collaboration for UAE, Saudi Arabia, UK & USA teams',
+    ],
+    industries: ['Retail & Multi-Branch Stores', 'Healthcare & Clinics', 'Wholesale & Distribution', 'Surgical & Manufacturing', 'Logistics & Supply Chain'],
+    faqs: [
+      {
+        q: 'Do we get full ownership of the custom software source code?',
+        a: 'Yes. Once your project milestones are completed, you receive full intellectual property and source code ownership with zero ongoing license lock-in.',
+      },
+      {
+        q: 'How do you handle timezone collaboration for UAE, Saudi Arabia, UK, and USA clients?',
+        a: 'Our engineering team overlaps full UAE and Saudi business hours (UTC+4 / UTC+3), UK morning-to-afternoon hours, and US East Coast mornings for live sprint reviews.',
+      },
+      {
+        q: 'Can you build software that works offline and syncs later?',
+        a: 'Yes. Offline-first architecture is our specialty so your counters, clinics, or factory terminals keep running at full speed during internet drops.',
+      },
+    ],
   },
   {
-    route: 'services/software-pos',
-    title: 'POS Software Price in Pakistan | Evonix',
-    description: 'Offline Windows POS billing, multi-unit stock, digital khata with WhatsApp reminders & daily net profit software for retail shops in Pakistan.',
-    heading: 'Offline POS, Digital Khata & Retail Management Software Pakistan',
-    features: ['100% Offline Windows Desktop & LAN Engine', '80mm Thermal Receipt & Barcode Label Printing', 'Multi-Unit Stock & Digital Khata WhatsApp Reminders', 'Cash Drawer (Galla) & Daily Net Profit Reports'],
-    schemaType: 'FAQPage',
-    schemaJson: {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'Does Evonix Hisaab Pro work as offline POS software without internet?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Evonix Hisaab Pro is native Windows offline POS software without internet dependency. Barcode scanning, multi-unit billing, stock updates, and Digital Khata ledgers execute locally on your PC or counter LAN without freezing during Wi-Fi outages.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Can I use it as Kiryana store ka software with loose weights, dozens, and cartons?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. You can purchase stock in cartons or sacks and sell in loose weight, pieces, or dozens with automatic unit conversion, customer udhaar limits, and bulk Excel product import.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'How do Digital khata WhatsApp reminders work from a Windows PC?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Every udhaar invoice updates the customer account automatically and lets you send itemized balance reminders via WhatsApp Desktop or Web in one click.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'What happens to my data if my Windows PC has an issue or power outage?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Your sales, inventory, and Khata database stay saved safely on your machine with silent automated daily backups to a secondary local drive or USB flash drive.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Is Evonix Hisaab Pro ready for FBR 2026 Digital Invoicing QR codes and POS integration?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Yes. Evonix Hisaab Pro supports NTN/STRN tax rules, itemized GST summaries, and FBR Tier-1 POS fiscalization QR codes when connected. Your billing stays 100% offline during internet drops and queues fiscal receipts cleanly once online.'
-          }
-        },
-        {
-          '@type': 'Question',
-          name: 'Kya yeh dukaan ka hisaab software aur udhaar khata PC par bina internet chalta hai?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Ji haan. Evonix Hisaab Pro 100% offline Windows desktop software hai jo bina internet ke aap ke computer ya shop LAN par tez chalta hai. Aap barcode billing, loose/carton stock, galla hisaab aur customer udhaar khata baghair monthly cloud fees ke chala sakte hain.'
-          }
-        }
-      ]
-    },
+    route: 'services/erp-pos-software',
+    title: 'ERP & Offline POS Software | Evonix Hisaab Pro by Evonix Technologies',
+    description:
+      'Fast, offline-first ERP and POS software for pharmacies, mobile shops, garments, auto spare parts, and retail chains. Barcode billing, batch/expiry, and multi-ledger accounting.',
+    heading: 'Evonix Hisaab Pro — Offline-First ERP & Point of Sale (POS) Software',
+    subheading: '100% Offline Windows POS · 7 Dedicated Industry Editions · Instant Thermal Printing',
+    breadcrumb: [
+      { name: 'Home', url: '/' },
+      { name: 'Services', url: '/services' },
+      { name: 'ERP & Offline POS Software', url: '/services/erp-pos-software' },
+    ],
+    serviceName: 'Evonix Hisaab Pro — Offline-First ERP & POS Software',
+    serviceType: 'Offline ERP & Point of Sale Software',
+    areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States'],
+    highlights: [
+      '100% offline Windows & local LAN operation with zero internet freeze',
+      'Instant 80mm thermal receipt and 4x6 barcode sticker printing',
+      'FEFO batch/expiry alerts for pharmacies & IMEI tracking for mobile shops',
+      'Automated daily backups and multi-ledger customer/supplier accounting',
+    ],
+    industries: ['Pharmacy & Medical Stores', 'Mobile & Electronics', 'Garments & Footwear', 'Auto Spare Parts', 'Computer & IT', 'Crockery', 'Surgical & Trade Link'],
+    faqs: [
+      {
+        q: 'Does Evonix Hisaab Pro require internet to bill customers?',
+        a: 'No. Evonix Hisaab Pro is 100% offline-first. Barcode scanning, thermal receipt printing, inventory updates, and customer khata run locally without internet.',
+      },
+      {
+        q: 'Can you import our existing product list from Excel or another POS?',
+        a: 'Yes. Our onboarding team imports your existing Excel sheets, barcodes, stock quantities, and opening customer/supplier balances before go-live.',
+      },
+      {
+        q: 'Can I use it as Kiryana store ka software with loose weights, dozens, and cartons?',
+        a: 'Yes. You can purchase stock in cartons or sacks and sell in loose weight, pieces, or dozens with automatic unit conversion, customer udhaar limits, and bulk Excel product import.',
+      },
+      {
+        q: 'How do Digital khata WhatsApp reminders work from a Windows PC?',
+        a: 'Every udhaar invoice updates the customer account automatically and lets you send itemized balance reminders via WhatsApp Desktop or Web in one click.',
+      },
+      {
+        q: 'What happens to my data if my Windows PC has an issue or power outage?',
+        a: 'Your sales, inventory, and Khata database stay saved safely on your machine with silent automated daily backups to a secondary local drive or USB flash drive.',
+      },
+      {
+        q: 'Is Evonix Hisaab Pro ready for FBR 2026 Digital Invoicing QR codes and POS integration?',
+        a: 'Yes. Evonix Hisaab Pro supports NTN/STRN tax rules, itemized GST summaries, and FBR Tier-1 POS fiscalization QR codes when connected. Your billing stays 100% offline during internet drops and queues fiscal receipts cleanly once online.',
+      },
+      {
+        q: 'Kya yeh dukaan ka hisaab software aur udhaar khata PC par bina internet chalta hai?',
+        a: 'Ji haan. Evonix Hisaab Pro 100% offline Windows desktop software hai jo bina internet ke aap ke computer ya shop LAN par tez chalta hai. Aap barcode billing, loose/carton stock, galla hisaab aur customer udhaar khata baghair monthly cloud fees ke chala sakte hain.',
+      },
+      {
+        q: 'Is there a free trial before purchasing a license?',
+        a: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or lifetime license.',
+      },
+    ],
     extraHtml: `
-      <section class="bg-white text-slate-900 rounded-xl border border-[#E5E7EB] p-6 sm:p-8 space-y-6 my-8">
+      <section class="bg-white text-slate-900 rounded-xl border border-[#E5E7EB] p-6 sm:p-8 space-y-6">
         <div class="space-y-2">
           <p class="text-xs font-semibold text-[#C81E1E]">Transparent Offline Licensing Plans</p>
           <h2 class="text-2xl font-semibold text-slate-900">Evonix Hisaab Pro Pricing in Pakistan</h2>
@@ -792,134 +809,14 @@ const subServices = [
         </div>
       </section>
 
-      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3 mt-6">
-        <h2 class="text-xl font-bold text-white">POS Hardware &amp; Printer Maintenance Guides</h2>
-        <ul class="space-y-2 text-sm text-teal-400">
+      <div class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] space-y-3">
+        <h2 class="text-lg font-semibold text-slate-900">POS Hardware &amp; Printer Maintenance Guides</h2>
+        <ul class="space-y-2 text-sm text-[#C81E1E]">
           <li>&bull; <a href="https://store.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories" class="hover:underline">HP &amp; Canon Laser Printer Fuser Repair on Daska Road, Sialkot</a></li>
           <li>&bull; <a href="https://store.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot" class="hover:underline">Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair in Sialkot</a></li>
         </ul>
       </div>
-    `
-  }
-];
-
-subServices.forEach((ss: any) => {
-  pages.push({
-    route: ss.route,
-    title: ss.title,
-    description: ss.description,
-    canonical: `${DOMAIN}/${ss.route}`,
-    heading: ss.heading,
-    schemaType: ss.schemaType,
-    schemaJson: ss.schemaJson,
-    breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }, { name: ss.heading, url: `/${ss.route}` }],
-    bodyHtml: `
-      <div class="space-y-6 text-slate-300">
-        <p class="text-base sm:text-lg leading-relaxed text-slate-200">
-          ${ss.description}
-        </p>
-
-        <h2 class="text-2xl font-bold text-white mt-8 mb-4">Key Deliverables</h2>
-        <ul class="space-y-3">
-          ${ss.features.map((f: string) => `
-            <li class="flex items-start gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800">
-              <span class="text-teal-400 font-bold">&check;</span>
-              <span class="text-sm font-medium text-slate-200">${escapeHtml(f)}</span>
-            </li>
-          `).join('')}
-        </ul>
-
-        ${ss.extraHtml || ''}
-
-        <div class="p-6 rounded-2xl bg-slate-900/80 border border-teal-500/30 mt-8">
-          <h3 class="text-xl font-bold text-white mb-2">Got a question? Call us.</h3>
-          <p class="text-sm text-slate-300 mb-4">We reply in 2 hours with direct technician support.</p>
-          <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm">
-            Contact Engineering Desk
-          </a>
-        </div>
-      </div>
-    `
-  });
-});
-
-// ==========================================
-// 1B. International & Enterprise Commercial Landing Pages (4 New High-Intent Routes)
-// ==========================================
-const internationalLandingPages = [
-  {
-    route: 'services/custom-software-development',
-    title: 'Custom Software Development Company | UAE, UK, USA & Pakistan — Evonix Technologies',
-    description:
-      'Bespoke desktop, cloud, and AI-powered business software engineered by Evonix Technologies. Serving enterprises across Dubai, Sharjah, Saudi Arabia, UK, USA & Sialkot.',
-    heading: 'Custom Software Development for Growing Businesses Worldwide',
-    subheading: 'Bespoke Windows Desktop Apps, Cloud SaaS Platforms & AI Business Automation',
-    breadcrumb: [
-      { name: 'Home', url: '/' },
-      { name: 'Services', url: '/services' },
-      { name: 'Custom Software Development', url: '/services/custom-software-development' },
-    ],
-    serviceName: 'Custom Software Development',
-    serviceType: 'Custom Software Engineering, Windows Desktop Apps & Cloud SaaS',
-    areaServed: ['United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States', 'Pakistan'],
-    highlights: [
-      'Tailored business process automation replacing manual spreadsheets',
-      'Offline-first Windows desktop applications with LAN multi-user sync',
-      'Cloud SaaS platforms and B2B portals with clean REST APIs',
-      'Timezone-aligned collaboration for UAE, Saudi Arabia, UK & USA teams',
-    ],
-    industries: ['Retail & Multi-Branch Stores', 'Healthcare & Clinics', 'Wholesale & Distribution', 'Surgical & Manufacturing', 'Logistics & Supply Chain'],
-    faqs: [
-      {
-        q: 'Do we get full ownership of the custom software source code?',
-        a: 'Yes. Once your project milestones are completed, you receive full intellectual property and source code ownership with zero ongoing license lock-in.',
-      },
-      {
-        q: 'How do you handle timezone collaboration for UAE, Saudi Arabia, UK, and USA clients?',
-        a: 'Our engineering team overlaps full UAE and Saudi business hours (UTC+4 / UTC+3), UK morning-to-afternoon hours, and US East Coast mornings for live sprint reviews.',
-      },
-      {
-        q: 'Can you build software that works offline and syncs later?',
-        a: 'Yes. Offline-first architecture is our specialty so your counters, clinics, or factory terminals keep running at full speed during internet drops.',
-      },
-    ],
-  },
-  {
-    route: 'services/erp-pos-software',
-    title: 'ERP & Offline POS Software | Evonix Hisaab Pro by Evonix Technologies',
-    description:
-      'Fast, offline-first ERP and POS software for pharmacies, mobile shops, garments, auto spare parts, and retail chains. Barcode billing, batch/expiry, and multi-ledger accounting.',
-    heading: 'Evonix Hisaab Pro — Offline-First ERP & Point of Sale (POS) Software',
-    subheading: '100% Offline Windows POS · 7 Dedicated Industry Editions · Instant Thermal Printing',
-    breadcrumb: [
-      { name: 'Home', url: '/' },
-      { name: 'Services', url: '/services' },
-      { name: 'ERP & Offline POS Software', url: '/services/erp-pos-software' },
-    ],
-    serviceName: 'Evonix Hisaab Pro — Offline-First ERP & POS Software',
-    serviceType: 'Offline ERP & Point of Sale Software',
-    areaServed: ['Pakistan', 'United Arab Emirates', 'Saudi Arabia', 'United Kingdom', 'United States'],
-    highlights: [
-      '100% offline Windows & local LAN operation with zero internet freeze',
-      'Instant 80mm thermal receipt and 4x6 barcode sticker printing',
-      'FEFO batch/expiry alerts for pharmacies & IMEI tracking for mobile shops',
-      'Automated daily backups and multi-ledger customer/supplier accounting',
-    ],
-    industries: ['Pharmacy & Medical Stores', 'Mobile & Electronics', 'Garments & Footwear', 'Auto Spare Parts', 'Computer & IT', 'Crockery', 'Surgical & Trade Link'],
-    faqs: [
-      {
-        q: 'Does Evonix Hisaab Pro require internet to bill customers?',
-        a: 'No. Evonix Hisaab Pro is 100% offline-first. Barcode scanning, thermal receipt printing, inventory updates, and customer khata run locally without internet.',
-      },
-      {
-        q: 'Can you import our existing product list from Excel or another POS?',
-        a: 'Yes. Our onboarding team imports your existing Excel sheets, barcodes, stock quantities, and opening customer/supplier balances before go-live.',
-      },
-      {
-        q: 'Is there a free trial before purchasing a license?',
-        a: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or lifetime license.',
-      },
-    ],
+    `,
   },
   {
     route: 'services/erp-pos-software/computer-it-printers',
@@ -1001,7 +898,7 @@ const internationalLandingPages = [
     description:
       'Looking for a reliable software, POS, or web development partner in Dubai, Sharjah, or Abu Dhabi? Evonix Technologies delivers custom ERP, e-commerce, and AI solutions.',
     heading: 'Custom Software, ERP & Web Development Solutions for UAE Businesses',
-    subheading: 'Dedicated Support for Dubai, Sharjah, Ajman & Abu Dhabi · 20+ Years Dubai IT Heritage',
+    subheading: 'Dedicated Support for Dubai, Sharjah, Ajman & Abu Dhabi · Full UTC+4 Business Hours',
     breadcrumb: [
       { name: 'Home', url: '/' },
       { name: 'UAE Software Development', url: '/software-development-company-uae' },
@@ -1019,7 +916,7 @@ const internationalLandingPages = [
     faqs: [
       {
         q: 'Do you support businesses in Dubai, Sharjah, Ajman, and Abu Dhabi directly?',
-        a: 'Yes. Our leadership brings 20+ years of Dubai corporate IT experience, operating in full GCC business hours with direct WhatsApp, phone, and Zoom consultations.',
+        a: 'Yes. Our engineering desk brings 20+ years of enterprise systems experience and operates across full GCC (UTC+4) business hours with direct WhatsApp, phone, and Zoom consultations.',
       },
       {
         q: 'Are your ERP and POS systems ready for UAE VAT 5% and 2027 E-Invoicing?',
@@ -1033,7 +930,7 @@ const internationalLandingPages = [
   },
 ];
 
-internationalLandingPages.forEach((lp) => {
+internationalLandingPages.forEach((lp: any) => {
   const canonicalUrl = `${DOMAIN}/${lp.route}`;
   pages.push({
     route: lp.route,
@@ -1141,6 +1038,8 @@ internationalLandingPages.forEach((lp) => {
           </div>
         </section>
 
+        ${lp.extraHtml || ''}
+
         <section class="space-y-3">
           <h2 class="text-xl font-semibold text-slate-900">Frequently Asked Questions</h2>
           <div class="space-y-3">
@@ -1243,22 +1142,37 @@ TOPICAL_CLUSTER_PAGES.forEach((tc) => {
           description: tc.metaDescription,
           publisher: { '@id': `${DOMAIN}/#organization` },
         },
-        {
-          '@type': 'SoftwareApplication',
-          '@id': `${canonicalUrl}#software`,
-          name: tc.h1,
-          applicationCategory: 'BusinessApplication',
-          operatingSystem: 'Windows 10, Windows 11, Web',
-          description: tc.metaDescription,
-          url: canonicalUrl,
-          provider: { '@id': `${DOMAIN}/#organization` },
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-            description: 'Custom-Configured 15-Day Free Demo & Trial by Evonix Technologies',
-          },
-        },
+        ...(tc.slug === 'evonix-hisaab-pro'
+          ? [
+              {
+                '@type': 'SoftwareApplication',
+                '@id': `${canonicalUrl}#software`,
+                name: 'Evonix Hisaab Pro',
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Windows',
+                description: tc.metaDescription,
+                url: canonicalUrl,
+                provider: { '@id': `${DOMAIN}/#organization` },
+              },
+            ]
+          : [
+              {
+                '@type': 'SoftwareApplication',
+                '@id': `${canonicalUrl}#software`,
+                name: tc.h1,
+                applicationCategory: 'BusinessApplication',
+                operatingSystem: 'Windows 10, Windows 11, Web',
+                description: tc.metaDescription,
+                url: canonicalUrl,
+                provider: { '@id': `${DOMAIN}/#organization` },
+                offers: {
+                  '@type': 'Offer',
+                  price: '0',
+                  priceCurrency: 'USD',
+                  description: 'Custom-Configured 15-Day Free Demo & Trial by Evonix Technologies',
+                },
+              },
+            ]),
         {
           '@type': 'FAQPage',
           '@id': `${canonicalUrl}#faq`,
@@ -1295,6 +1209,12 @@ TOPICAL_CLUSTER_PAGES.forEach((tc) => {
             <a href="https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
               tc.whatsappMessage
             )}" target="_blank" rel="noopener noreferrer" class="px-5 py-3 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 font-semibold text-sm">WhatsApp Solutions Desk</a>
+            ${
+              tc.slug === 'sialkot-industrial-export-erp'
+                ? `<a href="/products" class="px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Browse 7 Editions / 45 Configs</a>
+                   <a href="/" class="px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Evonix Technologies Home</a>`
+                : ''
+            }
           </div>
         </section>
 
@@ -1495,8 +1415,8 @@ TOPICAL_CLUSTER_PAGES.forEach((tc) => {
 // Sialkot IT Services Landing (Clean Redirect to /services)
 pages.push({
   route: 'sialkot-it-services',
-  title: 'IT Services in Sialkot | Enterprise Software, POS & Web Engineering | EVONIX',
-  description: 'Top IT services in Sialkot. Custom website engineering, retail POS systems, and factory software backed by 20+ years Dubai international experience.',
+  title: 'IT Services in Sialkot | Enterprise Software, POS & Web Engineering | Evonix Technologies',
+  description: 'Top IT services in Sialkot. Custom website engineering, retail POS systems, and factory software backed by over 20 years of enterprise systems experience.',
   canonical: `${DOMAIN}/services`,
   isRedirect: true,
   redirectTo: 'services',
@@ -1512,30 +1432,6 @@ pages.push({
       </a>
     </div>
   `
-});
-
-// Doorstep Support Landings (Clean Redirect to store.evonixtec.com)
-['services/doorstep-support', 'doorstep-support'].forEach((routePath) => {
-  pages.push({
-    route: routePath,
-    title: 'Doorstep IT Support & Emergency Field Dispatch Sialkot | EVONIX',
-    description: 'Rapid 30-45 minute doorstep IT support across Sialkot. On-site retail POS setup, thermal printer fix, and network troubleshooting.',
-    canonical: 'https://store.evonixtec.com',
-    isRedirect: true,
-    redirectTo: 'https://store.evonixtec.com',
-    heading: 'Redirecting to Hardware Store & Doorstep Support...',
-    breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }],
-    bodyHtml: `
-      <div class="space-y-6 text-slate-300">
-        <p class="text-base sm:text-lg leading-relaxed text-slate-200">
-          Hardware repair and doorstep engineer dispatch have moved to our dedicated store portal.
-        </p>
-        <a href="https://store.evonixtec.com" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm">
-          Open store.evonixtec.com &rarr;
-        </a>
-      </div>
-    `
-  });
 });
 
 // Shop Subcategories (301 Redirects to store.evonixtec.com via vercel.json)
@@ -1939,7 +1835,7 @@ pages.push({
 // ==========================================
 // Central Online Tools Directory Hub (/tools)
 // ==========================================
-const allRegisteredTools = Object.values(toolsRegistry);
+const allRegisteredTools = Object.values(toolsRegistry).filter((t) => t.slug !== 'sialkot-export-erp');
 const totalToolCount = allRegisteredTools.length;
 
 pages.push({
@@ -1962,9 +1858,7 @@ pages.push({
               t.slug === 'etsy-trend-finder'
                 ? 'https://tools.evonixtec.com/etsy-trend-finder'
                 : t.slug === 'etsy-fee-calculator'
-                ? 'https://tools.evonixtec.com/etsy-fee-calculator'
-                : t.slug === 'sialkot-export-erp'
-                ? '/sialkot-export-erp'
+                ? '/tools/etsy-fee-calculator'
                 : `/tools/${t.slug}`;
             return `
           <a href="${href}" class="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-teal-500 block space-y-1.5">
@@ -1993,38 +1887,25 @@ pages.push({
   bodyHtml: `<p class="text-slate-300">Redirecting to Free Tools Hub...</p>`
 });
 
-// All 28 Consolidated Tools under /tools/[slug]
+// Consolidated Tools under /tools/[slug]
 Object.values(toolsRegistry).forEach((tool) => {
-  // Canonical Sialkot Export ERP lives at /sialkot-export-erp — avoid competing /tools/sialkot-export-erp duplicate
+  // /tools/sialkot-export-erp 301-redirects in vercel.json to /sialkot-industrial-export-erp
   if (tool.slug === 'sialkot-export-erp') {
-    pages.push({
-      route: 'tools/sialkot-export-erp',
-      title: 'Sialkot Export ERP Software | Evonix',
-      description: 'Custom manufacturing ERP for Sialkot surgical, leather, and sportswear exporters featuring job-card tracking, packing lists, and WeBOC billing.',
-      canonical: `${DOMAIN}/sialkot-export-erp`,
-      heading: 'Sialkot Export ERP Software',
-      breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Sialkot Export ERP Software', url: '/sialkot-export-erp' }],
-      isRedirect: true,
-      redirectTo: 'sialkot-export-erp',
-      bodyHtml: `<p class="text-slate-300">Redirecting to canonical Sialkot Export ERP Software page...</p>`,
-    });
     return;
   }
   const isEtsyTrend = tool.slug === 'etsy-trend-finder';
   const isEtsyFee = tool.slug === 'etsy-fee-calculator';
-  const isEtsySubdomainTool = isEtsyTrend || isEtsyFee;
+  const isEtsySubdomainTool = isEtsyTrend;
   const toolCanonical = isEtsyTrend
     ? 'https://tools.evonixtec.com/etsy-trend-finder'
-    : isEtsyFee
-    ? 'https://tools.evonixtec.com/etsy-fee-calculator'
     : `${DOMAIN}/tools/${tool.slug}`;
 
   const toolTitle = isEtsyTrend
     ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools'
     : isEtsyFee
-    ? 'Etsy Fee & Profit Calculator (USD, GBP, EUR) | Evonix Tools'
+    ? 'Etsy Fee & Profit Calculator (USD, GBP, EUR) | Evonix Technologies'
     : tool.slug === 'invoice-generator'
-    ? 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools'
+    ? 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Technologies'
     : formatConciseTitle(tool.metaTitle || tool.name);
 
   const toolSchemaJson = {
@@ -2155,9 +2036,9 @@ Object.values(toolsRegistry).forEach((tool) => {
         ]
       : isEtsyFee
       ? [
-          { name: 'Home', url: `${DOMAIN}/` },
-          { name: 'Web Tools', url: `${DOMAIN}/tools` },
-          { name: 'Etsy Fee & Profit Calculator', url: 'https://tools.evonixtec.com/etsy-fee-calculator' },
+          { name: 'Home', url: '/' },
+          { name: 'Web Tools', url: '/tools' },
+          { name: 'Etsy Fee & Profit Calculator', url: '/tools/etsy-fee-calculator' },
         ]
       : [
           { name: 'Home', url: '/' },
@@ -2183,7 +2064,7 @@ Object.values(toolsRegistry).forEach((tool) => {
           ${
             isEtsyTrend
               ? `<div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
-                  <a href="https://tools.evonixtec.com/etsy-fee-calculator" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-red-500">Companion Tool: Etsy Fee &amp; Profit Calculator (USD, GBP, EUR, AED) &rarr;</a>
+                  <a href="https://www.evonixtec.com/tools/etsy-fee-calculator" class="px-3.5 py-2 rounded-lg bg-slate-800 text-white border border-slate-700 hover:border-red-500">Companion Tool: Etsy Fee &amp; Profit Calculator (USD, GBP, EUR, AED) &rarr;</a>
                 </div>`
               : ''
           }
@@ -2492,12 +2373,6 @@ Object.values(toolsRegistry).forEach((tool) => {
       route: 'etsy-trend-finder',
     });
   }
-  if (isEtsyFee) {
-    pages.push({
-      ...toolPageDef,
-      route: 'etsy-fee-calculator',
-    });
-  }
 });
 
 // Micro Invoice Generator Alias (Redirects cleanly to canonical /tools/invoice-generator)
@@ -2529,7 +2404,7 @@ pages.push({
   description: 'Proven web development, industrial ERP, and multi-branch POS deployments delivered for exporters and retail brands across UAE and Pakistan.',
   canonical: `${DOMAIN}/portfolio`,
   heading: 'Enterprise Portfolio & Deployments',
-  subheading: 'Proven Deployments in Dubai & Sialkot',
+  subheading: 'Proven Deployments in Sialkot, Pakistan & UAE',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Portfolio', url: '/portfolio' }],
   bodyHtml: `
     <div class="space-y-8 text-slate-300">
@@ -2633,149 +2508,33 @@ pages.push({
   `
 });
 
-// Enterprise B2B software and tools landings
-pages.push({
-  route: 'pos-software-sialkot',
-  title: 'Point of Sale (POS) Software Sialkot | Retail & ERP | EVONIX',
-  description: 'Fast, offline-first POS software for retail stores, supermarkets, sports manufacturers, and surgical units in Sialkot.',
-  canonical: `${DOMAIN}/services/software-pos`,
-  isRedirect: true,
-  redirectTo: 'services/software-pos',
-  heading: 'Redirecting to POS Software Systems...',
-  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'POS Software', url: '/services/software-pos' }],
-  bodyHtml: `
-    <div class="text-center py-12 space-y-4 text-slate-300">
-      <h2 class="text-xl font-bold text-white">Point of Sale Software Solutions</h2>
-      <p class="text-slate-400">Redirecting to official POS systems page...</p>
-      <a href="/services/software-pos" class="inline-block px-6 py-3 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
-        Click here to continue &rarr;
-      </a>
-    </div>
-  `
-});
-
-pages.push({
-  route: 'sialkot-export-erp',
-  title: 'Sialkot Export ERP Software | Surgical, Sports & Leather Factory Management — Evonix',
-  description: 'Offline-first ERP software built for Sialkot manufacturers & exporters. Manage raw material lots, WebOC/customs export docs, batch costing & accounting.',
-  canonical: `${DOMAIN}/sialkot-export-erp`,
-  heading: 'Sialkot Export ERP Software',
-  subheading: 'Offline-first ERP software built for Sialkot surgical, sports, and leather manufacturers & exporters.',
-  breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Sialkot Export ERP Software', url: '/sialkot-export-erp' }],
-  bodyHtml: `
-    <div class="space-y-8 text-slate-300">
-      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-        <h2 class="text-xl font-bold text-white">Bespoke Industrial ERP Architecture</h2>
-        <p class="text-base text-slate-200 leading-relaxed">
-          Manage your complete factory operations from raw material intake to finished carton dispatch. Our offline-first architecture ensures production lines, CNC machines, and packing stations never freeze even during power switchovers or internet cuts.
-        </p>
-        <p class="text-sm text-slate-400 leading-relaxed">
-          Built to comply with international buyer standards including European MDR Class I/IIa regulations, ISO 13485 quality control protocols, and direct Pakistan WeBOC automated electronic data interchange (EDI) customs filing.
-        </p>
-      </div>
-
-      <div class="space-y-4">
-        <h2 class="text-xl font-bold text-white">4 Specialized Manufacturing Modules</h2>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <h3 class="text-base font-bold text-teal-400">1. Surgical MDR Batch Traceability</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Track stainless steel heat numbers from forging to ultrasonic cleaning, chemical passivation, and laser etched UDI matrix barcodes.
-            </p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <h3 class="text-base font-bold text-teal-400">2. Leather Apparel Job-Card Routing</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Manage hide square footage yields, piece-rate artisan wages, lining trims, and hardware accessories with barcode labor tracking.
-            </p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <h3 class="text-base font-bold text-teal-400">3. Sports Goods Carton Packing</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Automate GS1-128 shipping labels, carton weight scale verification, and container CBM volume optimization for soccer and combat gear.
-            </p>
-          </div>
-          <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <h3 class="text-base font-bold text-teal-400">4. WeBOC EDI Customs Gateway</h3>
-            <p class="text-xs text-slate-300 leading-relaxed">
-              Generate standardized packing lists, commercial invoices, Form E documentation, and Sialkot Dry Port cargo manifest sync.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="space-y-4 pt-4 border-t border-slate-800">
-        <h2 class="text-xl font-bold text-white">Frequently Asked Questions</h2>
-        <div class="space-y-4 text-sm text-slate-300">
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <h3 class="font-bold text-white">Can the ERP work completely offline on our factory network?</h3>
-            <p class="text-slate-400 leading-relaxed">Yes. Our system uses local database instances on your on-premise server. Factory operators continue scanning barcodes and logging production even if WAN connectivity drops.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <h3 class="font-bold text-white">Do you integrate with thermal barcode printers and electronic weighing scales?</h3>
-            <p class="text-slate-400 leading-relaxed">Yes. We natively interface with Zebra, TSC, and Xprinter thermal barcode printers via ESC/POS and ZPL, alongside RS-232 industrial scale data bridges.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
-            <h3 class="font-bold text-white">What is the implementation timeline for a factory in Sialkot?</h3>
-            <p class="text-slate-400 leading-relaxed">Standard deployments take 14 to 28 days including database setup, master item coding, staff workstation training, and on-site engineering supervision.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-        <h2 class="text-lg font-bold text-white">Recommended Export SEO &amp; Web Guides</h2>
-        <ul class="space-y-2 text-sm text-teal-400">
-          <li>&bull; <a href="/blog/export-seo-ranking-first-page-google-daska-road-sialkot" class="hover:underline">Export SEO Blueprint: Ranking Daska Road Exporters #1 on Google</a></li>
-          <li>&bull; <a href="/blog/essential-elements-high-converting-b2b-portfolio-website" class="hover:underline">Essential Elements of a High-Converting B2B Portfolio Website</a></li>
-          <li>&bull; <a href="/blog/high-performance-landing-pages-structure-speed-seo" class="hover:underline">High-Performance Landing Pages: Structure, Speed &amp; SEO</a></li>
-        </ul>
-      </div>
-
-      <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/30 space-y-2">
-        <h3 class="text-lg font-bold text-white">Got a question? Call us. We reply in 2 hours.</h3>
-        <p class="text-sm text-slate-300">
-          Book an on-site factory consultation with our senior systems engineer in Sialkot, Daska, or Sambrial.
-        </p>
-        <div class="pt-2 flex flex-wrap gap-4 items-center">
-          <a href="tel:+923263240002" class="px-5 py-2.5 rounded-xl bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
-            Call +92 326 324 0002
-          </a>
-          <a href="https://wa.me/923263240002" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm hover:bg-emerald-500">
-            WhatsApp Us
-          </a>
-        </div>
-      </div>
-    </div>
-  `
-});
-
 // Legacy Flat Calculator Aliases -> Redirect strictly to Canonical /tools/[slug]
 const flatCalculatorRedirects: { route: string; targetSlug: string; title: string; desc: string }[] = [
-  { route: 'invoice', targetSlug: 'invoice-generator', title: 'Global Zero-Database Invoice Hub | EVONIX', desc: 'Client-side invoice generator.' },
-  { route: 'tiktok-shop-fee-calculator', targetSlug: 'tiktok-shop-fee-calculator', title: 'TikTok Shop Fee Calculator 2026 | EVONIX', desc: 'Calculate TikTok Shop commission and net margins.' },
+  { route: 'invoice', targetSlug: 'invoice-generator', title: 'Global Zero-Database Invoice Hub | Evonix Technologies', desc: 'Client-side invoice generator.' },
+  { route: 'tiktok-shop-fee-calculator', targetSlug: 'tiktok-shop-fee-calculator', title: 'TikTok Shop Fee Calculator 2026 | Evonix Technologies', desc: 'Calculate TikTok Shop commission and net margins.' },
   { route: 'amazon-fba-fee-calculator', targetSlug: 'amazon-fba-calculator', title: 'Free Amazon FBA Calculator (Updated 2026) - Instant Profit & Fee Estimator', desc: 'Calculate accurate Amazon FBA fulfillment fees, referral rates, storage costs, and net profit margins instantly. 100% free tool for Amazon sellers.' },
   { route: 'amazon-fba-calculator', targetSlug: 'amazon-fba-calculator', title: 'Free Amazon FBA Calculator (Updated 2026) - Instant Profit & Fee Estimator', desc: 'Calculate accurate Amazon FBA fulfillment fees, referral rates, storage costs, and net profit margins instantly. 100% free tool for Amazon sellers.' },
-  { route: 'ebay-fee-calculator', targetSlug: 'ebay-fee-calculator', title: 'eBay Fee & Profit Calculator 2026 | EVONIX', desc: 'Calculate eBay final value fees and seller payout.' },
-  { route: 'shopify-fee-calculator', targetSlug: 'shopify-fee-calculator', title: 'Shopify Fee Calculator 2026 | EVONIX', desc: 'Calculate Shopify Payments processing and store margins.' },
-  { route: 'amazon-fbm-calculator', targetSlug: 'amazon-fbm-calculator', title: 'Amazon FBM Fee Calculator 2026 | EVONIX', desc: 'Calculate Amazon FBM merchant shipping and referral fees.' },
+  { route: 'ebay-fee-calculator', targetSlug: 'ebay-fee-calculator', title: 'eBay Fee & Profit Calculator 2026 | Evonix Technologies', desc: 'Calculate eBay final value fees and seller payout.' },
+  { route: 'shopify-fee-calculator', targetSlug: 'shopify-fee-calculator', title: 'Shopify Fee Calculator 2026 | Evonix Technologies', desc: 'Calculate Shopify Payments processing and store margins.' },
+  { route: 'amazon-fbm-calculator', targetSlug: 'amazon-fbm-calculator', title: 'Amazon FBM Fee Calculator 2026 | Evonix Technologies', desc: 'Calculate Amazon FBM merchant shipping and referral fees.' },
   { route: 'stripe-fee-calculator', targetSlug: 'stripe-fee-calculator', title: 'Free Stripe Fee Calculator (2026 Rates) - Domestic & International Payouts', desc: 'Instant Stripe processing fee calculator. Accurately calculate standard 2.9% + $0.30 rates, international card fees, and reverse payout deductions.' },
-  { route: 'temu-seller-calculator', targetSlug: 'temu-seller-calculator', title: 'Temu Seller Fee Calculator 2026 | EVONIX', desc: 'Calculate Temu seller margins and logistics costs.' },
-  { route: 'ecommerce-calculator', targetSlug: 'ecommerce-margin-calculator', title: 'E-Commerce Margin Calculator | EVONIX', desc: 'Calculate COD return buffers and net seller profit.' },
-  { route: 'cbm-calculator', targetSlug: 'export-cbm-calculator', title: 'Export CBM Freight Calculator | EVONIX', desc: 'Calculate ocean and air cargo CBM volume and container loading.' },
-  { route: 'developer-cost-calculator', targetSlug: 'developer-cost-calculator', title: 'Developer Cost Calculator | EVONIX', desc: 'Estimate custom software and app development costs.' },
-  { route: 'ai-visibility-checker', targetSlug: 'ai-visibility-checker', title: 'AI Visibility & GEO Readiness Auditor | EVONIX', desc: 'Check brand visibility in AI search engines and LLMs.' },
-  { route: 'uk-eu-vat-calculator', targetSlug: 'uk-eu-vat-calculator', title: 'UK & EU VAT Reverse Charge Calculator | EVONIX', desc: 'Calculate cross-border B2B export VAT exemptions.' },
-  { route: 'us-duty-nexus-estimator', targetSlug: 'us-duty-nexus-estimator', title: 'US Customs Duty & Nexus Estimator | EVONIX', desc: 'Estimate US sales tax nexus and import tariff duties.' },
-  { route: 'ce-ukca-compliance-generator', targetSlug: 'ce-ukca-compliance-generator', title: 'CE & UKCA Compliance Generator | EVONIX', desc: 'Generate export product compliance declarations.' },
-  { route: 'export-barcode-studio', targetSlug: 'barcode-label-studio', title: 'Export Barcode & Carton Label Studio | EVONIX', desc: 'Generate GS1 and Code 128 shipping labels.' },
-  { route: 'printer-diagnostics', targetSlug: 'printer-diagnostics', title: 'Thermal Printer Diagnostic Engine | EVONIX', desc: 'Troubleshoot 80mm ESC/POS receipt printers.' },
-  { route: 'factory-network-tester', targetSlug: 'factory-network-tester', title: 'Factory Network Latency Tester | EVONIX', desc: 'Benchmark premise ERP database latency and WeBOC stability.' },
-  { route: 'live-repair-tracker', targetSlug: 'live-repair-tracker', title: 'Live RMA Bench Repair Tracker | EVONIX', desc: 'Track hardware diagnostic lab repair progress in real time.' },
-  { route: 'schema-generator', targetSlug: 'schema-generator', title: 'Advanced JSON-LD Schema Markup Generator | EVONIX', desc: 'Generate valid JSON-LD structured data for BreadcrumbList, LocalBusiness, FAQs, and Products.' },
-  { route: 'hs-code-lookup', targetSlug: 'hs-code-lookup', title: 'Global HS Code & Custom Duty Lookup Engine | EVONIX', desc: 'Find export HS commodity codes and estimate customs tariffs for USA, EU, UK, and UAE.' },
-  { route: 'trend-intelligence-suite', targetSlug: 'trend-intelligence-suite', title: 'Trend Intelligence Suite V15 | EVONIX', desc: 'Multi-platform keyword trend intelligence across Google, Bing, eBay, YouTube, and Amazon.' },
-  { route: 'hex-code-lookup', targetSlug: 'hs-code-lookup', title: 'Global HS Code & Custom Duty Lookup Engine | EVONIX', desc: 'Find export HS commodity codes and estimate customs tariffs for USA, EU, UK, and UAE.' },
-  { route: 'tools/hex-code-lookup', targetSlug: 'hs-code-lookup', title: 'Global HS Code & Custom Duty Lookup Engine | EVONIX', desc: 'Find export HS commodity codes and estimate customs tariffs for USA, EU, UK, and UAE.' },
+  { route: 'temu-seller-calculator', targetSlug: 'temu-seller-calculator', title: 'Temu Seller Fee Calculator 2026 | Evonix Technologies', desc: 'Calculate Temu seller margins and logistics costs.' },
+  { route: 'ecommerce-calculator', targetSlug: 'ecommerce-margin-calculator', title: 'E-Commerce Margin Calculator | Evonix Technologies', desc: 'Calculate COD return buffers and net seller profit.' },
+  { route: 'cbm-calculator', targetSlug: 'export-cbm-calculator', title: 'Export CBM Freight Calculator | Evonix Technologies', desc: 'Calculate ocean and air cargo CBM volume and container loading.' },
+  { route: 'developer-cost-calculator', targetSlug: 'developer-cost-calculator', title: 'Developer Cost Calculator | Evonix Technologies', desc: 'Estimate custom software and app development costs.' },
+  { route: 'ai-visibility-checker', targetSlug: 'ai-visibility-checker', title: 'AI Visibility & GEO Readiness Auditor | Evonix Technologies', desc: 'Check brand visibility in AI search engines and LLMs.' },
+  { route: 'uk-eu-vat-calculator', targetSlug: 'uk-eu-vat-calculator', title: 'UK & EU VAT Reverse Charge Calculator | Evonix Technologies', desc: 'Calculate cross-border B2B export VAT exemptions.' },
+  { route: 'us-duty-nexus-estimator', targetSlug: 'us-duty-nexus-estimator', title: 'US Customs Duty & Nexus Estimator | Evonix Technologies', desc: 'Estimate US sales tax nexus and import tariff duties.' },
+  { route: 'ce-ukca-compliance-generator', targetSlug: 'ce-ukca-compliance-generator', title: 'CE & UKCA Compliance Generator | Evonix Technologies', desc: 'Generate export product compliance declarations.' },
+  { route: 'export-barcode-studio', targetSlug: 'barcode-label-studio', title: 'Export Barcode & Carton Label Studio | Evonix Technologies', desc: 'Generate GS1 and Code 128 shipping labels.' },
+  { route: 'printer-diagnostics', targetSlug: 'printer-diagnostics', title: 'Thermal Printer Diagnostic Engine | Evonix Technologies', desc: 'Troubleshoot 80mm ESC/POS receipt printers.' },
+  { route: 'factory-network-tester', targetSlug: 'factory-network-tester', title: 'Factory Network Latency Tester | Evonix Technologies', desc: 'Benchmark premise ERP database latency and WeBOC stability.' },
+  { route: 'live-repair-tracker', targetSlug: 'live-repair-tracker', title: 'Live RMA Bench Repair Tracker | Evonix Technologies', desc: 'Track hardware diagnostic lab repair progress in real time.' },
+  { route: 'schema-generator', targetSlug: 'schema-generator', title: 'Advanced JSON-LD Schema Markup Generator | Evonix Technologies', desc: 'Generate valid JSON-LD structured data for BreadcrumbList, LocalBusiness, FAQs, and Products.' },
+  { route: 'hs-code-lookup', targetSlug: 'hs-code-lookup', title: 'Global HS Code & Custom Duty Lookup Engine | Evonix Technologies', desc: 'Find export HS commodity codes and estimate customs tariffs for USA, EU, UK, and UAE.' },
+  { route: 'trend-intelligence-suite', targetSlug: 'trend-intelligence-suite', title: 'Trend Intelligence Suite V15 | Evonix Technologies', desc: 'Multi-platform keyword trend intelligence across Google, Bing, eBay, YouTube, and Amazon.' },
+  { route: 'hex-code-lookup', targetSlug: 'hs-code-lookup', title: 'Global HS Code & Custom Duty Lookup Engine | Evonix Technologies', desc: 'Find export HS commodity codes and estimate customs tariffs for USA, EU, UK, and UAE.' },
+  { route: 'tools/hex-code-lookup', targetSlug: 'hs-code-lookup', title: 'Global HS Code & Custom Duty Lookup Engine | Evonix Technologies', desc: 'Find export HS commodity codes and estimate customs tariffs for USA, EU, UK, and UAE.' },
 ];
 
 flatCalculatorRedirects.forEach((item) => {
@@ -2807,239 +2566,6 @@ flatCalculatorRedirects.forEach((item) => {
       </div>
     `
   });
-});
-
-pages.push({
-  route: 'ai-tools-name-for-travel-itinerary',
-  title: '10 Best AI Travel Itinerary Tools | Evonix',
-  description: 'What are the best AI tools for travel planning in 2026? Find top 10 AI tools name, tools required for AI trip planning, flights & vacation planning + FREE tool.',
-  canonical: `${DOMAIN}/ai-tools-name-for-travel-itinerary`,
-  schemaType: 'Article',
-  schemaJson: {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Article',
-        '@id': `${DOMAIN}/ai-tools-name-for-travel-itinerary#article`,
-        isPartOf: { '@type': 'WebSite', '@id': `${DOMAIN}/#website`, name: 'evonix technologies', url: DOMAIN },
-        headline: 'Tools Required for Artificial Intelligence: 10 Best AI Tools Name for Travel Itinerary [2026 Tested]',
-        description: 'What are the best AI tools for travel planning in 2026? Find top 10 AI tools name, tools required for AI trip planning, flights & vacation planning + FREE tool.',
-        inLanguage: 'en',
-        mainEntityOfPage: `${DOMAIN}/ai-tools-name-for-travel-itinerary`,
-        author: { '@type': 'Organization', name: 'EVONIX Engineering Team', url: DOMAIN }
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${DOMAIN}/ai-tools-name-for-travel-itinerary#faq`,
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'What are the best AI tools for travel planning in 2026?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The best AI tools for travel planning in 2026 are Evonixtec AI Trip Planner, Kayak AI for flights, Roam Around for vacation planning, and Hopper for price prediction.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What tools are required for artificial intelligence in travel?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Tools required for artificial intelligence in travel include natural language processing (NLP) models, flight data APIs, hotel booking APIs, and itinerary generation algorithms like ChatGPT-4o and Gemini 1.5.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What is the best AI tools name for flights?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The best AI tools name for flights are Kayak AI, Hopper, and Google Flights AI. They help you find the cheapest tickets.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How to use AI tools for vacation planning?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'To use AI tools for vacation planning, enter your destination, travel dates, budget, and interests into a tool like Evonixtec AI Planner. It will generate a complete day-wise vacation plan.'
-            }
-          }
-        ]
-      }
-    ]
-  },
-  heading: 'Tools Required for Artificial Intelligence: What Are The Best AI Tools Name for Travel Itinerary?',
-  subheading: 'Top 10 Best AI Tools Name List for 2026 [Expert Tested] with Free Interactive Itinerary Generator',
-  breadcrumb: [
-    { name: 'Home', url: '/' },
-    { name: 'Guides', url: '/guides' },
-    { name: 'AI Travel Tools', url: '/ai-tools-name-for-travel-itinerary' }
-  ],
-  bodyHtml: `
-    <article class="space-y-8 text-slate-300 leading-relaxed text-base sm:text-lg">
-      <div class="p-4 rounded-xl bg-teal-950/40 border border-teal-800/60 text-teal-300 text-sm font-semibold">
-        Search Trend: Up +406% This Month &bull; Verified for 2026 Travel Planning
-      </div>
-
-      <p>
-        If you are searching for what are the best ai tools in 2026, you are not alone. This query is up +406% this month. Travelers no longer want a simple list. They want to know the actual tools required for artificial intelligence to plan a complete trip.
-      </p>
-
-      <p>
-        In this guide, we cover the most searched ai tools name for travelers. You will see the best ai tools for travel planning, ai tools for flights, and ai tools for vacation planning. You can also use our free tool below.
-      </p>
-
-      <section class="space-y-4 pt-4">
-        <h2 class="text-2xl font-bold text-white">What Are The Best AI Tools for Travel Planning?</h2>
-        <p>
-          The best ai tools for travel planning are platforms that use smart systems to build personalized itineraries, compare flight prices, and suggest hotels. Unlike traditional search, these tools understand natural language like <em>"plan a 5-day trip to Dubai under $1000"</em>.
-        </p>
-        <ul class="list-disc list-inside space-y-2 text-slate-200">
-          <li><strong>AI Travel Itinerary Generators</strong> &ndash; Day-by-day activity maps and time schedules.</li>
-          <li><strong>AI Tools for Flights Price Prediction</strong> &ndash; Forecasting price drops and best booking dates.</li>
-          <li><strong>AI Tools for Vacation Planning and Hotel Booking</strong> &ndash; Neighborhood matches and room deals.</li>
-          <li><strong>AI Tools for Travel Industry Automation</strong> &ndash; WhatsApp trip support and booking bots.</li>
-        </ul>
-      </section>
-
-      <section class="space-y-6 pt-6">
-        <h2 class="text-2xl font-bold text-white">Top 10 Best AI Tools Name List for 2026 [Expert Tested]</h2>
-
-        <div class="space-y-6">
-          <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/40 space-y-3">
-            <h3 class="text-xl font-bold text-white">1. Evonixtec AI Trip Planner [Our Free Tool] - Best for Complete Itinerary</h3>
-            <p class="text-xs text-teal-400 font-mono">Keywords: ai tools for travel itinerary, best ai for travelers</p>
-            <p>This is the most complete tool required for artificial intelligence travel planning. Just enter your destination, days, and budget. It creates a day-wise plan with food spots, activities, and estimated cost.</p>
-            <p class="text-sm font-bold text-slate-200">Best For: Free travel itinerary, family trips, solo travel.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">2. Kayak AI - Best AI Tools for Flights</h3>
-            <p class="text-xs text-teal-400 font-mono">Keywords: ai tools for flights, flight price prediction</p>
-            <p>Kayak's AI model predicts if flight prices will go up or down in the next 7 days with 85% accuracy. It is essential if you are looking for ai tools for flights.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">3. Roam Around - Best AI Tools for Vacation Planning</h3>
-            <p class="text-xs text-teal-400 font-mono">Keywords: ai tools for vacation planning, vacation itinerary</p>
-            <p>Perfect for vacation planning. It creates a clean visual itinerary that you can share with friends and family.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">4. Hopper - Best AI for Cheap Flights and Hotels</h3>
-            <p>Hopper uses 70 trillion data points to predict flight and hotel rates. It tells you exactly when to book to save money.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">5. TripNotes AI - Best for Hidden Gems</h3>
-            <p>This tool finds local, non-touristy places. Great for travelers who dislike crowded spots.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">6. Wonderplan - Best AI for Travel Budgeting</h3>
-            <p>If you need tools required for artificial intelligence that manage money, Wonderplan calculates your total trip cost automatically.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">7. Curiosio - Best AI for Road Trips</h3>
-            <p>Enter your start and end point. It builds the best road trip itinerary with gas stops, scenic points, and night stays.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">8. GuideGeek - Best AI for Travelers on WhatsApp</h3>
-            <p>You do not need an app. Just text GuideGeek on WhatsApp or Instagram. It answers travel questions right in chat.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">9. Google Gemini - Best Free General AI Tool</h3>
-            <p>Very popular right now. You can ask detailed travel questions and get immediate answers with links and maps.</p>
-          </div>
-
-          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
-            <h3 class="text-xl font-bold text-white">10. Trip.com AI Assistant - Best for Booking</h3>
-            <p>
-              The AI assistant inside Trip.com that combines planning + booking. I personally use this for final checkout because it gives alliance discount.
-              <a href="https://www.trip.com/hotels/list?city=220&display=Dubai&optionId=220&optionType=City&optionName=Dubai&Allianceid=10929626&SID=332911573&trip_sub1=&trip_sub3=D20154955" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-bold hover:underline ml-1">
-                Check Cheapest Dubai Hotels on Trip.com AI Here &rarr;
-              </a>
-            </p>
-            <div class="p-4 rounded-xl bg-blue-950/60 border border-blue-500/30 space-y-2 mt-3">
-              <div class="flex items-center justify-between text-xs">
-                <span class="text-blue-300 font-bold uppercase">Real Field Test &bull; Dubai Hotels</span>
-                <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded font-bold">Saved $150</span>
-              </div>
-              <h4 class="text-base font-bold text-white">I Tested The Best App to Book Cheap Dubai Hotels - I Saved $150</h4>
-              <p class="text-sm text-slate-300">
-                I love testing travel tech. Last week I tested 5 hotel booking apps for Dubai. The cheapest and fastest was Trip.com - they have a special alliance discount. The booking was instant, and I got free breakfast.
-              </p>
-              <div class="pt-1 flex flex-wrap gap-4 text-xs font-semibold">
-                <a href="https://www.trip.com/hotels/list?city=220&display=Dubai&optionId=220&optionType=City&optionName=Dubai&Allianceid=10929626&SID=332911573&trip_sub1=&trip_sub3=D20154955" target="_blank" rel="noopener noreferrer" class="text-cyan-400 hover:underline">
-                  My Tested Dubai Hotel Booking Link - 60% Off &rarr;
-                </a>
-                <a href="https://allsharq.com" target="_blank" rel="noopener noreferrer" class="text-teal-300 hover:underline">
-                  AllSharq.com - Dubai Travel Guide
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="space-y-4 pt-6">
-        <h2 class="text-2xl font-bold text-white">Comparison Table: Which Tool Should You Use?</h2>
-        <div class="overflow-x-auto">
-          <table class="w-full text-left text-sm border border-slate-800 rounded-xl">
-            <thead class="bg-slate-900 text-teal-400 font-bold border-b border-slate-800">
-              <tr>
-                <th class="p-3">AI Tools Name</th>
-                <th class="p-3">Best For</th>
-                <th class="p-3">Price</th>
-                <th class="p-3">Rating</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-800">
-              <tr><td class="p-3 font-semibold text-white">Evonixtec AI Planner</td><td class="p-3">Complete Travel Itinerary</td><td class="p-3 text-emerald-400 font-bold">FREE</td><td class="p-3">4.9/5</td></tr>
-              <tr><td class="p-3 font-semibold text-white">Kayak AI</td><td class="p-3">Flight Price Alerts</td><td class="p-3">Free</td><td class="p-3">4.8/5</td></tr>
-              <tr><td class="p-3 font-semibold text-white">Roam Around</td><td class="p-3">Vacation Planning</td><td class="p-3">Free / Paid</td><td class="p-3">4.7/5</td></tr>
-              <tr><td class="p-3 font-semibold text-white">Hopper</td><td class="p-3">Price Forecasting</td><td class="p-3">Free</td><td class="p-3">4.6/5</td></tr>
-              <tr><td class="p-3 font-semibold text-white">Trip.com AI</td><td class="p-3">Hotel Booking</td><td class="p-3">Free</td><td class="p-3">4.9/5</td></tr>
-              <tr><td class="p-3 font-semibold text-white">Wonderplan</td><td class="p-3">Budget Calculations</td><td class="p-3">Free</td><td class="p-3">4.7/5</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="my-8 p-6 sm:p-8 rounded-2xl bg-gradient-to-r from-teal-950/80 to-slate-900 border-2 border-teal-500/60 text-center space-y-4">
-        <h3 class="text-2xl font-black text-white">Evonixtec AI Trip Planner &ndash; Free Tool Required for AI Travel</h3>
-        <p class="text-sm text-slate-300 max-w-xl mx-auto">
-          Plan your complete vacation in under 30 seconds. Enter your destination, budget, and travel days to get an instant schedule.
-        </p>
-        <div class="pt-2">
-          <a href="/tools/ai-trip-planner" class="inline-block px-8 py-3.5 rounded-xl bg-teal-400 text-slate-950 font-black text-base hover:bg-teal-300 transition-colors shadow-lg">
-            Generate My Free Itinerary Now &rarr;
-          </a>
-        </div>
-      </section>
-
-      <section class="space-y-4 pt-6 border-t border-slate-800">
-        <h2 class="text-2xl font-bold text-white">Frequently Asked Questions</h2>
-        <div class="space-y-4 text-sm">
-          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <h4 class="font-bold text-white mb-2">What is the best free AI travel itinerary planner?</h4>
-            <p>The Evonixtec AI Trip Planner is 100% free with no login required. It generates full day-wise schedules with budgets and food recommendations.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <h4 class="font-bold text-white mb-2">Can AI find cheaper flights than Google Flights?</h4>
-            <p>Yes. AI tools like Kayak and Hopper use predictive machine learning models to forecast price drops with up to 85% accuracy before you buy.</p>
-          </div>
-          <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-            <h4 class="font-bold text-white mb-2">What are the main tools required for artificial intelligence trip planning?</h4>
-            <p>The core tools are LLM prompt engines for itineraries, flight price forecasting algorithms, mapping APIs for route optimization, and budget trackers.</p>
-          </div>
-        </div>
-      </section>
-    </article>
-  `
 });
 
 pages.push({
@@ -3099,13 +2625,13 @@ pages.push({
   bodyHtml: `
     <div class="space-y-6 text-slate-300">
       <p class="text-base sm:text-lg text-white font-medium">
-        Planning a vacation should be simple, not stressful. The Evonixtec AI trip planner is free. Enter your destination and days to get an instant schedule in 30 seconds.
+        Planning a vacation should be simple, not stressful. Our free AI trip planner generates an instant day-wise schedule in 30 seconds based on your destination, days, and budget.
       </p>
-      <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/40 text-center space-y-3">
-        <h3 class="text-xl font-bold text-white">Looking for the top 10 travel tools comparison?</h3>
-        <p class="text-sm text-slate-300">Read our full tested review of the best tools required for artificial intelligence trip planning.</p>
-        <a href="/ai-tools-name-for-travel-itinerary" class="inline-block px-6 py-2.5 rounded-lg bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
-          Read Top 10 AI Tools Guide &rarr;
+      <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 text-center space-y-3">
+        <h3 class="text-xl font-bold text-white">Explore More Business &amp; Export Tools</h3>
+        <p class="text-sm text-slate-300">Browse all ${totalToolCount} free browser calculators and export utilities built by Evonix Technologies.</p>
+        <a href="/tools" class="inline-block px-6 py-2.5 rounded-lg bg-teal-500 text-slate-950 font-bold text-sm hover:bg-teal-400">
+          Browse All Free Tools &rarr;
         </a>
       </div>
     </div>
@@ -3127,7 +2653,7 @@ pages.push({
   bodyHtml: `
     <article class="space-y-6 text-slate-300">
       <p class="text-base sm:text-lg leading-relaxed">
-        evonix web apps and POS utilities run as Progressive Web Applications (PWA). You can install them directly to your Windows desktop, macOS dock, Android home screen, or iPhone.
+        Evonix Technologies web apps and POS utilities run as Progressive Web Applications (PWA). You can install them directly to your Windows desktop, macOS dock, Android home screen, or iPhone.
       </p>
       <h2 class="text-2xl font-bold text-white mt-8 mb-4">Installation Instructions</h2>
       <ul class="space-y-3">
@@ -3152,7 +2678,7 @@ pages.push({
 pages.push({
   route: 'privacy-policy',
   title: 'Privacy Policy | Evonix Technologies',
-  description: 'Official privacy policy and data governance practices of EVONIX Technologies, including Google AdSense and third-party advertising disclosures.',
+  description: 'Official privacy policy and data governance practices of Evonix Technologies, including Google AdSense and third-party advertising disclosures.',
   canonical: `${DOMAIN}/privacy-policy`,
   heading: 'Privacy Policy & Data Safety Declaration',
   subheading: 'Effective Date: November 2026 • Evonix Technologies (SECP Registered IT Company, Sialkot, Pakistan)',
@@ -3208,7 +2734,7 @@ pages.push({
 pages.push({
   route: 'disclaimer',
   title: 'Financial & Fee Disclaimer | Evonix',
-  description: 'Official financial and e-commerce calculator disclaimer for EVONIX Technologies tools.',
+  description: 'Official financial and e-commerce calculator disclaimer for Evonix Technologies tools.',
   canonical: `${DOMAIN}/disclaimer`,
   heading: 'Financial & E-Commerce Fee Disclaimer',
   subheading: 'Effective Date: November 2026 • Informational & Educational Notice',
@@ -3258,7 +2784,7 @@ pages.push({
 pages.push({
   route: 'terms-and-conditions',
   title: 'Terms and Conditions | Evonix',
-  description: 'Standard terms of service, software delivery milestones, and repair agreements for EVONIX Technologies.',
+  description: 'Standard terms of service, software delivery milestones, and repair agreements for Evonix Technologies.',
   canonical: `${DOMAIN}/terms-and-conditions`,
   heading: 'Terms and Conditions',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Terms and Conditions', url: '/terms-and-conditions' }],
@@ -3268,7 +2794,7 @@ pages.push({
 pages.push({
   route: 'warranty-policy',
   title: 'Hardware Warranty Policy | Evonix',
-  description: 'Official warranty policy covering hardware repairs, POS terminal components, and on-site servicing by EVONIX in Sialkot.',
+  description: 'Official warranty policy covering hardware repairs, POS terminal components, and on-site servicing by Evonix Technologies in Sialkot.',
   canonical: `${DOMAIN}/warranty-policy`,
   heading: 'Hardware & Service Warranty Policy',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Warranty Policy', url: '/warranty-policy' }],
@@ -3676,7 +3202,7 @@ ALL_BLOGS.forEach((blog) => {
     dateModified: '2026-12-01',
     author: {
       '@type': 'Person',
-      name: blog.author?.name || 'EVONIX Engineering Team'
+      name: blog.author?.name || 'Evonix Technologies Engineering Team'
     },
     publisher: {
       '@type': 'Organization',
@@ -3716,7 +3242,10 @@ ALL_BLOGS.forEach((blog) => {
     if (target === 'erp-pos-software') return '/services/erp-pos-software';
     if (target === 'custom-software-development') return '/services/custom-software-development';
     if (target === 'web-ecommerce-development') return '/services/web-ecommerce-development';
-    if (target === 'software-pos') return '/services/software-pos';
+    if (target === 'software-pos') return '/services/erp-pos-software';
+    if (target === 'sialkot-export-erp') return '/sialkot-industrial-export-erp';
+    if (target === 'products') return '/products';
+    if (target === 'portfolio') return '/portfolio';
     if (target.startsWith('/')) return target;
     return `/${target}`;
   };
@@ -3831,7 +3360,7 @@ ALL_BLOGS.forEach((blog) => {
             <h3 class="text-base font-bold text-white mb-3">Related Services &amp; Tools</h3>
             <ul class="space-y-2 text-sm text-teal-400">
               ${blog.internalLinks.map(link => `
-                <li>&bull; <a href="${resolveBlogInternalHref(link.toolPage || link.targetSection)}" class="hover:underline">${escapeHtml(link.anchorText || link.label)}</a></li>
+                <li>&bull; <a href="${resolveBlogInternalHref((link as any).targetPage || (link as any).toolPage || link.targetSection)}" class="hover:underline">${escapeHtml(link.anchorText || link.label)}</a></li>
               `).join('')}
             </ul>
           </div>
@@ -3841,7 +3370,7 @@ ALL_BLOGS.forEach((blog) => {
           <h3 class="text-xl font-bold text-white mb-2">Got a question? Call us.</h3>
           <p class="text-sm text-slate-300 mb-4">We reply in 2 hours with direct technician support.</p>
           <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm">
-            Contact evonix Engineering Desk
+            Contact Evonix Technologies Engineering Desk
           </a>
         </div>
       </div>
@@ -3882,17 +3411,17 @@ pages.push({
 // 3. Non-Canonical Aliases (with Instant Meta Redirect)
 // ==========================================
 const aliasRedirects = [
-  { route: 'guidelines', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Official Tech Guidelines | EVONIX Sialkot' },
-  { route: 'guideline', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Tech Guidelines | EVONIX Sialkot' },
-  { route: 'blogs', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Tech Blogs | EVONIX Sialkot' },
-  { route: 'blog', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Tech Blog Archive | EVONIX Sialkot' },
-  { route: 'guide', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Technical Guides | EVONIX Sialkot' },
-  { route: 'invoice-generator', redirectTo: 'tools/invoice-generator', canonical: `${DOMAIN}/tools/invoice-generator`, title: 'Invoice Generator | EVONIX Sialkot' },
-  { route: 'margin-calculator', redirectTo: 'tools/ecommerce-margin-calculator', canonical: `${DOMAIN}/tools/ecommerce-margin-calculator`, title: 'Margin Calculator | EVONIX Sialkot' },
-  { route: 'pos-software-in-sialkot', redirectTo: 'blog/pos-software-in-sialkot', canonical: `${DOMAIN}/blog/pos-software-in-sialkot`, title: 'POS Software in Sialkot Guide | EVONIX' },
-  { route: 'locations/paris-road', redirectTo: 'locations/sialkot/pos-hardware', canonical: `${DOMAIN}/locations/sialkot/pos-hardware`, title: 'Paris Road IT Support | EVONIX Sialkot' },
-  { route: 'locations/khadim-ali-road', redirectTo: 'locations/sialkot/pos-hardware', canonical: `${DOMAIN}/locations/sialkot/pos-hardware`, title: 'Khadim Ali Road IT Support | EVONIX Sialkot' },
-  { route: 'blog/structuring-entity-schema-node-mapping-generative-ai-visibility', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Technical Guides | EVONIX Sialkot' },
+  { route: 'guidelines', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Official Tech Guidelines | Evonix Technologies' },
+  { route: 'guideline', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Tech Guidelines | Evonix Technologies' },
+  { route: 'blogs', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Tech Blogs | Evonix Technologies' },
+  { route: 'blog', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Tech Blog Archive | Evonix Technologies' },
+  { route: 'guide', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Technical Guides | Evonix Technologies' },
+  { route: 'invoice-generator', redirectTo: 'tools/invoice-generator', canonical: `${DOMAIN}/tools/invoice-generator`, title: 'Invoice Generator | Evonix Technologies' },
+  { route: 'margin-calculator', redirectTo: 'tools/ecommerce-margin-calculator', canonical: `${DOMAIN}/tools/ecommerce-margin-calculator`, title: 'Margin Calculator | Evonix Technologies' },
+  { route: 'pos-software-in-sialkot', redirectTo: 'blog/pos-software-in-sialkot', canonical: `${DOMAIN}/blog/pos-software-in-sialkot`, title: 'POS Software in Sialkot Guide | Evonix Technologies' },
+  { route: 'locations/paris-road', redirectTo: 'locations/sialkot/pos-hardware', canonical: `${DOMAIN}/locations/sialkot/pos-hardware`, title: 'Paris Road IT Support | Evonix Technologies' },
+  { route: 'locations/khadim-ali-road', redirectTo: 'locations/sialkot/pos-hardware', canonical: `${DOMAIN}/locations/sialkot/pos-hardware`, title: 'Khadim Ali Road IT Support | Evonix Technologies' },
+  { route: 'blog/structuring-entity-schema-node-mapping-generative-ai-visibility', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Technical Guides | Evonix Technologies' },
 ];
 
 aliasRedirects.forEach((ar) => {
@@ -4213,8 +3742,8 @@ function generateStaticPages() {
       'Buy reliable 80mm thermal receipt printers, barcode scanners, cash drawers, and offline-first POS systems in Sialkot & UAE. Fast delivery & WhatsApp support.',
     canonical: `${STORE_DOMAIN}/`,
     ogSiteName: 'Evonix Store',
-    heading: 'Evonix Hardware, POS Terminals & Imported Laptops Store',
-    subheading: 'Direct Dubai Imports · Written Sialkot Lab Warranty · 20% Off Market Rates',
+    heading: 'Evonix Hardware, POS Terminals & Certified Laptops Store',
+    subheading: 'Bench-Tested Business Hardware · Written Sialkot Lab Warranty · Transparent Market Rates',
     breadcrumb: [{ name: 'Evonix Store', url: `${STORE_DOMAIN}/` }],
     bodyHtml: `
       <div class="space-y-8">
@@ -4595,27 +4124,27 @@ function generateStaticPages() {
         ${buildSeoHeader('')}
         <main class="flex-1 max-w-6xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-12 space-y-14">
           <section class="space-y-5 max-w-4xl">
-            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C81E1E]">Evonix Technologies &middot; UAE, Saudi Arabia, UK, USA &amp; Sialkot, Pakistan</p>
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-[#C81E1E]">Evonix Technologies &middot; Sialkot, Pakistan &middot; Serving Pakistan, UAE, UK &amp; USA</p>
             <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 tracking-tight leading-tight">
-              Enterprise software, POS systems, and industrial ERP built to last.
+              Software House in Sialkot: Custom Software, POS &amp; ERP Systems
             </h1>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-              20+ years of corporate IT architecture in Dubai combined with dedicated on-site engineering in Sialkot. We build custom software, 45 offline-first Evonix Hisaab Pro POS &amp; ERP editions, high-speed business websites, and ${totalToolCount} free browser calculators.
+              Headquartered in Kotli Behram, Sialkot with over 20 years of enterprise systems architecture serving Pakistan, UAE, UK &amp; USA. We build custom software, Evonix Hisaab Pro ERP &amp; POS (7 industry editions, available in 45 configurations), high-speed business websites, and ${totalToolCount} free browser calculators.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get Free Demo - Evonix Technologies &rarr;</a>
-              <a href="/products" class="px-6 py-3 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Browse 45 Offline ERP/POS Systems</a>
+              <a href="/products" class="px-6 py-3 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Browse 7 Editions (45 Configurations)</a>
               <a href="https://store.evonixtec.com/" class="px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Visit Hardware Store</a>
             </div>
           </section>
 
           <section aria-label="Core Metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
-              <div class="text-2xl font-bold text-[#C81E1E] font-mono">20+ Years</div>
-              <div class="text-xs text-slate-600 mt-1">Dubai Enterprise IT &amp; Data Center Heritage</div>
+              <div class="text-2xl font-bold text-[#C81E1E] font-mono">Sialkot HQ</div>
+              <div class="text-xs text-slate-600 mt-1">Kotli Behram, Serving PK, UAE &amp; UK</div>
             </div>
             <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
-              <div class="text-2xl font-bold text-[#C81E1E] font-mono">45 Systems</div>
+              <div class="text-2xl font-bold text-[#C81E1E] font-mono">7 Editions / 45 Configs</div>
               <div class="text-xs text-slate-600 mt-1">Evonix Hisaab Pro Offline POS &amp; ERP Suites</div>
             </div>
             <div class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]">
@@ -4637,7 +4166,7 @@ function generateStaticPages() {
               </a>
               <a href="/services/erp-pos-software" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
                 <h3 class="text-base font-bold text-slate-900">Evonix Hisaab Pro &mdash; ERP &amp; Offline POS</h3>
-                <p class="text-xs text-slate-600">7 dedicated industry editions for pharmacies, mobile shops, garments, auto parts, and retail chains.</p>
+                <p class="text-xs text-slate-600">7 dedicated industry editions (45 configurations) with FBR digital invoicing support and transparent licensing.</p>
               </a>
               <a href="/services/web-ecommerce-development" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
                 <h3 class="text-base font-bold text-slate-900">Web &amp; E-Commerce Development</h3>
@@ -4647,13 +4176,13 @@ function generateStaticPages() {
                 <h3 class="text-base font-bold text-slate-900">UAE Software &amp; VAT 5% Solutions</h3>
                 <p class="text-xs text-slate-600">Dedicated UTC+4 support for Dubai, Sharjah, and Abu Dhabi including 2027 PINT-AE E-Invoicing readiness.</p>
               </a>
-              <a href="/sialkot-export-erp" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+              <a href="/sialkot-industrial-export-erp" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
                 <h3 class="text-base font-bold text-slate-900">Sialkot Export Manufacturing ERP</h3>
                 <p class="text-xs text-slate-600">Surgical batch traceability, WeBOC packing lists, hide square-footage BOMs, and piece-rate payroll.</p>
               </a>
-              <a href="/services/software-pos" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
-                <h3 class="text-base font-bold text-slate-900">POS Software Pricing &amp; Licensing</h3>
-                <p class="text-xs text-slate-600">Transparent annual and one-time lifetime Windows POS licensing with FBR digital invoicing support.</p>
+              <a href="/evonix-hisaab-pro" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">Evonix Hisaab Pro Desktop POS</h3>
+                <p class="text-xs text-slate-600">Brand overview, Windows offline SQL synchronization, and multi-branch retail &amp; pharmacy modules.</p>
               </a>
             </div>
           </section>
@@ -4678,7 +4207,7 @@ function generateStaticPages() {
               <a href="/tools" class="text-sm font-semibold text-[#C81E1E] hover:underline">Explore All ${totalToolCount} Tools &rarr;</a>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              <a href="https://tools.evonixtec.com/etsy-fee-calculator" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
+              <a href="/tools/etsy-fee-calculator" class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1">
                 <div class="text-sm font-bold text-slate-900">Etsy Fee &amp; Profit Calculator</div>
                 <div class="text-xs text-slate-600">USD, GBP, EUR, Offsite Ads &amp; Payoneer payouts.</div>
               </a>
@@ -4793,7 +4322,17 @@ function generateStaticPages() {
       },
       {
         source: '/robots.txt',
+        has: [{ type: 'host', value: 'tools.evonixtec.com' }],
+        destination: '/robots-tools.txt',
+      },
+      {
+        source: '/robots.txt',
         destination: '/robots-www.txt',
+      },
+      {
+        source: '/etsy-trend-finder',
+        has: [{ type: 'host', value: 'tools.evonixtec.com' }],
+        destination: '/etsy-trend-finder/index.html',
       },
     ];
 
@@ -4827,10 +4366,10 @@ function generateStaticPages() {
       destination: '/www-home.html',
     };
 
-    // Exclude /api/* and unmatched /product/* or /blog/* slugs so invalid dynamic slugs return true HTTP 404 via 404.html
+    // Exclude /api/*, removed /ai-tools-name-for-travel-itinerary, and unmatched /product/* or /blog/* slugs so invalid dynamic slugs return true HTTP 404 via 404.html
     const spaFallbackRewrite = {
       source:
-        '/((?!api(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
+        '/((?!api(?:/|$)|ai-tools-name-for-travel-itinerary(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-tools\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
       destination: '/www-home.html',
     };
 

@@ -323,7 +323,7 @@ export const FbrTier1PosChecker: React.FC<FbrTier1PosCheckerProps> = ({
               </a>
               <button
                 type="button"
-                onClick={() => onNavigatePage && onNavigatePage('services', 'software-pos')}
+                onClick={() => onNavigatePage && onNavigatePage('erp-pos-software')}
                 className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-200 font-semibold text-xs transition-colors cursor-pointer"
               >
                 <span>View POS Plans</span>

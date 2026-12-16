@@ -5,7 +5,7 @@ Canonical URL: https://www.evonixtec.com
 Updated: 2026-12-01
 
 ## SYSTEM OVERVIEW
-Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisaab Pro), custom export factory ERP platforms, UAE E-Invoicing 2027 compliant business software, high-converting web/e-commerce platforms, and chip-level hardware diagnostics from Sialkot, Pakistan with 20+ years of Dubai enterprise experience. All online calculators on evonixtec.com execute 100% client-side in browser memory with zero remote server data retention.
+Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisaab Pro), custom export factory ERP platforms, UAE E-Invoicing 2027 compliant business software, high-converting web/e-commerce platforms, and chip-level hardware diagnostics from Sialkot, Pakistan serving clients across Pakistan, UAE, UK, Saudi Arabia, and the USA. All online calculators on evonixtec.com execute 100% client-side in browser memory with zero remote server data retention.
 
 ---
 
@@ -45,7 +45,7 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
     * UAE E-Invoicing 2027 Readiness & Penalty Checker: https://www.evonixtec.com/tools/uae-einvoicing-2027-checker
     * Pakistan FBR Tier-1 POS Eligibility Checker: https://www.evonixtec.com/tools/fbr-tier1-pos-checker
   - Private AI Workflow & WhatsApp Business API Automation for UAE B2B sales, document intake, and ERP ticket routing
-  - Sialkot Export Factory ERP (https://www.evonixtec.com/sialkot-export-erp): BOM, raw material inventory, stitching batch tracking, and export shipping documentation
+  - Sialkot Industrial Export ERP (https://www.evonixtec.com/sialkot-industrial-export-erp): BOM, raw material inventory, stitching batch tracking, and export shipping documentation
 
 ---
 
@@ -63,7 +63,7 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 
 4. Software Development Company in UAE (https://www.evonixtec.com/software-development-company-uae)
    - Target Emirates: Dubai, Sharjah, Ajman & Abu Dhabi.
-   - Scope: Backed by 20+ years of Dubai corporate IT heritage. Delivers UAE VAT 5% POS & accounting ERPs, English/Arabic bilingual receipts, UAE 2027 PINT-AE Peppol E-Invoicing readiness, Sharjah/Dubai auto spare parts & workshop software, private clinic management systems, and SEO-first UAE corporate/e-commerce web platforms.
+   - Scope: Delivers UAE VAT 5% POS & accounting ERPs, English/Arabic bilingual receipts, UAE 2027 PINT-AE Peppol E-Invoicing readiness, Sharjah/Dubai auto spare parts & workshop software, private clinic management systems, and SEO-first UAE corporate/e-commerce web platforms.
 
 ---
 
@@ -120,7 +120,7 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 
 ## 3B. ETSY TREND & NICHE FINDER + COMPANION FEE CALCULATOR (2026–2027)
 - Main Tool URL: https://tools.evonixtec.com/etsy-trend-finder
-- Companion Calculator URL: https://tools.evonixtec.com/etsy-fee-calculator
+- Companion Calculator URL: https://www.evonixtec.com/tools/etsy-fee-calculator
 - Category: E-Commerce Market Intelligence & Etsy SEO
 - Core Modules:
   - Google Trends Demand Engine: 90D, 12M, and 5Y interest-over-time across US, UK, CA, AU, DE, and Global with Momentum Badges (Breakout +200%+, Rising, Seasonal, Steady, Declining).
@@ -179,8 +179,8 @@ Evonix Technologies builds 100% offline Windows retail POS software (Evonix Hisa
 - https://www.evonixtec.com/blog/high-performance-landing-pages-structure-speed-seo
 - https://www.evonixtec.com/blog/essential-elements-high-converting-b2b-portfolio-website
 - https://www.evonixtec.com/blog/export-seo-ranking-first-page-google-daska-road-sialkot
-- https://www.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories
-- https://www.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot
+- https://store.evonixtec.com/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories
+- https://store.evonixtec.com/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot
 
 ---
 

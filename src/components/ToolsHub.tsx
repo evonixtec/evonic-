@@ -181,7 +181,7 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
       'Phase 1 (AED 50M+), Phase 2 SME, and Phase 3 B2G cutoff dates',
       'Instant AED 5,000/month late compliance fine estimator',
       '4-step PINT-AE XML, Peppol ASP, and EmaraTax checklist',
-      'Direct UAE ERP upgrade audit booking with Dubai-heritage desk',
+      'Direct UAE ERP upgrade audit booking with Sialkot & UAE engineering desk',
     ],
     techSpec: 'UAE MoF PINT-AE 2026/2027 · Peppol 5-Corner Rules · AED Fine Simulator',
     icon: <Calculator className="w-6 h-6 text-red-600" />,
@@ -388,27 +388,6 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
     techSpec: 'Amazon FBM 2026 Tariffs · Self-Ship Model · Break-Even ACoS Solver',
     icon: <Calculator className="w-6 h-6 text-blue-600" />,
     accentColor: 'border-blue-200 hover:border-blue-400 group-hover:bg-blue-50/50',
-  },
-
-  {
-    id: 'sialkot-export-erp',
-    navTarget: 'sialkot-export-erp',
-    name: 'Sialkot Export ERP Software',
-    shortName: 'Export ERP Suite',
-    category: 'business-export',
-    categoryLabel: 'Business & Export',
-    regionFocus: 'Global',
-    description: 'Track factory export consignments, leather and sports goods production batches, and automated commercial invoices.',
-    highlights: [
-      'WeBOC customs compliance and multi-currency commercial invoices',
-      'Batch production stages: cutting, stitching, QC, and packing',
-      'Automated packing list generation with Code128 carton barcodes',
-      'Instant WhatsApp status reports for international buyers',
-    ],
-    techSpec: 'ISO 9001 Schema · WeBOC Export Logic · Batch Traceability Matrix',
-    icon: <Boxes className="w-6 h-6 text-blue-600" />,
-    accentColor: 'border-blue-200 hover:border-blue-400 group-hover:bg-blue-50/50',
-    isMobileCore: true,
   },
 
   // 3. B2B INDUSTRIAL CBM & FREIGHT ENGINE (Core Mobile Tool #3)
@@ -720,7 +699,6 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
     return (
       tool.id === 'invoice' ||
       tool.id === 'hs-code-lookup' ||
-      tool.id === 'sialkot-export-erp' ||
       tool.id === 'cbm-calculator' ||
       tool.id === 'export-barcode-studio' ||
       tool.id === 'developer-cost-calculator' ||
@@ -803,7 +781,7 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
               <span className="text-emerald-700 font-medium">Enterprise Business Workstations</span>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-200 text-xs font-bold text-blue-800">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-xs font-bold text-blue-800">
               <Sparkles className="w-3.5 h-3.5 text-blue-600" />
               <span>evonixtec.com/tools • Enterprise Tools Hub</span>
             </div>
@@ -1002,11 +980,11 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
                       <div className="text-right space-y-1">
                         <div className="flex items-center justify-end gap-1 flex-wrap">
                           {tool.regionFocus && (
-                            <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                            <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 border border-blue-200">
                               {tool.regionFocus}
                             </span>
                           )}
-                          <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
+                          <span className="text-[9.5px] font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">
                             {tool.categoryLabel}
                           </span>
                         </div>
@@ -1045,10 +1023,6 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
                       href={
                         tool.id === 'etsy-trend-finder'
                           ? 'https://tools.evonixtec.com/etsy-trend-finder'
-                          : tool.id === 'etsy-fee-calculator'
-                          ? 'https://tools.evonixtec.com/etsy-fee-calculator'
-                          : tool.id === 'sialkot-export-erp'
-                          ? '/sialkot-export-erp'
                           : `/tools/${PAGE_TO_TOOL_SLUG[tool.navTarget as NavPageId] || tool.id}`
                       }
                       onClick={(e) => {

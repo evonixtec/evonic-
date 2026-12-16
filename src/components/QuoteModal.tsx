@@ -284,7 +284,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 </span>
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                evonix • 20+ Years UAE Corporate Heritage • Global Delivery & Sialkot Lab
+                Evonix Technologies • Kotli Behram, Sialkot • Pakistan, UAE, UK &amp; USA Delivery
               </p>
             </div>
           </div>

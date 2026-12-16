@@ -108,8 +108,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     currentPage === 'live-repair-tracker' ||
     currentPage === 'printer-diagnostics' ||
     currentPage === 'factory-network-tester' ||
-    currentPage === 'ai-trip-planner' ||
-    currentPage === 'ai-travel-tools';
+    currentPage === 'ai-trip-planner';
 
   return (
     <header
@@ -148,9 +147,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             {/* 1. Products (45 Systems) + Services (7 Pillars) Mega-Menus */}
             {!isSubTools && !isSubStore && (() => {
               const isPosRoute =
-                currentPage === 'services' &&
-                typeof window !== 'undefined' &&
-                window.location.pathname.toLowerCase().replace(/\/+$/, '') === '/services/software-pos';
+                currentPage === 'erp-pos-software' ||
+                (currentPage === 'services' &&
+                  typeof window !== 'undefined' &&
+                  window.location.pathname.toLowerCase().replace(/\/+$/, '') === '/services/erp-pos-software');
 
               return (
                 <>
@@ -187,7 +187,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                           <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
                             <div>
                               <div className="text-xs font-semibold text-slate-900">
-                                Evonix Software Catalog (45 Ready Systems)
+                                Evonix Software Catalog (7 Editions · 45 Configs)
                               </div>
                               <div className="text-[11px] text-slate-500">
                                 100% Offline-First Windows ERP, POS &amp; Business Platforms
@@ -224,10 +224,10 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                           <div className="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-3">
                             <a
-                              href="/sialkot-export-erp"
+                              href="/sialkot-industrial-export-erp"
                               onClick={(e) => {
                                 e.preventDefault();
-                                handlePageSelect('sialkot-export-erp');
+                                handlePageSelect('sialkot-industrial-export-erp');
                               }}
                               className="text-xs font-medium text-slate-600 hover:text-[#C81E1E] transition-colors"
                             >
@@ -241,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                               }}
                               className="py-1.5 px-3.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                             >
-                              <span>View All 45 Products</span>
+                              <span>View All 45 Configurations</span>
                               <ArrowRight className="w-3 h-3" />
                             </a>
                           </div>
@@ -379,13 +379,13 @@ export const Navbar: React.FC<NavbarProps> = ({
 
                   {/* 3. Sialkot Export ERP */}
                   <a
-                    href="/sialkot-export-erp"
+                    href="/sialkot-industrial-export-erp"
                     onClick={(e) => {
                       e.preventDefault();
-                      handlePageSelect('sialkot-export-erp');
+                      handlePageSelect('sialkot-industrial-export-erp');
                     }}
                     className={`px-2.5 xl:px-3 py-1.5 rounded-lg text-xs xl:text-sm font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-                      currentPage === 'sialkot-export-erp'
+                      currentPage === 'sialkot-industrial-export-erp'
                         ? 'text-[#C81E1E] font-semibold bg-slate-100/80'
                         : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                     }`}
@@ -463,7 +463,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       : 'text-slate-700 hover:text-slate-900 hover:bg-slate-100/80'
                   }`}
                 >
-                  All Tools (28)
+                  All Tools (27)
                 </button>
 
                 <a
@@ -516,7 +516,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   href={getToolsDomainUrl()}
                   className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 group"
                 >
-                  <span>Free Tools (28)</span>
+                  <span>Free Tools (27)</span>
                   <span className="text-[9px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded font-bold">Tools</span>
                 </a>
               </>
@@ -671,17 +671,17 @@ export const Navbar: React.FC<NavbarProps> = ({
                         </div>
                         <div className="text-[10px] text-slate-500">Compare USA vs Offshore rates & savings</div>
                       </div>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Save 72%</span>
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Estimate</span>
                     </button>
 
                     <a
-                      href="/sialkot-export-erp"
+                      href="/sialkot-industrial-export-erp"
                       onClick={(e) => {
                         e.preventDefault();
-                        handlePageSelect('sialkot-export-erp');
+                        handlePageSelect('sialkot-industrial-export-erp');
                       }}
                       className={`w-full text-left p-2 rounded-xl transition-colors flex items-center gap-2.5 cursor-pointer group ${
-                        currentPage === 'sialkot-export-erp' ? 'bg-blue-50 text-blue-700 font-bold' : 'hover:bg-slate-50'
+                        currentPage === 'sialkot-industrial-export-erp' ? 'bg-blue-50 text-blue-700 font-bold' : 'hover:bg-slate-50'
                       }`}
                     >
                       <span className="text-base flex items-center justify-center flex-shrink-0">🏭</span>
@@ -913,22 +913,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-700">Free AI</span>
                     </button>
 
-                    <button
-                      onClick={() => handlePageSelect('ai-travel-tools')}
-                      className={`w-full text-left p-2 rounded-xl transition-colors flex items-center gap-2.5 cursor-pointer group ${
-                        currentPage === 'ai-travel-tools' ? 'bg-teal-50 text-teal-700 font-bold' : 'hover:bg-slate-50'
-                      }`}
-                    >
-                      <span className="text-base flex items-center justify-center flex-shrink-0">🧭</span>
-                      <div className="flex-1 min-w-0">
-                        <div className="text-xs font-bold text-slate-900 group-hover:text-teal-600 truncate">
-                          10 Best AI Travel Tools Guide
-                        </div>
-                        <div className="text-[10px] text-slate-500">Curated AI travel itinerary tools (2026)</div>
-                      </div>
-                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">Guide</span>
-                    </button>
-
                     <span className="block px-3 py-1 text-[10px] font-bold text-slate-400 uppercase tracking-wider border-t border-slate-100 mt-2 pt-2 pb-1 mb-1">
                       Enterprise Dev &amp; Customs
                     </span>
@@ -1018,8 +1002,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="absolute top-full right-0 lg:left-0 w-72 pt-1.5 z-50">
                   <div className="bg-white rounded-xl shadow-lg border border-slate-200 p-2 space-y-1">
                     <div className="px-2.5 py-1.5 border-b border-slate-100 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                      <span>Evonix Heritage &amp; Store</span>
-                      <span className="text-[#C81E1E]">20+ Yrs UAE</span>
+                      <span>Evonix Ecosystem &amp; Offices</span>
+                      <span className="text-[#C81E1E]">Sialkot HQ</span>
                     </div>
 
                     <a
@@ -1052,7 +1036,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         <div className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E]">
                           About Evonix Technologies
                         </div>
-                        <div className="text-[11px] text-slate-500">20+ Years UAE Engineering</div>
+                        <div className="text-[11px] text-slate-500">Kotli Behram, Sialkot HQ</div>
                       </div>
                     </a>
 
@@ -1196,7 +1180,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   currentPage === 'products' ? 'bg-red-50 text-[#C81E1E]' : 'text-slate-800 hover:bg-slate-100'
                 }`}
               >
-                <span>Our Products (45 ERP &amp; POS Systems)</span>
+                <span>Our Products (7 Editions · 45 Configs)</span>
                 <span className="font-mono text-[11px] font-semibold text-[#C81E1E]">45</span>
               </a>
             )}
@@ -1279,24 +1263,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             {!isSub && !isSubStore && (
               <>
                 <a
-                  href="/services/software-pos"
+                  href="/services/erp-pos-software"
                   onClick={(e) => {
                     e.preventDefault();
-                    handlePageSelect('services', 'software-pos');
+                    handlePageSelect('erp-pos-software');
                   }}
                   className="w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold flex items-center justify-between text-slate-800 hover:bg-slate-100"
                 >
-                  <span>POS Software Pricing</span>
+                  <span>ERP &amp; POS Software</span>
                 </a>
 
                 <a
-                  href="/sialkot-export-erp"
+                  href="/sialkot-industrial-export-erp"
                   onClick={(e) => {
                     e.preventDefault();
-                    handlePageSelect('sialkot-export-erp');
+                    handlePageSelect('sialkot-industrial-export-erp');
                   }}
                   className={`w-full text-left px-3.5 py-2 rounded-xl text-sm font-bold flex items-center justify-between ${
-                    currentPage === 'sialkot-export-erp' ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
+                    currentPage === 'sialkot-industrial-export-erp' ? 'bg-red-50 text-red-600' : 'text-slate-800 hover:bg-slate-100'
                   }`}
                 >
                   <span>Sialkot Export ERP Software</span>
@@ -1359,10 +1343,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }`}
                 >
                   <div className="flex items-center gap-2">
-                    <span>🛠️ 26 Free Business Tools</span>
+                    <span>🛠️ 27 Free Business Tools</span>
                   </div>
-                  <span className="px-2 py-0.5 bg-red-600 text-white text-[10px] rounded-full font-bold flex items-center gap-1">
-                    <span>Open 26 Tools →</span>
+                  <span className="px-2 py-0.5 bg-red-600 text-white text-[10px] rounded-md font-bold flex items-center gap-1">
+                    <span>Open 27 Tools →</span>
                   </span>
                 </button>
 
@@ -1373,7 +1357,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <div className="flex items-center gap-2">
                     <span>🛒 Hardware &amp; POS Store</span>
                   </div>
-                  <span className="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded-full font-bold flex items-center gap-1">
+                  <span className="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded-md font-bold flex items-center gap-1">
                     <span>store.evonixtec.com ↗</span>
                   </span>
                 </a>
@@ -1388,7 +1372,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="flex items-center gap-2">
                   <span>🛒 Hardware &amp; POS Store</span>
                 </div>
-                <span className="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded-full font-bold">
+                <span className="px-2 py-0.5 bg-amber-600 text-white text-[10px] rounded-md font-bold">
                   <span>store.evonixtec.com ↗</span>
                 </span>
               </a>
@@ -1402,8 +1386,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                 <div className="flex items-center gap-2">
                   <span>🛠️ Free Tools Workstation</span>
                 </div>
-                <span className="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded-full font-bold">
-                  <span>tools.evonixtec.com ↗</span>
+                <span className="px-2 py-0.5 bg-blue-600 text-white text-[10px] rounded-md font-bold">
+                  <span>evonixtec.com/tools ↗</span>
                 </span>
               </a>
             )}
@@ -1502,13 +1486,13 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
 
                   <a
-                    href="/sialkot-export-erp"
+                    href="/sialkot-industrial-export-erp"
                     onClick={(e) => {
                       e.preventDefault();
-                      handlePageSelect('sialkot-export-erp');
+                      handlePageSelect('sialkot-industrial-export-erp');
                     }}
                     className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between ${
-                      currentPage === 'sialkot-export-erp' ? 'bg-blue-50 text-blue-700 font-bold' : 'hover:bg-slate-50 text-slate-700'
+                      currentPage === 'sialkot-industrial-export-erp' ? 'bg-blue-50 text-blue-700 font-bold' : 'hover:bg-slate-50 text-slate-700'
                     }`}
                   >
                     <div className="flex items-center gap-2">
@@ -1530,7 +1514,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </button>
 
                   <a
-                    href="/tiktok-shop-fee-calculator"
+                    href="/tools/tiktok-shop-fee-calculator"
                     onClick={(e) => {
                       e.preventDefault();
                       handlePageSelect('tiktok-shop-fee-calculator');
@@ -1546,7 +1530,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   </a>
 
                   <a
-                    href="/amazon-fba-calculator"
+                    href="/tools/amazon-fba-calculator"
                     onClick={(e) => {
                       e.preventDefault();
                       handlePageSelect('amazon-fba-calculator');
@@ -1650,7 +1634,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <div className="flex items-center gap-2">
                       <span>💻 Dedicated Developer Cost Calculator</span>
                     </div>
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">72% Save</span>
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700">Estimate</span>
                   </button>
 
                   <button
@@ -1675,18 +1659,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                       <span>✈️ AI Trip Planner (Vacation Generator)</span>
                     </div>
                     <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-teal-100 text-teal-700">Free AI</span>
-                  </button>
-
-                  <button
-                    onClick={() => handlePageSelect('ai-travel-tools')}
-                    className={`w-full text-left p-2.5 rounded-xl flex items-center justify-between ${
-                      currentPage === 'ai-travel-tools' ? 'bg-teal-50 text-teal-700 font-bold' : 'hover:bg-slate-50 text-slate-700'
-                    }`}
-                  >
-                    <div className="flex items-center gap-2">
-                      <span>🧭 10 Best AI Travel Tools Guide</span>
-                    </div>
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">Guide</span>
                   </button>
 
                   <button

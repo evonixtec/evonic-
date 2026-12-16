@@ -58,7 +58,7 @@ export const StarterPromoPage: React.FC = () => {
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <span className="font-black text-xl tracking-tight text-white">
-              EVONIX <span className="text-blue-500 font-medium text-sm">PROMO</span>
+              Evonix Technologies <span className="text-blue-500 font-medium text-sm">PROMO</span>
             </span>
           </div>
           <div className="flex items-center gap-3">

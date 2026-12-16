@@ -13,6 +13,8 @@ import {
   Globe,
   Layers,
   MapPin,
+  Calculator,
+  BookOpen,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../../data/content';
 import { NavPageId } from '../../types';
@@ -302,7 +304,7 @@ export const GEO_LANDING_CONFIGS: Record<'uae', GeoRegionTemplateConfig> = {
     complianceNote:
       'Built for UAE VAT 5% invoicing, bilingual English/Arabic receipts, and UAE Ministry of Finance 2027 PINT-AE Peppol E-Invoicing readiness.',
     directDeskNote:
-      'Backed by 20+ years of Dubai corporate IT experience. Talk directly to senior engineers who understand UAE trading workflows.',
+      'Engineered by our Sialkot development team with full GCC timezone overlap—talk directly to engineers who understand UAE trading workflows.',
     localSectors: [
       {
         name: 'UAE Retail & General Trading',
@@ -347,7 +349,7 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
     whatsappMessage:
       'Hello Evonix Technologies, I want to discuss a custom software project for my business.',
     keyStats: [
-      { value: '20+ Yrs', label: 'Dubai & Global Engineering Heritage' },
+      { value: 'Sialkot HQ', label: 'Dedicated Engineering & ERP Team' },
       { value: '4 Regions', label: 'UAE, Saudi Arabia, UK & USA Delivery' },
       { value: '100% Owned', label: 'Clean Source Code & Data Ownership' },
       { value: '< 2 Hours', label: 'Direct Engineering Desk Response' },
@@ -515,9 +517,8 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
     primaryCtaLabel: 'Book Live Demo & Free Trial',
     secondaryCta: {
       label: 'View Pakistan POS Pricing Plans',
-      href: '/services/software-pos',
-      pageId: 'services',
-      subTarget: 'software-pos',
+      href: '#hisaab-pro-pricing',
+      pageId: 'erp-pos-software',
     },
     quoteSubject: 'Evonix Hisaab Pro — Live Demo & Free Trial Request',
     whatsappMessage:
@@ -615,6 +616,10 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
         a: 'No. Evonix Hisaab Pro is 100% offline-first. Barcode scanning, thermal receipt printing, inventory updates, and customer khata run directly on your Windows PC or shop LAN without internet.',
       },
       {
+        q: 'What is included in the Rs 38,000 Business Lifetime License vs Rs 15,000 Yearly Plan?',
+        a: 'The Yearly Plan (Rs 15,000/yr) covers 1 Windows PC, unlimited invoices & SKUs, offline POS billing, thermal receipt & barcode printing, daily auto-backup, and support. The Business Lifetime License (Rs 38,000 one-time) unlocks multi-counter LAN networking (up to 3 PCs), role-based staff audit logs, WhatsApp invoice PDF sharing, and zero recurring software fees.',
+      },
+      {
         q: 'Can you import our existing product list from Excel or another POS?',
         a: 'Yes. Our onboarding team imports your existing Excel sheets, barcodes, stock quantities, and opening customer/supplier balances so you go live quickly without re-typing.',
       },
@@ -623,17 +628,21 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
         a: 'Yes. You can connect multiple Windows counters over your local shop LAN and assign strict roles for Cashier, Store Helper, Manager (PIN-locked refunds), and Owner.',
       },
       {
+        q: 'Which thermal printers and barcode scanners work with Evonix Hisaab Pro?',
+        a: 'All standard 80mm and 58mm thermal receipt printers (USB, LAN, Bluetooth — including Epson, Xprinter, Rongta, and Bixolon) plus 1D/2D USB or wireless barcode scanners and ZPL/TSPL label printers work out of the box.',
+      },
+      {
         q: 'Is there a free trial before purchasing a license?',
         a: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or one-time lifetime license.',
       },
     ],
     relatedLinks: [
       {
-        pageId: 'services',
-        subTarget: 'software-pos',
-        href: '/services/software-pos',
-        label: 'POS Software Pricing in Pakistan',
-        note: 'Compare Free Trial, Yearly, Lifetime, and Multi-Branch plans',
+        pageId: 'topical-cluster',
+        subTarget: 'evonix-hisaab-pro',
+        href: '/evonix-hisaab-pro',
+        label: 'Evonix Hisaab Pro — Product Tour & Windows Editions',
+        note: 'Explore offline Windows billing, khata ledgers, and pharmacy/retail modules',
       },
       {
         pageId: 'fbr-tier1-pos-checker',
@@ -821,7 +830,7 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
     breadcrumbLabel: 'UAE Software Development',
     kicker: 'United Arab Emirates · Dubai, Sharjah, Ajman & Abu Dhabi',
     h1: 'Custom Software, ERP & Web Development Solutions for UAE Businesses',
-    lead: 'Looking for a reliable software, POS, or web development partner in Dubai, Sharjah, or Abu Dhabi? Evonix Technologies brings 20+ years of Dubai corporate IT heritage to your projects.',
+    lead: 'Looking for a reliable software, POS, or web development partner in Dubai, Sharjah, or Abu Dhabi? Evonix Technologies delivers custom ERP, Evonix Hisaab Pro POS, and fast websites for UAE businesses.',
     primaryCtaLabel: 'Book UAE Consultation Call',
     secondaryCta: {
       label: 'View Evonix Hisaab Pro ERP',
@@ -832,14 +841,14 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
     whatsappMessage:
       'Hello Evonix Technologies, I am contacting from the UAE and want to book a consultation call for software, ERP/POS, or web development.',
     keyStats: [
-      { value: '20+ Yrs', label: 'Dubai Corporate IT Heritage Since 2004' },
+      { value: 'VAT 5%', label: 'UAE Tax & Bilingual Receipt Support' },
       { value: 'UTC+4', label: 'Full GCC Business Hours Overlap' },
-      { value: 'VAT & 2027', label: 'UAE VAT 5% & PINT-AE E-Invoicing Ready' },
+      { value: 'PINT-AE', label: '2027 UAE E-Invoicing Readiness' },
       { value: '4 Emirates', label: 'Dubai, Sharjah, Ajman & Abu Dhabi' },
     ],
     capabilitiesTitle: 'Software & digital systems built for UAE operating standards',
     capabilitiesLead:
-      'We combine senior Dubai enterprise engineering standards with agile delivery—giving UAE trading companies, clinics, and brands reliable software without agency overhead.',
+      'Clean custom architecture and responsive delivery—giving UAE trading companies, clinics, and brands reliable software without agency overhead.',
     capabilities: [
       {
         number: '01',
@@ -897,7 +906,7 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
         region: 'Dubai & Sharjah',
         clientType: 'General Trading & Spare Parts Group',
         title: 'Multi-Branch Offline POS + VAT 5% Accounting ERP',
-        metric: '3 Branches Synced · 99.98% Counter Uptime',
+        metric: '3 Branches Synced · Zero Counter Downtime',
         outcome:
           'Eliminated daily Excel consolidation across Dubai and Sharjah showrooms with real-time stock transfers and audit-ready VAT reports.',
       },
@@ -921,7 +930,7 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
     faqs: [
       {
         q: 'Do you support businesses in Dubai, Sharjah, Ajman, and Abu Dhabi directly?',
-        a: 'Yes. Our leadership brings 20+ years of Dubai corporate IT experience, and our team operates in full GCC business hours (UTC+4) with direct WhatsApp, phone, and Zoom consultations.',
+        a: 'Yes. Our engineering team operates in full GCC business hours (UTC+4) with direct WhatsApp, phone, and Zoom consultations for businesses across all UAE emirates.',
       },
       {
         q: 'Are your ERP and POS systems ready for UAE VAT 5% and 2027 E-Invoicing?',
@@ -975,6 +984,21 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
   const [selectedEditionId, setSelectedEditionId] = useState<string>(POS_EDITIONS[0].id);
   const [selectedRegionId, setSelectedRegionId] = useState<TimezoneCallRegion['id']>('uae');
   const [selectedSlotIdx, setSelectedSlotIdx] = useState<number>(0);
+
+  // Merged One-Time vs Monthly Cloud POS Savings Calculator state
+  const [cloudMonthlyFee, setCloudMonthlyFee] = useState<number>(4000);
+  const [counterCount, setCounterCount] = useState<number>(1);
+  const [calcYears, setCalcYears] = useState<number>(3);
+
+  const cloudTotalPkr = cloudMonthlyFee * counterCount * 12 * calcYears;
+  const extraLanCounters = Math.max(0, counterCount - 2);
+  const evonixLifetimePkr = 38000 + extraLanCounters * 8000;
+  const evonixYearlyPkr = 15000 * counterCount * calcYears;
+  const lifetimeSavingsPkr = Math.max(0, cloudTotalPkr - evonixLifetimePkr);
+  const breakEvenMonths = Math.max(
+    1,
+    Math.ceil(evonixLifetimePkr / Math.max(1, cloudMonthlyFee * counterCount))
+  );
 
   const activeEdition = POS_EDITIONS.find((ed) => ed.id === selectedEditionId) || POS_EDITIONS[0];
   const activeRegion =
@@ -1067,6 +1091,13 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                   href={config.secondaryCta.href}
                   onClick={(e) => {
                     e.preventDefault();
+                    if (config.secondaryCta.href.startsWith('#')) {
+                      const targetEl = document.getElementById(config.secondaryCta.href.slice(1));
+                      if (targetEl) {
+                        targetEl.scrollIntoView({ behavior: 'smooth' });
+                        return;
+                      }
+                    }
                     onNavigatePage(config.secondaryCta.pageId, config.secondaryCta.subTarget);
                   }}
                   className="inline-flex items-center gap-1.5 px-3 py-3 text-sm font-semibold text-slate-700 hover:text-[#C81E1E] transition-colors cursor-pointer whitespace-nowrap"
@@ -1081,7 +1112,7 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
             <div className="lg:col-span-4 bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-6 space-y-5 text-left">
               <div className="flex items-center justify-between pb-4 border-b border-[#E5E7EB]">
                 <EvonixLogo size="sm" forceTheme="light" />
-                <span className="font-mono text-[11px] text-slate-500">Est. 2004 UAE</span>
+                <span className="font-mono text-[11px] text-slate-500">Sialkot · UAE</span>
               </div>
 
               <div className="space-y-2.5 text-xs text-slate-700">
@@ -1295,10 +1326,11 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                     <span>Computer &amp; IT Full Showcase</span>
                   </a>
                   <a
-                    href="/services/software-pos"
+                    href="#hisaab-pro-pricing"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigatePage('services', 'software-pos');
+                      const el = document.getElementById('hisaab-pro-pricing');
+                      if (el) el.scrollIntoView({ behavior: 'smooth' });
                     }}
                     className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-slate-300 text-slate-800 font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
                   >
@@ -1320,6 +1352,274 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
                   <span>{activeEdition.screenshotAlt}</span>
                   <span className="font-mono">Windows 10 / 11 · LAN Ready</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Consolidated Pakistan POS Pricing & One-Time vs Cloud Savings Calculator */}
+            <div id="hisaab-pro-pricing" className="pt-8 border-t border-[#E5E7EB] space-y-8 text-left">
+              <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div className="max-w-2xl space-y-2">
+                  <p className="text-xs font-semibold text-[#C81E1E]">
+                    Transparent Licensing · No Monthly Per-Seat Traps
+                  </p>
+                  <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                    Evonix Hisaab Pro POS Pricing &amp; Lifetime Plans
+                  </h2>
+                  <p className="text-sm text-slate-600 leading-relaxed">
+                    Start with a 14-day free evaluation on your own shop PC, pick Starter Yearly for single counters, or own Business Lifetime outright with one-time licensing.
+                  </p>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+                {[
+                  {
+                    tier: 'Free Trial',
+                    subtitle: '14-Day Full Evaluation',
+                    priceLabel: 'Rs 0',
+                    priceNote: 'For 14 Days',
+                    description: 'Test full offline POS billing, product search, and Digital Khata on your own shop PC before buying.',
+                    features: ['100% Offline Windows POS', 'Up to 500 Products', '1 PC / 1 User', 'Digital Khata & Billing', 'Local Backup'],
+                    ctaLabel: 'Download Free Trial',
+                  },
+                  {
+                    tier: 'Starter Yearly',
+                    subtitle: 'For Small Retail Shops',
+                    priceLabel: 'Rs 15,000',
+                    priceNote: 'year',
+                    description: 'Built for daily Kiryana, cosmetic, and mobile shop counters needing unlimited billing and WhatsApp reminders.',
+                    features: ['100% Offline Windows POS', 'Unlimited Products & Bills', '1 PC / 2 Users', 'Digital Khata + WhatsApp', '1 Year Updates & Support'],
+                    ctaLabel: 'Start Yearly Plan',
+                  },
+                  {
+                    tier: 'Business Lifetime',
+                    subtitle: 'One-Time Payment, Forever Yours',
+                    priceLabel: 'Rs 38,000',
+                    priceNote: 'One-Time Key',
+                    description: 'Own your Windows license outright with multi-PC counter networking, specialized industry modules, and free Excel setup.',
+                    features: ['100% Offline Lifetime License', 'Unlimited Products & Sales', '2 PCs (LAN) / 3 Users', 'Pharmacy, Garments & Footwear', 'Free Excel Import + Auto Backup'],
+                    featured: true,
+                    ctaLabel: 'Get Lifetime Key',
+                  },
+                  {
+                    tier: 'Multi-Branch & ERP',
+                    subtitle: 'Wholesale, Chains & Factories',
+                    priceLabel: 'Custom',
+                    priceNote: 'Tailored Quote',
+                    description: 'Unlimited counters, local branch sync, factory manufacturing BOM, FBR Tier-1 setup, and on-site staff training.',
+                    features: ['Offline + Local Branch Sync', 'Unlimited Counters & Branches', 'Manufacturing BOM & Export', 'FBR Tier-1 POS Integration', 'Dedicated On-Site Onboarding'],
+                    ctaLabel: 'Book Free Demo',
+                  },
+                ].map((plan) => (
+                  <div
+                    key={plan.tier}
+                    className={`rounded-xl p-6 flex flex-col justify-between transition-colors ${
+                      plan.featured
+                        ? 'bg-[#FAFAF9] border-2 border-[#C81E1E]'
+                        : 'bg-white border border-[#E5E7EB]'
+                    }`}
+                  >
+                    <div className="space-y-4">
+                      <div className="space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-xs font-medium text-slate-500">{plan.subtitle}</span>
+                          {plan.featured && (
+                            <span className="font-mono text-[11px] font-semibold text-[#C81E1E]">
+                              Recommended
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="text-lg font-semibold text-slate-900 leading-snug">{plan.tier}</h3>
+                      </div>
+                      <div className="py-3 border-y border-[#E5E7EB] flex items-baseline justify-between gap-2 flex-wrap">
+                        <div className="font-mono text-2xl font-semibold text-slate-900 tabular-nums">
+                          {plan.priceLabel}
+                        </div>
+                        <div className="font-mono text-xs text-slate-500">/ {plan.priceNote}</div>
+                      </div>
+                      <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{plan.description}</p>
+                      <ul className="space-y-2 text-xs text-slate-700 pt-1">
+                        {plan.features.map((feat) => (
+                          <li key={feat} className="flex items-start gap-2">
+                            <Check className="w-3.5 h-3.5 text-[#C81E1E] shrink-0 mt-0.5" />
+                            <span>{feat}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="pt-6 mt-6 border-t border-[#E5E7EB]">
+                      <button
+                        type="button"
+                        onClick={() => onOpenQuote(`Evonix Hisaab Pro — ${plan.tier}`)}
+                        className={`w-full py-2.5 px-4 rounded-lg font-semibold text-xs sm:text-sm transition-colors cursor-pointer ${
+                          plan.featured
+                            ? 'bg-[#C81E1E] hover:bg-[#A6171E] text-white'
+                            : 'bg-white hover:bg-slate-50 text-slate-900 border border-[#E5E7EB]'
+                        }`}
+                      >
+                        {plan.ctaLabel}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Interactive One-Time vs Monthly Cloud POS Savings Calculator */}
+              <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-6 sm:p-8 space-y-6">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-[#E5E7EB]">
+                  <div className="space-y-1.5 max-w-2xl">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#C81E1E]">
+                      <Calculator className="w-4 h-4" />
+                      <span>One-Time License vs. Monthly Cloud POS Savings</span>
+                    </div>
+                    <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
+                      See How Much You Save Without Monthly POS Subscriptions
+                    </h3>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                      Compare recurring monthly cloud POS fees against owning your Evonix Hisaab Pro offline Windows key outright.
+                    </p>
+                  </div>
+                  <div className="font-mono text-xs text-slate-500 tabular-nums">
+                    Break-even in{' '}
+                    <span className="text-[#C81E1E] font-semibold">
+                      {breakEvenMonths} {breakEvenMonths === 1 ? 'month' : 'months'}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                  <div className="lg:col-span-7 space-y-5">
+                    <div className="space-y-2.5">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <label htmlFor="erp-cloud-pos-fee-range" className="font-semibold text-slate-800">
+                          Typical Cloud POS Fee (Per Counter / Month)
+                        </label>
+                        <span className="font-mono font-semibold text-slate-900 tabular-nums">
+                          Rs {cloudMonthlyFee.toLocaleString()} / mo
+                        </span>
+                      </div>
+                      <input
+                        id="erp-cloud-pos-fee-range"
+                        type="range"
+                        min={2000}
+                        max={12000}
+                        step={500}
+                        value={cloudMonthlyFee}
+                        onChange={(e) => setCloudMonthlyFee(Number(e.target.value))}
+                        className="w-full accent-[#C81E1E] cursor-pointer"
+                      />
+                      <div className="flex flex-wrap gap-2">
+                        {[2500, 4000, 6000, 8500].map((preset) => (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setCloudMonthlyFee(preset)}
+                            className={`px-3 py-1.5 rounded-lg font-mono text-xs tabular-nums transition-colors cursor-pointer ${
+                              cloudMonthlyFee === preset
+                                ? 'bg-[#C81E1E] text-white font-semibold'
+                                : 'bg-white border border-[#E5E7EB] text-slate-700 hover:bg-slate-50'
+                            }`}
+                          >
+                            Rs {preset.toLocaleString()}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <div className="text-xs font-semibold text-slate-800">Active Shop Counters</div>
+                        <div className="grid grid-cols-5 gap-1.5">
+                          {[1, 2, 3, 4, 5].map((cnt) => (
+                            <button
+                              key={cnt}
+                              type="button"
+                              onClick={() => setCounterCount(cnt)}
+                              className={`py-2 rounded-lg font-mono text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                                counterCount === cnt
+                                  ? 'bg-[#C81E1E] text-white'
+                                  : 'bg-white border border-[#E5E7EB] text-slate-700 hover:bg-slate-50'
+                              }`}
+                            >
+                              {cnt}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="text-xs font-semibold text-slate-800">Ownership Horizon</div>
+                        <div className="grid grid-cols-4 gap-1.5">
+                          {[1, 2, 3, 5].map((yr) => (
+                            <button
+                              key={yr}
+                              type="button"
+                              onClick={() => setCalcYears(yr)}
+                              className={`py-2 rounded-lg font-mono text-xs font-semibold tabular-nums transition-colors cursor-pointer ${
+                                calcYears === yr
+                                  ? 'bg-[#C81E1E] text-white'
+                                  : 'bg-white border border-[#E5E7EB] text-slate-700 hover:bg-slate-50'
+                              }`}
+                            >
+                              {yr} Yr
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-xs text-slate-500 leading-relaxed">
+                      Business Lifetime (Rs 38,000) covers up to 2 LAN PCs out of the box. Extra LAN counters add a one-time Rs 8,000 seat key with zero monthly bills.
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-5 bg-white border border-[#E5E7EB] rounded-xl p-5 space-y-4">
+                    <div className="space-y-2.5 text-xs sm:text-sm font-mono tabular-nums">
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+                        <span className="text-slate-600 font-sans">
+                          Cloud POS ({calcYears} yr · {counterCount} {counterCount === 1 ? 'PC' : 'PCs'})
+                        </span>
+                        <span className="font-semibold text-slate-900">Rs {cloudTotalPkr.toLocaleString()}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+                        <span className="text-slate-600 font-sans">Evonix Starter Yearly</span>
+                        <span className="font-semibold text-slate-900">Rs {evonixYearlyPkr.toLocaleString()}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-2 pb-2 border-b border-[#E5E7EB]">
+                        <span className="text-slate-900 font-sans font-semibold">Evonix Business Lifetime</span>
+                        <span className="font-semibold text-[#C81E1E]">Rs {evonixLifetimePkr.toLocaleString()}</span>
+                      </div>
+                    </div>
+
+                    <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-lg p-4 flex items-center justify-between gap-3">
+                      <div>
+                        <div className="text-xs text-slate-500">
+                          Net Savings Over {calcYears} {calcYears === 1 ? 'Year' : 'Years'}
+                        </div>
+                        <div className="font-mono text-2xl font-semibold text-[#C81E1E] tabular-nums mt-0.5">
+                          Rs {lifetimeSavingsPkr.toLocaleString()}
+                        </div>
+                      </div>
+                      <div className="text-right font-mono text-xs text-slate-500 tabular-nums">
+                        <div>Payback</div>
+                        <div className="text-slate-900 font-semibold">{breakEvenMonths} mo</div>
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenQuote(
+                          `Evonix Hisaab Pro — Business Lifetime (${counterCount} PCs, Saving Rs ${lifetimeSavingsPkr.toLocaleString()} over ${calcYears} yrs)`
+                        )
+                      }
+                      className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                    >
+                      <span>Lock Lifetime Key (Rs {evonixLifetimePkr.toLocaleString()})</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1673,6 +1973,45 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
               ))}
             </div>
           </div>
+
+          {/* Engineering Deep-Dive Guides (Bi-Directional Internal Links) */}
+          {(pageId === 'custom-software-development' || pageId === 'web-ecommerce-development') && (
+            <div className="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-left">
+              <div className="flex items-start gap-3">
+                <BookOpen className="w-5 h-5 text-[#C81E1E] shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <div className="text-xs font-semibold text-[#C81E1E]">
+                    Recommended Engineering Guide
+                  </div>
+                  <div className="text-sm font-semibold text-slate-900">
+                    {pageId === 'custom-software-development'
+                      ? 'Migrating Factory & Trading Spreadsheets to Structured SQL Databases'
+                      : 'High-Performance B2B & Export Landing Pages: Structure, Speed & Core Web Vitals'}
+                  </div>
+                </div>
+              </div>
+              <a
+                href={
+                  pageId === 'custom-software-development'
+                    ? '/blog/cloud-database-migration-spreadsheets-to-sql'
+                    : '/blog/high-performance-landing-pages-structure-speed-seo'
+                }
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePage(
+                    'guides',
+                    pageId === 'custom-software-development'
+                      ? 'blog/cloud-database-migration-spreadsheets-to-sql'
+                      : 'blog/high-performance-landing-pages-structure-speed-seo'
+                  );
+                }}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] text-slate-900 hover:text-[#C81E1E] font-semibold text-xs whitespace-nowrap transition-colors shrink-0"
+              >
+                <span>Read Step-by-Step Guide</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          )}
 
           {/* Dedicated Industry Topic Pillar Hubs (Internal Linking) */}
           <div className="space-y-4 text-left pt-6 border-t border-[#E5E7EB]">

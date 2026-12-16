@@ -896,9 +896,9 @@ export const EtsyTrendFinder: React.FC<EtsyTrendFinderProps> = ({ onNavigatePage
     } else if (typeof window !== 'undefined') {
       const base =
         window.location.hostname.endsWith('evonixtec.com')
-          ? 'https://tools.evonixtec.com'
+          ? 'https://www.evonixtec.com'
           : '';
-      window.location.href = `${base}/etsy-fee-calculator${querySuffix}`;
+      window.location.href = `${base}/tools/etsy-fee-calculator${querySuffix}`;
     }
   };
 

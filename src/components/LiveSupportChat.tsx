@@ -72,7 +72,7 @@ function getPageContextHook(host: string, pagePath: string): PageHookConfig {
         'Custom e-commerce automation',
       ],
       directWhatsAppText:
-        "Hi Evonix Technologies, I was using your calculator on tools.evonixtec.com and want to discuss launching my own e-commerce store or custom software.",
+        "Hi Evonix Technologies, I was using your fee calculator on www.evonixtec.com/tools and want to discuss launching my own e-commerce store or custom software.",
     };
   }
 
@@ -83,7 +83,7 @@ function getPageContextHook(host: string, pagePath: string): PageHookConfig {
     return {
       badge: 'POS Hardware & Lab Advisor',
       greeting:
-        'Salam! Looking for POS touch terminals, 80mm thermal printers, Dubai-imported laptops, or a complete counter setup?\n\nShare what hardware you need and your city — I can also help bundle our 15-Day Free Trial of Evonix Hisaab Pro.',
+        'Salam! Looking for POS touch terminals, 80mm thermal printers, bench-tested laptops, or a complete counter setup?\n\nShare what hardware you need and your city — I can also help bundle our 14-Day Free Trial of Evonix Hisaab Pro.',
       quickReplies: [
         'Full POS terminal + printer bundle',
         'Business laptop recommendation',
@@ -94,7 +94,7 @@ function getPageContextHook(host: string, pagePath: string): PageHookConfig {
     };
   }
 
-  if (/erp-pos|software-pos|sialkot-export-erp|hisaab|computer-it|products/.test(cleanPath)) {
+  if (/erp-pos|sialkot-industrial-export-erp|hisaab|computer-it|products/.test(cleanPath)) {
     return {
       badge: 'Evonix Hisaab Pro Advisor',
       greeting:

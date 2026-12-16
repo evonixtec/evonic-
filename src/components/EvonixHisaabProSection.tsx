@@ -871,7 +871,7 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                   <span>Includes Excel catalog &amp; paper register migration</span>
                   <a
                     href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
-                      'Hello evonix, please share the 14-day Evonix Hisaab Pro POS trial details.'
+                      'Hello Evonix Technologies, please share the 14-day Evonix Hisaab Pro POS trial details.'
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"

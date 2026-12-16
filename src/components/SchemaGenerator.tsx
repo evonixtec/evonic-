@@ -44,10 +44,10 @@ export const SchemaGenerator: React.FC = () => {
   // Common Entity Fields
   const [entityName, setEntityName] = useState<string>('Evonix Technologies');
   const [entityDesc, setEntityDesc] = useState<string>(
-    'Dubai-standard IT engineering lab and software solutions provider in Sialkot, Pakistan.'
+    'Evonix Technologies software house, ERP/POS engineering team, and web development company in Sialkot, Pakistan.'
   );
-  const [entityUrl, setEntityUrl] = useState<string>('https://evonixtec.com');
-  const [entityImage, setEntityImage] = useState<string>('https://evonixtec.com/images/hero_dubai_tech.jpg');
+  const [entityUrl, setEntityUrl] = useState<string>('https://www.evonixtec.com');
+  const [entityImage, setEntityImage] = useState<string>('https://www.evonixtec.com/images/Compute_industrial_cargo.webp');
 
   // LocalBusiness Specific
   const [telephone, setTelephone] = useState<string>('+923263240002');
@@ -92,15 +92,15 @@ export const SchemaGenerator: React.FC = () => {
   const [breadcrumbs, setBreadcrumbs] = useState<BreadcrumbItem[]>([
     {
       name: 'Home',
-      item: 'https://tools.evonixtec.com/',
+      item: 'https://www.evonixtec.com/',
     },
     {
       name: 'Web Tools',
-      item: 'https://tools.evonixtec.com/tools',
+      item: 'https://www.evonixtec.com/tools',
     },
     {
       name: 'AEO SEO & Development',
-      item: 'https://tools.evonixtec.com/schema-generator',
+      item: 'https://www.evonixtec.com/tools/schema-generator',
     },
   ]);
 
@@ -115,14 +115,8 @@ export const SchemaGenerator: React.FC = () => {
       document.head.appendChild(script);
     }
 
-    const isToolsHost =
-      typeof window !== 'undefined' &&
-      (window.location.hostname.toLowerCase() === 'tools.evonixtec.com' ||
-        window.location.hostname.toLowerCase().startsWith('tools.'));
-    const origin = isToolsHost ? 'https://tools.evonixtec.com' : 'https://www.evonixtec.com';
-    const currentItemUrl = isToolsHost
-      ? 'https://tools.evonixtec.com/schema-generator'
-      : 'https://www.evonixtec.com/tools/schema-generator';
+    const origin = 'https://www.evonixtec.com';
+    const currentItemUrl = 'https://www.evonixtec.com/tools/schema-generator';
 
     const breadcrumbPayload = {
       '@context': 'https://schema.org',
@@ -181,7 +175,7 @@ export const SchemaGenerator: React.FC = () => {
       ...breadcrumbs,
       {
         name: 'New Page',
-        item: `https://tools.evonixtec.com/step-${breadcrumbs.length + 1}`,
+        item: `https://www.evonixtec.com/step-${breadcrumbs.length + 1}`,
       },
     ]);
   };
@@ -202,23 +196,23 @@ export const SchemaGenerator: React.FC = () => {
   // Preset quick fill for test demo
   const handleLoadSample = () => {
     setEntityName('Evonix Technologies');
-    setEntityDesc('Dubai-standard IT engineering lab and software solutions provider in Sialkot, Pakistan.');
-    setEntityUrl('https://evonixtec.com');
-    setEntityImage('https://evonixtec.com/images/hero_dubai_tech.jpg');
+    setEntityDesc('Evonix Technologies software house, ERP/POS engineering team, and web development company in Sialkot, Pakistan.');
+    setEntityUrl('https://www.evonixtec.com');
+    setEntityImage('https://www.evonixtec.com/images/Compute_industrial_cargo.webp');
     setTelephone('+923263240002');
     setStreetAddress('Paris Road & Cantt');
     setCity('Sialkot');
     setRegion('Punjab');
     setPostalCode('51310');
     setPriceRange('$$');
-    setBrandName('Evonix');
+    setBrandName('Evonix Technologies');
     setSku('EVX-POS-80MM');
     setProductPrice('12500');
     setPriceCurrency('PKR');
     setBreadcrumbs([
-      { name: 'Home', item: 'https://tools.evonixtec.com/' },
-      { name: 'Web Tools', item: 'https://tools.evonixtec.com/tools' },
-      { name: 'AEO SEO & Development', item: 'https://tools.evonixtec.com/schema-generator' },
+      { name: 'Home', item: 'https://www.evonixtec.com/' },
+      { name: 'Web Tools', item: 'https://www.evonixtec.com/tools' },
+      { name: 'AEO SEO & Development', item: 'https://www.evonixtec.com/tools/schema-generator' },
     ]);
   };
 
@@ -233,15 +227,15 @@ export const SchemaGenerator: React.FC = () => {
           const rawItem = b.item.trim();
           const fallbackUrl =
             idx === 0
-              ? 'https://tools.evonixtec.com/'
+              ? 'https://www.evonixtec.com/'
               : idx === validCrumbs.length - 1
-              ? 'https://tools.evonixtec.com/schema-generator'
-              : `https://tools.evonixtec.com/step-${idx + 1}`;
+              ? 'https://www.evonixtec.com/tools/schema-generator'
+              : `https://www.evonixtec.com/step-${idx + 1}`;
           const normalizedItem = !rawItem
             ? fallbackUrl
             : rawItem.startsWith('http://') || rawItem.startsWith('https://')
             ? rawItem
-            : `https://tools.evonixtec.com${rawItem.startsWith('/') ? '' : '/'}${rawItem}`;
+            : `https://www.evonixtec.com${rawItem.startsWith('/') ? '' : '/'}${rawItem}`;
           return {
             '@type': 'ListItem',
             position: idx + 1,
@@ -313,29 +307,6 @@ export const SchemaGenerator: React.FC = () => {
           '@type': 'Brand',
           name: brandName || 'Brand',
         },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue: '4.9',
-          reviewCount: '124',
-          bestRating: '5',
-          worstRating: '1',
-        },
-        review: [
-          {
-            '@type': 'Review',
-            author: {
-              '@type': 'Person',
-              name: 'Customer Review',
-            },
-            datePublished: '2025-10-15',
-            reviewBody: 'High quality commercial hardware with quick delivery.',
-            reviewRating: {
-              '@type': 'Rating',
-              ratingValue: '5',
-              bestRating: '5',
-            },
-          },
-        ],
         offers: {
           '@type': 'Offer',
           url: entityUrl || 'https://www.evonixtec.com',
@@ -483,7 +454,7 @@ export const SchemaGenerator: React.FC = () => {
           className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-600 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-2xs text-left"
         >
           <a
-            href="https://tools.evonixtec.com/"
+            href="https://www.evonixtec.com/"
             className="flex items-center gap-1 text-slate-700 hover:text-red-600 transition-colors"
           >
             <Home className="w-3.5 h-3.5 text-slate-500" />
@@ -491,7 +462,7 @@ export const SchemaGenerator: React.FC = () => {
           </a>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
           <a
-            href="https://tools.evonixtec.com/tools"
+            href="https://www.evonixtec.com/tools"
             className="text-slate-700 hover:text-red-600 transition-colors"
           >
             Web Tools
@@ -506,7 +477,7 @@ export const SchemaGenerator: React.FC = () => {
         <div className="bg-white p-6 sm:p-8 rounded-[24px] border border-slate-200 shadow-2xs text-left">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 text-red-700 text-xs font-bold uppercase tracking-wider border border-red-200">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-50 text-red-700 text-xs font-bold uppercase tracking-wider border border-red-200">
                 <Code className="w-3.5 h-3.5 text-red-600" />
                 <span>Google Search &amp; AI Overviews Ready</span>
               </div>
@@ -632,7 +603,7 @@ export const SchemaGenerator: React.FC = () => {
                             type="url"
                             value={b.item}
                             onChange={(e) => handleUpdateBreadcrumb(idx, 'item', e.target.value)}
-                            placeholder="https://tools.evonixtec.com/..."
+                            placeholder="https://www.evonixtec.com/..."
                             className="w-full p-2.5 rounded-lg border border-slate-200 bg-white text-xs text-[#1E1E1E] focus:outline-none focus:border-red-500 font-mono"
                           />
                         </div>

@@ -163,7 +163,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             <div className="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-red-600 to-rose-700 flex items-center justify-center shadow-lg shadow-red-600/30">
               <Lock className="w-7 h-7 text-white" />
             </div>
-            <h1 className="text-2xl font-black text-white tracking-tight">evonix Admin Gate</h1>
+            <h1 className="text-2xl font-black text-white tracking-tight">Evonix Technologies Admin Gate</h1>
             <p className="text-xs text-slate-400">
               Protected administration console for verified engineers. Kotli Behram, Sialkot.
             </p>
@@ -262,7 +262,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-extrabold text-white text-sm">evonix Security Hub</span>
+                <span className="font-extrabold text-white text-sm">Evonix Technologies Security Hub</span>
                 <span className="text-[10px] bg-red-950 text-red-300 border border-red-800 px-2 py-0.5 rounded-full font-bold uppercase tracking-wider">
                   Admin Active
                 </span>

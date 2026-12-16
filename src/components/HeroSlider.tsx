@@ -113,7 +113,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
     } else if (slide.secondaryAction === 'whatsapp') {
       window.open(
         `https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
-          `Hello evonix technologies, I saw slide "${slide.headingPrefix}" on your website and would like details.`
+          `Hello Evonix Technologies, I saw slide "${slide.headingPrefix}" on your website and would like details.`
         )}`,
         '_blank'
       );
@@ -171,14 +171,14 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
           <div className="lg:col-span-7 text-center lg:text-left space-y-6">
             {/* Top UAE - Sialkot Heritage Pill */}
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-cyan-800/60 text-xs sm:text-sm text-cyan-300 shadow-md backdrop-blur-md">
-              <span className="flex items-center gap-1 text-amber-400 font-semibold">
-                <Globe className="w-3.5 h-3.5" />
-                Dubai (UAE)
-              </span>
-              <span className="text-slate-500">⟶</span>
               <span className="flex items-center gap-1 text-cyan-400 font-semibold">
                 <MapPin className="w-3.5 h-3.5" />
                 Sialkot (Pakistan)
+              </span>
+              <span className="text-slate-500">⟶</span>
+              <span className="flex items-center gap-1 text-amber-400 font-semibold">
+                <Globe className="w-3.5 h-3.5" />
+                UAE &amp; UK
               </span>
               <span className="hidden sm:inline text-slate-500">|</span>
               <span className="hidden sm:inline text-emerald-400 font-medium">
@@ -236,7 +236,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                 >
                   <div className="flex items-center gap-2.5 text-xs sm:text-sm text-slate-400 group-hover:text-slate-200">
                     <Search className="w-4 h-4 text-cyan-400 group-hover:scale-110 transition-transform" />
-                    <span>Search services, POS systems, laptops & Dubai portfolio...</span>
+                    <span>Search services, POS systems, laptops &amp; Sialkot portfolio...</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <kbd className="hidden sm:inline-flex items-center px-2 py-0.5 text-[10px] font-mono text-cyan-300 bg-cyan-950/80 border border-cyan-800/60 rounded">
@@ -292,7 +292,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                     {currentSlide.floatingText}
                   </span>
                   <span className="text-[11px] text-cyan-400 font-mono">
-                    Dubai ⟶ Sialkot
+                    Sialkot ⟶ UAE &amp; UK
                   </span>
                 </div>
               </div>
@@ -371,7 +371,7 @@ export const HeroSlider: React.FC<HeroSliderProps> = ({
                     : 'text-slate-400 hover:text-slate-200 bg-slate-900/60 border border-slate-800/60'
                 }`}
               >
-                {idx === 0 && '1. Dubai Heritage'}
+                {idx === 0 && '1. Enterprise Software'}
                 {idx === 1 && '2. Web & POS Software'}
                 {idx === 2 && '3. Laptop & Doorstep Repair'}
               </button>

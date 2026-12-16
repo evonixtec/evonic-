@@ -23,9 +23,9 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
       'Niche Selection Guide',
       'Micro Niche Business',
       'AI Tools for Niche Research',
-      'evonix technologies'
+      'Evonix Technologies'
     ],
-    metaTitle: 'What is Niche? Niche Meaning, Niche Detail اور منافع بخش نیچ گائیڈ (2026) | evonix',
+    metaTitle: 'What is Niche? Niche Meaning, Niche Detail اور منافع بخش نیچ گائیڈ (2026) | Evonix',
     metaDescription: 'واٹ از نیچ (What is Niche)? جانیں نیچ میننگ، نیچ ڈیٹیل اور منافع بخش مائیکرو نیچ کیسے سلیکٹ کریں۔ گوگل سرچ فرینڈلی اردو و رومن بزنس گائیڈ مع AI ٹولز۔',
     targetKeywords: [
       'واٹ از نیچ',
@@ -44,13 +44,6 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
         anchorText: 'ایونیکس فری اے آئی ٹرپ پلانر ٹول کھولیں (Free AI Trip Planner)',
         toolPage: 'ai-trip-planner',
         description: 'ٹرسٹڈ AI ٹریول مائیکرو نیچ ٹول جو چند سیکنڈز میں مکمل ڈے وائز ویکیشن شیڈول بناتا ہے۔',
-      },
-      {
-        label: '10 Best AI Travel Tools Guide',
-        targetSection: 'ai-travel-tools',
-        anchorText: '10 بہترین AI ٹریول ٹولز کی تفصیلی گائیڈ پڑھیں',
-        toolPage: 'ai-travel-tools',
-        description: '2026 میں مصنوعی ذہانت سے جڑے اہم ٹولز اور ٹریول انڈسٹری کی نیچ کیس اسٹڈی۔',
       },
       {
         label: 'AI Visibility & GEO Readiness Auditor',
@@ -157,7 +150,7 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
 
 اگر آپ پاکستان یا کسی بھی دوسرے ملک سے کام کر رہے ہیں تو ایک قانونی **etsy uk only Account open** کر کے برٹش پاؤنڈز میں پے آؤٹ لے سکتے ہیں۔ اس سے بین الاقوامی خریدار بھی تسلی سے خریداری کرتے ہیں کیونکہ وہ جانتے ہیں کہ **is etsy safe to buy from**۔
 
-اس موضوع پر مکمل رہنمائی کے لیے ہماری نئی تفصیلی گائیڈ [How to Start an Etsy Shop in 2026](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide) پڑھیں اور اپنی ہر لسٹنگ کا پرافٹ ہمارے فری [Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator) سے چیک کریں۔
+اس موضوع پر مکمل رہنمائی کے لیے ہماری نئی تفصیلی گائیڈ [How to Start an Etsy Shop in 2026](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide) پڑھیں اور اپنی ہر لسٹنگ کا پرافٹ ہمارے فری [Etsy Fee Calculator](/tools/etsy-fee-calculator) سے چیک کریں۔
 
 ---
 
@@ -206,9 +199,9 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
       'Free AI Tools',
       'Artificial Intelligence Software',
       'AI Trip Planner',
-      'evonix technologies'
+      'Evonix Technologies'
     ],
-    metaTitle: 'What are AI Tools? Best AI Tools Name List اور مستقبل کی گائیڈ (2026) | evonix',
+    metaTitle: 'What are AI Tools? Best AI Tools Name List اور مستقبل کی گائیڈ (2026) | Evonix',
     metaDescription: 'اے آئی ٹولز (AI Tools) کیا ہیں؟ جانیں بہترین AI ٹولز لسٹ، مشین لرننگ ایپلیکیشنز اور ایونیکس ٹیک کے فری آن لائن ٹولز کا عملی استعمال۔ 100% ہیومن کنٹینٹ۔',
     targetKeywords: [
       'اے آئی ٹولز',
@@ -226,13 +219,6 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
         anchorText: 'ایونیکس AI ٹرپ پلانر کے ذریعے مفت ویکیشن شیڈول بنائیں',
         toolPage: 'ai-trip-planner',
         description: 'مکمل خودکار AI ٹریول پلانر جو بجٹ اور روٹ 30 سیکنڈز میں کیلکولیٹ کرتا ہے۔',
-      },
-      {
-        label: '10 Best AI Travel Tools Guide',
-        targetSection: 'ai-travel-tools',
-        anchorText: '10 بیسٹ AI ٹریول ٹولز نیم ریسرچ گائیڈ',
-        toolPage: 'ai-travel-tools',
-        description: 'فلائٹ پریڈکشن اور ہوٹل بجٹنگ کے لیے سب سے زیادہ سرچ ہونے والے AI پلیٹ فارمز۔',
       },
       {
         label: 'Dedicated Developer Cost Calculator',
@@ -348,9 +334,9 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
       'Vacation Planning AI',
       'Dubai Paris Tokyo Itinerary',
       'Free Trip Planner',
-      'evonix technologies'
+      'Evonix Technologies'
     ],
-    metaTitle: 'AI Trip Planner: مفت ڈے وائز ویکیشن شیڈول اور ٹریول بجٹ گائیڈ (2026) | evonix',
+    metaTitle: 'AI Trip Planner: مفت ڈے وائز ویکیشن شیڈول اور ٹریول بجٹ گائیڈ (2026) | Evonix',
     metaDescription: 'اے آئی ٹرپ پلانر (AI Trip Planner) کیا ہے؟ جانیں کس طرح صرف 30 سیکنڈ میں مفت ویکیشن پلان، کھانے کے مقامات اور بجٹ تخمینہ تیار کریں۔ 1000+ الفاظ پر مشتمل گائیڈ۔',
     targetKeywords: [
       'اے آئی ٹرپ پلانر',
@@ -368,13 +354,6 @@ export const NICHE_AND_AI_BLOGS: BlogPost[] = [
         anchorText: 'ابھی مفت AI ٹرپ پلانر ٹول چلائیں اور شیڈول جنریٹ کریں',
         toolPage: 'ai-trip-planner',
         description: 'کوئی لاگ ان نہیں، کوئی کریڈٹ کارڈ نہیں، 100% مفت کلائنٹ سائیڈ پلانر۔',
-      },
-      {
-        label: '10 Best AI Travel Tools Guide',
-        targetSection: 'ai-travel-tools',
-        anchorText: '10 بہترین AI ٹریول ٹولز نیم ریسرچ گائیڈ کھولیں',
-        toolPage: 'ai-travel-tools',
-        description: 'فلائٹ اور ہوٹل پریڈکشن کے لیے دنیا بھر میں رائج جدید ترین AI ٹولز۔',
       },
       {
         label: 'Online Web Tools Hub',

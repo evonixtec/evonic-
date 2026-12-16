@@ -92,7 +92,7 @@ PPC Advertising: ${fmt(ppcAdSpend)}
 Total Direct Costs: ${fmt(totalDirectCosts)}
 Net Profit: ${fmt(netProfit)} (${profitMargin.toFixed(1)}% Margin)
 Break-Even ACoS: ${breakEvenAcos.toFixed(1)}%
-Calculated via EVONIX Technologies: https://www.evonixtec.com/amazon-fbm-calculator`;
+Calculated via Evonix Technologies: https://www.evonixtec.com/tools/amazon-fbm-calculator`;
 
     navigator.clipboard.writeText(summary);
     setCopied(true);

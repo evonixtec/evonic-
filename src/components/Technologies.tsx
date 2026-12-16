@@ -325,7 +325,7 @@ export const Technologies: React.FC<{ onExploreService?: (serviceName: string) =
           </h2>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            We engineer enterprise-grade solutions using industry-standard languages, modern frameworks, reliable databases, and reliable hardware protocols tested in Dubai's premier corporate market.
+            We engineer enterprise-grade solutions using industry-standard languages, modern frameworks, reliable databases, and tested hardware protocols built for high-volume export and retail operations.
           </p>
 
           {/* Category Filter Pills */}

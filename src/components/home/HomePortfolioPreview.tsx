@@ -2,7 +2,7 @@ import React from 'react';
 import { PORTFOLIO_DATA } from '../../data/content';
 import { PortfolioCategory } from '../../types';
 import { OptimizedImage } from '../common/OptimizedImage';
-import { ArrowRight, Star, ShieldCheck } from 'lucide-react';
+import { ArrowRight, ShieldCheck } from 'lucide-react';
 
 interface HomePortfolioPreviewProps {
   onNavigateToPortfolio: () => void;
@@ -27,7 +27,7 @@ export const HomePortfolioPreview: React.FC<HomePortfolioPreviewProps> = ({
               03 · Client Deployments &amp; Proof
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-              Proven work in Dubai and Sialkot
+              Proven work in Sialkot and the UAE
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
               Representative enterprise web portals, export ERPs, and retail POS systems deployed for commercial teams.
@@ -98,23 +98,16 @@ export const HomePortfolioPreview: React.FC<HomePortfolioPreviewProps> = ({
         <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-left">
           <div className="lg:col-span-8 space-y-2">
             <div className="flex items-center gap-2 text-xs text-slate-600">
-              <div className="flex items-center gap-0.5">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} className="w-3.5 h-3.5 fill-[#C81E1E] text-[#C81E1E]" />
-                ))}
-              </div>
-              <span className="font-mono font-semibold text-slate-900 tabular-nums">4.9 / 5.0</span>
-              <span aria-hidden="true">·</span>
-              <span className="inline-flex items-center gap-1">
+              <span className="inline-flex items-center gap-1 font-semibold text-slate-900">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C81E1E]" />
-                <span>Verified Sialkot &amp; UAE Deployments</span>
+                <span>Sialkot &amp; UAE Production Deployments</span>
               </span>
             </div>
             <blockquote className="text-sm sm:text-base text-slate-800 leading-relaxed">
-              “Before evonix built our local ERP, tracing micro-forged surgical batches for German buyers took hours. Every lot now carries a laser-mapped barcode and export audits finish in 35 minutes.”
+              “Before Evonix Technologies built our local ERP, tracing micro-forged surgical batches for European buyers required manual spreadsheets. Every lot now carries a barcode label from raw steel to export packing.”
             </blockquote>
             <p className="text-xs text-slate-500">
-              Chaudhry Nadeem Akhtar · Managing Partner, Al-Madina Precision Surgical (Daska Road, Sialkot)
+              Surgical Instrument Export Deployment · Daska Road, Sialkot
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">

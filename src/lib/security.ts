@@ -299,7 +299,7 @@ export function initializeConsoleShield(): void {
     const warningStyle = 'color: #f87171; font-size: 13px; font-weight: bold; margin-top: 6px;';
     const infoStyle = 'color: #94a3b8; font-size: 11px; margin-top: 4px;';
 
-    console.log('%c🛡️ evonix technologies — ENTERPRISE SECURITY ACTIVE', titleStyle);
+    console.log('%c🛡️ Evonix Technologies — ENTERPRISE SECURITY ACTIVE', titleStyle);
     console.log(
       '%cNOTICE: All client inputs, forms, and tools operate in a zero-database sandbox with cryptographic protection.',
       warningStyle
@@ -321,7 +321,7 @@ export function initAntiCopyShield(onSecurityAlert?: (msg: string) => void): () 
     }
     e.preventDefault();
     if (onSecurityAlert) {
-      onSecurityAlert('evonix Protection: Right-click inspection is restricted to safeguard proprietary designs.');
+      onSecurityAlert('Evonix Technologies Protection: Right-click inspection is restricted to safeguard proprietary designs.');
     }
   };
 
@@ -349,7 +349,7 @@ export function initAntiCopyShield(onSecurityAlert?: (msg: string) => void): () 
 
     if (isCtrlOrMeta && e.shiftKey && (key === 'i' || key === 'j' || key === 'c')) {
       e.preventDefault();
-      if (onSecurityAlert) onSecurityAlert('DOM inspection shortcuts are locked under evonix security policy.');
+      if (onSecurityAlert) onSecurityAlert('DOM inspection shortcuts are locked under Evonix Technologies security policy.');
       return;
     }
   };

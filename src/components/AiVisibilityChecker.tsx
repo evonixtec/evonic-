@@ -123,13 +123,13 @@ export default function AiVisibilityChecker({ onOpenQuote }: AiVisibilityChecker
   const jsonLdSoftwareApp = {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Website E-E-A-T & AI Visibility Checker - evonix Technologies',
+    name: 'Website E-E-A-T & AI Visibility Checker - Evonix Technologies',
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'All',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     provider: {
       '@type': 'Organization',
-      name: 'evonix Technologies',
+      name: 'Evonix Technologies',
       url: 'https://www.evonixtec.com',
     },
     description:
@@ -223,7 +223,7 @@ export default function AiVisibilityChecker({ onOpenQuote }: AiVisibilityChecker
               <div className="flex flex-wrap gap-1.5">
                 {[
                   'https://www.evonixtec.com',
-                  'https://solutions.evonix.ae',
+                  'https://store.evonixtec.com',
                   'https://technologies-global.org',
                   'http://insecure-domain.net',
                 ].map((preset) => (
@@ -257,7 +257,7 @@ export default function AiVisibilityChecker({ onOpenQuote }: AiVisibilityChecker
                     AI Overview Index Report
                   </h2>
                   <p className="text-xs text-[#86868b] mt-1 font-medium">
-                    Dynamic algorithmic authority evaluation compiled via evonix Technologies
+                    Dynamic algorithmic authority evaluation compiled via Evonix Technologies
                   </p>
                 </div>
                 <div className="bg-white/90 border border-black/[0.06] px-4 py-2 rounded-2xl self-start sm:self-auto shadow-xs">
@@ -355,7 +355,7 @@ export default function AiVisibilityChecker({ onOpenQuote }: AiVisibilityChecker
                 onClick={handleConsultation}
                 className="bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold py-2 px-4 rounded-xl text-xs transition-colors whitespace-nowrap shadow-xs cursor-pointer flex items-center gap-1.5 self-start md:self-auto shrink-0"
               >
-                <span>Contact evonix Technologies</span>
+                <span>Contact Evonix Technologies</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             </div>
@@ -376,7 +376,7 @@ export default function AiVisibilityChecker({ onOpenQuote }: AiVisibilityChecker
           </h2>
 
           <p className="text-xs sm:text-sm text-[#86868b] leading-relaxed">
-            Securing authoritative brand visibility across modern digital touchpoints requires deep alignment with semantic search indexing variables and structured knowledge graph architectures. Traditional content monetization methodologies often overlook clean technical metadata layers, leading to domain omission from real-time model queries. The evonix Technologies Website E-E-A-T &amp; AI Visibility Checker functions as an objective diagnostic framework that breaks down domain visibility parameters directly inside your browser workspace. By processing uniform resource footprints against algorithmic verification modules, this client-side utility evaluates structural compliance benchmarks without remote network dependencies. Digital content strategists can instantly verify entity connectivity states and citation parameters to isolate presence blockages, protect brand authority records, and optimize target web surfaces safely within a single system panel view.
+            Securing authoritative brand visibility across modern digital touchpoints requires deep alignment with semantic search indexing variables and structured knowledge graph architectures. Traditional content monetization methodologies often overlook clean technical metadata layers, leading to domain omission from real-time model queries. The Evonix Technologies Website E-E-A-T &amp; AI Visibility Checker functions as an objective diagnostic framework that breaks down domain visibility parameters directly inside your browser workspace. By processing uniform resource footprints against algorithmic verification modules, this client-side utility evaluates structural compliance benchmarks without remote network dependencies. Digital content strategists can instantly verify entity connectivity states and citation parameters to isolate presence blockages, protect brand authority records, and optimize target web surfaces safely within a single system panel view.
           </p>
 
           <div className="pt-3 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-[#86868b]">

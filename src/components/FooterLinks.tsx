@@ -21,15 +21,12 @@ export default function FooterLinks() {
       ]
     : [
         { name: "Sialkot POS Hardware Depot", path: "/locations/sialkot/pos-hardware" },
-        { name: "Daska IT Support Node", path: "/locations/daska" },
-        { name: "Daska Industrial Hardware", path: "https://store.evonixtec.com/hardware-repair" },
+        { name: "Daska IT Support Hub", path: "/locations/daska" },
         { name: "Daska POS & Inventory", path: "/locations/daska/pos-systems" },
-        { name: "Sambrial Laptop Repair", path: "https://store.evonixtec.com/laptop-repairing-sialkot" },
         { name: "Sambrial Export Zone", path: "/locations/sambrial" },
         { name: "Sambrial IT Consultancy", path: "/locations/sambrial/it-consultancy" },
         { name: "Wazirabad Tech Hub", path: "/locations/wazirabad" },
         { name: "Wazirabad Web Portals", path: "/locations/wazirabad/web-development" },
-        { name: "Wazirabad Hardware Care", path: "https://store.evonixtec.com/hardware-repair" },
         { name: "Wazirabad POS Solutions", path: "/locations/wazirabad/pos-systems" },
       ];
 
@@ -44,13 +41,14 @@ export default function FooterLinks() {
         { name: "Free Business Tools Hub", path: "https://www.evonixtec.com/tools" },
       ]
     : [
-        ...Object.values(toolsRegistry).map((t) => ({
-          name: t.name,
-          path: t.slug === 'etsy-trend-finder' || t.slug === 'etsy-fee-calculator'
-            ? `https://tools.evonixtec.com/${t.slug}`
-            : `/tools/${t.slug}`,
-        })),
-        { name: "Sialkot Export ERP Suite", path: "/sialkot-export-erp" },
+        ...Object.values(toolsRegistry)
+          .filter((t) => t.slug !== 'sialkot-export-erp')
+          .map((t) => ({
+            name: t.name,
+            path: t.slug === 'etsy-trend-finder'
+              ? `https://tools.evonixtec.com/${t.slug}`
+              : `/tools/${t.slug}`,
+          })),
         { name: "Sialkot Industrial Export ERP", path: "/sialkot-industrial-export-erp" },
         { name: "Evonix Hisaab Pro POS Hub", path: "/evonix-hisaab-pro" },
         { name: "Leather ERP Sialkot Hub", path: "/leather-erp-sialkot" },
@@ -85,15 +83,12 @@ export default function FooterLinks() {
           </h4>
           <p className="text-xs leading-relaxed text-slate-400 max-w-sm">
             {isStoreHost
-              ? 'Bench-tested 80mm thermal receipt printers, barcode scanners, touch POS terminals, and Dubai-imported business laptops with Sialkot lab warranty.'
-              : 'Premium international software utilities and IT consultancy based in Sialkot, Pakistan. Built for fast local support and global zero-database tools.'}
+              ? 'Bench-tested 80mm thermal receipt printers, barcode scanners, touch POS terminals, and commercial-grade business laptops with Sialkot lab warranty.'
+              : 'Software house in Sialkot delivering custom software, Evonix Hisaab Pro ERP/POS, websites, and free online business calculators for Pakistan, UAE & UK.'}
           </p>
-          <div className="text-[10px] text-slate-500 font-mono">
-            System Synchronization Check: December 2026
-          </div>
           <div className="pt-2 text-xs">
             <span className="text-slate-300 font-semibold block mb-1">Direct Help Desk:</span>
-            <p className="text-slate-400 text-[11px]">Got a question? Call us. We reply in 2 hours.</p>
+            <p className="text-slate-400 text-[11px]">Got a question? Call us at +92 326 324 0002. We reply within 2 hours.</p>
           </div>
         </div>
 
@@ -156,9 +151,9 @@ export default function FooterLinks() {
 
       </div>
 
-      {/* COPYRIGHT COMPLIANCE EXTRA BOTTOM SECTION */}
+      {/* COPYRIGHT */}
       <div className="max-w-7xl mx-auto px-4 mt-8 pt-6 border-t border-slate-800/60 text-center text-[10px] text-slate-500 font-mono">
-        © 2026 Evonix Technologies. All regional internal site paths are dynamically cached via browser locale vectors.
+        © {new Date().getFullYear()} Evonix Technologies. All rights reserved. Kotli Behram, Sialkot, Pakistan.
       </div>
     </div>
   );

@@ -1,0 +1,29 @@
+# Robots.txt for https://tools.evonixtec.com/
+# Clean Subdomain Policy — Standalone Etsy Trend Finder on tools.evonixtec.com
+
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /api/
+Disallow: /admin/
+
+Sitemap: https://tools.evonixtec.com/sitemap.xml

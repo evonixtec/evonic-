@@ -24,7 +24,7 @@ export const SOFTWARE_DEV_BLOGS: BlogPost[] = [
       'Dubai Enterprise IT',
       'Private AI Governance',
     ],
-    metaTitle: 'Bespoke Enterprise Software vs Commercial ERPs | evonix',
+    metaTitle: 'Bespoke Enterprise Software vs Commercial ERPs | Evonix Technologies',
     metaDescription: 'See why scaling enterprises choose bespoke software over rigid commercial ERPs to eliminate technical debt, licensing traps, and integration bottlenecks.',
     targetKeywords: [
       'bespoke enterprise software',
@@ -41,14 +41,14 @@ export const SOFTWARE_DEV_BLOGS: BlogPost[] = [
         targetSection: 'invoice',
         anchorText: 'Launch Free Global Invoice Generator',
         toolPage: 'invoice',
-        description: 'Generate international commercial invoices with zero database storage on tools.evonixtec.com.',
+        description: 'Generate international commercial invoices with zero database storage on www.evonixtec.com/tools/invoice-generator.',
       },
       {
         label: 'Developer Cost Sourcing Calculator',
         targetSection: 'developer-cost-calculator',
         anchorText: 'Calculate Dedicated Developer Rates',
         toolPage: 'developer-cost-calculator',
-        description: 'Compare software build costs and engineering team rates on tools.evonixtec.com.',
+        description: 'Compare software build costs and engineering team rates on www.evonixtec.com/tools/developer-cost-calculator.',
       },
       {
         label: 'Evonix Hardware Store & POS Terminals',
@@ -61,7 +61,7 @@ export const SOFTWARE_DEV_BLOGS: BlogPost[] = [
         label: 'Enterprise Software & POS Solutions',
         targetSection: 'services',
         anchorText: 'Custom Enterprise Software Engineering',
-        description: 'Dubai-standard scalable software architecture and multi-branch POS engineering.',
+        description: 'Scalable software architecture and multi-branch POS engineering by Evonix Technologies.',
       },
     ],
     faqs: [
@@ -90,7 +90,7 @@ For CTOs and operations directors managing high-volume supply chains, manufactur
 Commercial software packages rely on rigid relational database schemas and generalized business logic. When an enterprise attempts to force unique proprietary workflows into a rigid template, three major failure points emerge:
 
 - **Workflow Customization Bloat:** Modifying a standard ERP to fit bespoke manufacturing or logistics pipelines often requires fragile middleware extensions, leading to system instability during peak transaction loads.
-- **Licensing Trap & User Scalability Costs:** Per-user or per-transaction pricing models penalize business growth. As transaction volume multiplies, operating margins shrink due to compounding software licensing fees. You can calculate developer sourcing versus software licensing trade-offs using our [Developer Cost Calculator](https://tools.evonixtec.com/hire-dedicated-developer-cost-calculator).
+- **Licensing Trap & User Scalability Costs:** Per-user or per-transaction pricing models penalize business growth. As transaction volume multiplies, operating margins shrink due to compounding software licensing fees. You can calculate developer sourcing versus software licensing trade-offs using our [Developer Cost Calculator](https://www.evonixtec.com/tools/developer-cost-calculator).
 - **Data Silos & Integration Friction:** Connecting legacy inventory modules, POS terminals, and third-party logistics APIs into a monolithic commercial framework creates fragile integration points prone to sync failures.
 
 ## Core Pillars of Bespoke Enterprise Engineering
@@ -99,11 +99,11 @@ A high-performance enterprise architecture requires a modular, scalable foundati
 
 ### 1. Microservices & Event-Driven Architecture
 
-By decoupling monolithic systems into domain-driven microservices, enterprise software achieves fault isolation. If an inventory sync module experiences high latency, the core POS and billing engines remain completely unaffected, guaranteeing a 99.9% uptime SLA. Businesses handling export billing can also utilize our free zero-database [Global Invoice Generator](https://tools.evonixtec.com/invoice) to dispatch digital commercial invoices instantly.
+By decoupling monolithic systems into domain-driven microservices, enterprise software achieves fault isolation. If an inventory sync module experiences high latency, the core POS and billing engines remain completely unaffected, guaranteeing a 99.9% uptime SLA. Businesses handling export billing can also utilize our free zero-database [Global Invoice Generator](https://www.evonixtec.com/tools/invoice-generator) to dispatch digital commercial invoices instantly.
 
 Many enterprise exporters also connect marketplace channels directly to their central software. Teams frequently ask on WhatsApp **how to start an etsy shop** connected to their ERP, or if they need a costly **etsy course**.
 
-Others wonder if items from **ali express** can be listed, or ask **is etsy safe to buy from** when accepting corporate card orders. We always recommend building dedicated brand channels, targeting Britain with an **etsy uk only** storefront and an **etsy uk only Account open**, and calculating net margins via our [Free Etsy Fee Calculator](https://tools.evonixtec.com/etsy-fee-calculator). See our full [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
+Others wonder if items from **ali express** can be listed, or ask **is etsy safe to buy from** when accepting corporate card orders. We always recommend building dedicated brand channels, targeting Britain with an **etsy uk only** storefront and an **etsy uk only Account open**, and calculating net margins via our [Free Etsy Fee Calculator](https://www.evonixtec.com/tools/etsy-fee-calculator). See our full [How to Start an Etsy Shop in 2026 Guide](/blog/how-to-start-an-etsy-shop-uk-course-aliexpress-guide).
 
 ### 2. Private AI & Secure Data Governance
 
@@ -129,7 +129,7 @@ When engineering custom software solutions for corporate clients, our developmen
     publishedDate: '2025-01-16',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['Custom ERP', 'Software Architecture', 'Business Automation', 'POS'],
-    metaTitle: 'Custom ERP vs Off-the-Shelf Software Guide | evonix',
+    metaTitle: 'Custom ERP vs Off-the-Shelf Software Guide | Evonix Technologies',
     metaDescription: 'Unbiased ROI comparison: Should your manufacturing or retail business build custom software or subscribe to generic off-the-shelf SaaS?',
     targetKeywords: ['custom ERP software', 'off the shelf vs custom', 'bespoke business software', 'software developer Sialkot'],
     internalLinks: [
@@ -157,7 +157,7 @@ Where Custom ERP Dominates
     publishedDate: '2025-01-22',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['POS Systems', 'Offline First', 'Retail Tech', 'Supermarket POS'],
-    metaTitle: 'Designing Offline-First POS Systems | evonix',
+    metaTitle: 'Designing Offline-First POS Systems | Evonix Technologies',
     metaDescription: 'Technical blueprint for retail POS software that processes barcode sales instantly during internet blackouts and syncs smoothly once reconnected.',
     targetKeywords: ['offline POS system', 'supermarket point of sale', 'retail billing software', 'barcode POS Sialkot'],
     internalLinks: [
@@ -184,7 +184,7 @@ Deterministic Conflict Resolution: Server-side reconciliation handles stock allo
     publishedDate: '2025-01-30',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['Inventory Sync', 'Multi-Branch', 'WebSockets', 'Cloud ERP'],
-    metaTitle: 'Multi-Branch Real-Time Inventory Sync | evonix',
+    metaTitle: 'Multi-Branch Real-Time Inventory Sync | Evonix Technologies',
     metaDescription: 'How multi-store retail chains and international trading companies keep warehouse stock and branch counters synchronized in real time.',
     targetKeywords: ['multi branch inventory software', 'real time stock sync', 'centralized ERP', 'chain store POS'],
     internalLinks: [
@@ -195,7 +195,7 @@ The Challenge of Real-Time Multi-Branch Inventory Sync
 When a Sialkot manufacturer or retail brand expands across multiple outlets or warehouses (for example, between Sialkot Cantt, Lahore, and Karachi, or international fulfillment centers in Dubai), inventory discrepancies quickly spiral into lost sales and double-sold stock. If branch connectivity relies on naive synchronous remote database calls, every cashier transaction halts whenever internet bandwidth experiences jitter.
 
 Our Distributed Event-Driven Sync Architecture
-At evonix, we architect multi-branch inventory using a reliable event-driven conflict-free replicated data type (CRDT) model. Each retail terminal logs stock deductions locally to its embedded SQLite database, generating a cryptographic transaction sequence vector. A lightweight background worker pushes batched delta changes to our high-availability PostgreSQL cloud cluster via encrypted WebSockets.
+At Evonix Technologies, we architect multi-branch inventory using a reliable event-driven conflict-free replicated data type (CRDT) model. Each retail terminal logs stock deductions locally to its embedded SQLite database, generating a cryptographic transaction sequence vector. A lightweight background worker pushes batched delta changes to our high-availability PostgreSQL cloud cluster via encrypted WebSockets.
 
 Automatic Split-Brain Resolution
 If an entire city branch loses fiber internet connectivity for six hours, the local terminal continues processing sales smoothly in offline mode. When connection restores, our synchronization engine compares vector clocks, validates physical stock reservations, and reconciles inventory levels across all branches within 1.2 seconds, dispatching an automated discrepancy digest to company directors via WhatsApp.
@@ -212,7 +212,7 @@ If an entire city branch loses fiber internet connectivity for six hours, the lo
     publishedDate: '2025-02-04',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['Thermal Printing', 'Barcodes', 'ESC/POS', 'Hardware Integration'],
-    metaTitle: 'Barcode Generation & Thermal Docket Printing | evonix',
+    metaTitle: 'Barcode Generation & Thermal Docket Printing | Evonix Technologies',
     metaDescription: 'Comprehensive guide to ESC/POS thermal receipt printing, barcode standards, and automatic cash drawer interfaces in point of sale systems.',
     targetKeywords: ['thermal receipt printing', 'barcode billing software', 'ESC POS commands', 'hardware POS integration'],
     internalLinks: [
@@ -223,7 +223,7 @@ Sub-Second Barcode Generation and High-Speed Thermal Docket Printing
 In high-volume retail environments like Sialkot garment bazaars, footwear stores, and surgical dispatch rooms, checkout speed directly determines customer satisfaction. Waiting five seconds for a Windows print spooler dialog to render a receipt creates long counter queues and cashier frustration.
 
 Direct ESC/POS Raw Socket Protocol
-Instead of routing print jobs through standard bloated operating system print spoolers, evonix POS software communicates directly with thermal printer firmware via raw ESC/POS byte commands over local USB or static TCP/IP port 9100. This eliminates graphical rendering overhead completely:
+Instead of routing print jobs through standard bloated operating system print spoolers, Evonix Hisaab Pro POS software communicates directly with thermal printer firmware via raw ESC/POS byte commands over local USB or static TCP/IP port 9100. This eliminates graphical rendering overhead completely:
 - 80mm thermal receipts print and auto-cut in under 0.8 seconds.
 - Embedded high-density 2D QR codes and GS1-128 barcodes print with zero jagged pixel blurring.
 - Cash drawers trigger instant solenoid kick pulses on cash tender without delay.
@@ -241,7 +241,7 @@ Instead of routing print jobs through standard bloated operating system print sp
     publishedDate: '2025-02-08',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['Payment Gateways', 'FinTech', 'E-Commerce', 'Security'],
-    metaTitle: 'Integrating Secure Payment Gateways | evonix',
+    metaTitle: 'Integrating Secure Payment Gateways | Evonix Technologies',
     metaDescription: 'Step-by-step technical guide to integrating online payment solutions with zero chargeback risk, 3D Secure verification, and automated webhook verification.',
     targetKeywords: ['payment gateway integration', 'online payment Pakistan', 'Stripe UAE integration', 'secure checkout developer'],
     internalLinks: [
@@ -264,26 +264,82 @@ We architect payment portals using a unified abstraction layer that dynamically 
     title: 'Cloud Database Migration: Moving from Messy Spreadsheets to Scalable SQL',
     category: 'software-dev',
     categoryLabel: 'Software & POS Development',
-    excerpt: 'How businesses transition from fragmented Excel sheets to relational PostgreSQL / MySQL databases with ACID guarantees and zero data loss.',
-    readTime: '8 min read',
+    excerpt: 'How businesses transition from fragmented Excel sheets to relational PostgreSQL and MySQL databases with ACID guarantees, worked SQL schemas, and zero data loss.',
+    imageUrl: '/images/blogs/retail_pos_offline_db.svg',
+    readTime: '10 min read',
     publishedDate: '2025-02-12',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['Database Migration', 'SQL', 'PostgreSQL', 'Cloud Infrastructure'],
-    metaTitle: 'Migrating Excel Spreadsheets to Cloud SQL | evonix',
-    metaDescription: 'Why relying on Excel leads to data corruption, duplicate records, and security leaks - and how to migrate cleanly to a relational database.',
+    metaTitle: 'Migrating Excel Spreadsheets to Cloud SQL | Evonix Technologies',
+    metaDescription: 'How Sialkot and UAE businesses migrate from fragile Excel sheets to relational PostgreSQL/SQL databases with worked schemas, cutover steps, and FAQ.',
     targetKeywords: ['database migration', 'Excel to SQL', 'PostgreSQL business database', 'data cleanup service'],
     internalLinks: [
-      { label: 'Request Database Migration', targetSection: 'contact', anchorText: 'Consult Our Database Engineers' },
+      { label: 'Custom Software & Database Engineering', targetSection: 'services', targetPage: '/services/custom-software-development', anchorText: 'Custom Software Development & SQL Migration' },
+      { label: 'Sialkot Export ERP Suite', targetSection: 'services', targetPage: '/sialkot-industrial-export-erp', anchorText: 'Sialkot Industrial Export ERP' },
+      { label: 'Free Invoice Generator', targetSection: 'tools', targetPage: '/tools/invoice-generator', anchorText: 'Try Free Browser Invoice Generator' },
     ],
+    highlightCta: {
+      badge: 'SQL Architecture & Migration',
+      heading: 'Outgrown Shared Excel Workbooks?',
+      description: 'Our custom software engineers migrate messy Excel pricing, buyer, and production sheets into audited SQL databases with role-based permissions.',
+      primaryLabel: 'Request Database Migration Audit',
+      primaryHref: '/services/custom-software-development',
+      primarySection: 'services',
+      secondaryLabel: 'Book Consultation',
+      secondaryHref: '/contact',
+      secondarySection: 'contact',
+    },
     content: `
 Migrating from Messy Excel Sheets to Enterprise Relational Databases
-Many established factories on Daska Road and Paris Road manage multimillion-rupee production orders using nested Excel workbooks. As spreadsheets grow past 20,000 rows, formulas crash, files corrupt during multi-user network sharing, and unauthorized staff can easily copy the entire customer pricing database onto a USB thumb drive.
+Many established export factories on Daska Road and wholesale offices on Paris Road still track multimillion-rupee production orders, buyer price lists, and vendor payables inside nested Excel workbooks. Once a workbook grows past 20,000 rows or is opened over a shared Windows folder, VLOOKUP formulas break silently, rows get overwritten during concurrent edits, and any staff member can copy the entire customer database onto a USB flash drive in seconds.
 
-Our Zero-Downtime Data Migration Methodology
-1. Schema Normalization: We map unorganized spreadsheet columns into a third normal form (3NF) relational PostgreSQL database schema with strict foreign key constraints.
-2. Data Cleansing & Deduplication: Automated Python scripts sanitize phone numbers, standardize customer company names, and eliminate duplicate item codes.
-3. Automated Differential Cutover: We run the new database in parallel with existing spreadsheets for 7 days to verify financial parity before full operational transition.
+Worked Example: Normalizing a Sialkot Export Factory Workbook into PostgreSQL
+Consider a typical export order spreadsheet containing 42 columns per row (Order ID, Buyer Name, Country, Currency, Article SKU, Size, Quantity, Unit Price, Cutting Cost, Packing Carton Count, and Dispatch Date). In a flat sheet, a buyer's address is repeated across 400 rows; changing one shipping consignee requires editing hundreds of cells manually.
+
+When we migrate that workbook into PostgreSQL, we normalize it into linked tables with strict foreign keys and check constraints:
+
+CREATE TABLE buyers (
+  buyer_id SERIAL PRIMARY KEY,
+  company_name VARCHAR(160) NOT NULL,
+  country_code CHAR(2) NOT NULL,
+  default_currency CHAR(3) DEFAULT 'USD'
+);
+
+CREATE TABLE export_orders (
+  order_id SERIAL PRIMARY KEY,
+  buyer_id INT NOT NULL REFERENCES buyers(buyer_id),
+  po_number VARCHAR(64) UNIQUE NOT NULL,
+  order_status VARCHAR(24) CHECK (order_status IN ('DRAFT','CUTTING','QC','PACKED','SHIPPED')),
+  total_amount NUMERIC(12,2) NOT NULL CHECK (total_amount >= 0),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+Notice three immediate business protections: duplicate PO numbers are impossible at the database layer, negative invoice totals are rejected automatically, and cashier/clerk accounts can only read assigned orders without exporting full buyer cost ledgers.
+
+Our 4-Step Zero-Downtime Data Migration Methodology
+1. Schema Normalization & Constraint Mapping: We audit existing Excel tabs, strip merged header rows, and map entities into Third Normal Form (3NF) tables with foreign key integrity and row-level audit logs.
+2. Automated Cleansing & Deduplication: Deterministic scripts trim trailing spaces, normalize phone formats (+92 / +971), standardize SKU codes, and flag conflicting prices for finance sign-off before import.
+3. Parallel Differential Cutover (7-Day Parity Window): Your team continues daily invoicing while the new SQL system mirrors daily totals. After 7 consecutive days of 100% trial-balance and stock-count parity, Excel edit access becomes read-only archive.
+4. Automated Encrypted Backups: Daily pg_dump snapshots replicate both to a local NAS drive and off-site encrypted storage with point-in-time recovery.
     `,
+    faqs: [
+      {
+        question: 'Can we still export reports to Excel after migrating to a SQL database?',
+        answer: 'Yes. Every accounting, stock ledger, and production summary report includes one-click clean .xlsx and PDF export—the difference is that SQL acts as the single protected source of truth.',
+      },
+      {
+        question: 'How do you handle messy or duplicate customer names in old Excel sheets?',
+        answer: 'During step 2 (Cleansing), we run automated matching scripts and generate a short exception sheet for your accounts manager so variants like "Al-Noor Sports" and "Al Noor Sport Co." merge cleanly without losing ledger history.',
+      },
+      {
+        question: 'Will factory operations stop during the spreadsheet-to-SQL cutover?',
+        answer: 'No. Because we import snapshots into a staging SQL environment and run a 7-day parallel parity check, final cutover happens over a single evening or Sunday with zero workday downtime.',
+      },
+      {
+        question: 'Can a SQL ERP run locally without internet if Wi-Fi drops?',
+        answer: 'Yes. Evonix Technologies deploys local-server PostgreSQL / SQL Server instances inside your Sialkot office LAN with optional encrypted cloud sync whenever internet is available.',
+      },
+    ],
   },
   {
     id: 'sd-07',
@@ -296,7 +352,7 @@ Our Zero-Downtime Data Migration Methodology
     publishedDate: '2025-02-16',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['APIs', 'REST', 'GraphQL', 'Backend Architecture'],
-    metaTitle: 'Building Scalable High-Concurrency APIs | evonix',
+    metaTitle: 'Building Scalable High-Concurrency APIs | Evonix Technologies',
     metaDescription: 'Architecting fast, secure, and resilient APIs that scale under heavy holiday shopping surges and enterprise mobile sync traffic.',
     targetKeywords: ['scalable backend API', 'REST vs GraphQL', 'Redis caching', 'backend software engineering'],
     internalLinks: [
@@ -304,7 +360,7 @@ Our Zero-Downtime Data Migration Methodology
     ],
     content: `
 Building Resilient REST & GraphQL APIs for Enterprise Workflows
-As enterprise software expands across web apps, mobile inventory scanners, and third-party courier APIs, a brittle backend architecture creates endless maintenance bottlenecks. evonix builds high-concurrency micro-services using TypeScript, Node.js, and Golang capable of handling thousands of simultaneous requests.
+As enterprise software expands across web apps, mobile inventory scanners, and third-party courier APIs, a brittle backend architecture creates endless maintenance bottlenecks. Evonix Technologies builds high-concurrency micro-services using TypeScript, Node.js, and Golang capable of handling thousands of simultaneous requests.
 
 Enterprise Architectural Highlights
 - GraphQL Schema Stitching: Allows frontend dashboards to query exactly the data fields required, reducing mobile cellular data consumption by 65%.
@@ -323,7 +379,7 @@ Enterprise Architectural Highlights
     publishedDate: '2025-02-20',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['Restaurant POS', 'KDS', 'Hospitality Tech', 'Tablet Ordering'],
-    metaTitle: 'Modern Restaurant Management & KDS POS | evonix',
+    metaTitle: 'Modern Restaurant Management & KDS POS | Evonix Technologies',
     metaDescription: 'How modern cafes, fine dining, and fast-food franchises eliminate kitchen errors and cut order prep time using integrated digital KDS systems.',
     targetKeywords: ['restaurant POS system', 'kitchen display system KDS', 'waiter tablet ordering', 'food billing software'],
     internalLinks: [
@@ -333,7 +389,7 @@ Enterprise Architectural Highlights
 Touch POS and Kitchen Display Systems (KDS) for Restaurants
 Modern restaurants, bakeries, and cafes in Sialkot require instant synchronization between order-taking waitstaff, cashiers, and kitchen prep lines. Paper kitchen tickets get stained, misplaced, or delayed, resulting in incorrect food prep and customer complaints.
 
-evonix Real-Time KDS Architecture
+Evonix Technologies Real-Time KDS Architecture
 Our restaurant POS integrates lightweight capacitive waiter tablets with dynamic Kitchen Display System (KDS) wall monitors over a local private Wi-Fi network. When a waiter submits an order table-side, the kitchen screen chimes instantly with color-coded prep timers. Items ready for serving alert waitstaff with a vibration buzz on their handheld devices.
     `,
   },
@@ -348,7 +404,7 @@ Our restaurant POS integrates lightweight capacitive waiter tablets with dynamic
     publishedDate: '2025-02-24',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['RBAC', 'Cybersecurity', 'Enterprise Security', 'POS Permissions'],
-    metaTitle: 'Role-Based Access Control (RBAC) in Enterprise Software | evonix',
+    metaTitle: 'Role-Based Access Control (RBAC) in Enterprise Software | Evonix Technologies',
     metaDescription: 'Protect confidential financial figures and audit trails by enforcing fine-grained user roles and permission policies across your software.',
     targetKeywords: ['role based access control', 'RBAC software architecture', 'enterprise security', 'secure internal software'],
     internalLinks: [
@@ -376,7 +432,7 @@ We implement military-grade Role-Based Access Control (RBAC) with JSON Web Token
     publishedDate: '2025-02-28',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['Cloud Backups', 'Disaster Recovery', 'Database Security', 'PITR'],
-    metaTitle: 'Automated Cloud Backups & Disaster Recovery | evonix',
+    metaTitle: 'Automated Cloud Backups & Disaster Recovery | Evonix Technologies',
     metaDescription: 'Protect your enterprise data against accidental deletion, hardware failure, and ransomware with multi-region automated database backups.',
     targetKeywords: ['database disaster recovery', 'automated cloud backup', 'prevent data loss', 'ransomware protection business'],
     internalLinks: [
@@ -387,7 +443,7 @@ Automated Disaster Recovery and Cloud Backup Pipelines
 Hard drive mechanical failure, ransomware cyberattacks, or accidental database dropping can destroy years of critical accounting and export records in seconds. Relying on an office clerk to manually copy database files to an external hard drive every Friday is a recipe for disaster.
 
 Our Continuous Backup Protocol
-evonix configures automated database backup daemons that execute continuous point-in-time recovery (PITR) with write-ahead log (WAL) archiving. Compressed, AES-256 encrypted database snapshots are automatically dispatched to multi-region cloud storage (Frankfurt and Dubai) every night at 2:00 AM, with automated integrity restoration drills executed monthly.
+Evonix Technologies configures automated database backup daemons that execute continuous point-in-time recovery (PITR) with write-ahead log (WAL) archiving. Compressed, AES-256 encrypted database snapshots are automatically dispatched to multi-region cloud storage (Frankfurt and Dubai) every night at 2:00 AM, with automated integrity restoration drills executed monthly.
     `,
   },
   {
@@ -401,7 +457,7 @@ evonix configures automated database backup daemons that execute continuous poin
     publishedDate: '2025-03-04',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['Warehouse Management', 'Logistics', 'RFID', 'Barcode Tracking'],
-    metaTitle: 'Warehouse Logistics & RFID Barcode Systems | evonix',
+    metaTitle: 'Warehouse Logistics & RFID Barcode Systems | Evonix Technologies',
     metaDescription: 'Streamline pick-and-pack operations, reduce inventory counting from 3 days to 30 minutes, and eliminate dispatch shipping errors.',
     targetKeywords: ['warehouse management software', 'RFID inventory tracking', 'handheld barcode scanners', 'Sialkot industrial software'],
     internalLinks: [
@@ -426,7 +482,7 @@ We implement modern Warehouse Management Systems (WMS) utilizing ruggedized Andr
     publishedDate: '2025-03-08',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['CRM', 'WhatsApp API', 'Automation', 'Sales Funnels'],
-    metaTitle: 'Custom CRM with WhatsApp API Automation | evonix',
+    metaTitle: 'Custom CRM with WhatsApp API Automation | Evonix Technologies',
     metaDescription: 'Double your lead close rates by automating instant WhatsApp quotes, order delivery alerts, and automated customer satisfaction check-ins.',
     targetKeywords: ['custom CRM software', 'WhatsApp Cloud API integration', 'automated lead follow up', 'sales automation'],
     internalLinks: [
@@ -451,7 +507,7 @@ We build centralized corporate CRM systems integrated directly with the official
     publishedDate: '2025-03-12',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['Accounting Software', 'Tax Compliance', 'SECP', 'Invoicing'],
-    metaTitle: 'Accounting & Tax Compliance POS Software | evonix',
+    metaTitle: 'Accounting & Tax Compliance POS Software | Evonix Technologies',
     metaDescription: 'How retail and corporate software automates regional tax reporting, digital QR fiscal invoices, and double-entry accounting ledgers.',
     targetKeywords: ['tax compliant POS', 'SECP accounting software', 'FBR digital invoice', 'business ledger software'],
     internalLinks: [
@@ -462,7 +518,7 @@ Tax Compliance and FBR Digital Invoicing Integration
 Pakistani commercial enterprises and retailers must comply with ongoing FBR Point of Sale digital integration rules to avoid administrative penalties and counter seals. Integrating fiscalization requires tamper-proof digital signing and reliable real-time reporting.
 
 Direct Fiscal API Integration
-Our software developers embed compliant fiscal cryptographic signature modules into evonix POS. Invoices generate an official FBR verifiable QR code with invoice tracking number (FBR-INV-NO) directly on the 80mm thermal slip within 400 milliseconds, with automatic offline buffering during tax portal server downtime.
+Our software developers embed compliant fiscal cryptographic signature modules into Evonix Hisaab Pro POS. Invoices generate an official FBR verifiable QR code with invoice tracking number (FBR-INV-NO) directly on the 80mm thermal slip within 400 milliseconds, with automatic offline buffering during tax portal server downtime.
     `,
   },
   {
@@ -476,7 +532,7 @@ Our software developers embed compliant fiscal cryptographic signature modules i
     publishedDate: '2025-03-16',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['Microservices', 'Monolith', 'Software Architecture', 'DevOps'],
-    metaTitle: 'Microservices vs Monolithic Architecture Guide | evonix',
+    metaTitle: 'Microservices vs Monolithic Architecture Guide | Evonix Technologies',
     metaDescription: 'Avoid the common trap of distributed microservice complexity. Learn when to stick to a modular monolith and when to decouple.',
     targetKeywords: ['microservices vs monolith', 'software engineering architecture', 'modular backend design'],
     internalLinks: [
@@ -501,7 +557,7 @@ For 90% of mid-size enterprises in Sialkot with under 100,000 daily transactions
     publishedDate: '2025-03-20',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['Mobile Apps', 'Field Sales', 'Flutter', 'React Native'],
-    metaTitle: 'Field Sales Mobile App Development | evonix',
+    metaTitle: 'Field Sales Mobile App Development | Evonix Technologies',
     metaDescription: 'Equip your sales team with mobile applications that book client orders on the road, track delivery routes, and sync with central ERPs.',
     targetKeywords: ['field sales mobile app', 'order booking app', 'cross platform app development', 'business mobile app'],
     internalLinks: [
@@ -526,7 +582,7 @@ We develop cross-platform iOS and Android mobile apps with full offline synchron
     publishedDate: '2025-03-24',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['Audit Trails', 'Loss Prevention', 'POS Security', 'Retail Management'],
-    metaTitle: 'Automated Audit Trails in POS Software | evonix',
+    metaTitle: 'Automated Audit Trails in POS Software | Evonix Technologies',
     metaDescription: 'How retail store owners detect billing manipulation, voided transaction tricks, and cash discrepancies with automated forensic logs.',
     targetKeywords: ['POS audit trail', 'prevent cashier theft', 'retail fraud detection', 'point of sale security'],
     internalLinks: [
@@ -563,7 +619,7 @@ Evonix Hisaab Pro records every single user interaction in an append-only, immut
     publishedDate: '2025-03-28',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['SQL Optimization', 'Database Performance', 'PostgreSQL', 'Query Tuning'],
-    metaTitle: 'Optimizing Slow SQL Queries in High-Volume Systems | evonix',
+    metaTitle: 'Optimizing Slow SQL Queries in High-Volume Systems | Evonix Technologies',
     metaDescription: 'Step-by-step techniques to troubleshoot slow SQL queries, optimize database indexing, and reduce checkout response times from 3 seconds to 40ms.',
     targetKeywords: ['SQL query optimization', 'database index performance', 'PostgreSQL tuning', 'database speedup'],
     internalLinks: [
@@ -588,11 +644,11 @@ Our senior database specialists analyze slow query logs (pg_stat_statements) to 
     publishedDate: '2025-04-01',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['Cryptography', 'Data Security', 'FinTech', 'Encryption'],
-    metaTitle: 'End-to-End Encryption in Financial Software | evonix',
+    metaTitle: 'End-to-End Encryption in Financial Software | Evonix Technologies',
     metaDescription: 'How modern fintech applications and enterprise ledgers protect transaction payloads using cryptographic hashing, HMAC signatures, and secure key vaults.',
     targetKeywords: ['financial software encryption', 'AES 256 database', 'secure transactional architecture'],
     internalLinks: [
-      { label: 'Security & Compliance Audits', targetSection: 'about', anchorText: 'evonix Security Protocols' },
+      { label: 'Security & Compliance Audits', targetSection: 'about', anchorText: 'Evonix Technologies Security Protocols' },
     ],
     content: `
 End-to-End Encryption in Financial and Export Software
@@ -613,7 +669,7 @@ We implement AES-GCM-256 encryption for data at rest and enforce TLS 1.3 with Pe
     publishedDate: '2025-04-05',
     author: { name: 'Farhan Ali', role: 'POS & Database Specialist' },
     tags: ['Pharmacy POS', 'Batch Tracking', 'Healthcare Software', 'Expiry Management'],
-    metaTitle: 'Custom Pharmacy POS & Expiry Tracking Software | evonix',
+    metaTitle: 'Custom Pharmacy POS & Expiry Tracking Software | Evonix Technologies',
     metaDescription: 'Eliminate expired medicine losses and comply with health regulations using specialized pharmacy point of sale software with batch-level tracking.',
     targetKeywords: ['pharmacy POS software', 'medicine expiry tracking', 'batch inventory software', 'medical store POS'],
     internalLinks: [
@@ -623,7 +679,7 @@ We implement AES-GCM-256 encryption for data at rest and enforce TLS 1.3 with Pe
 Custom Pharmacy POS Systems: Expiry Tracking & Prescription Logs
 Pharmacies and medical distributors operate under stringent drug regulatory requirements. Selling expired medications or dispensing restricted antibiotics without physician records can trigger severe legal liabilities and license cancellations.
 
-evonix Medical POS Architecture
+Evonix Technologies Medical POS Architecture
 Our dedicated healthcare POS tracks medicines down to manufacturer batch number and physical expiration date using First-Expired, First-Out (FEFO) automated picking logic. Cashiers are blocked from scanning medications within 30 days of expiration, with automated supplier return debit notes generated automatically.
     `,
   },
@@ -638,7 +694,7 @@ Our dedicated healthcare POS tracks medicines down to manufacturer batch number 
     publishedDate: '2025-04-09',
     author: { name: 'Raza Muhammad', role: 'Principal Software Architect' },
     tags: ['AI in POS', 'Machine Learning', 'Predictive Analytics', 'Retail AI'],
-    metaTitle: 'AI in POS Software: Predictive Stocking & Reordering | evonix',
+    metaTitle: 'AI in POS Software: Predictive Stocking & Reordering | Evonix Technologies',
     metaDescription: 'See how artificial intelligence and machine learning help retail stores forecast demand, optimize stock levels, and automate purchase orders.',
     targetKeywords: ['AI in retail POS', 'predictive inventory AI', 'smart point of sale', 'AI business software'],
     internalLinks: [
@@ -649,7 +705,7 @@ The Future of AI in POS Software: Predictive Stocking & Automated Reordering
 Modern artificial intelligence is transforming retail point-of-sale software from a passive cash register into an active profit-maximizing engine. Traditional retail managers frequently overstock slow-moving seasonal garments while running out of high-velocity basic inventory during peak festival weeks.
 
 Predictive Machine Learning Algorithms
-evonix integrates predictive time-series forecasting models into enterprise POS dashboards. The system analyzes historical sales velocities, local weather forecasts, wedding season dates, and supplier lead times to generate automated supplier purchase orders, reducing dead capital tied up in inventory by up to 28%.
+Evonix Technologies integrates predictive time-series forecasting models into enterprise POS dashboards. The system analyzes historical sales velocities, local weather forecasts, wedding season dates, and supplier lead times to generate automated supplier purchase orders, reducing dead capital tied up in inventory by up to 28%.
     `,
   },
 ];

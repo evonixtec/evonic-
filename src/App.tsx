@@ -73,11 +73,9 @@ const BlogHub = lazy(() => import('./components/BlogHub').then(m => ({ default: 
 const QuoteModal = lazy(() => import('./components/QuoteModal').then(m => ({ default: m.QuoteModal })));
 const SearchModal = lazy(() => import('./components/SearchModal').then(m => ({ default: m.SearchModal })));
 const LiveSupportChat = lazy(() => import('./components/LiveSupportChat').then(m => ({ default: m.LiveSupportChat })));
-const AiTravelGuidePage = lazy(() => import('./components/AiTravelGuidePage').then(m => ({ default: m.AiTravelGuidePage })));
 const AiTripPlannerStandalonePage = lazy(() => import('./components/AiTripPlannerStandalonePage').then(m => ({ default: m.AiTripPlannerStandalonePage })));
 const AdminPortal = lazy(() => import('./components/AdminPortal').then(m => ({ default: m.AdminPortal })));
 const DoorstepSupportPage = lazy(() => import('./components/DoorstepSupportPage').then(m => ({ default: m.DoorstepSupportPage })));
-const SialkotExportErpPage = lazy(() => import('./components/SialkotExportErpPage').then(m => ({ default: m.SialkotExportErpPage })));
 const GuidelinesPage = lazy(() => import('./components/GuidelinesPage').then(m => ({ default: m.GuidelinesPage })));
 const StarterPromoPage = lazy(() => import('./pages/StarterPromoPage').then(m => ({ default: m.StarterPromoPage })));
 const HyperlocalLandingPage = lazy(() => import('./components/hyperlocal/HyperlocalLandingPage').then(m => ({ default: m.HyperlocalLandingPage })));
@@ -245,8 +243,8 @@ export default function App() {
       if (PAGE_TO_TOOL_SLUG[toolSlugCandidate as NavPageId]) {
         return toolSlugCandidate as NavPageId;
       }
-      // Any subpath under /tools/ or /tool/ defaults to tools hub rather than home
-      return 'tools';
+      // Unknown /tools/* subpaths return 404 NotFoundPage rather than soft-redirecting to tools hub
+      return 'not-found';
     }
 
     if (path === 'starter' || path === 'starter-pack' || path.startsWith('starter/')) {
@@ -269,7 +267,7 @@ export default function App() {
       path === 'export-erp-software' ||
       path.startsWith('sialkot-export-erp')
     ) {
-      return 'sialkot-export-erp';
+      return 'topical-cluster';
     }
 
     if (
@@ -323,14 +321,17 @@ export default function App() {
 
     if (
       path === 'services/erp-pos-software' ||
-      path === 'erp-pos-software'
+      path === 'erp-pos-software' ||
+      path === 'services/software-pos' ||
+      path === 'pos-software-sialkot'
     ) {
       return 'erp-pos-software';
     }
 
     if (
       path === 'services/web-ecommerce-development' ||
-      path === 'web-ecommerce-development'
+      path === 'web-ecommerce-development' ||
+      path === 'services/web-development'
     ) {
       return 'web-ecommerce-development';
     }
@@ -345,8 +346,6 @@ export default function App() {
     if (
       path === 'sialkot-it-services' ||
       path.startsWith('sialkot-it-services') ||
-      path === 'pos-software-sialkot' ||
-      path.startsWith('pos-software-sialkot') ||
       path === 'services' ||
       path.startsWith('services/') ||
       path === 'service'
@@ -419,7 +418,7 @@ export default function App() {
       path === 'blogs/ai-tools-name-for-travel-itinerary' ||
       path.startsWith('ai-tools-name-for-travel-itinerary')
     ) {
-      return 'ai-travel-tools';
+      return 'not-found';
     }
 
     if (
@@ -899,7 +898,6 @@ export default function App() {
       // Check specialized industrial home sections
       const SPECIALIZED_SECTION_MAP: Record<string, string> = {
         'sialkot-it-services': 'our-services-section',
-        'pos-software-sialkot': 'our-services-section',
       };
 
       if (SPECIALIZED_SECTION_MAP[path]) {
@@ -994,26 +992,17 @@ export default function App() {
   const navigateToPage = (page: NavPageId | string, subTarget?: string) => {
     // If on main domain and user clicks hardware/shop/doorstep-support, redirect strictly to store.evonixtec.com
     if (!isStoreMode && (page === 'doorstep-support' || page === 'shop')) {
-      window.location.href = getStoreDomainUrl(page === 'doorstep-support' ? '/doorstep-support' : '/shop');
+      window.location.href = getStoreDomainUrl(page === 'doorstep-support' ? '/hardware-repair' : '/shop');
       return;
     }
 
     // If on store.evonixtec.com and a tool route is triggered, redirect externally (never push /tools/* onto store host)
     const targetToolSlug = PAGE_TO_TOOL_SLUG[page as NavPageId];
-    if (isStoreMode && (targetToolSlug || page === 'tools' || page === 'ai-travel-tools')) {
-      if (
-        targetToolSlug === 'etsy-trend-finder' ||
-        targetToolSlug === 'etsy-fee-calculator' ||
-        targetToolSlug === 'ai-trip-planner' ||
-        targetToolSlug === 'export-barcode-studio'
-      ) {
-        window.location.href = `https://tools.evonixtec.com/${targetToolSlug}`;
-      } else if (targetToolSlug === 'barcode-label-studio') {
-        window.location.href = 'https://tools.evonixtec.com/export-barcode-studio';
+    if (isStoreMode && (targetToolSlug || page === 'tools')) {
+      if (targetToolSlug === 'etsy-trend-finder') {
+        window.location.href = 'https://tools.evonixtec.com/etsy-trend-finder';
       } else if (page === 'tools') {
-        window.location.href = 'https://tools.evonixtec.com/';
-      } else if (page === 'ai-travel-tools') {
-        window.location.href = getMainAgencyDomainUrl('/ai-tools-name-for-travel-itinerary');
+        window.location.href = getMainAgencyDomainUrl('/tools');
       } else if (targetToolSlug) {
         window.location.href = getMainAgencyDomainUrl(`/tools/${targetToolSlug}`);
       }
@@ -1022,7 +1011,6 @@ export default function App() {
 
     const SPECIALIZED_SECTION_MAP: Record<string, string> = {
       'sialkot-it-services': 'our-services-section',
-      'pos-software-sialkot': 'our-services-section',
     };
 
     if (SPECIALIZED_SECTION_MAP[page as string]) {
@@ -1047,24 +1035,21 @@ export default function App() {
     let querySuffix = '';
     const toolSlug = targetToolSlug;
     if (toolSlug) {
-      const isToolsSubdomain =
+      const isToolsHost =
         typeof window !== 'undefined' &&
         (window.location.hostname.toLowerCase() === 'tools.evonixtec.com' ||
           window.location.hostname.toLowerCase().startsWith('tools.'));
-      if (
-        isToolsSubdomain ||
-        toolSlug === 'etsy-trend-finder' ||
-        toolSlug === 'etsy-fee-calculator'
-      ) {
+      if (isToolsHost && toolSlug === 'etsy-trend-finder') {
         cleanPath = `/${toolSlug}`;
+      } else if (isToolsHost && toolSlug !== 'etsy-trend-finder') {
+        window.location.href = getMainAgencyDomainUrl(`/tools/${toolSlug}`);
+        return;
       } else {
         cleanPath = `/tools/${toolSlug}`;
       }
       if (subTarget && subTarget.startsWith('?')) {
         querySuffix = subTarget;
       }
-    } else if (page === 'services' && subTarget === 'software-pos') {
-      cleanPath = '/services/software-pos';
     } else if (page === 'custom-software-development') {
       cleanPath = '/services/custom-software-development';
     } else if (page === 'erp-pos-software') {
@@ -1080,12 +1065,12 @@ export default function App() {
       setProductsInitialCategory(subTarget || 'all');
     } else if (page === 'tools') {
       cleanPath = '/tools';
-    } else if (page === 'ai-travel-tools') {
-      cleanPath = '/ai-tools-name-for-travel-itinerary';
     } else if (page === 'doorstep-support') {
-      cleanPath = '/services/doorstep-support';
-    } else if (page === 'sialkot-export-erp') {
-      cleanPath = '/sialkot-export-erp';
+      cleanPath = '/hardware-repair';
+    } else if (page === 'sialkot-industrial-export-erp' || (page as string) === 'sialkot-export-erp') {
+      setCurrentPage('topical-cluster');
+      setActiveTopicalClusterSlug('sialkot-industrial-export-erp');
+      cleanPath = '/sialkot-industrial-export-erp';
     } else if (page === 'sialkot-pos-hardware') {
       cleanPath = '/locations/sialkot/pos-hardware';
     } else if (page === 'guidelines') {
@@ -1116,7 +1101,11 @@ export default function App() {
     }
 
     // Ensure sub-route SEO updates even when page id stays 'services'
-    applyPageSEO(page as NavPageId);
+    applyPageSEO(
+      page === 'sialkot-industrial-export-erp' || (page as string) === 'sialkot-export-erp'
+        ? 'topical-cluster'
+        : (page as NavPageId)
+    );
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -1158,10 +1147,6 @@ export default function App() {
       navigateToPage('ai-trip-planner');
       return;
     }
-    if (elementId === 'ai-travel-tools') {
-      navigateToPage('ai-travel-tools');
-      return;
-    }
     if (elementId === 'tiktok-shop-fee-calculator' || elementId === 'tiktok-shop') {
       navigateToPage('tiktok-shop-fee-calculator');
       return;
@@ -1194,8 +1179,8 @@ export default function App() {
       navigateToPage('trend-intelligence-suite');
       return;
     }
-    if (elementId === 'sialkot-export-erp' || elementId === 'sialkot-export-erp-suite') {
-      navigateToPage('sialkot-export-erp');
+    if (elementId === 'sialkot-industrial-export-erp' || elementId === 'sialkot-export-erp' || elementId === 'sialkot-export-erp-suite') {
+      navigateToPage('topical-cluster', 'sialkot-industrial-export-erp');
       return;
     }
     if (elementId === 'installation-guide' || elementId === 'setup-guide' || elementId === 'desktop-installation-guide') {
@@ -1453,7 +1438,9 @@ export default function App() {
                       handleOpenQuote(service || 'Enterprise Software Architecture Consultation')
                     }
                     onNavigate={(target) => {
-                      if (target === 'services' || target === 'portfolio' || target === 'tools' || target === 'sialkot-export-erp' || target === 'etsy-fee-calculator' || target === 'contact' || target === 'about') {
+                      if ((target as string) === 'sialkot-export-erp' || target === 'sialkot-industrial-export-erp') {
+                        navigateToPage('sialkot-industrial-export-erp');
+                      } else if (target === 'services' || target === 'portfolio' || target === 'tools' || target === 'etsy-fee-calculator' || target === 'contact' || target === 'about') {
                         navigateToPage(target as NavPageId);
                       } else {
                         navigateToPage('home');
@@ -1518,81 +1505,35 @@ export default function App() {
         )}
 
         {/* ========================================================
-            PAGE 2: DEDICATED SERVICES & /services/software-pos PAGE
+            PAGE 2: DEDICATED SERVICES PAGE
            ======================================================== */}
         {currentPage === 'services' && (() => {
-          const isSoftwarePosSubroute =
-            typeof window !== 'undefined' &&
-            window.location.pathname.toLowerCase().replace(/\/+$/, '') === '/services/software-pos';
-
           return (
             <div className="space-y-0">
-              {isSoftwarePosSubroute ? (
-                <>
-                  <div className="bg-[#FAFAF9] border-b border-[#E5E7EB] pt-24 pb-4 px-4 sm:px-6 lg:px-8">
-                    <nav aria-label="Breadcrumb" className="max-w-7xl mx-auto flex flex-wrap items-center gap-2 text-xs text-slate-500">
-                      <button
-                        type="button"
-                        onClick={() => navigateToPage('home')}
-                        className="hover:text-[#C81E1E] cursor-pointer transition-colors"
-                      >
-                        Home
-                      </button>
-                      <span aria-hidden="true">/</span>
-                      <button
-                        type="button"
-                        onClick={() => navigateToPage('services')}
-                        className="hover:text-[#C81E1E] cursor-pointer transition-colors"
-                      >
-                        Services
-                      </button>
-                      <span aria-hidden="true">/</span>
-                      <span className="font-semibold text-slate-900">Evonix Hisaab Pro POS</span>
-                    </nav>
-                  </div>
+              <PageHeaderBanner
+                transparentBg={false}
+                currentPage="services"
+                breadcrumbCurrent="Software Services"
+                badgeText="Offline-First POS & Enterprise Software"
+                title="Software Development Services"
+                subtitle="Offline-first Windows & LAN business software powered by Evonix Hisaab Pro, alongside twenty years of Sialkot and UAE enterprise web, cloud, and FBR POS deployment."
+                onNavigateHome={() => navigateToPage('home')}
+                onOpenQuote={() => handleOpenQuote('Enterprise Software Architecture Inquiry')}
+              />
 
-                  {/* Primary Dedicated POS Landing Experience on /services/software-pos */}
-                  <EvonixHisaabProSection
-                    id="software-pos"
-                    asMainPage
-                    onOpenQuote={handleOpenQuote}
-                    onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
-                  />
+              {/* Full Detailed Services Section */}
+              <Services
+                onSelectServiceForQuote={handleOpenQuote}
+                onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
+              />
 
-                  {/* Full Business Solutions & Technical Services */}
-                  <Services
-                    onSelectServiceForQuote={handleOpenQuote}
-                    onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
-                  />
-                </>
-              ) : (
-                <>
-                  <PageHeaderBanner
-                    transparentBg={false}
-                    currentPage="services"
-                    breadcrumbCurrent="Software Services"
-                    badgeText="Offline-First POS & Enterprise Software"
-                    title="Software Development Services"
-                    subtitle="Offline-first Windows & LAN business software powered by Evonix Hisaab Pro, alongside twenty years of Dubai enterprise web, cloud, and FBR POS deployment."
-                    onNavigateHome={() => navigateToPage('home')}
-                    onOpenQuote={() => handleOpenQuote('Enterprise Software Architecture Inquiry')}
-                  />
-
-                  {/* Full Detailed Services Section */}
-                  <Services
-                    onSelectServiceForQuote={handleOpenQuote}
-                    onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
-                  />
-
-                  {/* Complete Offline Retail & Business POS / Evonix Hisaab Pro Landing Section */}
-                  <EvonixHisaabProSection
-                    id="software-pos"
-                    asMainPage={false}
-                    onOpenQuote={handleOpenQuote}
-                    onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
-                  />
-                </>
-              )}
+              {/* Complete Offline Retail & Business POS / Evonix Hisaab Pro Landing Section */}
+              <EvonixHisaabProSection
+                id="software-pos"
+                asMainPage={false}
+                onOpenQuote={handleOpenQuote}
+                onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
+              />
 
               {/* Sialkot Export Industry ERP & Custom Software Suite */}
               <SialkotIndustrialSolutions onOpenQuote={handleOpenQuote} />
@@ -1732,9 +1673,9 @@ export default function App() {
                 transparentBg
                 currentPage="portfolio"
                 breadcrumbCurrent="Portfolio"
-                badgeText="Proven UAE & Dubai Track Record"
-                title="Valuable Client Deployments & Case Studies"
-                subtitle="Review high-volume e-commerce platforms, multi-currency trade portals, and enterprise retail POS systems delivered for leading corporations in Dubai, UAE and now Sialkot."
+                badgeText="Enterprise Software & ERP Track Record"
+                title="Client Deployments & Software Case Studies"
+                subtitle="Review high-volume e-commerce platforms, multi-currency export portals, and enterprise retail POS systems delivered by Evonix Technologies across Sialkot, Pakistan, UAE, and the UK."
                 onNavigateHome={() => navigateToPage('home')}
                 onOpenQuote={() => handleOpenQuote('Confidential NDA Case Study Presentation')}
                 ctaText="Request NDA Case Studies"
@@ -1795,9 +1736,9 @@ export default function App() {
                 transparentBg
                 currentPage="about"
                 breadcrumbCurrent="About Evonix Technologies"
-                badgeText="20+ Years UAE Corporate Excellence"
+                badgeText="Enterprise Engineering HQ · Sialkot"
                 title="About Evonix Technologies"
-                subtitle="Two decades of international engineering experience managing mission-critical IT infrastructure in Dubai, now translated into a high-precision diagnostic lab and tech hub in Sialkot, Pakistan."
+                subtitle="Evonix Technologies is a Sialkot-based software house and IT engineering center building custom software, offline ERP/POS systems, and web platforms for Pakistan, the UAE, and the UK."
                 onNavigateHome={() => navigateToPage('home')}
                 onOpenQuote={() => handleOpenQuote('Corporate Partnership')}
                 ctaText="Partner With Us"
@@ -1807,7 +1748,7 @@ export default function App() {
             {/* Full About Us Details */}
             <AboutUs />
 
-            {/* Global Reach - Interactive D3 Geo-Bridge Dubai to Sialkot */}
+            {/* Global Reach - Interactive D3 Geo-Bridge Sialkot to UAE & UK */}
             <GlobalReach
               onOpenQuote={handleOpenQuote}
               onNavigateSection={(sec) => navigateToPage(sec as NavPageId)}
@@ -1828,17 +1769,17 @@ export default function App() {
                 transparentBg
                 currentPage="guides"
                 breadcrumbCurrent="Retail & Tech Guides"
-                badgeText="evonix Engineering Blogs & Knowledge Hub"
+                badgeText="Evonix Technologies Engineering Blogs & Knowledge Hub"
                 title="Retail & Technical Guides"
                 headingTag={isBlogModalOpen ? 'div' : 'h1'}
-                subtitle="Practical, ground-level engineering blogs written by evonix technicians. Covers retail thermal printer troubleshooting, laptop overheating fixes, factory network sync, and chip-level motherboard restoration in Sialkot."
+                subtitle="Practical, ground-level engineering blogs written by Evonix Technologies engineers. Covers POS software, SQL migrations, export ERP workflows, and web performance in Sialkot."
                 onNavigateHome={() => navigateToPage('home')}
                 onOpenQuote={() => handleOpenQuote('Technical Consultation')}
                 ctaText="Ask An Engineer"
               />
             </VideoBackground>
 
-            {/* Blog Hub with 80+ SEO Guides */}
+            {/* Blog Hub with SEO Guides */}
             <BlogHub
               onNavigateSection={(sec, subTarget) => navigateToPage(sec as NavPageId, subTarget)}
               onOpenQuoteModal={handleOpenQuote}
@@ -1878,9 +1819,9 @@ export default function App() {
                 transparentBg
                 currentPage="contact"
                 breadcrumbCurrent="Contact & Support"
-                badgeText="Sialkot Service Lab & Office"
-                title="Contact evonix & Book On-Site Visit"
-                subtitle="Reach out to our engineering lab on Paris Road and Sialkot Cantt. Automatic GPS sensor pinpoints your location area in Sialkot with an instant tracking reference code dispatched to info@evonixtec.com."
+                badgeText="Sialkot Engineering HQ · Kotli Behram"
+                title="Contact Evonix Technologies in Sialkot"
+                subtitle="Reach out to our software house at Kotli Behram, Sialkot or call +92 326 324 0002 to schedule a live ERP, POS, or custom software demo."
                 onNavigateHome={() => navigateToPage('home')}
                 onOpenQuote={() => handleOpenQuote('Direct Sialkot Inquiry')}
                 ctaText="Get Free Quote"
@@ -1959,16 +1900,6 @@ export default function App() {
         )}
 
         {/* ========================================================
-            PAGE 19: 10 BEST AI TOOLS FOR TRAVEL ITINERARY GUIDE
-           ======================================================== */}
-        {currentPage === 'ai-travel-tools' && (
-          <AiTravelGuidePage
-            onNavigatePage={(page) => navigateToPage(page as NavPageId)}
-            onOpenQuote={() => handleOpenQuote('AI Travel Systems')}
-          />
-        )}
-
-        {/* ========================================================
             PAGE 21: PROTECTED ADMIN PORTAL & AUDIT HUB
            ======================================================== */}
         {currentPage === 'admin' && (
@@ -1980,16 +1911,6 @@ export default function App() {
            ======================================================== */}
         {currentPage === 'doorstep-support' && isStoreMode && (
           <DoorstepSupportPage
-            onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
-            onOpenQuote={handleOpenQuote}
-          />
-        )}
-
-        {/* ========================================================
-            PAGE 23: SIALKOT EXPORT ERP & CUSTOMS SUITE
-           ======================================================== */}
-        {currentPage === 'sialkot-export-erp' && (
-          <SialkotExportErpPage
             onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
             onOpenQuote={handleOpenQuote}
           />
@@ -2117,7 +2038,7 @@ export default function App() {
 
           {/* WhatsApp in Sialkot */}
           <a
-            href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent('Hello evonix technologies, I would like to get a free quote for IT services in Sialkot.')}`}
+            href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent('Hello Evonix Technologies, I would like to get a free quote for IT services in Sialkot.')}`}
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center gap-2 px-3.5 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs shadow-xl shadow-emerald-600/30 hover:shadow-emerald-600/50 hover:scale-105 transition-all cursor-pointer"

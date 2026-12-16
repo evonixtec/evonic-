@@ -225,7 +225,7 @@ export const Shop: React.FC<ShopProps> = ({
       priceText = 'Requirement: B2B Enterprise Quote / Bulk Procurement';
     }
 
-    const text = `Hello evonix team,
+    const text = `Hello Evonix Technologies team,
 I want to order this hardware in Sialkot:
 Product: ${product.name}
 Model/Specs: ${product.processor || product.specs[0]}
@@ -357,7 +357,7 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
         <div className="max-w-4xl mb-8 space-y-3 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-xs font-bold text-red-700">
             <ShoppingBag className="w-3.5 h-3.5 text-red-600" />
-            <span>Dubai Direct Import • 100+ Hardware Items in Sialkot</span>
+            <span>40-Point Bench Tested • 100+ Hardware Items in Sialkot</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-[#1E1E1E] tracking-tight text-left">
@@ -392,15 +392,15 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/20 backdrop-blur-xs text-white text-xs font-bold uppercase tracking-wider">
                 <Flame className="w-4 h-4 text-amber-300 animate-pulse" />
-                <span>Special Flash Offer • Promo Code: DUBAI20</span>
+                <span>Special Hardware Offer • Promo Code: EVONIX20</span>
               </div>
 
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-white leading-tight">
-                20% OFF Direct Dubai Import Flash Sale
+                20% OFF Direct Bench-Tested Hardware Sale
               </h2>
 
               <p className="text-xs sm:text-sm text-red-100 leading-[1.55]">
-                Direct Dubai imports with zero middlemen. Every laptop, printer, and SSD is priced 20% lower than Daraz and local Pakistan retail.
+                Direct lab-tested corporate stock with zero middlemen. Every laptop, printer, and SSD is priced competitively with written Sialkot warranty.
               </p>
             </div>
 
@@ -673,7 +673,7 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                         badge={
                           product.featuredBadge ||
                           (product.condition.includes('Dubai')
-                            ? 'Dubai Import'
+                            ? 'Bench-Tested'
                             : product.condition)
                         }
                         badgeColor={
@@ -879,7 +879,7 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
             <Laptop className="w-10 h-10 text-slate-400 mx-auto mb-3" />
             <h3 className="text-base font-bold text-[#1E1E1E]">No hardware matched your search</h3>
             <p className="text-xs text-slate-600 mt-1 leading-[1.55]">
-              Looking for a specific HP, Dell, or Lenovo model? We have fresh shipments arriving weekly from Dubai.
+              Looking for a specific HP, Dell, or Lenovo model? We restock bench-tested corporate laptops weekly at our Sialkot store.
             </p>
             <button
               onClick={() => {
@@ -901,9 +901,9 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
               <div className="w-10 h-10 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-red-600 mb-3 shadow-2xs">
                 <Percent className="w-5 h-5" />
               </div>
-              <h3 className="text-sm sm:text-base font-bold text-[#1E1E1E]">20% Direct Dubai Savings</h3>
+              <h3 className="text-sm sm:text-base font-bold text-[#1E1E1E]">Direct Sialkot Pricing</h3>
               <p className="text-xs text-slate-600 leading-[1.55]">
-                Direct Dubai import cuts out third-party markups. You save 20% on every single unit.
+                Direct procurement cuts out third-party retail markups across laptops, POS terminals, and thermal printers.
               </p>
             </div>
 
@@ -1189,7 +1189,7 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                   All brand names, product model designations, and registered trademarks (including Intel, HP, Dell, Lenovo, Epson, Samsung, and others) mentioned on this website belong to their respective trademark owners. References are strictly descriptive for hardware compatibility, parts identification, and specifications.
                 </p>
                 <p className="text-left">
-                  evonix technologies operates as an independent IT software agency, workstation engineering lab, and hardware supplier. All product visuals are either original digital assets or royalty-free licensed illustrations.
+                  Evonix Technologies operates as an independent IT software agency, workstation engineering lab, and hardware supplier. All product visuals are either original digital assets or royalty-free licensed illustrations.
                 </p>
               </div>
             </div>

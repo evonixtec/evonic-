@@ -115,8 +115,8 @@ const FEATURED_TOOLS: CoreToolPreview[] = [
     icon: <Boxes className="w-5 h-5 text-[#0071e3]" />,
   },
   {
-    id: 'sialkot-export-erp',
-    name: 'Sialkot Export ERP & Production Tracker',
+    id: 'sialkot-industrial-export-erp',
+    name: 'Sialkot Industrial Export ERP',
     category: 'Industrial Software',
     badge: 'WeBOC & ISO Standard',
     description: 'Track factory export consignments, leather and sports goods batches, and automated commercial invoices.',
@@ -172,19 +172,16 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({
         {/* Dedicated Subdomain Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 text-left">
           <div className="space-y-3 max-w-2xl text-left">
-            <div className="inline-flex items-center gap-2">
-              <span className="px-3 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-bold font-mono tracking-wide flex items-center gap-1.5 border border-blue-200">
-                <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-                <span>tools.evonixtec.com • Free Standalone Portal</span>
-              </span>
-            </div>
+            <p className="text-xs font-semibold text-[#0071e3] tracking-wide">
+              www.evonixtec.com/tools · Free Workstation
+            </p>
             
             <h2 className="text-3xl sm:text-4xl font-black text-[#1E1E1E] tracking-tight text-left">
               Free E-Commerce &amp; Export Calculators
             </h2>
 
             <p className="text-slate-600 text-sm sm:text-base leading-[1.55] text-left">
-              We host our 20+ free business calculators on a dedicated workstation hub. Free for online sellers, freelancers, and exporters. No sign-up required.
+              Use our 27 free business and export calculators directly in your browser. Free for online sellers, freelancers, and exporters with no sign-up required.
             </p>
           </div>
 
@@ -193,7 +190,7 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({
             onClick={onNavigateToToolsHub}
             className="w-auto py-3 px-6 text-sm font-bold rounded-xl bg-slate-900 hover:bg-slate-800 text-white flex items-center gap-2 shrink-0 shadow-md cursor-pointer transition-all"
           >
-            <span>Open All 20+ Free Tools</span>
+            <span>Open All 27 Free Tools</span>
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
@@ -211,7 +208,7 @@ export const HomeToolsGrid: React.FC<HomeToolsGridProps> = ({
                   <div className="w-11 h-11 rounded-xl bg-white border border-black/[0.08] shadow-xs flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     {tool.icon}
                   </div>
-                  <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full bg-black/[0.04] text-[#1E1E1E] border border-black/[0.06]">
+                  <span className="text-[10px] font-semibold px-2.5 py-0.5 rounded-md bg-black/[0.04] text-[#1E1E1E] border border-black/[0.06]">
                     {tool.category}
                   </span>
                 </div>

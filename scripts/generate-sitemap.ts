@@ -61,12 +61,9 @@ const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/services/erp-pos-software/computer-it-printers`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/services/web-ecommerce-development`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/software-development-company-uae`, changefreq: 'weekly', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/services/web-development`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/services/software-pos`, changefreq: 'weekly', priority: '0.90', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/portfolio`, changefreq: 'weekly', priority: '0.85', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/portfolio/websites`, changefreq: 'monthly', priority: '0.80', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/portfolio/software`, changefreq: 'monthly', priority: '0.80', lastmod: CURRENT_TIMESTAMP },
-  { loc: `${DOMAIN_MAIN}/sialkot-export-erp`, changefreq: 'weekly', priority: '0.90', lastmod: PRIORITY_REFRESH_LASTMOD },
   ...TOPICAL_CLUSTER_PAGES.map((tc) => ({
     loc: `${DOMAIN_MAIN}/${tc.slug}`,
     changefreq: 'weekly',
@@ -80,12 +77,11 @@ const mainCoreRoutes = [
   { loc: `${DOMAIN_MAIN}/locations/sialkot/pos-hardware`, changefreq: 'daily', priority: '0.95', lastmod: CURRENT_TIMESTAMP },
   { loc: `${DOMAIN_MAIN}/installation-guide`, changefreq: 'weekly', priority: '0.85', lastmod: PRIORITY_REFRESH_LASTMOD },
   // All canonical tools hosted on www.evonixtec.com/tools/[slug]
-  // (Excludes Etsy tools whose single canonical host is tools.evonixtec.com, and sialkot-export-erp whose canonical URL is /sialkot-export-erp)
+  // (Excludes etsy-trend-finder whose canonical host is tools.evonixtec.com, and sialkot-export-erp which 301s to /sialkot-industrial-export-erp)
   ...Object.values(toolsRegistry)
     .filter(
       (tool) =>
         tool.slug !== 'etsy-trend-finder' &&
-        tool.slug !== 'etsy-fee-calculator' &&
         tool.slug !== 'sialkot-export-erp'
     )
     .map((tool) => ({
@@ -156,12 +152,11 @@ const allMainRoutes = [
 ];
 
 // ==========================================
-// 2. SITEMAP 2: tools.evonixtec.com (Standalone 200-OK Self-Canonical Tools Only)
-// Strictly NO 301-redirecting URLs — legacy tools live on www.evonixtec.com/tools/*
+// 2. SITEMAP 2: tools.evonixtec.com (Standalone 200-OK Self-Canonical Tool Only)
+// Strictly NO 301-redirecting URLs — calculator & guide tools live on www.evonixtec.com/tools/*
 // ==========================================
 const toolsRoutes = [
   { loc: `${DOMAIN_TOOLS}/etsy-trend-finder`, changefreq: 'daily', priority: '1.0', lastmod: PRIORITY_REFRESH_LASTMOD },
-  { loc: `${DOMAIN_TOOLS}/etsy-fee-calculator`, changefreq: 'weekly', priority: '0.95', lastmod: PRIORITY_REFRESH_LASTMOD },
 ];
 
 // ==========================================

@@ -99,7 +99,7 @@ export const PageHeaderBanner: React.FC<PageHeaderBannerProps> = ({
             )}
 
             <a
-              href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(`Hello evonix, I am inquiring about ${title}`)}`}
+              href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(`Hello Evonix Technologies, I am inquiring about ${title}`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className={`px-4 py-3 rounded-xl font-bold text-xs sm:text-sm border transition-colors flex items-center gap-1.5 backdrop-blur-xs ${

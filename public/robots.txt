@@ -33,7 +33,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://tools.evonixtec.com/sitemap.xml
 Sitemap: https://www.evonixtec.com/sitemap.xml
-Sitemap: https://store.evonixtec.com/sitemap.xml
-

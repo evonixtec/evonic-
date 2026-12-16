@@ -12,6 +12,9 @@ import {
   type SalesChatHistoryTurn,
 } from './server/evonixSalesAdvisorService';
 import { checkDistributedRateLimit } from './server/apiHttpUtils';
+import { HARDWARE_STORE_BLOGS } from './src/data/blogs';
+
+const HARDWARE_STORE_BLOG_SLUGS = new Set(HARDWARE_STORE_BLOGS.map((b) => b.slug));
 
 const PORT = Number(process.env.PORT) || 3000;
 const IS_PROD = process.env.NODE_ENV === 'production';
@@ -81,38 +84,46 @@ async function startServer(): Promise<void> {
     const host = (req.headers.host || '').split(':')[0].toLowerCase();
     const rawQueryIndex = req.originalUrl.indexOf('?');
     const querySuffix = rawQueryIndex >= 0 ? req.originalUrl.slice(rawQueryIndex) : '';
+    const isStoreHost = host === 'store.evonixtec.com' || host.startsWith('store.');
+    const isToolsHost = host === 'tools.evonixtec.com' || host.startsWith('tools.');
+    const isMainHost = host === 'www.evonixtec.com' || host === 'evonixtec.com';
 
-    // Trailing-slash 301 normalization for Etsy tools (preserves shareable query params)
-    if (req.path === '/etsy-trend-finder/' || req.path === '/etsy-fee-calculator/') {
-      const normalized = req.path.slice(0, -1);
-      res.redirect(301, `${normalized}${querySuffix}`);
+    // Redirect apex domain evonixtec.com -> https://www.evonixtec.com
+    if (host === 'evonixtec.com' && !req.path.startsWith('/.well-known/')) {
+      res.redirect(301, `https://www.evonixtec.com${req.originalUrl}`);
       return;
     }
 
-    // Single Host Authority in production: consolidate Etsy tool URLs onto tools.evonixtec.com
-    if (host === 'www.evonixtec.com' || host === 'evonixtec.com') {
-      if (
-        req.path === '/tools/etsy-trend-finder' ||
+    // Trailing-slash 301 normalization for Etsy Trend Finder
+    if (req.path === '/etsy-trend-finder/') {
+      res.redirect(301, `https://tools.evonixtec.com/etsy-trend-finder${querySuffix}`);
+      return;
+    }
+
+    // Single Host Authority: Etsy Trend Finder -> tools.evonixtec.com, Etsy Fee Calculator -> www.evonixtec.com/tools/etsy-fee-calculator
+    if (
+      req.path === '/etsy-fee-calculator' ||
+      req.path === '/etsy-fee-calculator/' ||
+      req.path === '/tools/etsy-fee-calculator/' ||
+      (isToolsHost && req.path === '/tools/etsy-fee-calculator')
+    ) {
+      res.redirect(301, `https://www.evonixtec.com/tools/etsy-fee-calculator${querySuffix}`);
+      return;
+    }
+
+    if (
+      isMainHost &&
+      (req.path === '/tools/etsy-trend-finder' ||
         req.path === '/tools/etsy-trend-finder/' ||
         req.path === '/etsy-trend-finder' ||
-        req.path === '/etsy-trend-finder/'
-      ) {
-        res.redirect(301, `https://tools.evonixtec.com/etsy-trend-finder${querySuffix}`);
-        return;
-      }
-      if (
-        req.path === '/tools/etsy-fee-calculator' ||
-        req.path === '/tools/etsy-fee-calculator/' ||
-        req.path === '/etsy-fee-calculator' ||
-        req.path === '/etsy-fee-calculator/'
-      ) {
-        res.redirect(301, `https://tools.evonixtec.com/etsy-fee-calculator${querySuffix}`);
-        return;
-      }
+        req.path === '/etsy-trend-finder/')
+    ) {
+      res.redirect(301, `https://tools.evonixtec.com/etsy-trend-finder${querySuffix}`);
+      return;
     }
 
     // Storefront host-specific SEO rules: tool 301s, trailing-slash 301, deprecated slug 301s, and robots-store.txt
-    if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
+    if (isStoreHost) {
       if (req.path === '/robots.txt') {
         const baseDir = IS_PROD
           ? path.resolve(process.cwd(), 'dist')
@@ -128,20 +139,24 @@ async function startServer(): Promise<void> {
 
       // Permanent 301 redirects for all /tools/* & legacy tool routes on store.evonixtec.com
       if (storeCleanPath === '/tools') {
-        res.redirect(301, `https://tools.evonixtec.com/${querySuffix}`);
+        res.redirect(301, `https://www.evonixtec.com/tools${querySuffix}`);
+        return;
+      }
+      if (storeCleanPath === '/tools/etsy-trend-finder') {
+        res.redirect(301, `https://tools.evonixtec.com/etsy-trend-finder${querySuffix}`);
         return;
       }
       if (storeCleanPath.startsWith('/tools/')) {
         const toolSubSlug = req.path.replace(/\/+$/, '').slice('/tools/'.length);
-        res.redirect(301, `https://tools.evonixtec.com/${toolSubSlug}${querySuffix}`);
+        res.redirect(301, `https://www.evonixtec.com/tools/${toolSubSlug}${querySuffix}`);
         return;
       }
       if (storeCleanPath === '/ai-trip-planner') {
-        res.redirect(301, `https://tools.evonixtec.com/ai-trip-planner${querySuffix}`);
+        res.redirect(301, `https://www.evonixtec.com/tools/ai-trip-planner${querySuffix}`);
         return;
       }
       if (storeCleanPath === '/export-barcode-studio') {
-        res.redirect(301, `https://tools.evonixtec.com/export-barcode-studio${querySuffix}`);
+        res.redirect(301, `https://www.evonixtec.com/tools/barcode-label-studio${querySuffix}`);
         return;
       }
 
@@ -199,8 +214,160 @@ async function startServer(): Promise<void> {
       }
     }
 
-    // 301 Permanent Redirects: Root calculator aliases -> canonical /tools/* URLs (eliminates cannibalization)
-    const cleanReqPath = req.path.replace(/\/+$/, '').toLowerCase();
+    const cleanReqPath = req.path.replace(/\/+$/, '').toLowerCase() || '/';
+
+    // Cleanup legacy /tools/blog/*, /tools/locations*, /tools/services/*, /tools/company* on both www & tools hosts
+    if (!isStoreHost) {
+      if (cleanReqPath.startsWith('/tools/blog/')) {
+        const slug = cleanReqPath.slice('/tools/blog/'.length);
+        const dest = HARDWARE_STORE_BLOG_SLUGS.has(slug)
+          ? `https://store.evonixtec.com/blog/${slug}${querySuffix}`
+          : `https://www.evonixtec.com/blog/${slug}${querySuffix}`;
+        res.redirect(301, dest);
+        return;
+      }
+      if (cleanReqPath === '/tools/locations') {
+        res.redirect(301, `https://www.evonixtec.com/locations${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath.startsWith('/tools/locations/')) {
+        const locRest = cleanReqPath.slice('/tools/locations/'.length);
+        res.redirect(301, `https://www.evonixtec.com/locations/${locRest}${querySuffix}`);
+        return;
+      }
+      const TOOLS_COMPANY_301: Record<string, string> = {
+        '/tools/about': 'https://www.evonixtec.com/about',
+        '/tools/contact': 'https://www.evonixtec.com/contact',
+        '/tools/privacy-policy': 'https://www.evonixtec.com/privacy-policy',
+        '/tools/terms-and-conditions': 'https://www.evonixtec.com/terms-and-conditions',
+        '/tools/services/doorstep-support': 'https://store.evonixtec.com/hardware-repair',
+        '/tools/services/web-development': 'https://www.evonixtec.com/services/web-ecommerce-development',
+        '/tools/services/software-pos': 'https://www.evonixtec.com/services/erp-pos-software',
+        '/tools/sialkot-export-erp': 'https://www.evonixtec.com/sialkot-industrial-export-erp',
+      };
+      if (TOOLS_COMPANY_301[cleanReqPath]) {
+        res.redirect(301, `${TOOLS_COMPANY_301[cleanReqPath]}${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath.startsWith('/tools/services/')) {
+        const svcRest = cleanReqPath.slice('/tools/services/'.length);
+        res.redirect(301, `https://www.evonixtec.com/services/${svcRest}${querySuffix}`);
+        return;
+      }
+
+      // Hardware-repair blogs & laptop-repairing-sialkot belong strictly on store.evonixtec.com
+      if (cleanReqPath === '/laptop-repairing-sialkot') {
+        res.redirect(301, `https://store.evonixtec.com/laptop-repairing-sialkot${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath === '/services/doorstep-support' || cleanReqPath.startsWith('/services/doorstep-support/')) {
+        res.redirect(301, `https://store.evonixtec.com/hardware-repair${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath.startsWith('/blog/')) {
+        const blogSlug = cleanReqPath.slice('/blog/'.length);
+        if (HARDWARE_STORE_BLOG_SLUGS.has(blogSlug)) {
+          res.redirect(301, `https://store.evonixtec.com/blog/${blogSlug}${querySuffix}`);
+          return;
+        }
+      }
+    }
+
+    // tools.evonixtec.com host cleanup: only /etsy-trend-finder (+ robots/sitemap/api/assets) lives on tools subdomain
+    if (isToolsHost) {
+      if (cleanReqPath === '/') {
+        res.redirect(301, `https://www.evonixtec.com/tools${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath === '/tools/etsy-trend-finder') {
+        res.redirect(301, `https://tools.evonixtec.com/etsy-trend-finder${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath.startsWith('/tools/')) {
+        const rest = cleanReqPath.slice('/tools/'.length);
+        res.redirect(301, `https://www.evonixtec.com/tools/${rest}${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath === '/shop' || cleanReqPath.startsWith('/shop/')) {
+        res.redirect(301, `https://store.evonixtec.com/${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath.startsWith('/blog/')) {
+        const blogSlug = cleanReqPath.slice('/blog/'.length);
+        const dest = HARDWARE_STORE_BLOG_SLUGS.has(blogSlug)
+          ? `https://store.evonixtec.com/blog/${blogSlug}${querySuffix}`
+          : `https://www.evonixtec.com/blog/${blogSlug}${querySuffix}`;
+        res.redirect(301, dest);
+        return;
+      }
+      if (cleanReqPath === '/locations' || cleanReqPath.startsWith('/locations/')) {
+        res.redirect(301, `https://www.evonixtec.com${cleanReqPath}${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath === '/services/web-development') {
+        res.redirect(301, `https://www.evonixtec.com/services/web-ecommerce-development${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath === '/services/software-pos') {
+        res.redirect(301, `https://www.evonixtec.com/services/erp-pos-software${querySuffix}`);
+        return;
+      }
+      if (cleanReqPath.startsWith('/services/')) {
+        res.redirect(301, `https://www.evonixtec.com${cleanReqPath}${querySuffix}`);
+        return;
+      }
+      const TOOLS_DIRECT_REDIRECTS: Record<string, string> = {
+        '/about': 'https://www.evonixtec.com/about',
+        '/contact': 'https://www.evonixtec.com/contact',
+        '/privacy-policy': 'https://www.evonixtec.com/privacy-policy',
+        '/terms-and-conditions': 'https://www.evonixtec.com/terms-and-conditions',
+        '/warranty-policy': 'https://www.evonixtec.com/warranty-policy',
+        '/mobile-policy': 'https://www.evonixtec.com/mobile-policy',
+        '/data-safety': 'https://www.evonixtec.com/data-safety',
+        '/disclaimer': 'https://www.evonixtec.com/disclaimer',
+        '/guides': 'https://www.evonixtec.com/guides',
+        '/products': 'https://www.evonixtec.com/products',
+        '/portfolio': 'https://www.evonixtec.com/portfolio',
+        '/installation-guide': 'https://www.evonixtec.com/installation-guide',
+        '/sialkot-export-erp': 'https://www.evonixtec.com/sialkot-industrial-export-erp',
+        '/sialkot-industrial-export-erp': 'https://www.evonixtec.com/sialkot-industrial-export-erp',
+        '/evonix-hisaab-pro': 'https://www.evonixtec.com/evonix-hisaab-pro',
+        '/leather-erp-sialkot': 'https://www.evonixtec.com/leather-erp-sialkot',
+        '/software-house-in-sialkot': 'https://www.evonixtec.com/software-house-in-sialkot',
+        '/hex-code-lookup': 'https://www.evonixtec.com/tools/hs-code-lookup',
+        '/invoice-generator': 'https://www.evonixtec.com/tools/invoice-generator',
+        '/export-cbm-calculator': 'https://www.evonixtec.com/tools/export-cbm-calculator',
+        '/barcode-label-studio': 'https://www.evonixtec.com/tools/barcode-label-studio',
+        '/ecommerce-margin-calculator': 'https://www.evonixtec.com/tools/ecommerce-margin-calculator',
+        '/developer-cost-calculator': 'https://www.evonixtec.com/tools/developer-cost-calculator',
+        '/ai-visibility-checker': 'https://www.evonixtec.com/tools/ai-visibility-checker',
+        '/ebay-fee-calculator': 'https://www.evonixtec.com/tools/ebay-fee-calculator',
+        '/tiktok-shop-fee-calculator': 'https://www.evonixtec.com/tools/tiktok-shop-fee-calculator',
+        '/amazon-fba-calculator': 'https://www.evonixtec.com/tools/amazon-fba-calculator',
+        '/amazon-fbm-calculator': 'https://www.evonixtec.com/tools/amazon-fbm-calculator',
+        '/shopify-fee-calculator': 'https://www.evonixtec.com/tools/shopify-fee-calculator',
+        '/stripe-fee-calculator': 'https://www.evonixtec.com/tools/stripe-fee-calculator',
+        '/temu-seller-calculator': 'https://www.evonixtec.com/tools/temu-seller-calculator',
+        '/uk-eu-vat-calculator': 'https://www.evonixtec.com/tools/uk-eu-vat-calculator',
+        '/us-duty-nexus-estimator': 'https://www.evonixtec.com/tools/us-duty-nexus-estimator',
+        '/ce-ukca-compliance-generator': 'https://www.evonixtec.com/tools/ce-ukca-compliance-generator',
+        '/hs-code-lookup': 'https://www.evonixtec.com/tools/hs-code-lookup',
+        '/schema-generator': 'https://www.evonixtec.com/tools/schema-generator',
+        '/factory-network-tester': 'https://www.evonixtec.com/tools/factory-network-tester',
+        '/live-repair-tracker': 'https://www.evonixtec.com/tools/live-repair-tracker',
+        '/printer-diagnostics': 'https://www.evonixtec.com/tools/printer-diagnostics',
+        '/trend-intelligence-suite': 'https://www.evonixtec.com/tools/trend-intelligence-suite',
+        '/ai-trip-planner': 'https://www.evonixtec.com/tools/ai-trip-planner',
+        '/uae-einvoicing-2027-checker': 'https://www.evonixtec.com/tools/uae-einvoicing-2027-checker',
+        '/fbr-tier1-pos-checker': 'https://www.evonixtec.com/tools/fbr-tier1-pos-checker',
+      };
+      if (TOOLS_DIRECT_REDIRECTS[cleanReqPath]) {
+        res.redirect(301, `${TOOLS_DIRECT_REDIRECTS[cleanReqPath]}${querySuffix}`);
+        return;
+      }
+    }
+
+    // 301 Permanent Redirects: Root calculator aliases & consolidated duplicates -> canonical URLs
     const ROOT_TO_CANONICAL_301: Record<string, string> = {
       '/stripe-fee-calculator': '/tools/stripe-fee-calculator',
       '/amazon-fba-calculator': '/tools/amazon-fba-calculator',
@@ -209,13 +376,20 @@ async function startServer(): Promise<void> {
       '/temu-seller-calculator': '/tools/temu-seller-calculator',
       '/ebay-fee-calculator': '/tools/ebay-fee-calculator',
       '/invoice': '/tools/invoice-generator',
+      '/tools/invoice': '/tools/invoice-generator',
+      '/tools/micro-invoice-generator': '/tools/invoice-generator',
       '/ai-visibility-checker': '/tools/ai-visibility-checker',
-      '/tools/sialkot-export-erp': '/sialkot-export-erp',
+      '/sialkot-export-erp': '/sialkot-industrial-export-erp',
+      '/tools/sialkot-export-erp': '/sialkot-industrial-export-erp',
+      '/services/software-pos': '/services/erp-pos-software',
+      '/pos-software-sialkot': '/services/erp-pos-software',
+      '/services/software-pos/computer-it-printers': '/services/erp-pos-software/computer-it-printers',
+      '/services/web-development': '/services/web-ecommerce-development',
     };
     if (ROOT_TO_CANONICAL_301[cleanReqPath]) {
       const targetPath = ROOT_TO_CANONICAL_301[cleanReqPath];
       const targetUrl =
-        host === 'www.evonixtec.com' || host === 'evonixtec.com' || host === 'tools.evonixtec.com'
+        isMainHost || isToolsHost
           ? `https://www.evonixtec.com${targetPath}${querySuffix}`
           : `${targetPath}${querySuffix}`;
       res.redirect(301, targetUrl);
@@ -227,10 +401,17 @@ async function startServer(): Promise<void> {
       const baseDir = IS_PROD
         ? path.resolve(process.cwd(), 'dist')
         : path.resolve(process.cwd(), 'public');
-      if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
+      if (isStoreHost) {
         const storeRobots = path.resolve(baseDir, 'robots-store.txt');
         if (fs.existsSync(storeRobots)) {
           res.type('text/plain; charset=utf-8').sendFile(storeRobots);
+          return;
+        }
+      }
+      if (isToolsHost) {
+        const toolsRobots = path.resolve(baseDir, 'robots-tools.txt');
+        if (fs.existsSync(toolsRobots)) {
+          res.type('text/plain; charset=utf-8').sendFile(toolsRobots);
           return;
         }
       }
@@ -243,17 +424,21 @@ async function startServer(): Promise<void> {
       }
     }
 
+    if (req.path === '/sitemap.xml' || /^\/sitemap-[a-z0-9-]+\.xml$/i.test(req.path)) {
+      res.setHeader('X-Robots-Tag', 'noindex, follow');
+    }
+
     if (req.path === '/sitemap.xml') {
       const baseDir = IS_PROD
         ? path.resolve(process.cwd(), 'dist')
         : path.resolve(process.cwd(), 'public');
-      if (host === 'tools.evonixtec.com' || host.startsWith('tools.')) {
+      if (isToolsHost) {
         const toolsSitemap = path.resolve(baseDir, 'sitemap-tools.xml');
         if (fs.existsSync(toolsSitemap)) {
           res.type('application/xml').sendFile(toolsSitemap);
           return;
         }
-      } else if (host === 'store.evonixtec.com' || host.startsWith('store.')) {
+      } else if (isStoreHost) {
         const storeSitemap = path.resolve(baseDir, 'sitemap-store.xml');
         if (fs.existsSync(storeSitemap)) {
           res.type('application/xml').sendFile(storeSitemap);
@@ -501,6 +686,19 @@ async function startServer(): Promise<void> {
         }
         res.sendFile(wwwHomeHtml);
       };
+
+      // Serve tools.evonixtec.com standalone Etsy Trend Finder only; unknown URLs return true 404
+      if (host === 'tools.evonixtec.com' || host.startsWith('tools.')) {
+        if (cleanPath === 'etsy-trend-finder') {
+          const etsyHtml = path.resolve(distDir, 'etsy-trend-finder', 'index.html');
+          if (fs.existsSync(etsyHtml)) {
+            res.sendFile(etsyHtml);
+            return;
+          }
+        }
+        sendTrue404();
+        return;
+      }
 
       // Serve store.evonixtec.com self-canonical pre-rendered HTML files when hosted on store subdomain
       if (host === 'store.evonixtec.com' || host.startsWith('store.')) {

@@ -15,7 +15,7 @@ const CORE_CALCULATOR_LINKS: {
 }[] = [
   {
     label: 'Etsy Fee & Profit Calculator',
-    href: 'https://tools.evonixtec.com/etsy-fee-calculator',
+    href: '/tools/etsy-fee-calculator',
     pageId: 'etsy-fee-calculator',
     category: 'Marketplace',
   },
@@ -107,15 +107,15 @@ const HARDWARE_AND_ERP_LINKS: {
     pageId: 'sialkot-pos-hardware',
   },
   {
-    label: 'Sialkot Export ERP Software',
-    detail: '/sialkot-export-erp · Surgical, Sports & Leather Workflows',
-    href: '/sialkot-export-erp',
-    pageId: 'sialkot-export-erp',
+    label: 'Sialkot Industrial Export ERP',
+    detail: '/sialkot-industrial-export-erp · Surgical, Sports & Leather Workflows',
+    href: '/sialkot-industrial-export-erp',
+    pageId: 'sialkot-industrial-export-erp',
   },
   {
-    label: '45-Min Doorstep IT & Printer Dispatch',
-    detail: 'store.evonixtec.com/services/doorstep-support · On-Site Engineers',
-    href: getStoreDomainUrl('/services/doorstep-support'),
+    label: 'Doorstep IT & Hardware Repair Lab',
+    detail: 'store.evonixtec.com/hardware-repair · On-Site Engineers',
+    href: getStoreDomainUrl('/hardware-repair'),
     external: true,
   },
 ];
@@ -136,7 +136,7 @@ export const HomeToolsStoreSection: React.FC<HomeToolsStoreSectionProps> = ({
               Free seller calculators and tested POS hardware
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Direct access to our browser-based e-commerce fee calculators on tools.evonixtec.com and commercial POS terminals on store.evonixtec.com.
+              Direct access to our 27 free browser-based e-commerce fee calculators at www.evonixtec.com/tools and commercial POS terminals at store.evonixtec.com.
             </p>
           </div>
 
@@ -149,7 +149,7 @@ export const HomeToolsStoreSection: React.FC<HomeToolsStoreSectionProps> = ({
               }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors whitespace-nowrap"
             >
-              <span>All 26 Free Tools</span>
+              <span>All 27 Free Tools</span>
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
@@ -178,12 +178,12 @@ export const HomeToolsStoreSection: React.FC<HomeToolsStoreSectionProps> = ({
                       Workstation Calculators &amp; Utilities
                     </h3>
                     <p className="text-xs text-slate-500">
-                      tools.evonixtec.com · No signup required
+                      www.evonixtec.com/tools · No signup required
                     </p>
                   </div>
                 </div>
                 <span className="font-mono text-xs text-slate-600 tabular-nums">
-                  26 Tools
+                  27 Tools
                 </span>
               </div>
 

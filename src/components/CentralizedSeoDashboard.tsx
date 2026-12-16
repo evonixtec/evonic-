@@ -699,7 +699,7 @@ export const CentralizedSeoDashboard: React.FC<CentralizedSeoDashboardProps> = (
   "url": "${selectedEntryForSchema.canonicalUrl}",
   "provider": {
     "@type": "LocalBusiness",
-    "name": "evonix technologies",
+    "name": "Evonix Technologies",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Kotli Behram, Sialkot, Pakistan",

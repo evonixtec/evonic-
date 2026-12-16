@@ -60,6 +60,12 @@ export const getToolsDomainUrl = (path: string = ''): string => {
       return `${window.location.origin}${target}${target.includes('?') ? '&' : '?'}subdomain=tools`;
     }
   }
+  if (cleanPath === '/etsy-trend-finder' || cleanPath === '/tools/etsy-trend-finder') {
+    return 'https://tools.evonixtec.com/etsy-trend-finder';
+  }
+  if (!cleanPath) {
+    return 'https://www.evonixtec.com/tools';
+  }
   const prefix = cleanPath.startsWith('/tools') ? '' : '/tools';
   return `https://www.evonixtec.com${prefix}${cleanPath}`;
 };

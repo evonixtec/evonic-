@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { motion, AnimatePresence } from 'motion/react';
 import {
   Quote,
-  Star,
   ShieldCheck,
   ChevronLeft,
   ChevronRight,
@@ -131,11 +130,11 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
           </p>
 
           <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-            Trusted in Dubai, proven in Sialkot
+            Trusted in Sialkot, Pakistan &amp; UAE
           </h2>
 
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Authentic feedback from enterprise directors in the UAE and manufacturing leaders across Sialkot.
+            Client deployments across manufacturing companies in Sialkot and commercial teams across the UAE.
           </p>
 
           {/* Region Filter Tabs */}
@@ -186,17 +185,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
             {/* Top Bar */}
             <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200">
               <div className="flex items-center gap-3 text-xs text-slate-600">
-                <div className="flex items-center gap-0.5">
-                  {[...Array(5)].map((_, i) => (
-                    <Star
-                      key={i}
-                      className="w-3.5 h-3.5 fill-[#C81D25] text-[#C81D25]"
-                    />
-                  ))}
-                </div>
-                <span className="font-mono font-semibold text-slate-900 tabular-nums">5.0</span>
-                <span aria-hidden="true">·</span>
-                <span className="font-medium text-slate-600">
+                <span className="font-semibold text-slate-900">
                   {currentItem.industry}
                 </span>
               </div>
@@ -382,7 +371,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
             </div>
             <div>
               <h4 className="text-sm font-bold text-slate-900">
-                Are you an evonix technologies customer?
+                Are you an Evonix Technologies customer?
               </h4>
               <p className="text-xs text-slate-500">
                 Share your genuine experience directly on our Google Business Profile in Sialkot.
@@ -392,7 +381,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
 
           <div className="flex items-center gap-2.5">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=evonix+technologies+Kotli+Behram+Sialkot"
+              href="https://www.google.com/maps/search/?api=1&query=Evonix+Technologies+Kotli+Behram+Sialkot"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-2 transition-colors whitespace-nowrap"

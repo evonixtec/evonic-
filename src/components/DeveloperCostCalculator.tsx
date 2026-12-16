@@ -126,7 +126,7 @@ export const DeveloperCostCalculator: React.FC<DeveloperCostCalculatorProps> = (
                   <span className="apple-metric-val">${totalInHouse.toLocaleString()}</span>
                 </div>
                 <div className="apple-metric-row">
-                  <span className="apple-metric-label">evonix Dedicated Offshore:</span>
+                  <span className="apple-metric-label">Evonix Technologies Dedicated Offshore:</span>
                   <span className="font-mono text-[#0071e3] font-bold text-sm">${totalEvonix.toLocaleString()}</span>
                 </div>
                 <div className="pt-3 border-t border-black/[0.06] flex justify-between items-center text-sm font-semibold">

@@ -99,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               {COMPANY_INFO.tagline1}
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Got a question? Call us. We reply in 2 hours. Twenty years of Dubai corporate software standards deployed directly in Sialkot.
+              Got a question? Call us. We reply in 2 hours. Twenty years of enterprise software standards deployed in Sialkot and the UAE.
             </p>
           </div>
 
@@ -113,7 +113,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             </button>
 
             <a
-              href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent('Hello evonix, I need urgent IT support in Sialkot.')}`}
+              href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent('Hello Evonix Technologies, I need IT support in Sialkot.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-200 font-medium text-xs border border-white/10 transition-colors flex items-center justify-center gap-2 whitespace-nowrap"
@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
           <div className="lg:col-span-4 space-y-4">
             <EvonixLogo size="md" forceTheme="dark" />
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm mt-3">
-              evonix delivers two decades of enterprise software engineering, autonomous AI workflows, and industrial manufacturing ERP systems from Dubai, UAE to Sialkot, Pakistan.
+              Evonix Technologies builds enterprise software, Evonix Hisaab Pro POS, and industrial export ERP systems from Sialkot, Pakistan to Dubai, UAE and global markets.
             </p>
 
             <div className="space-y-1.5 pt-1 text-[11px] text-slate-300">
@@ -140,7 +140,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                <span>Dubai IT Heritage Since 2004</span>
+                <span>Sialkot HQ · UAE Enterprise Heritage Since 2004</span>
               </div>
             </div>
 
@@ -218,7 +218,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                     }}
                     className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-semibold"
                   >
-                    Our Products (45 Systems)
+                    Our Products (7 Editions · 45 Systems)
                   </a>
                 </li>
                 <li className="text-slate-200">
@@ -281,28 +281,40 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                     UAE Software Partner
                   </a>
                 </li>
-                <li className="text-slate-200">
+                <li className="text-white">
                   <a
-                    href="/services/software-pos"
+                    href="/evonix-hisaab-pro"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('services', 'software-pos');
+                      onNavigate('topical-cluster', 'evonix-hisaab-pro');
                     }}
-                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                    className="text-white hover:text-red-300 transition-colors text-left cursor-pointer block font-medium"
                   >
-                    POS Pricing
+                    Evonix Hisaab Pro POS
                   </a>
                 </li>
                 <li className="text-slate-200">
                   <a
-                    href="/sialkot-export-erp"
+                    href="/sialkot-industrial-export-erp"
                     onClick={(e) => {
                       e.preventDefault();
-                      onNavigate('sialkot-export-erp');
+                      onNavigate('topical-cluster', 'sialkot-industrial-export-erp');
                     }}
                     className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                   >
                     Sialkot Export ERP Software
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/leather-erp-sialkot"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('topical-cluster', 'leather-erp-sialkot');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Leather ERP Software
                   </a>
                 </li>
                 <li className="text-slate-200">
@@ -325,16 +337,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                     className="text-slate-200 hover:text-white transition-colors text-left block"
                   >
                     Hardware &amp; POS Store
-                  </a>
-                </li>
-                <li className="text-slate-200">
-                  <a
-                    href={getStoreDomainUrl('/services/doorstep-support')}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-slate-200 hover:text-white transition-colors text-left block"
-                  >
-                    Doorstep Support
                   </a>
                 </li>
               </ul>
@@ -361,7 +363,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                 </li>
                 <li>
                   <a
-                    href="https://tools.evonixtec.com/etsy-fee-calculator"
+                    href={getMainAgencyDomainUrl('/tools/etsy-fee-calculator')}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-slate-200 hover:text-white transition-colors text-left block"
@@ -416,7 +418,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                     rel="noopener noreferrer"
                     className="text-white hover:text-red-300 transition-colors text-left block font-medium"
                   >
-                    All 26 Business Tools &rarr;
+                    All 27 Business Tools &rarr;
                   </a>
                 </li>
               </ul>
@@ -438,12 +440,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                 </li>
                 <li className="text-slate-200">
                   <a
-                    href="https://tools.evonixtec.com/etsy-fee-calculator"
+                    href="/tools/etsy-fee-calculator"
                     onClick={(e) => {
-                      if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
-                        e.preventDefault();
-                        onNavigate('etsy-fee-calculator');
-                      }
+                      e.preventDefault();
+                      onNavigate('etsy-fee-calculator');
                     }}
                     className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                   >
@@ -510,18 +510,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                     Free Online Invoice Generator
                   </a>
                 </li>
-                <li className="text-slate-200">
-                  <a
-                    href="/ai-tools-name-for-travel-itinerary"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigate('ai-travel-tools');
-                    }}
-                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
-                  >
-                    10 Best AI Travel Tools
-                  </a>
-                </li>
+
                 <li className="text-slate-200">
                   <a
                     href="/tools/ai-trip-planner"
@@ -643,19 +632,19 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                       }}
                       className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                     >
-                      Dubai Web Deployments
+                      UAE &amp; Sialkot Case Studies
                     </a>
                   </li>
                   <li className="text-slate-200">
                     <a
-                      href="/services/software-pos"
+                      href="/services/erp-pos-software"
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate('services', 'software-pos');
+                        onNavigate('erp-pos-software');
                       }}
                       className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                     >
-                      Offline POS Software
+                      ERP &amp; Offline POS Software
                     </a>
                   </li>
                 </ul>
@@ -745,26 +734,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                   </li>
                   <li className="text-slate-200">
                     <a
-                      href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories"
+                      href="/blog/cloud-database-migration-spreadsheets-to-sql"
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate('guides', 'blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories');
+                        onNavigate('guides', 'blog/cloud-database-migration-spreadsheets-to-sql');
                       }}
                       className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                     >
-                      Factory Laser Printer Repair
+                      Excel to PostgreSQL ERP Migration
                     </a>
                   </li>
                   <li className="text-slate-200">
                     <a
-                      href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot"
+                      href="/sialkot-industrial-export-erp"
                       onClick={(e) => {
                         e.preventDefault();
-                        onNavigate('guides', 'blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot');
+                        onNavigate('topical-cluster', 'sialkot-industrial-export-erp');
                       }}
                       className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                     >
-                      Laptop Type-C IC Repair
+                      Sialkot Industrial Export ERP
                     </a>
                   </li>
                 </ul>
@@ -876,14 +865,14 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-semibold text-white">
-                  tools.evonixtec.com
+                  evonixtec.com/tools
                 </span>
                 <span className="font-mono text-[10px] text-slate-400">
                   Free Workstation
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 mt-1.5 leading-relaxed">
-                26 Free E-Commerce, eBay, Etsy, Amazon FBA, CBM &amp; Export Fee Calculators
+                27 Free E-Commerce, eBay, Etsy, Amazon FBA, CBM &amp; Export Fee Calculators
               </p>
             </a>
 
@@ -934,7 +923,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         {/* 4. Legal Policies & Copyright */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {new Date().getFullYear()} evonix technologies. All rights reserved. SECP Registered IT Company in Sialkot, Pakistan.
+            © {new Date().getFullYear()} Evonix Technologies. All rights reserved. SECP Registered IT Company in Sialkot, Pakistan.
           </div>
 
           <nav className="flex flex-wrap items-center gap-2.5 sm:gap-3" aria-label="Footer Quick Links Navigation">
@@ -950,23 +939,25 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             >
               About Evonix Technologies
             </a>
+            {isStoreHost && (
+              <>
+                <span>·</span>
+                <a
+                  href="/hardware-repair"
+                  onClick={(e) => navigateStoreClean(e, '/hardware-repair')}
+                  className="hover:text-white transition-colors cursor-pointer"
+                >
+                  Hardware Repair
+                </a>
+              </>
+            )}
             <span>·</span>
             <a
-              href={isStoreHost ? '/hardware-repair' : 'https://store.evonixtec.com/hardware-repair'}
-              onClick={(e) => {
-                if (isStoreHost) navigateStoreClean(e, '/hardware-repair');
-              }}
-              className="hover:text-white transition-colors cursor-pointer"
-            >
-              Hardware Repair
-            </a>
-            <span>·</span>
-            <a
-              href={isStoreHost ? getMainAgencyDomainUrl('/sialkot-export-erp') : '/sialkot-export-erp'}
+              href={isStoreHost ? getMainAgencyDomainUrl('/sialkot-industrial-export-erp') : '/sialkot-industrial-export-erp'}
               onClick={(e) => {
                 if (!isStoreHost) {
                   e.preventDefault();
-                  onNavigate('sialkot-export-erp');
+                  onNavigate('topical-cluster', 'sialkot-industrial-export-erp');
                 }
               }}
               className="hover:text-white transition-colors cursor-pointer"
@@ -1111,17 +1102,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                 <span>·</span>
               </>
             )}
-            <a
-              href="/sitemap.xml"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-white transition-colors inline-flex items-center gap-1 cursor-pointer"
-              title="Official XML Sitemap"
-            >
-              <span>XML Sitemap</span>
-              <ExternalLink className="w-3 h-3 text-slate-400" />
-            </a>
-            <span>·</span>
             <button
               onClick={() => onNavigate('admin')}
               className="hover:text-white text-slate-400 transition-colors inline-flex items-center gap-1 cursor-pointer"

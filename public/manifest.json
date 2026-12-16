@@ -1,8 +1,8 @@
 {
   "id": "/",
-  "name": "EVONIX TECHNOLOGIES",
-  "short_name": "EVONIX",
-  "description": "Enterprise Website Development, Retail POS Systems & Chip-Level Computer Repair in Sialkot, Pakistan with 20+ Years Dubai Heritage.",
+  "name": "Evonix Technologies",
+  "short_name": "Evonix",
+  "description": "Software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS, websites, and industrial IT systems for Pakistan, UAE & UK.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -40,17 +40,17 @@
     {
       "name": "Services",
       "url": "/services",
-      "description": "View Web, POS & Hardware Repair Capabilities"
+      "description": "View Custom Software, ERP/POS & Web Development Services"
     },
     {
-      "name": "Hardware Shop",
-      "url": "/shop",
-      "description": "Browse Touch POS Terminals & Thermal Printers"
+      "name": "ERP & POS Systems",
+      "url": "/services/erp-pos-software",
+      "description": "Explore Evonix Hisaab Pro Offline-First POS & ERP Software"
     },
     {
       "name": "Contact Lab",
       "url": "/contact",
-      "description": "Book On-Site IT Engineer Visit in Sialkot"
+      "description": "Contact Evonix Technologies in Kotli Behram, Sialkot"
     }
   ]
 }

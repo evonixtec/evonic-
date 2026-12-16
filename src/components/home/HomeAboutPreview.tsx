@@ -18,22 +18,22 @@ export const HomeAboutPreview: React.FC<HomeAboutPreviewProps> = ({
           {/* Left Text Column */}
           <div className="lg:col-span-7 space-y-5 text-left">
             <p className="text-xs font-semibold text-slate-400">
-              03 · Dubai Heritage · Sialkot Operations
+              03 · Sialkot Operations · Pakistan, UAE &amp; UK
             </p>
 
             <h2 className="text-3xl sm:text-4xl font-semibold text-white tracking-tight leading-tight">
-              Twenty years of UAE systems engineering, delivered locally in Sialkot
+              Software engineering in Sialkot backed by twenty years of commercial experience
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl">
-              Founded on strict enterprise methodologies in the United Arab Emirates,{' '}
-              <strong className="text-white font-semibold">{COMPANY_INFO.name}</strong> brings two decades of experience in corporate web infrastructure, industrial ERPs, and retail POS systems to Pakistan.
+              From our engineering office in Kotli Behram, Sialkot,{' '}
+              <strong className="text-white font-semibold">{COMPANY_INFO.name}</strong> brings two decades of experience in custom web platforms, industrial ERPs, and retail POS systems to businesses across Pakistan, the UAE, and the UK.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-3">
               <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10">
                 <ShieldCheck className="w-5 h-5 text-[#E11D48] mb-2" />
-                <h3 className="text-sm font-semibold text-white">UAE Quality Controls</h3>
+                <h3 className="text-sm font-semibold text-white">Engineering Quality Controls</h3>
                 <p className="text-xs text-slate-400 mt-1 leading-relaxed">Written SLAs, code audits, and sub-second query tuning.</p>
               </div>
 
@@ -55,7 +55,7 @@ export const HomeAboutPreview: React.FC<HomeAboutPreviewProps> = ({
                 onClick={onNavigateToAbout}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C81D25] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>Our Dubai-to-Sialkot Story</span>
+                <span>About Evonix Technologies</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
@@ -81,8 +81,8 @@ export const HomeAboutPreview: React.FC<HomeAboutPreviewProps> = ({
                   20+ Yrs
                 </div>
                 <div>
-                  <h3 className="text-sm font-semibold text-white">Corporate UAE Experience</h3>
-                  <p className="text-xs text-slate-400 mt-0.5">Enterprise platforms across Dubai &amp; GCC trading corridors.</p>
+                  <h3 className="text-sm font-semibold text-white">Pakistan &amp; UAE Delivery</h3>
+                  <p className="text-xs text-slate-400 mt-0.5">Enterprise platforms across Sialkot, Pakistan &amp; GCC trading corridors.</p>
                 </div>
               </div>
 

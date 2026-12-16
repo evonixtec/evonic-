@@ -238,11 +238,11 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
               desc: 'Core Web Vitals corporate sites and B2B/B2C stores built for Google visibility.',
             },
             {
-              pageId: 'software-development-company-uae' as NavPageId,
-              href: '/software-development-company-uae',
-              kicker: 'Dubai · Sharjah · Abu Dhabi',
-              title: 'Software Development in UAE',
-              desc: 'GCC-aligned custom ERP, VAT 5% POS & web solutions for UAE businesses.',
+              pageId: 'sialkot-industrial-export-erp' as NavPageId,
+              href: '/sialkot-industrial-export-erp',
+              kicker: 'Surgical · Leather · Sports',
+              title: 'Sialkot Industrial Export ERP',
+              desc: 'Batch traceability, karigar piece-rate payroll, CBM packing lists & WeBOC customs automation.',
             },
           ].map((item) => (
             <a
@@ -359,7 +359,7 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
               </p>
             </div>
             <span className="text-xs font-medium text-slate-600">
-              Dubai &amp; Global SLA Compliance
+              Sialkot · UAE · UK · Global Delivery
             </span>
           </div>
 

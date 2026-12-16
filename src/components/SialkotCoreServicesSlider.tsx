@@ -272,10 +272,10 @@ export const SialkotCoreServicesSlider: React.FC<SialkotCoreServicesSliderProps>
                 </div>
                 <div>
                   <span className="text-xs font-mono font-bold uppercase tracking-wider text-red-400 block">
-                    EVONIX SIALKOT CORE SERVICE
+                    Evonix Technologies Sialkot Service
                   </span>
                   <span className="text-[11px] text-slate-400">
-                    Dubai Standards · 20+ Yrs Enterprise Engineering
+                    Kotli Behram, Sialkot · 20+ Yrs Enterprise Engineering
                   </span>
                 </div>
               </div>

@@ -181,7 +181,7 @@ export const Hero3D: React.FC = () => {
           <span className="text-slate-600">|</span>
           <span className="text-emerald-400 flex items-center gap-1 font-semibold">
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping inline-block"></span>
-            Active Sialkot & Dubai
+            Sialkot HQ · Global Delivery
           </span>
         </div>
 

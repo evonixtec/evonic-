@@ -7,6 +7,7 @@ export interface BlogInternalLink {
   targetSection: SectionId | string;
   anchorText: string;
   toolPage?: string;
+  targetPage?: string;
   description?: string;
 }
 

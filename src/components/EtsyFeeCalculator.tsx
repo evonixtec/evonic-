@@ -477,7 +477,7 @@ ${enablePayoneer ? `Payoneer & Wire Fees: -${fmt(calculations.totalPayoneerDeduc
 Cost of Goods & Shipping: -${fmt(calculations.totalCogs)}
 Net Take-Home Cash: ${fmt(calculations.netProfit)}
 Net Profit Margin: ${calculations.profitMargin.toFixed(1)}%
-Generated via tools.evonixtec.com/etsy-fee-calculator`;
+Generated via www.evonixtec.com/tools/etsy-fee-calculator`;
 
     navigator.clipboard.writeText(text);
     setCopied(true);

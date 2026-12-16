@@ -42,8 +42,8 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
           <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 sm:p-8 flex flex-col justify-between hover:border-slate-300 transition-colors text-left">
             <div className="space-y-6">
               <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-[#C81E1E]">Global &amp; UAE Enterprises</span>
-                <span>Dubai Engineering Standards</span>
+                <span className="font-semibold text-[#C81E1E]">Pakistan, UAE &amp; UK Enterprises</span>
+                <span>Evonix Technologies</span>
               </div>
 
               <div className="flex items-start gap-4">
@@ -151,13 +151,17 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
             </div>
 
             <div className="pt-6 mt-6 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-center gap-3">
-              <button
-                onClick={() => onNavigatePage('sialkot-export-erp')}
+              <a
+                href="/sialkot-industrial-export-erp"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onNavigatePage('sialkot-industrial-export-erp');
+                }}
                 className="w-full sm:flex-1 py-3 px-5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span>Open Export ERP Suite</span>
+                <span>Open Sialkot Industrial Export ERP</span>
                 <ArrowRight className="w-4 h-4" />
-              </button>
+              </a>
 
               <button
                 onClick={() => onOpenQuote('Sialkot Industrial Export ERP Demo')}

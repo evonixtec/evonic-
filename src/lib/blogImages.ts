@@ -1,7 +1,6 @@
 /**
  * Blog Image Mapping & Visual Asset Engine
- * Provides deterministic, topic-relevant, high-resolution visuals for all 85+ evonix technical blogs.
- * All brand references strictly use lowercase "evonix" or "evonix technologies".
+ * Provides deterministic, topic-relevant visuals for Evonix Technologies technical guides.
  * Uses web-accessible paths from /public/images/ so Node.js scripts (sitemap/SSG) and Vite work smoothly.
  */
 
@@ -40,9 +39,9 @@ export const CBM_CALCULATOR_INTERNAL_LINK: BlogInternalLink = {
 export const DEV_CALCULATOR_INTERNAL_LINK: BlogInternalLink = {
   label: 'Dedicated Developer Cost Calculator',
   targetSection: 'developer-cost-calculator',
-  anchorText: 'Calculate Offshore Developer Savings',
+  anchorText: 'Calculate Offshore Developer Rates',
   toolPage: 'developer-cost-calculator',
-  description: 'Compare USA vs evonix rates and save 72% on dedicated remote software engineers.',
+  description: 'Compare onshore vs dedicated remote software engineering team costs for web and ERP projects.',
 };
 
 // Available static visual assets in /public/images/
@@ -114,7 +113,7 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (combined.includes('trip planner') || combined.includes('vacation') || combined.includes('travel itinerary') || combined.includes('niche')) {
     return {
       imageUrl: '/images/Ai Trip Planner.jpg',
-      imageAlt: `evonix technologies - AI Trip Planner and Niche Strategy for ${blog.title}`,
+      imageAlt: `Evonix Technologies - AI Trip Planner and Niche Strategy for ${blog.title}`,
     };
   }
 
@@ -123,18 +122,18 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('carton') || combined.includes('shipping label') || combined.includes('export')) {
       return {
         imageUrl: VISUAL_ASSETS.barcodeStudioShipping,
-        imageAlt: `evonix technologies - Export shipping carton barcode label studio with GS1-128 compliance for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Export shipping carton barcode label studio with GS1-128 compliance for ${blog.title}`,
       };
     }
     if (combined.includes('scanner') || combined.includes('pos')) {
       return {
         imageUrl: VISUAL_ASSETS.barcodeScannerPhoto,
-        imageAlt: `evonix technologies - High-speed omnidirectional 2D barcode scanner and inventory tracking for ${blog.title}`,
+        imageAlt: `Evonix Technologies - High-speed omnidirectional 2D barcode scanner and inventory tracking for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.thermalPaperRolls,
-      imageAlt: `evonix technologies - High-grade thermal barcode paper rolls and label printing for ${blog.title}`,
+      imageAlt: `Evonix Technologies - High-grade thermal barcode paper rolls and label printing for ${blog.title}`,
     };
   }
 
@@ -143,18 +142,18 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('bench') || combined.includes('injection') || combined.includes('camera')) {
       return {
         imageUrl: VISUAL_ASSETS.motherboardRepairHuman,
-        imageAlt: `evonix technologies - Chip-level technician performing motherboard micro-soldering for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Chip-level technician performing motherboard micro-soldering for ${blog.title}`,
       };
     }
     if (combined.includes('schematic') || combined.includes('circuit')) {
       return {
         imageUrl: VISUAL_ASSETS.motherboardMicroSolderingSvg,
-        imageAlt: `evonix technologies - Precision PCB schematic and voltage rail diagnosis diagram for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Precision PCB schematic and voltage rail diagnosis diagram for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.motherboardWorkbench,
-      imageAlt: `evonix technologies - Hardware clean bench for laptop motherboard repair for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Hardware clean bench for laptop motherboard repair for ${blog.title}`,
     };
   }
 
@@ -163,18 +162,18 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('film') || combined.includes('fuser') || combined.includes('assembly')) {
       return {
         imageUrl: VISUAL_ASSETS.laserPrinterFuserSvg,
-        imageAlt: `evonix technologies - Laser printer fuser sleeve and heating element schematic for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Laser printer fuser sleeve and heating element schematic for ${blog.title}`,
       };
     }
     if (combined.includes('jam') || combined.includes('roller')) {
       return {
         imageUrl: VISUAL_ASSETS.hpPaperJamHuman,
-        imageAlt: `evonix technologies - Printer technician clearing paper jam and replacing pickup roller for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Printer technician clearing paper jam and replacing pickup roller for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.shopLaserPrinter,
-      imageAlt: `evonix technologies - Heavy-duty enterprise laser printer maintenance for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Heavy-duty enterprise laser printer maintenance for ${blog.title}`,
     };
   }
 
@@ -183,12 +182,12 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('printhead') || combined.includes('clog')) {
       return {
         imageUrl: VISUAL_ASSETS.canonInkRepairHuman,
-        imageAlt: `evonix technologies - Ultrasonic printhead cleaning and micro-nozzle de-clogging for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Ultrasonic printhead cleaning and micro-nozzle de-clogging for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.canonInkWorkbench,
-      imageAlt: `evonix technologies - Continuous Ink Supply System (CISS) tube de-aeration for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Continuous Ink Supply System (CISS) tube de-aeration for ${blog.title}`,
     };
   }
 
@@ -197,12 +196,12 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('setup') || combined.includes('counter')) {
       return {
         imageUrl: VISUAL_ASSETS.posThermalSetupHuman,
-        imageAlt: `evonix technologies - Thermal receipt printer installation and auto-cutter calibration for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Thermal receipt printer installation and auto-cutter calibration for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.shopThermalPrinter,
-      imageAlt: `evonix technologies - High-speed 80mm ESC/POS thermal receipt printer hardware for ${blog.title}`,
+      imageAlt: `Evonix Technologies - High-speed 80mm ESC/POS thermal receipt printer hardware for ${blog.title}`,
     };
   }
 
@@ -211,18 +210,18 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('offline') || combined.includes('sync') || combined.includes('sqlite') || combined.includes('indexdb')) {
       return {
         imageUrl: VISUAL_ASSETS.retailPosOfflineDbSvg,
-        imageAlt: `evonix technologies - Offline-first retail POS database architecture with auto cloud sync for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Offline-first retail POS database architecture with auto cloud sync for ${blog.title}`,
       };
     }
     if (combined.includes('terminal') || combined.includes('touch')) {
       return {
         imageUrl: VISUAL_ASSETS.shopPosTouchscreen,
-        imageAlt: `evonix technologies - All-in-one capacitive touch POS billing station for ${blog.title}`,
+        imageAlt: `Evonix Technologies - All-in-one capacitive touch POS billing station for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.portfolioPosRetail,
-      imageAlt: `evonix technologies - Multi-counter retail supermarket inventory and billing screen for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Multi-counter retail supermarket inventory and billing screen for ${blog.title}`,
     };
   }
 
@@ -231,12 +230,12 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('weboc') || combined.includes('server') || combined.includes('ups')) {
       return {
         imageUrl: VISUAL_ASSETS.webocCustomsServerSvg,
-        imageAlt: `evonix technologies - WeBOC customs server rack, dual-WAN firewall and online UPS setup for ${blog.title}`,
+        imageAlt: `Evonix Technologies - WeBOC customs server rack, dual-WAN firewall and online UPS setup for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.portfolioCorporate,
-      imageAlt: `evonix technologies - Corporate IT infrastructure and enterprise data networking for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Corporate IT infrastructure and enterprise data networking for ${blog.title}`,
     };
   }
 
@@ -245,12 +244,12 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('b2b') || combined.includes('export') || combined.includes('catalog')) {
       return {
         imageUrl: VISUAL_ASSETS.reactViteExportWebSvg,
-        imageAlt: `evonix technologies - High-speed React and Vite B2B exporter product catalog website for ${blog.title}`,
+        imageAlt: `Evonix Technologies - High-speed React and Vite B2B exporter product catalog website for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.serviceWebDev,
-      imageAlt: `evonix technologies - Clean responsive frontend design and web engineering for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Clean responsive frontend design and web engineering for ${blog.title}`,
     };
   }
 
@@ -258,7 +257,7 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (combined.includes('thermal paste') || combined.includes('overheating') || combined.includes('fan') || combined.includes('cooling') || combined.includes('throttle') || combined.includes('heat pipe')) {
     return {
       imageUrl: VISUAL_ASSETS.motherboardWorkbench,
-      imageAlt: `evonix technologies - Laptop CPU thermal paste replacement and copper heat sink servicing for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Laptop CPU thermal paste replacement and copper heat sink servicing for ${blog.title}`,
     };
   }
 
@@ -267,12 +266,12 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('nvme') || combined.includes('ssd') || combined.includes('m.2')) {
       return {
         imageUrl: VISUAL_ASSETS.shopNvmeSsd,
-        imageAlt: `evonix technologies - Ultra-fast PCIe NVMe M.2 SSD installation and system clone for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Ultra-fast PCIe NVMe M.2 SSD installation and system clone for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.shopDesktopPc,
-      imageAlt: `evonix technologies - Business workstation performance tuning and RAM expansion for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Business workstation performance tuning and RAM expansion for ${blog.title}`,
     };
   }
 
@@ -280,7 +279,7 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (combined.includes('ecommerce') || combined.includes('e-commerce') || combined.includes('store') || combined.includes('cart') || combined.includes('stripe') || combined.includes('daraz') || combined.includes('shopify')) {
     return {
       imageUrl: VISUAL_ASSETS.portfolioEcommerce,
-      imageAlt: `evonix technologies - Global multi-currency B2B export e-commerce portal engineering for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Global multi-currency B2B export e-commerce portal engineering for ${blog.title}`,
     };
   }
 
@@ -289,12 +288,12 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
     if (combined.includes('kitchen') || combined.includes('kds')) {
       return {
         imageUrl: VISUAL_ASSETS.portfolioRestaurantKds,
-        imageAlt: `evonix technologies - Restaurant Kitchen Display System (KDS) order sync for ${blog.title}`,
+        imageAlt: `Evonix Technologies - Restaurant Kitchen Display System (KDS) order sync for ${blog.title}`,
       };
     }
     return {
       imageUrl: VISUAL_ASSETS.portfolioRestaurant,
-      imageAlt: `evonix technologies - Modern restaurant table order and POS billing layout for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Modern restaurant table order and POS billing layout for ${blog.title}`,
     };
   }
 
@@ -302,7 +301,7 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (combined.includes('doorstep') || combined.includes('onsite') || combined.includes('on-site') || combined.includes('technician') || combined.includes('paris road') || combined.includes('daska road') || combined.includes('cantt') || combined.includes('kashmir road')) {
     return {
       imageUrl: VISUAL_ASSETS.onsiteTechnicianHuman,
-      imageAlt: `evonix technologies - Certified doorstep field engineer visiting Sialkot factory for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Certified doorstep field engineer visiting Sialkot factory for ${blog.title}`,
     };
   }
 
@@ -310,7 +309,7 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (combined.includes('mobile') || combined.includes('phone') || combined.includes('screen') || combined.includes('charging port')) {
     return {
       imageUrl: VISUAL_ASSETS.portfolioMobileRepair,
-      imageAlt: `evonix technologies - Precision mobile device chip repair and diagnostic station for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Precision mobile device chip repair and diagnostic station for ${blog.title}`,
     };
   }
 
@@ -318,7 +317,7 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (combined.includes('real estate') || combined.includes('property') || combined.includes('housing') || combined.includes('society')) {
     return {
       imageUrl: VISUAL_ASSETS.portfolioRealestate,
-      imageAlt: `evonix technologies - Real estate directory and property portal development for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Real estate directory and property portal development for ${blog.title}`,
     };
   }
 
@@ -326,7 +325,7 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (combined.includes('laptop') || combined.includes('dell') || combined.includes('thinkpad') || combined.includes('elitebook')) {
     return {
       imageUrl: VISUAL_ASSETS.shopBusinessLaptop,
-      imageAlt: `evonix technologies - Imported business laptops tested with local Sialkot warranty for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Imported business laptops tested with local Sialkot warranty for ${blog.title}`,
     };
   }
 
@@ -334,20 +333,20 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
   if (blog.category === 'hardware-repair') {
     return {
       imageUrl: VISUAL_ASSETS.motherboardRepairHuman,
-      imageAlt: `evonix technologies - Hardware diagnostic workbench and precision repair for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Hardware diagnostic workbench and precision repair for ${blog.title}`,
     };
   }
 
   if (blog.category === 'software-dev') {
     return {
       imageUrl: VISUAL_ASSETS.serviceSoftwarePos,
-      imageAlt: `evonix technologies - Enterprise custom software development and retail POS for ${blog.title}`,
+      imageAlt: `Evonix Technologies - Enterprise custom software development and retail POS for ${blog.title}`,
     };
   }
 
   return {
     imageUrl: VISUAL_ASSETS.serviceWebDev,
-    imageAlt: `evonix technologies - Professional digital engineering and web development for ${blog.title}`,
+    imageAlt: `Evonix Technologies - Professional digital engineering and web development for ${blog.title}`,
   };
 }
 
@@ -360,11 +359,12 @@ export function getBlogVisual(blog: Pick<BlogPost, 'id' | 'slug' | 'category' | 
 export function enrichBlogPost(rawBlog: BlogPost): BlogPost {
   const visual = getBlogVisual(rawBlog);
 
-  // Clean brand name strictly to lowercase evonix / evonix technologies
+  // Standardize brand casing to Evonix Technologies / Evonix
   const cleanBrand = (text: string) =>
     (text || '')
-      .replace(/\bEVONIX TECHNOLOGIES\b/gi, 'evonix technologies')
-      .replace(/\bEVONIX\b/gi, 'evonix');
+      .replace(/\bevonix technologies\b/gi, 'Evonix Technologies')
+      .replace(/\bevonix Enterprise\b/gi, 'Evonix Technologies')
+      .replace(/\bevonix\b/g, 'Evonix');
 
   const cleanedMetaTitle = cleanBrand(rawBlog.metaTitle || rawBlog.title);
   const cleanedMetaDescription = cleanBrand(rawBlog.metaDescription || rawBlog.excerpt);

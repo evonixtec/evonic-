@@ -41,7 +41,7 @@
   <rect x="260" y="185" width="135" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
   <text x="272" y="208" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="700">PROCESSOR / CPU</text>
   <text x="272" y="228" fill="#38bdf8" font-family="sans-serif" font-size="12" font-weight="800">Core i5-1245U</text>
-  <text x="272" y="248" fill="#10b981" font-family="sans-serif" font-size="10" font-weight="700">Dubai Direct Bench Tested</text>
+  <text x="272" y="248" fill="#10b981" font-family="sans-serif" font-size="10" font-weight="700">40-Point Bench Tested</text>
 
   <rect x="405" y="185" width="135" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1" />
   <text x="417" y="208" fill="#94a3b8" font-family="sans-serif" font-size="10" font-weight="700">HEALTH &amp; THERMAL</text>
@@ -61,7 +61,7 @@
   <text x="355" y="54" fill="#10b981" font-family="sans-serif" font-size="11" font-weight="800" text-anchor="middle">SIALKOT LAB TESTED</text>
 
   <!-- Watermark Logo -->
-  <text x="760" y="55" fill="rgba(255,255,255,0.45)" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="end">evonix technologies</text>
+  <text x="760" y="55" fill="rgba(255,255,255,0.45)" font-family="sans-serif" font-size="14" font-weight="800" text-anchor="end">Evonix Technologies</text>
 
   <!-- Bottom Detailed Information Strip -->
   <rect x="0" y="390" width="800" height="90" fill="rgba(15, 23, 42, 0.95)" />

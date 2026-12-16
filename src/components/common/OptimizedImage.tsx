@@ -112,7 +112,7 @@ export const OptimizedImage: React.FC<OptimizedImageProps> = ({
           </div>
           <p className="text-xs font-bold text-[#1E1E1E] line-clamp-1 max-w-xs mb-1">{alt}</p>
           <span className="text-[10px] font-semibold text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
-            Dubai Certified Stock • Tested in Lab
+            Bench-Tested Stock • Verified in Sialkot Lab
           </span>
         </div>
       ) : (

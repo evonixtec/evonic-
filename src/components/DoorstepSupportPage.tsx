@@ -57,7 +57,7 @@ export const DoorstepSupportPage: React.FC<DoorstepSupportPageProps> = ({
 
   const handleWhatsApp = () => {
     const text =
-      `*evonix Doorstep IT Dispatch Request*\n` +
+      `*Evonix Technologies Doorstep IT Dispatch Request*\n` +
       `Ticket: *${ticketId || 'New'}*\n` +
       `Name: ${sanitizeInput(name)}\n` +
       `Phone: ${sanitizeInput(phone)}\n` +
@@ -287,7 +287,7 @@ export const DoorstepSupportPage: React.FC<DoorstepSupportPageProps> = ({
           <div className="text-center space-y-2">
             <h2 className="text-2xl font-bold">What We Fix At Your Doorstep</h2>
             <p className="text-slate-600 text-sm">
-              Certified Dubai standard engineers ready for any factory outage.
+              Certified Sialkot hardware engineers ready for any factory or office outage.
             </p>
           </div>
 

@@ -12,9 +12,9 @@ export const WhyChooseUs: React.FC = () => {
   const pillars = [
     {
       icon: <Globe className="w-5 h-5 text-[#C81D25]" />,
-      title: '20+ Years International Expertise',
-      description: 'Senior technology architects with two decades of experience designing enterprise software and cloud infrastructure in Dubai and GCC corridors.',
-      meta: 'Dubai Proven',
+      title: '20+ Years Engineering Expertise',
+      description: 'Senior technology architects with two decades of experience designing enterprise software, ERPs, and POS infrastructure across Pakistan and the UAE.',
+      meta: 'Enterprise Proven',
     },
     {
       icon: <DollarSign className="w-5 h-5 text-[#C81D25]" />,
@@ -39,7 +39,7 @@ export const WhyChooseUs: React.FC = () => {
   const comparisons = [
     {
       feature: 'Engineering Standards',
-      evonix: 'Dubai (UAE) corporate enterprise software standard',
+      evonix: 'Production-grade TypeScript, SQL & written SLA architecture',
       others: 'Unverified ad-hoc freelance scripts',
     },
     {
@@ -111,7 +111,7 @@ export const WhyChooseUs: React.FC = () => {
         <div className="bg-white border border-slate-200 rounded-xl p-6 sm:p-8 max-w-5xl mx-auto">
           <div className="text-left mb-6">
             <h3 className="text-xl sm:text-2xl font-semibold text-slate-900">
-              evonix vs. Conventional Vendors
+              Evonix Technologies vs. Conventional Vendors
             </h3>
             <p className="text-xs sm:text-sm text-slate-500 mt-1">
               Clear accountability and transparent engineering deliverables
@@ -123,7 +123,7 @@ export const WhyChooseUs: React.FC = () => {
               <thead>
                 <tr className="border-b border-slate-200 text-slate-500 text-xs font-semibold">
                   <th className="py-3 px-3">Evaluation Criteria</th>
-                  <th className="py-3 px-3 text-[#C81D25]">evonix Standard</th>
+                  <th className="py-3 px-3 text-[#C81D25]">Evonix Technologies</th>
                   <th className="py-3 px-3 text-slate-500">Typical Local Vendors</th>
                 </tr>
               </thead>

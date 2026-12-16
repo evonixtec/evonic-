@@ -106,7 +106,7 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
             Clear answers before you start
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Details on our Dubai engineering standards, on-site Sialkot visits, POS warranties, and project delivery.
+            Details on our Sialkot software engineering workflow, Evonix Hisaab Pro ERP/POS licensing, UAE/UK delivery, and project timelines.
           </p>
 
           {/* Search bar */}
@@ -205,7 +205,7 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent('Hello evonix, I have a question about your services.')}`}
+              href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent('Hello Evonix Technologies, I have a question about your services.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors flex items-center gap-2 whitespace-nowrap"

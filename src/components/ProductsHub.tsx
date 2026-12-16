@@ -71,6 +71,7 @@ function trackTrialWhatsAppEvent(software: string): void {
 
 export const ProductsHub: React.FC<ProductsHubProps> = ({
   initialCategory = 'all',
+  onNavigatePage,
 }) => {
   const [selectedCategory, setSelectedCategory] = useState<ProductCategoryId>(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
@@ -166,14 +167,31 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl text-left space-y-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#C81E1E]">
-              Our Products · 45 Ready-to-Deploy Systems
+              Our Products · 7 Industry Editions · 45 Configurations
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
               Every Business, One Software Partner
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-              From retail shops and pharmacies to export factories and e-commerce stores — browse 45 ready-to-deploy offline-first ERP, POS, and management systems.
+              Evonix Hisaab Pro spans 7 dedicated industry editions configured into 45 ready-to-deploy offline-first ERP, POS, and management systems for retail shops, pharmacies, factories, and exporters.
             </p>
+
+            {/* Flagship Sialkot Export ERP Cross-Link */}
+            <div className="pt-1">
+              <a
+                href="/sialkot-industrial-export-erp"
+                onClick={(e) => {
+                  if (onNavigatePage && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                    e.preventDefault();
+                    onNavigatePage('sialkot-industrial-export-erp');
+                  }
+                }}
+                className="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#C81E1E] hover:text-[#A6171E] underline-offset-4 hover:underline"
+              >
+                <span>Need factory-floor Surgical, Leather &amp; WeBOC Export ERP? Explore Sialkot Industrial Export ERP</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </a>
+            </div>
 
             {/* Trust Metadata Line (Clean unboxed typography) */}
             <div className="pt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-600 font-medium">
@@ -215,7 +233,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by industry, software, or feature..."
-                aria-label="Search 45 software products by industry, name, or feature"
+                aria-label="Search 45 software configurations across 7 industry editions"
                 className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C81E1E] focus:bg-white transition-colors"
               />
               {searchQuery && (
@@ -376,7 +394,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                   }}
                   className="px-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-slate-700 text-xs sm:text-sm font-semibold hover:bg-slate-50 cursor-pointer"
                 >
-                  Show All 45 Products
+                  Show All 45 Configurations
                 </button>
               </div>
             </div>
@@ -414,6 +432,19 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
             >
               <span>Request Custom Workflow</span>
             </button>
+            <a
+              href="/sialkot-industrial-export-erp"
+              onClick={(e) => {
+                if (onNavigatePage && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                  e.preventDefault();
+                  onNavigatePage('sialkot-industrial-export-erp');
+                }
+              }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm transition-colors"
+            >
+              <span>Sialkot Export ERP Suite</span>
+              <ArrowRight className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>

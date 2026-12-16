@@ -9,13 +9,10 @@ import {
   Check,
   ArrowRight,
   BookOpen,
-  Star,
   Quote,
   Terminal,
   CheckCircle2,
   Barcode,
-  FileText,
-  Sparkles,
   ExternalLink,
 } from 'lucide-react';
 import { BlogPost, getRelatedBlogs, ALL_BLOGS } from '../data/blogs';
@@ -36,11 +33,12 @@ const resolveSectionHref = (targetSection: string): string => {
   const map: Record<string, string> = {
     home: '/',
     services: '/services',
-    'software-pos': '/services/software-pos',
+    'software-pos': '/services/erp-pos-software',
     'erp-pos-software': '/services/erp-pos-software',
     'custom-software-development': '/services/custom-software-development',
     'web-ecommerce-development': '/services/web-ecommerce-development',
-    'sialkot-export-erp': '/sialkot-export-erp',
+    'sialkot-export-erp': '/sialkot-industrial-export-erp',
+    'sialkot-industrial-export-erp': '/sialkot-industrial-export-erp',
     portfolio: '/portfolio',
     tools: '/tools',
     guides: '/guides',
@@ -48,7 +46,7 @@ const resolveSectionHref = (targetSection: string): string => {
     contact: '/contact',
     locations: '/locations',
     'etsy-trend-finder': 'https://tools.evonixtec.com/etsy-trend-finder',
-    'etsy-fee-calculator': 'https://tools.evonixtec.com/etsy-fee-calculator',
+    'etsy-fee-calculator': '/tools/etsy-fee-calculator',
     'export-barcode-studio': '/tools/barcode-label-studio',
     invoice: '/tools/invoice-generator',
     'cbm-calculator': '/tools/export-cbm-calculator',
@@ -215,7 +213,7 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                 <EvonixMark className="w-6 h-6" />
               </div>
               <div>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-red-50 text-red-700 border border-red-200">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-red-50 text-red-700 border border-red-200">
                   {blog.categoryLabel}
                 </span>
               </div>
@@ -293,7 +291,7 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
             </div>
 
             {/* Excerpt Lead */}
-            <div className="p-6 rounded-[20px] bg-slate-50 border-l-4 border-red-600 text-sm sm:text-base text-[#1E1E1E] font-medium leading-[1.6] text-left">
+            <div className="p-6 rounded-[20px] bg-slate-50 border border-slate-200 text-sm sm:text-base text-[#1E1E1E] font-medium leading-[1.6] text-left">
               {blog.excerpt}
             </div>
 
@@ -308,7 +306,7 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                 {blog.imageAlt && (
                   <div className="px-4 py-2.5 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 italic flex items-center justify-between text-left">
                     <span>{blog.imageAlt}</span>
-                    <span className="text-[10px] font-mono text-slate-400">evonix lab documentation</span>
+                    <span className="text-[10px] font-mono text-slate-400">Evonix Technologies Documentation</span>
                   </div>
                 )}
               </div>
@@ -326,17 +324,40 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                   const trimmed = block.trim();
                   if (!trimmed) return null;
 
-                  // 1. Diagnostic code / telemetry block
+                  // 0. Markdown Image Block ![alt](url)
+                  const imgMatch = trimmed.match(/^!\[(.*?)\]\((.*?)\)$/);
+                  if (imgMatch) {
+                    return (
+                      <figure key={bIdx} className="my-6 rounded-[20px] overflow-hidden border border-slate-200 bg-slate-50 shadow-xs">
+                        <img
+                          src={imgMatch[2].trim()}
+                          alt={imgMatch[1].trim() || blog.title}
+                          loading="lazy"
+                          className="w-full h-auto max-h-[420px] object-cover"
+                        />
+                        {imgMatch[1].trim() && (
+                          <figcaption className="px-4 py-2.5 text-xs text-slate-600 border-t border-slate-200 bg-white">
+                            {imgMatch[1].trim()}
+                          </figcaption>
+                        )}
+                      </figure>
+                    );
+                  }
+
+                  // 1. Code / schema / diagnostic telemetry block
                   if (trimmed.startsWith('```') || trimmed.includes('Diagnostic Log') || trimmed.includes('Rail Resistance:')) {
                     const cleanCode = trimmed.replace(/```[a-z]*\n?/g, '').replace(/```/g, '').trim();
+                    const isHardware = blog.category === 'hardware-repair';
                     return (
                       <div key={bIdx} className="my-6 rounded-[24px] bg-slate-900 text-slate-100 p-6 font-mono text-xs sm:text-sm border border-slate-800 shadow-md text-left">
                         <div className="flex items-center justify-between pb-3 mb-3 border-b border-slate-800 text-slate-400">
                           <span className="flex items-center gap-2">
                             <Terminal className="w-4 h-4 text-emerald-400" />
-                            <span className="font-semibold text-slate-200">Mobile Lab Diagnostic Telemetry</span>
+                            <span className="font-semibold text-slate-200">
+                              {isHardware ? 'Hardware Lab Diagnostic Log' : 'Engineering Reference & Schema'}
+                            </span>
                           </span>
-                          <span className="text-[11px] text-emerald-400 font-medium">evonix verified</span>
+                          <span className="text-[11px] text-emerald-400 font-medium">Evonix Technologies</span>
                         </div>
                         <pre className="whitespace-pre-wrap leading-[1.6] overflow-x-auto text-emerald-300/90 font-mono text-left">
                           {cleanCode}
@@ -345,30 +366,24 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                     );
                   }
 
-                  // 2. Testimonial / Review Card
+                  // 2. Client Case Note Card
                   if (trimmed.includes('Verified Client') || trimmed.includes('Client:') || trimmed.includes('★★★★★')) {
                     const lines = trimmed.split('\n').map(l => l.replace(/^[>*\s—]+/, '').trim()).filter(Boolean);
                     const quoteLine = lines.find(l => l.startsWith('"') || l.endsWith('"') || (!l.includes('Client:') && !l.includes('Verified') && l.length > 25)) || '';
                     const clientLine = lines.find(l => l.includes('Client:') || l.includes('Director') || l.includes('CEO') || l.includes('Manager') || l.includes('Partner') || l.includes('Chairman')) || '';
 
                     return (
-                      <div key={bIdx} className="my-6 p-6 rounded-[24px] bg-gradient-to-br from-amber-50/70 via-white to-slate-50 border border-amber-200/80 shadow-xs relative text-left">
+                      <div key={bIdx} className="my-6 p-6 rounded-[24px] bg-gradient-to-br from-slate-50 via-white to-slate-50 border border-slate-200 shadow-xs relative text-left">
                         <div className="flex items-center justify-between mb-3">
-                          <div className="flex items-center gap-1.5 text-amber-500">
-                            {[...Array(5)].map((_, sIdx) => (
-                              <Star key={sIdx} className="w-4 h-4 fill-amber-400 text-amber-400" />
-                            ))}
-                            <span className="ml-2 text-xs font-bold text-[#1E1E1E]">5.0 / 5.0</span>
-                          </div>
-                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 flex items-center gap-1">
+                          <span className="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 inline-flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
-                            Verified On-Site Client
+                            Production Field Note
                           </span>
                         </div>
 
                         {quoteLine && (
                           <div className="relative pl-6 py-1 text-left">
-                            <Quote className="w-5 h-5 text-amber-300 absolute left-0 top-0 -scale-x-100" />
+                            <Quote className="w-5 h-5 text-slate-300 absolute left-0 top-0 -scale-x-100" />
                             <p className="text-[#1E1E1E] text-sm sm:text-base font-normal italic leading-[1.6] text-left">
                               {quoteLine.replace(/^"|"$/g, '').replace(/[*_~`>—]/g, '')}
                             </p>
@@ -376,7 +391,7 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                         )}
 
                         {clientLine && (
-                          <div className="mt-4 pt-3 border-t border-amber-100 flex items-center justify-between text-xs text-slate-600 text-left">
+                          <div className="mt-4 pt-3 border-t border-slate-200 flex items-center justify-between text-xs text-slate-600 text-left">
                             <span className="font-semibold text-[#1E1E1E]">
                               {clientLine.replace(/^Client:\s*/, '').replace(/[*_~`>—]/g, '')}
                             </span>
@@ -633,24 +648,24 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                 <span className="text-xs font-semibold text-slate-900">
                   Next Steps: Software &amp; Offline POS Solutions
                 </span>
-                <span className="text-[11px] font-mono text-slate-500">Evonix Core Pages</span>
+                <span className="text-[11px] font-mono text-slate-500">Evonix Technologies Core Pages</span>
               </div>
               <p className="text-xs text-slate-600 leading-relaxed">
-                Need Windows offline billing, Digital Khata, or custom enterprise systems? Check our core service pages directly:
+                Need Windows offline billing, Digital Khata, custom SQL backends, or high-speed B2B websites? Explore our service pages:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                 <a
-                  href="/services/software-pos"
+                  href="/services/erp-pos-software"
                   onClick={(e) => {
                     e.preventDefault();
                     onClose();
-                    onNavigateSection('services', 'software-pos');
+                    onNavigateSection('erp-pos-software');
                   }}
                   className="p-3 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors flex items-center justify-between group"
                 >
                   <div>
                     <span className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] block">
-                      POS Software Pricing
+                      ERP &amp; POS Software
                     </span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
                       Offline Windows POS &amp; Khata
@@ -660,31 +675,51 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                 </a>
 
                 <a
-                  href="/services"
+                  href="/services/custom-software-development"
                   onClick={(e) => {
                     e.preventDefault();
                     onClose();
-                    onNavigateSection('services');
+                    onNavigateSection('custom-software-development');
                   }}
                   className="p-3 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors flex items-center justify-between group"
                 >
                   <div>
                     <span className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] block">
-                      Software Development Services
+                      Custom Software Dev
                     </span>
                     <span className="text-[11px] text-slate-500 block mt-0.5">
-                      Web, Cloud &amp; Custom ERP
+                      SQL, Desktop &amp; Cloud APIs
                     </span>
                   </div>
                   <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C81E1E] shrink-0" />
                 </a>
 
                 <a
-                  href="/sialkot-export-erp"
+                  href="/services/web-ecommerce-development"
                   onClick={(e) => {
                     e.preventDefault();
                     onClose();
-                    onNavigateSection('sialkot-export-erp');
+                    onNavigateSection('web-ecommerce-development');
+                  }}
+                  className="p-3 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors flex items-center justify-between group"
+                >
+                  <div>
+                    <span className="text-xs font-semibold text-slate-900 group-hover:text-[#C81E1E] block">
+                      Web &amp; E-Commerce
+                    </span>
+                    <span className="text-[11px] text-slate-500 block mt-0.5">
+                      Speed, SEO &amp; Export Sites
+                    </span>
+                  </div>
+                  <ArrowRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-[#C81E1E] shrink-0" />
+                </a>
+
+                <a
+                  href="/sialkot-industrial-export-erp"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onClose();
+                    onNavigateSection('sialkot-industrial-export-erp');
                   }}
                   className="p-3 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors flex items-center justify-between group"
                 >
@@ -721,7 +756,9 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                           e.preventDefault();
                           onClose();
                           if (link.targetSection === 'software-pos') {
-                            onNavigateSection('services', 'software-pos');
+                            onNavigateSection('erp-pos-software');
+                          } else if (link.targetSection === 'sialkot-export-erp') {
+                            onNavigateSection('sialkot-industrial-export-erp');
                           } else {
                             onNavigateSection(link.targetSection);
                           }
@@ -752,17 +789,17 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
               </div>
             )}
 
-            {/* evonix Engineering Consultation Banner */}
+            {/* Evonix Technologies Engineering Consultation Banner */}
             <div className="p-6 rounded-[28px] bg-red-50 border border-red-200 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
               <div className="text-left">
                 <span className="text-xs font-semibold text-red-600 block">
-                  evonix enterprise solutions
+                  Evonix Technologies Enterprise Solutions
                 </span>
                 <h3 className="text-base sm:text-lg font-bold text-[#1E1E1E] mt-0.5 text-left">
                   Need professional execution for this technical architecture?
                 </h3>
                 <p className="text-xs text-slate-600 mt-1 leading-[1.6] text-left">
-                  Connect with our Dubai &amp; Sialkot engineering teams for dedicated consulting or doorstep hardware repair.
+                  Connect with our Sialkot and UAE engineering teams for custom software, ERP/POS implementation, or technical consulting.
                 </p>
               </div>
 
@@ -778,7 +815,7 @@ export const BlogReaderModal: React.FC<BlogReaderModalProps> = ({
                 }}
                 className="whitespace-nowrap px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/25 transition-colors flex items-center gap-1.5 cursor-pointer flex-shrink-0"
               >
-                <span>Contact evonix</span>
+                <span>Contact Evonix Technologies</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             </div>

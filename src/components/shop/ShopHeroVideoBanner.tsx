@@ -62,8 +62,8 @@ export const ShopHeroVideoBanner: React.FC<ShopHeroVideoBannerProps> = ({
     {
       id: 'slide-laptops',
       categoryTag: 'CERTIFIED ENTERPRISE LAPTOPS',
-      badge: 'Dubai Direct Import Business Laptops',
-      badgeUrdu: 'دبئی سے براہ راست امپورٹ بزنس لیپ ٹاپس',
+      badge: 'Certified Grade-A Business Laptops',
+      badgeUrdu: 'سرٹیفائیڈ گریڈ-اے بزنس لیپ ٹاپس',
       title: 'Enterprise Business Laptops & Workstations',
       titleUrdu: 'ڈیل، لینووو تھنک پیڈ اور ایچ پی ایلیٹ بکس — 20% ڈسکاؤنٹ پر',
       description: 'Grade-A tested Dell Latitude, Lenovo ThinkPad, and HP EliteBook corporate laptops. 40-point bench inspection, NVMe SSD, DDR4/DDR5 RAM, with 90-day written lab warranty.',
@@ -383,7 +383,7 @@ export const ShopHeroVideoBanner: React.FC<ShopHeroVideoBannerProps> = ({
             {/* Price & CTA Action Buttons */}
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <div className="px-4 py-2 rounded-xl bg-slate-900 border border-red-500/40 text-left">
-                <span className="text-[10px] text-slate-400 block uppercase font-bold">Direct Dubai Import</span>
+                <span className="text-[10px] text-slate-400 block uppercase font-bold">40-Point Bench Tested</span>
                 <span className="text-xl sm:text-2xl font-black text-white">{currentSlide.priceTag}</span>
               </div>
 

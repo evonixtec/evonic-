@@ -348,7 +348,7 @@ export const Services: React.FC<ServicesProps> = ({
                 }}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>Browse 45 Software Products</span>
+                <span>Browse 7 Editions (45 Configs)</span>
                 <ArrowRight className="w-4 h-4" />
               </a>
               {onSelectServiceForQuote && (
@@ -612,28 +612,28 @@ export const Services: React.FC<ServicesProps> = ({
                 {svc.title === 'POS & Retail Hardware' && (
                   <div className="pt-3 mt-3 border-t border-[#E5E7EB]/70 space-y-1.5 text-xs">
                     <a
-                      href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories"
+                      href="/services/erp-pos-software"
                       onClick={(e) => {
                         if (onNavigatePage) {
                           e.preventDefault();
-                          onNavigatePage('guides', 'blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories');
+                          onNavigatePage('erp-pos-software');
                         }
                       }}
                       className="block text-slate-700 hover:text-[#C81E1E] font-medium transition-colors"
                     >
-                      Guide: Laser Printer Fuser Repair (Sialkot) &rarr;
+                      Explore Evonix Hisaab Pro POS &amp; Pricing &rarr;
                     </a>
                     <a
-                      href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot"
+                      href="/sialkot-industrial-export-erp"
                       onClick={(e) => {
                         if (onNavigatePage) {
                           e.preventDefault();
-                          onNavigatePage('guides', 'blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot');
+                          onNavigatePage('topical-cluster', 'sialkot-industrial-export-erp');
                         }
                       }}
                       className="block text-slate-700 hover:text-[#C81E1E] font-medium transition-colors"
                     >
-                      Guide: Laptop Type-C Charging IC Repair &rarr;
+                      Sialkot Industrial Export ERP Suite &rarr;
                     </a>
                   </div>
                 )}
@@ -672,7 +672,7 @@ export const Services: React.FC<ServicesProps> = ({
               Custom Cloud, Mobile &amp; AI Architecture
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Twenty years of Dubai enterprise systems engineering applied to full-stack portals, private automation pipelines, and multi-branch retail platforms.
+              Full-stack enterprise engineering from our Sialkot software house—delivering cloud portals, private automation pipelines, and multi-branch retail platforms for Pakistan, the UAE, and UK teams.
             </p>
           </div>
 
@@ -720,6 +720,37 @@ export const Services: React.FC<ServicesProps> = ({
                 </div>
 
                 <div className="pt-5 mt-5 border-t border-[#E5E7EB] space-y-3">
+                  {service.id === 'custom-software' && (
+                    <div className="space-y-1.5 text-xs pb-2 border-b border-[#E5E7EB]/70">
+                      <div className="font-semibold text-slate-500">
+                        Recommended Software &amp; ERP Guides
+                      </div>
+                      <a
+                        href="/blog/cloud-database-migration-spreadsheets-to-sql"
+                        onClick={(e) => {
+                          if (onNavigatePage) {
+                            e.preventDefault();
+                            onNavigatePage('guides', 'blog/cloud-database-migration-spreadsheets-to-sql');
+                          }
+                        }}
+                        className="block text-slate-800 hover:text-[#C81E1E] font-medium transition-colors"
+                      >
+                        Excel to PostgreSQL SQL Migration Guide &rarr;
+                      </a>
+                      <a
+                        href="/services/custom-software-development"
+                        onClick={(e) => {
+                          if (onNavigatePage) {
+                            e.preventDefault();
+                            onNavigatePage('custom-software-development');
+                          }
+                        }}
+                        className="block text-slate-800 hover:text-[#C81E1E] font-medium transition-colors"
+                      >
+                        Custom Software Development Services &rarr;
+                      </a>
+                    </div>
+                  )}
                   {service.id === 'web-dev' && (
                     <div className="space-y-1.5 text-xs pb-2 border-b border-[#E5E7EB]/70">
                       <div className="font-semibold text-slate-500">
@@ -736,6 +767,18 @@ export const Services: React.FC<ServicesProps> = ({
                         className="block text-slate-800 hover:text-[#C81E1E] font-medium transition-colors"
                       >
                         High-Performance Landing Pages: Speed &amp; SEO Structure &rarr;
+                      </a>
+                      <a
+                        href="/services/web-ecommerce-development"
+                        onClick={(e) => {
+                          if (onNavigatePage) {
+                            e.preventDefault();
+                            onNavigatePage('web-ecommerce-development');
+                          }
+                        }}
+                        className="block text-slate-800 hover:text-[#C81E1E] font-medium transition-colors"
+                      >
+                        Web &amp; E-Commerce Development Services &rarr;
                       </a>
                       <a
                         href="/blog/essential-elements-high-converting-b2b-portfolio-website"
@@ -782,18 +825,18 @@ export const Services: React.FC<ServicesProps> = ({
             ))}
           </div>
 
-          {/* 04 · Web, SEO & Hardware Repair Engineering Guides (Direct Internal Links) */}
+          {/* 04 · Web, Database & Export SEO Engineering Guides (Direct Internal Links) */}
           <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 sm:p-8 text-left space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-[#E5E7EB]">
               <div className="space-y-1">
                 <p className="text-xs font-semibold text-[#C81E1E]">
-                  04 · Engineering &amp; Repair Field Notes
+                  04 · Engineering &amp; Export Field Notes
                 </p>
                 <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
-                  Web Architecture, Export SEO &amp; Hardware Repair Guides
+                  Web Architecture, Database Migration &amp; Export SEO Guides
                 </h3>
                 <p className="text-xs sm:text-sm text-slate-600">
-                  Read practical implementation playbooks written by our web engineers and Sialkot lab technicians.
+                  Practical implementation playbooks written by Evonix Technologies software engineers for Sialkot &amp; UAE teams.
                 </p>
               </div>
               <a
@@ -832,6 +875,44 @@ export const Services: React.FC<ServicesProps> = ({
               </a>
 
               <a
+                href="/blog/cloud-database-migration-spreadsheets-to-sql"
+                onClick={(e) => {
+                  if (onNavigatePage) {
+                    e.preventDefault();
+                    onNavigatePage('guides', 'blog/cloud-database-migration-spreadsheets-to-sql');
+                  }
+                }}
+                className="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors block space-y-1.5"
+              >
+                <span className="font-mono text-[11px] text-[#C81E1E]">Custom Software &amp; SQL</span>
+                <h4 className="text-sm font-semibold text-slate-900 leading-snug">
+                  Migrating Legacy Excel Workflows to SQL &amp; PostgreSQL
+                </h4>
+                <p className="text-xs text-slate-600">
+                  Normalized export orders, karigar ledgers, and checksum verification without downtime.
+                </p>
+              </a>
+
+              <a
+                href="/sialkot-industrial-export-erp"
+                onClick={(e) => {
+                  if (onNavigatePage) {
+                    e.preventDefault();
+                    onNavigatePage('topical-cluster', 'sialkot-industrial-export-erp');
+                  }
+                }}
+                className="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors block space-y-1.5"
+              >
+                <span className="font-mono text-[11px] text-[#C81E1E]">Export ERP</span>
+                <h4 className="text-sm font-semibold text-slate-900 leading-snug">
+                  Sialkot Industrial Export ERP: Surgical, Leather &amp; WeBOC
+                </h4>
+                <p className="text-xs text-slate-600">
+                  Steel-lot traceability, karigar piece-rate payroll, and automated WeBOC packing lists.
+                </p>
+              </a>
+
+              <a
                 href="/blog/essential-elements-high-converting-b2b-portfolio-website"
                 onClick={(e) => {
                   if (onNavigatePage) {
@@ -866,44 +947,6 @@ export const Services: React.FC<ServicesProps> = ({
                 </h4>
                 <p className="text-xs text-slate-600">
                   How Sialkot manufacturers win high-intent buyers in the US and Europe.
-                </p>
-              </a>
-
-              <a
-                href="/blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories"
-                onClick={(e) => {
-                  if (onNavigatePage) {
-                    e.preventDefault();
-                    onNavigatePage('guides', 'blog/heavy-duty-laser-printer-repair-daska-road-sialkot-factories');
-                  }
-                }}
-                className="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors block space-y-1.5"
-              >
-                <span className="font-mono text-[11px] text-[#C81E1E]">IT Hardware Repair</span>
-                <h4 className="text-sm font-semibold text-slate-900 leading-snug">
-                  Heavy-Duty Laser Printer Fuser Repair on Daska Road, Sialkot
-                </h4>
-                <p className="text-xs text-slate-600">
-                  Prevent industrial dust fuser jams and paper feed errors in busy factories.
-                </p>
-              </a>
-
-              <a
-                href="/blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot"
-                onClick={(e) => {
-                  if (onNavigatePage) {
-                    e.preventDefault();
-                    onNavigatePage('guides', 'blog/dell-latitude-hp-elitebook-type-c-charging-repair-sialkot');
-                  }
-                }}
-                className="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors block space-y-1.5"
-              >
-                <span className="font-mono text-[11px] text-[#C81E1E]">IT Hardware Repair</span>
-                <h4 className="text-sm font-semibold text-slate-900 leading-snug">
-                  Dell Latitude &amp; HP EliteBook Type-C Charging IC Repair
-                </h4>
-                <p className="text-xs text-slate-600">
-                  Bench diagnostic and motherboard micro-soldering steps for USB-C power faults.
                 </p>
               </a>
             </div>
@@ -1057,7 +1100,7 @@ export const Services: React.FC<ServicesProps> = ({
                     </span>
                   </div>
 
-                  <div className="w-full h-2 bg-white border border-[#E5E7EB] rounded-full overflow-hidden">
+                  <div className="w-full h-2 bg-white border border-[#E5E7EB] rounded-md overflow-hidden">
                     <div
                       className="h-full bg-[#C81E1E] transition-all duration-300"
                       style={{ width: `${readinessScore}%` }}

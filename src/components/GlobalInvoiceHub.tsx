@@ -193,7 +193,7 @@ export const GlobalInvoiceHub: React.FC = () => {
   // Editable Banking Details & Toggle
   const [showBankDetails, setShowBankDetails] = useState<boolean>(true);
   const [bankName, setBankName] = useState('Meezan Bank Ltd / Standard Chartered Sialkot');
-  const [accountTitle, setAccountTitle] = useState('evonix technologies Sialkot');
+  const [accountTitle, setAccountTitle] = useState('Evonix Technologies Sialkot');
   const [iban, setIban] = useState('PK36MEZN00001004582910');
   const [swiftBic, setSwiftBic] = useState('MEZNPKKA');
 
@@ -526,7 +526,7 @@ export const GlobalInvoiceHub: React.FC = () => {
 
     setShowBankDetails(true);
     setBankName('Meezan Bank Ltd / Standard Chartered Sialkot');
-    setAccountTitle('evonix technologies Sialkot');
+    setAccountTitle('Evonix Technologies Sialkot');
     setIban('PK36MEZN00001004582910');
     setSwiftBic('MEZNPKKA');
 
@@ -843,7 +843,7 @@ export const GlobalInvoiceHub: React.FC = () => {
       `*Bank / IBAN:* ${bankName} | ${iban}\n` +
       `*Issued By:* ${brandName} (${signatoryName})\n` +
       `----------------------------------------\n` +
-      `Official commercial invoice generated via EVONIX Commercial Invoicing Studio. Print/PDF copy available.`;
+      `Official commercial invoice generated via Evonix Technologies Commercial Invoicing Studio. Print/PDF copy available.`;
 
     const encoded = encodeURIComponent(msg);
     const url = `https://wa.me/?text=${encoded}`;
@@ -1883,7 +1883,7 @@ export const GlobalInvoiceHub: React.FC = () => {
                     useOfficialLogo ? 'bg-red-600 text-white border-red-600' : 'bg-white text-slate-700 border-slate-200'
                   }`}
                 >
-                  evonix Official Logo
+                  Evonix Technologies Official Logo
                 </button>
                 <button
                   type="button"

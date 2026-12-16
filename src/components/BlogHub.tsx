@@ -1,5 +1,5 @@
 import React, { useState, useMemo, useEffect } from 'react';
-import { Search, BookOpen, Clock, Calendar, ArrowRight, Sparkles, Filter, CheckCircle2, ChevronRight, Barcode, Wrench, ExternalLink, Laptop } from 'lucide-react';
+import { Search, BookOpen, Clock, ArrowRight, Filter, Barcode, ExternalLink, Laptop } from 'lucide-react';
 import { ALL_BLOGS, B2B_BLOGS, HARDWARE_STORE_BLOGS, B2B_BLOG_CATEGORIES, STORE_BLOG_CATEGORIES, BlogCategory, BlogPost } from '../data/blogs';
 import { SectionId, NavPageId } from '../types';
 import { BlogReaderModal } from './BlogReaderModal';
@@ -151,12 +151,12 @@ export const BlogHub: React.FC<BlogHubProps> = ({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6 text-left">
           <div className="max-w-2xl space-y-3 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-50 border border-red-200 text-red-700 text-xs font-semibold">
               <EvonixMark className="w-3.5 h-3.5" />
               <span>
                 {isStore
-                  ? 'official evonix hardware store knowledge hub'
-                  : 'official evonix b2b software & engineering knowledge hub'}
+                  ? 'Evonix Technologies Hardware Store Knowledge Hub'
+                  : 'Evonix Technologies B2B Software & Engineering Hub'}
               </span>
             </div>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1E1E1E] tracking-tight text-left">
@@ -167,42 +167,53 @@ export const BlogHub: React.FC<BlogHubProps> = ({
             <p className="text-sm sm:text-base text-slate-600 leading-[1.55] font-sans text-left">
               {isStore
                 ? 'Step-by-step bench diagnostics from our Sialkot hardware lab. Covering motherboard chip repair, laser fusers, thermal receipt printers, and power sequencing.'
-                : 'Written by evonix engineers with 20+ years Dubai enterprise experience. Covering custom software architecture, offline-first POS systems, export portals, and modern cloud engineering.'}
+                : 'Written by Evonix Technologies engineers in Sialkot with 20+ years of UAE enterprise experience. Covering custom software architecture, offline-first POS systems, export portals, and cloud databases.'}
             </p>
             {!isStore && (
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold">
                 <a
-                  href="/services/software-pos"
+                  href="/services/erp-pos-software"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateSection('services', 'software-pos');
+                    onNavigateSection('erp-pos-software');
                   }}
                   className="text-[#C81E1E] hover:underline inline-flex items-center gap-1"
                 >
-                  <span>POS Software Pricing</span>
+                  <span>ERP &amp; POS Software</span>
                   <ArrowRight className="w-3 h-3" />
                 </a>
                 <span className="text-slate-300" aria-hidden="true">|</span>
                 <a
-                  href="/services"
+                  href="/services/custom-software-development"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateSection('services');
+                    onNavigateSection('custom-software-development');
                   }}
                   className="text-slate-800 hover:text-[#C81E1E] hover:underline inline-flex items-center gap-1"
                 >
-                  <span>Software Development Services</span>
+                  <span>Custom Software Development</span>
                 </a>
                 <span className="text-slate-300" aria-hidden="true">|</span>
                 <a
-                  href="/sialkot-export-erp"
+                  href="/services/web-ecommerce-development"
                   onClick={(e) => {
                     e.preventDefault();
-                    onNavigateSection('sialkot-export-erp');
+                    onNavigateSection('web-ecommerce-development');
                   }}
                   className="text-slate-800 hover:text-[#C81E1E] hover:underline inline-flex items-center gap-1"
                 >
-                  <span>Sialkot Export ERP</span>
+                  <span>Web &amp; E-Commerce Development</span>
+                </a>
+                <span className="text-slate-300" aria-hidden="true">|</span>
+                <a
+                  href="/sialkot-industrial-export-erp"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavigateSection('sialkot-industrial-export-erp');
+                  }}
+                  className="text-slate-800 hover:text-[#C81E1E] hover:underline inline-flex items-center gap-1"
+                >
+                  <span>Sialkot Industrial Export ERP</span>
                 </a>
               </div>
             )}
@@ -255,7 +266,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                   Looking for Laptop, Printer &amp; Motherboard Repair Guides?
                 </h3>
                 <p className="text-xs text-slate-600 leading-[1.55] text-left">
-                  All 20 hardware diagnostic and bench repair articles are hosted on our dedicated Hardware Store.
+                  All hardware diagnostic and bench repair articles are hosted on our dedicated Hardware Store.
                 </p>
               </div>
             </div>
@@ -322,7 +333,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
               >
                 <span>{cat.label}</span>
                 <span
-                  className={`text-[11px] font-mono px-2 py-0.5 rounded-full ${
+                  className={`text-[11px] font-mono px-2 py-0.5 rounded-md ${
                     isActive
                       ? 'bg-red-700 text-white'
                       : 'bg-slate-100 text-slate-600'
@@ -377,7 +388,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                 <span className="text-[10px] font-bold tracking-widest uppercase text-red-400">
                   Featured Sialkot Exporter Tool
                 </span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                   Zero Database
                 </span>
               </div>
@@ -399,43 +410,6 @@ export const BlogHub: React.FC<BlogHubProps> = ({
             className="whitespace-nowrap px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-xs sm:text-sm shadow-md shadow-red-600/30 hover:shadow-red-600/50 transition-all flex items-center gap-2 cursor-pointer flex-shrink-0"
           >
             <span>Open Barcode Studio</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
-        </div>
-
-        {/* Trending AI Research Guide Banner */}
-        <div className="mb-8 p-6 rounded-[28px] bg-gradient-to-r from-teal-950 via-slate-900 to-slate-950 text-white flex flex-col sm:flex-row items-center justify-between gap-6 border border-teal-500/40 shadow-sm text-left">
-          <div className="flex items-start gap-4 text-left">
-            <div className="w-12 h-12 rounded-xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center flex-shrink-0 text-teal-400">
-              <Sparkles className="w-6 h-6" />
-            </div>
-            <div className="space-y-1 text-left">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold tracking-widest uppercase text-teal-400">
-                  Trending Guide &bull; +406% Search Volume
-                </span>
-                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
-                  Interactive AI Tool
-                </span>
-              </div>
-              <h3 className="text-base sm:text-lg font-bold text-white text-left">
-                Tools Required for Artificial Intelligence: 10 Best AI Tools Name for Travel Itinerary
-              </h3>
-              <p className="text-xs text-slate-300 leading-[1.55] max-w-xl text-left">
-                Expert tested list for travel planning, flight price prediction, vacation schedules, plus free day-by-day itinerary generator.
-              </p>
-            </div>
-          </div>
-          {/* Single Primary Action */}
-          <a
-            href="/ai-tools-name-for-travel-itinerary"
-            onClick={(e) => {
-              e.preventDefault();
-              onNavigateSection('ai-travel-tools');
-            }}
-            className="whitespace-nowrap px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs sm:text-sm shadow-md transition-all flex items-center gap-2 cursor-pointer flex-shrink-0"
-          >
-            <span>Read AI Guide</span>
             <ArrowRight className="w-4 h-4" />
           </a>
         </div>
@@ -491,7 +465,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                       />
                       <div className="absolute top-3 left-3">
-                        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-full bg-slate-900/80 backdrop-blur-xs text-white shadow-xs">
+                        <span className="inline-flex items-center gap-1.5 text-[10px] font-bold px-2.5 py-1 rounded-md bg-slate-900/80 backdrop-blur-xs text-white shadow-xs">
                           <span
                             className={`w-1.5 h-1.5 rounded-full ${
                               blog.category === 'web-graphics'

@@ -41,7 +41,7 @@ export const ORGANIZATION_SCHEMA = {
   priceRange: 'PKR 50000 - PKR 1500000',
   currenciesAccepted: 'PKR, USD, AED, EUR',
   paymentAccepted: 'Bank Transfer, Wire, Credit Card, Raast',
-  hasMap: 'https://maps.google.com/?q=evonix+technologies+Kotli+Behram+Sialkot',
+  hasMap: 'https://maps.google.com/?q=Evonix+Technologies+Kotli+Behram+Sialkot',
   address: {
     '@type': 'PostalAddress',
     streetAddress: 'Kotli Behram',
@@ -65,15 +65,17 @@ export const ORGANIZATION_SCHEMA = {
   ],
   areaServed: [
     { '@type': 'City', name: 'Sialkot' },
+    { '@type': 'City', name: 'Daska' },
+    { '@type': 'City', name: 'Sambrial' },
+    { '@type': 'City', name: 'Wazirabad' },
     { '@type': 'AdministrativeArea', name: 'Kotli Behram Sialkot' },
     { '@type': 'AdministrativeArea', name: 'Sialkot Cantt' },
     { '@type': 'AdministrativeArea', name: 'Paris Road Sialkot' },
-    { '@type': 'AdministrativeArea', name: 'Daska Road Sialkot' },
-    { '@type': 'AdministrativeArea', name: 'Sambrial' },
     { '@type': 'AdministrativeArea', name: 'Small Industrial Estate Sialkot' },
-    { '@type': 'AdministrativeArea', name: 'Wazirabad' },
     { '@type': 'Country', name: 'Pakistan' },
     { '@type': 'Country', name: 'United Arab Emirates' },
+    { '@type': 'Country', name: 'United Kingdom' },
+    { '@type': 'Country', name: 'United States' },
   ],
   knowsAbout: [
     'Enterprise Software Engineering',
@@ -88,10 +90,10 @@ export const ORGANIZATION_SCHEMA = {
     'https://www.linkedin.com/company/evonix-technologies',
     'https://www.facebook.com/profile.php?id=61595290703138',
     'https://www.instagram.com/evonixtechnologies',
-    'https://maps.google.com/?q=evonix+technologies+Kotli+Behram+Sialkot',
+    'https://maps.google.com/?q=Evonix+Technologies+Kotli+Behram+Sialkot',
   ],
   description:
-    'Premier B2B enterprise software engineering agency and cloud consultancy in Sialkot, delivering high-performance custom web applications, industrial ERP systems, and private AI automation backed by 20+ years Dubai international experience.',
+    'Software house in Sialkot, Pakistan building custom enterprise software, Evonix Hisaab Pro ERP/POS systems, industrial export ERPs, and high-performance web applications for Pakistan, UAE, UK, and USA.',
 };
 
 export const SITE_NAVIGATION_SCHEMA = {
@@ -99,16 +101,16 @@ export const SITE_NAVIGATION_SCHEMA = {
   '@id': `${BASE_URL}/#site-navigation`,
   name: [
     'Software Services',
-    'POS Software Pricing',
-    'Sialkot Export ERP',
+    'ERP & POS Software',
+    'Sialkot Industrial Export ERP',
     'Free Business Tools',
     'Retail & Tech Guides',
     'Client Portfolio',
   ],
   url: [
     `${BASE_URL}/services`,
-    `${BASE_URL}/services/software-pos`,
-    `${BASE_URL}/sialkot-export-erp`,
+    `${BASE_URL}/services/erp-pos-software`,
+    `${BASE_URL}/sialkot-industrial-export-erp`,
     `${BASE_URL}/tools`,
     `${BASE_URL}/guides`,
     `${BASE_URL}/portfolio`,
@@ -167,7 +169,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     serviceType: 'Web Development & UI/UX Engineering',
     category: 'Software Development',
     description:
-      'High-conversion B2B export websites, React + Vite single-page applications, and multi-currency e-commerce portals built with Dubai engineering standards for Sialkot surgical, leather, and sports manufacturers.',
+      'High-conversion B2B export websites, React + Vite single-page applications, and multi-currency e-commerce portals built with enterprise engineering standards for Sialkot surgical, leather, and sports manufacturers.',
     provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: { '@type': 'City', name: 'Sialkot' },
     termsOfService: `${BASE_URL}/terms-and-conditions`,
@@ -214,7 +216,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     serviceType: 'Enterprise Software Development & Systems Architecture',
     category: 'Enterprise Software',
     description:
-      'High-throughput distributed systems, event-driven microservices, sub-second latency transactional databases, and resilient API gateways engineered to Dubai standards.',
+      'High-throughput distributed systems, event-driven microservices, sub-second latency transactional databases, and resilient API gateways engineered for mission-critical reliability.',
     provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: [
       { '@type': 'AdministrativeArea', name: 'Paris Road Sialkot' },
@@ -277,7 +279,7 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
     serviceType: 'IT Consultancy & Strategic Infrastructure Planning',
     category: 'IT Consulting',
     description:
-      'Executive IT consultancy for Sialkot export manufacturing factories (surgical, sports goods, leather). Strategic enterprise architecture, WeBOC customs network hardening, high-availability SD-WAN dual-fiber failover, and digital automation built to Dubai standards.',
+      'Executive IT consultancy for Sialkot export manufacturing factories (surgical, sports goods, leather). Strategic enterprise architecture, WeBOC customs network hardening, high-availability SD-WAN dual-fiber failover, and digital automation built for international compliance.',
     provider: { '@id': `${BASE_URL}/#organization` },
     areaServed: [
       { '@type': 'City', name: 'Sialkot' },
@@ -338,53 +340,53 @@ export const FAQ_PAGE_SCHEMA = {
   mainEntity: [
     {
       '@type': 'Question',
-      name: 'What IT consultancy and hardware maintenance services does evonix provide in Sialkot?',
+      name: 'What software, ERP, and IT services does Evonix Technologies provide in Sialkot?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'evonix provides enterprise web engineering, custom retail POS software, factory IT infrastructure AMC contracts, WeBOC customs networking, and chip-level motherboard, laptop, and thermal printer repair backed by 20+ years of Dubai international experience.',
+        text: 'Evonix Technologies provides custom enterprise software, offline-first POS and ERP systems, B2B web engineering, factory IT infrastructure AMC contracts, WeBOC customs networking, and precision hardware repair from Kotli Behram, Sialkot.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Where is evonix located in Sialkot, and do you offer doorstep on-site visits?',
+      name: 'Where is Evonix Technologies located in Sialkot, and do you offer on-site visits?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Our diagnostic lab desk is located at Kotli Behram, Paris Road and Cantt Hub, Sialkot. We offer 15-minute to 60-minute doorstep dispatch across Sialkot City, Daska Road, Small Industrial Estate, Sambrial Dry Port, and Wazirabad.',
+        text: 'Our software house and engineering lab is located at Kotli Behram, Sialkot. We offer on-site ERP deployment and IT support across Sialkot City, Daska, Small Industrial Estate, Sambrial Dry Port, and Wazirabad.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Can evonix repair laptop motherboards and thermal receipt printers at the chip level?',
+      name: 'Can Evonix Technologies repair laptop motherboards and thermal receipt printers at the chip level?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, our certified hardware laboratory features stereo microscopes, DC bench power supplies, thermal infrared cameras, and precision SMD micro-soldering stations for component-level repair of blown MOSFETs, shorted capacitors, charging ICs, thermal printheads, and auto-cutters.',
+        text: 'Yes, our hardware laboratory features stereo microscopes, DC bench power supplies, thermal infrared cameras, and precision SMD micro-soldering stations for component-level repair of blown MOSFETs, shorted capacitors, charging ICs, thermal printheads, and auto-cutters.',
       },
     },
     {
       '@type': 'Question',
-      name: 'Does evonix develop custom export ERP and retail POS software?',
+      name: 'Does Evonix Technologies develop custom export ERP and retail POS software?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Yes, evonix engineers custom offline-first POS systems, multilingual export trade portals, barcode inventory engines, and automated billing software tailored for Sialkot surgical, sportswear, leather, and retail businesses.',
+        text: 'Yes, Evonix Technologies engineers custom offline-first POS systems, multilingual export trade portals, barcode inventory engines, and automated billing software tailored for Sialkot surgical, sportswear, leather, and retail businesses.',
       },
     },
     {
       '@type': 'Question',
-      name: 'How can I request a free quote or book a technical consultation with evonix?',
+      name: 'How can I request a free quote or book a demo with Evonix Technologies?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'You can request a free consultation directly through our website with GPS area detection, generate a tracking reference number, or message our engineering desk via WhatsApp at +92 326 324 0002.',
+        text: 'You can request a free demo or quote directly through our website or message our engineering desk via WhatsApp at +92 326 324 0002.',
       },
     },
   ],
 };
 
 /**
- * FAQPage JSON-LD for Evonix Hisaab Pro Offline Retail & Business POS (/services/software-pos & /services)
+ * FAQPage JSON-LD for Evonix Hisaab Pro Offline Retail & Business POS (/services/erp-pos-software & /services)
  */
 export const HISAAB_PRO_FAQ_SCHEMA = {
   '@type': 'FAQPage',
-  '@id': `${BASE_URL}/services/software-pos#faq`,
+  '@id': `${BASE_URL}/services/erp-pos-software#faq`,
   mainEntity: [
     {
       '@type': 'Question',
@@ -477,31 +479,6 @@ export const DEFAULT_SHIPPING_DETAILS = {
   },
 };
 
-export const DEFAULT_PRODUCT_AGGREGATE_RATING = {
-  '@type': 'AggregateRating',
-  ratingValue: '4.9',
-  reviewCount: '148',
-  bestRating: '5',
-  worstRating: '1',
-};
-
-export const DEFAULT_PRODUCT_REVIEW = [
-  {
-    '@type': 'Review',
-    author: {
-      '@type': 'Person',
-      name: 'Tariq Mahmood',
-    },
-    datePublished: '2025-10-15',
-    reviewBody: 'Genuine commercial quality hardware with fast on-site delivery in Sialkot. Tested before payment.',
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: '5',
-      bestRating: '5',
-    },
-  },
-];
-
 /**
  * Individual Schema.org Product objects for /shop and Google Merchant / Product snippets
  */
@@ -509,7 +486,7 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
   {
     '@type': 'Product',
     '@id': `${BASE_URL}/shop#pos-dual-screen-15`,
-    name: 'evonix All-in-One Dual-Screen Capacitive Touch POS Terminal (15.6" + 11.6")',
+    name: 'Evonix Technologies All-in-One Dual-Screen Capacitive Touch POS Terminal (15.6" + 11.6")',
     image: DEFAULT_OG_IMAGE,
     description:
       'Heavy-duty industrial capacitive touch POS terminal for Sialkot supermarkets, pharmacies, and restaurants. Intel Core i5 processor, 8GB DDR4 RAM, 128GB High-Speed SSD with customer-facing display.',
@@ -519,10 +496,8 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
     gtin: '8907452290001',
     brand: {
       '@type': 'Brand',
-      name: 'evonix',
+      name: 'Evonix Technologies',
     },
-    aggregateRating: DEFAULT_PRODUCT_AGGREGATE_RATING,
-    review: DEFAULT_PRODUCT_REVIEW,
     offers: {
       '@type': 'Offer',
       url: `${BASE_URL}/shop`,
@@ -541,7 +516,7 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
   {
     '@type': 'Product',
     '@id': `${BASE_URL}/shop#thermal-printer-80mm`,
-    name: 'evonix Commercial 80mm High-Speed Thermal Receipt Printer with Auto-Cutter',
+    name: 'Evonix Technologies Commercial 80mm High-Speed Thermal Receipt Printer with Auto-Cutter',
     image: DEFAULT_OG_IMAGE,
     description:
       'High-speed 260mm/s commercial 80mm thermal receipt printer with Japanese auto-cutter mechanism. USB + LAN + Cash Drawer interface, fully compatible with all retail POS software in Sialkot.',
@@ -551,10 +526,8 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
     gtin: '8907452290002',
     brand: {
       '@type': 'Brand',
-      name: 'evonix',
+      name: 'Evonix Technologies',
     },
-    aggregateRating: DEFAULT_PRODUCT_AGGREGATE_RATING,
-    review: DEFAULT_PRODUCT_REVIEW,
     offers: {
       '@type': 'Offer',
       url: `${BASE_URL}/shop`,
@@ -572,7 +545,7 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
   {
     '@type': 'Product',
     '@id': `${BASE_URL}/shop#barcode-scanner-2d`,
-    name: 'evonix Omnidirectional 2D & 1D Desktop Hands-Free Barcode Scanner',
+    name: 'Evonix Technologies Omnidirectional 2D & 1D Desktop Hands-Free Barcode Scanner',
     image: DEFAULT_OG_IMAGE,
     description:
       'High-precision optical CMOS desktop barcode scanner. Instant recognition of crumpled, damaged, or phone-screen QR codes and 1D retail barcodes. Plug-and-play USB for Sialkot shops.',
@@ -582,10 +555,8 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
     gtin: '8907452290003',
     brand: {
       '@type': 'Brand',
-      name: 'evonix',
+      name: 'Evonix Technologies',
     },
-    aggregateRating: DEFAULT_PRODUCT_AGGREGATE_RATING,
-    review: DEFAULT_PRODUCT_REVIEW,
     offers: {
       '@type': 'Offer',
       url: `${BASE_URL}/shop`,
@@ -615,8 +586,6 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
       '@type': 'Brand',
       name: 'Dell / HP',
     },
-    aggregateRating: DEFAULT_PRODUCT_AGGREGATE_RATING,
-    review: DEFAULT_PRODUCT_REVIEW,
     offers: {
       '@type': 'Offer',
       url: `${BASE_URL}/shop`,
@@ -638,35 +607,34 @@ export const INDIVIDUAL_PRODUCTS_SCHEMAS = [
  */
 export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   home: {
-    title: 'Evonix Technologies | Custom Software, ERP/POS & Web Development Company',
+    title: 'Software House in Sialkot | ERP, POS & Web | Evonix',
     description:
-      'Official site of Evonix Technologies. We build custom web & e-commerce platforms, Evonix Hisaab Pro ERP/POS, and AI business automation for UAE, UK, USA & Pakistan.',
-    ogTitle: 'Evonix Technologies | Custom Software, ERP/POS & Web Development Company',
+      'Software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS and websites for Pakistan, UAE & UK. Get a free demo.',
+    ogTitle: 'Software House in Sialkot | ERP, POS & Web | Evonix',
     ogDescription:
-      'Official site of Evonix Technologies. We build custom web & e-commerce platforms, Evonix Hisaab Pro ERP/POS, and AI business automation for UAE, UK, USA & Pakistan.',
+      'Software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS and websites for Pakistan, UAE & UK. Get a free demo.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     canonicalUrl: `${BASE_URL}/`,
     keywords: [
+      'software house in Sialkot',
       'enterprise software Sialkot',
       'B2B software engineering',
       'custom ERP software Sialkot',
+      'POS software Sialkot',
       'AI solutions Sialkot',
-      'cloud architecture Sialkot',
-      'software house in Sialkot',
       'export manufacturing ERP',
-      'Dubai software expertise',
       'Evonix Technologies',
     ],
   },
 
   products: {
-    title: 'Our Products — 45 Offline ERP, POS & Business Systems | Evonix',
+    title: 'Our Products — 7 Industry Editions in 45 Configs | Evonix',
     description:
-      'Browse 45 ready-to-deploy offline-first ERP, POS, healthcare, e-commerce, education, and business software systems by Evonix Technologies. Start a 15-day free trial.',
-    ogTitle: 'Our Products — 45 Offline ERP, POS & Business Systems | Evonix',
+      'Browse 7 industry editions available in 45 offline-first ERP, POS, healthcare, e-commerce, education & business software configurations by Evonix Technologies.',
+    ogTitle: 'Our Products — 7 Industry Editions in 45 Configs | Evonix',
     ogDescription:
-      'From retail shops and pharmacies to export factories and e-commerce stores — browse 45 offline-first ERP, POS, and management systems with a 15-day free trial.',
+      'From retail shops and pharmacies to export factories and e-commerce stores — browse 7 industry editions in 45 offline-first configurations with a 15-day free trial.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     canonicalUrl: `${BASE_URL}/products`,
@@ -746,22 +714,21 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   about: {
-    title: 'About Evonix Technologies | Dubai Heritage',
+    title: 'About Evonix Technologies | Software House in Sialkot',
     description:
-      'Evonix Technologies brings 20+ years of UAE IT consultancy, custom software engineering, and hardware lab testing to Sialkot businesses.',
-    ogTitle: 'About Evonix Technologies | Dubai Heritage',
+      'Learn about Evonix Technologies—a software house in Sialkot building custom software, Evonix Hisaab Pro ERP/POS, and web platforms for Pakistan, UAE & UK.',
+    ogTitle: 'About Evonix Technologies | Software House in Sialkot',
     ogDescription:
-      'Two decades of UAE enterprise IT engineering now operating in Sialkot. Meet our leadership and diagnostic engineering desk.',
+      'Evonix Technologies is a Sialkot software engineering headquarters serving enterprises across Pakistan, the UAE, and the UK.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     canonicalUrl: `${BASE_URL}/about`,
     keywords: [
       'about Evonix Technologies',
+      'software house in Sialkot',
       'IT consultancy Sialkot',
-      'industrial hardware maintenance Sialkot',
+      'industrial ERP Sialkot',
       'IT company in Sialkot profile',
-      'Dubai IT experience in Pakistan',
-      'IT leadership Sialkot',
     ],
   },
 
@@ -917,7 +884,7 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   tools: {
     title: 'Free Business Tools & Calculators | Evonix',
     description:
-      'Access 28 free browser calculators for e-commerce margins, marketplace fees, export CBM freight, HS duties, and commercial invoicing.',
+      'Access 27 free browser calculators for e-commerce margins, marketplace fees, export CBM freight, HS duties, and commercial invoicing.',
     ogTitle: 'Free Business Tools & Calculators | Evonix',
     ogDescription:
       'Zero-database browser calculators for international exporters, e-commerce sellers, freelancers, and retail shops.',
@@ -1001,23 +968,6 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
-  'ai-travel-tools': {
-    title: '10 Best AI Travel Tools [2026] | Evonix',
-    description:
-      'Compare the 10 best AI travel planning tools in 2026 for flight fare alerts, automated hotel routing, and free day-by-day trip schedules.',
-    ogTitle: '10 Best AI Travel Tools [2026] | Evonix',
-    ogDescription:
-      'Top 10 AI travel planning platforms for flights, hotels, and custom vacation schedules in 2026.',
-    ogType: 'article',
-    ogImage: DEFAULT_OG_IMAGE,
-    canonicalUrl: `${BASE_URL}/ai-tools-name-for-travel-itinerary`,
-    keywords: [
-      'ai tools for travel itinerary',
-      'best ai tools for travel planning',
-      'ai travel tools',
-    ],
-  },
-
   'ai-trip-planner': {
     title: 'AI Trip Planner & Itinerary | Evonix',
     description:
@@ -1050,7 +1000,7 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     title: 'Doorstep IT Support Sialkot | Evonix',
     description:
       '45-minute on-site IT engineer dispatch across Sialkot, Sambrial, Daska, and Wazirabad for POS counters, servers, and LAN networks.',
-    canonicalUrl: `${STORE_BASE_URL}/services/doorstep-support`,
+    canonicalUrl: `${STORE_BASE_URL}/hardware-repair`,
     ogTitle: 'Doorstep IT Support Sialkot | Evonix',
     ogDescription:
       'On-site IT and POS support across Sialkot with 45-minute field technician arrival.',
@@ -1063,18 +1013,19 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
-  'sialkot-export-erp': {
-    title: 'Sialkot Export ERP Software | Surgical, Sports & Leather Factory Management — Evonix',
+  'sialkot-industrial-export-erp': {
+    title: 'Sialkot Industrial Export ERP Software | Surgical, Sports & Leather — Evonix',
     description:
-      'Offline-first ERP software built for Sialkot manufacturers & exporters. Manage raw material lots, WebOC/customs export docs, batch costing & accounting.',
-    canonicalUrl: `${BASE_URL}/sialkot-export-erp`,
-    ogTitle: 'Sialkot Export ERP Software | Surgical, Sports & Leather Factory Management — Evonix',
+      'Offline-first export ERP software built for Sialkot manufacturers & exporters. Manage steel & leather lots, karigar piece-rate payroll, WeBOC docs & accounting.',
+    canonicalUrl: `${BASE_URL}/sialkot-industrial-export-erp`,
+    ogTitle: 'Sialkot Industrial Export ERP Software | Evonix',
     ogDescription:
-      'Offline-first ERP software built for Sialkot manufacturers & exporters. Manage raw material lots, WebOC/customs export docs, batch costing & accounting.',
+      'Offline-first export ERP software built for Sialkot manufacturers & exporters. Manage raw material lots, WeBOC export docs, batch costing & accounting.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     keywords: [
-      'sialkot export erp',
+      'sialkot industrial export erp',
+      'export erp software sialkot',
       'surgical manufacturing erp sialkot',
       'leather factory erp sialkot',
       'weboc billing software',
@@ -1307,11 +1258,11 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   'etsy-fee-calculator': {
-    title: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix Tools',
+    title: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix',
     description:
       'Calculate $0.20 Etsy listing fees, 6.5% transaction fees, payment processing, 15% or 12% offsite ads ($100 cap), and net profit margins in USD, GBP, EUR, AED, and Payoneer.',
-    canonicalUrl: 'https://tools.evonixtec.com/etsy-fee-calculator',
-    ogTitle: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix Tools',
+    canonicalUrl: `${BASE_URL}/tools/etsy-fee-calculator`,
+    ogTitle: 'Etsy Fee & Profit Calculator (USD, GBP, EUR, AED) | Evonix',
     ogDescription:
       'Compute Etsy seller fees, offsite ad deductions, and multi-currency net profit margins in USD, GBP, EUR, AED, and Payoneer.',
     ogType: 'website',
@@ -1638,10 +1589,10 @@ function generateRouteStructuredData(pageId: NavPageId): object {
 
   const activeOrigin = isStoreHost ? STORE_BASE_URL : BASE_URL;
   const toolUrl = (slug: string) =>
-    slug === 'etsy-trend-finder' || slug === 'etsy-fee-calculator'
-      ? `${TOOLS_BASE_URL}/${slug}`
+    slug === 'etsy-trend-finder'
+      ? `${TOOLS_BASE_URL}/etsy-trend-finder`
       : slug === 'sialkot-export-erp'
-        ? `${BASE_URL}/sialkot-export-erp`
+        ? `${BASE_URL}/sialkot-industrial-export-erp`
         : `${BASE_URL}/tools/${slug}`;
 
   const TOOL_BREADCRUMB_MAP: Partial<Record<NavPageId, { name: string; slug: string }>> = {
@@ -1690,7 +1641,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
   } else if (pageId === 'shop') {
     breadcrumbItems.push({ name: 'IT Hardware & POS Shop', url: `${activeOrigin}/shop` });
   } else if (pageId === 'about') {
-    breadcrumbItems.push({ name: 'About evonix & Dubai Heritage', url: `${BASE_URL}/about` });
+    breadcrumbItems.push({ name: 'About Evonix Technologies', url: `${BASE_URL}/about` });
   } else if (pageId === 'guides') {
     breadcrumbItems.push({ name: 'Tech Blogs & Guides', url: `${BASE_URL}/guides` });
   } else if (pageId === 'contact') {
@@ -1702,21 +1653,18 @@ function generateRouteStructuredData(pageId: NavPageId): object {
   } else if (pageId === 'sialkot-pos-hardware') {
     breadcrumbItems.push({ name: 'Locations', url: `${BASE_URL}/locations` });
     breadcrumbItems.push({ name: 'Sialkot POS Hardware', url: `${BASE_URL}/locations/sialkot/pos-hardware` });
-  } else if (pageId === 'sialkot-export-erp') {
+  } else if (pageId === 'sialkot-industrial-export-erp') {
     breadcrumbItems.push({ name: 'Services', url: `${BASE_URL}/services` });
-    breadcrumbItems.push({ name: 'Sialkot Export ERP', url: `${BASE_URL}/sialkot-export-erp` });
+    breadcrumbItems.push({ name: 'Sialkot Industrial Export ERP', url: `${BASE_URL}/sialkot-industrial-export-erp` });
   } else if (pageId === 'guidelines') {
     breadcrumbItems.push({ name: 'Guides', url: `${BASE_URL}/guides` });
     breadcrumbItems.push({ name: 'IT Guidelines', url: `${BASE_URL}/guidelines` });
   } else if (pageId === 'installation-guide') {
     breadcrumbItems.push({ name: 'Guides', url: `${BASE_URL}/guides` });
     breadcrumbItems.push({ name: 'Installation Guide', url: `${BASE_URL}/installation-guide` });
-  } else if (pageId === 'ai-travel-tools') {
-    breadcrumbItems.push({ name: 'Guides', url: `${BASE_URL}/guides` });
-    breadcrumbItems.push({ name: 'AI Tools for Travel Itinerary', url: `${BASE_URL}/ai-tools-name-for-travel-itinerary` });
   } else if (pageId === 'doorstep-support') {
     breadcrumbItems.push({ name: 'Hardware & Shop', url: `${activeOrigin}/shop` });
-    breadcrumbItems.push({ name: 'Doorstep Support', url: `${activeOrigin}/services/doorstep-support` });
+    breadcrumbItems.push({ name: 'Hardware Repair', url: `${STORE_BASE_URL}/hardware-repair` });
   } else if (pageId === 'topical-cluster' && typeof window !== 'undefined') {
     const clusterEntry = getTopicalClusterBySlug(window.location.pathname);
     if (clusterEntry) {
@@ -1787,7 +1735,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     graph.push({
       '@type': 'ServiceCatalog',
       '@id': `${BASE_URL}/services#catalog`,
-      name: 'evonix Sialkot IT & Engineering Services Catalog',
+      name: 'Evonix Technologies Sialkot IT & Engineering Services Catalog',
       itemListElement: INDIVIDUAL_SERVICES_SCHEMAS.map((svc) => ({
         '@type': 'Service',
         name: svc.name,
@@ -1806,7 +1754,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     graph.push({
       '@type': 'Store',
       '@id': `${BASE_URL}/shop#store`,
-      name: 'evonix IT Hardware & POS Equipment Shop',
+      name: 'Evonix Technologies IT Hardware & POS Equipment Shop',
       url: `${BASE_URL}/shop`,
       description: meta.description,
       telephone: '+92 326 3240002',
@@ -1844,9 +1792,8 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       breadcrumb: { '@id': `${BASE_URL}/about#breadcrumb` },
       mainEntity: {
         '@type': 'Organization',
-        name: 'evonix technologies',
+        name: 'Evonix Technologies',
         url: `${BASE_URL}/`,
-        foundingLocation: 'Dubai, United Arab Emirates',
         knowsAbout: [
           'High-Availability Cloud Architecture',
           'Chip-Level Motherboard Micro-Soldering',
@@ -1948,8 +1895,8 @@ function generateRouteStructuredData(pageId: NavPageId): object {
   } else if (pageId === 'developer-cost-calculator') {
     graph.push({
       '@type': 'SoftwareApplication',
-      '@id': `${BASE_URL}/hire-dedicated-developer-cost-calculator-pune-india#app`,
-      name: 'Dedicated Developer Cost Calculator - evonix Technologies',
+      '@id': `${BASE_URL}/tools/developer-cost-calculator#app`,
+      name: 'Dedicated Developer Cost Calculator - Evonix Technologies',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: {
@@ -1959,20 +1906,20 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       },
       provider: {
         '@type': 'Organization',
-        name: 'evonix Technologies',
+        name: 'Evonix Technologies',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Sialkot',
           addressCountry: 'PK',
         },
       },
-      breadcrumb: { '@id': `${BASE_URL}/hire-dedicated-developer-cost-calculator-pune-india#breadcrumb` },
+      breadcrumb: { '@id': `${BASE_URL}/tools/developer-cost-calculator#breadcrumb` },
     });
   } else if (pageId === 'ai-visibility-checker') {
     graph.push({
       '@type': 'SoftwareApplication',
-      '@id': `${BASE_URL}/ai-visibility-checker#app`,
-      name: 'Website E-E-A-T & AI Visibility Checker - evonix Technologies',
+      '@id': `${BASE_URL}/tools/ai-visibility-checker#app`,
+      name: 'Website E-E-A-T & AI Visibility Checker - Evonix Technologies',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: {
@@ -1982,72 +1929,20 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       },
       provider: {
         '@type': 'Organization',
-        name: 'evonix Technologies',
+        name: 'Evonix Technologies',
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Sialkot',
           addressCountry: 'PK',
         },
       },
-      breadcrumb: { '@id': `${BASE_URL}/ai-visibility-checker#breadcrumb` },
-    });
-  } else if (pageId === 'ai-travel-tools') {
-    graph.push({
-      '@type': 'Article',
-      '@id': `${BASE_URL}/ai-tools-name-for-travel-itinerary#article`,
-      headline: 'Tools Required for Artificial Intelligence: 10 Best AI Tools Name for Travel',
-      description:
-        'What are the best AI tools for travel planning in 2026? See the top 10 AI tools name, tools required for AI trip planning, flights & vacation planning.',
-      author: {
-        '@type': 'Organization',
-        name: 'evonix technologies',
-      },
-      publisher: { '@id': `${BASE_URL}/#organization` },
-      mainEntityOfPage: `${BASE_URL}/ai-tools-name-for-travel-itinerary`,
-    });
-    graph.push({
-      '@type': 'FAQPage',
-      '@id': `${BASE_URL}/ai-tools-name-for-travel-itinerary#faq`,
-      mainEntity: [
-        {
-          '@type': 'Question',
-          name: 'What are the best AI tools for travel planning in 2026?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The best AI tools for travel planning in 2026 are Evonixtec AI Trip Planner, Kayak AI for flights, Roam Around for vacation planning, and Hopper for price prediction.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What tools are required for artificial intelligence in travel?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'Tools required for artificial intelligence in travel include natural language processing (NLP) models, flight data APIs, hotel booking APIs, and itinerary generation algorithms like ChatGPT-4o and Gemini 2.5.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'What is the best AI tools name for flights?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'The best AI tools name for flights are Kayak AI, Hopper, and Google Flights AI. They help you find the cheapest ai tools for flights tickets.',
-          },
-        },
-        {
-          '@type': 'Question',
-          name: 'How to use AI tools for vacation planning?',
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: 'To use AI tools for vacation planning, enter your destination, travel dates, budget, and interests into a tool like Evonixtec AI Planner. It will generate a complete day-wise vacation plan.',
-          },
-        },
-      ],
+      breadcrumb: { '@id': `${BASE_URL}/tools/ai-visibility-checker#breadcrumb` },
     });
   } else if (pageId === 'ai-trip-planner') {
     graph.push({
       '@type': 'SoftwareApplication',
       '@id': `${BASE_URL}/tools/ai-trip-planner#app`,
-      name: 'Evonixtec AI Trip Planner - Free Day-by-Day Vacation Itinerary Generator',
+      name: 'Evonix Technologies AI Trip Planner - Free Day-by-Day Vacation Itinerary Generator',
       applicationCategory: 'TravelApplication',
       operatingSystem: 'All',
       offers: {
@@ -2057,7 +1952,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       },
       provider: {
         '@type': 'Organization',
-        name: 'evonix Technologies',
+        name: 'Evonix Technologies',
       },
     });
   } else if (pageId === 'custom-software-development') {
@@ -2288,7 +2183,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
             name: 'Do you support businesses in Dubai, Sharjah, Ajman, and Abu Dhabi directly?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. Our leadership brings 20+ years of Dubai corporate IT experience, and our team operates in full GCC business hours (UTC+4) with direct WhatsApp, phone, and Zoom consultations.',
+              text: 'Yes. Our UAE engineering desk operates in full GCC business hours (UTC+4) with direct WhatsApp, phone, and Zoom consultations for businesses across Dubai, Sharjah, Ajman, and Abu Dhabi.',
             },
           },
           {
@@ -2337,7 +2232,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       {
         '@type': 'ItemList',
         '@id': `${pageUrl}#itemlist`,
-        name: 'Evonix Technologies 45 Business Software, ERP & POS Systems',
+        name: 'Evonix Technologies — 7 Industry Editions in 45 Configurations',
         numberOfItems: SOFTWARE_PRODUCTS.length,
         itemListElement: SOFTWARE_PRODUCTS.map((product, idx) => ({
           '@type': 'ListItem',
@@ -2365,6 +2260,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     const clusterEntry = getTopicalClusterBySlug(window.location.pathname);
     if (clusterEntry) {
       const pageUrl = `${BASE_URL}/${clusterEntry.slug}`;
+      const isHisaabPro = clusterEntry.slug === 'evonix-hisaab-pro';
       graph.push(
         {
           '@type': 'WebPage',
@@ -2378,18 +2274,12 @@ function generateRouteStructuredData(pageId: NavPageId): object {
         {
           '@type': 'SoftwareApplication',
           '@id': `${pageUrl}#software`,
-          name: clusterEntry.h1,
+          name: isHisaabPro ? 'Evonix Hisaab Pro' : clusterEntry.h1,
           applicationCategory: 'BusinessApplication',
-          operatingSystem: 'Windows 10, Windows 11, Web',
+          operatingSystem: isHisaabPro ? 'Windows' : 'Windows 10, Windows 11, Web',
           description: clusterEntry.metaDescription,
           url: pageUrl,
           provider: { '@id': `${BASE_URL}/#organization` },
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'USD',
-            description: 'Custom-Configured 15-Day Free Demo & Trial by Evonix Technologies',
-          },
         },
         {
           '@type': 'FAQPage',
@@ -2432,32 +2322,14 @@ export function applyPageSEO(
   let canonicalUrl = overrideCanonicalUrl || meta.canonicalUrl;
   if (typeof window !== 'undefined') {
     const rawSubPath = window.location.pathname.replace(/\/index\.html$/i, '').replace(/\/+$/, '').toLowerCase();
-    if (rawSubPath === '/services/software-pos') {
-      meta.title = 'POS Software Price in Pakistan | Evonix';
-      meta.description =
-        'Offline Windows POS billing, multi-unit stock, digital khata with WhatsApp reminders & daily net profit software for retail shops in Pakistan.';
-      meta.ogTitle = meta.title;
-      meta.ogDescription = meta.description;
-      meta.keywords = [
-        'POS Software Price in Pakistan',
-        'Evonix Hisaab Pro',
-        'offline POS software Pakistan',
-        'Kiryana store ka software',
-        'Pharmacy medical store software Pakistan',
-        'Digital khata WhatsApp reminders',
-        'Garments boutique POS software',
-        'Mobile shop IMEI PTA status software',
-      ];
-    } else {
-      const clusterEntry = getTopicalClusterBySlug(rawSubPath);
-      if (clusterEntry) {
-        meta.title = clusterEntry.metaTitle;
-        meta.description = clusterEntry.metaDescription;
-        meta.ogTitle = clusterEntry.metaTitle;
-        meta.ogDescription = clusterEntry.metaDescription;
-        meta.keywords = [clusterEntry.primaryKeyword, ...clusterEntry.secondaryKeywords];
-        canonicalUrl = `${BASE_URL}/${clusterEntry.slug}`;
-      }
+    const clusterEntry = getTopicalClusterBySlug(rawSubPath);
+    if (clusterEntry) {
+      meta.title = clusterEntry.metaTitle;
+      meta.description = clusterEntry.metaDescription;
+      meta.ogTitle = clusterEntry.metaTitle;
+      meta.ogDescription = clusterEntry.metaDescription;
+      meta.keywords = [clusterEntry.primaryKeyword, ...clusterEntry.secondaryKeywords];
+      canonicalUrl = `${BASE_URL}/${clusterEntry.slug}`;
     }
   }
   if (!overrideCanonicalUrl && typeof window !== 'undefined') {
@@ -2473,13 +2345,21 @@ export function applyPageSEO(
       // Strict self-referencing absolute canonicals for tools.evonixtec.com
       canonicalUrl = `${TOOLS_BASE_URL}${rawPath === '/' ? '' : rawPath}`;
     } else {
-      // Strict self-referencing absolute canonicals for evonixtec.com (main enterprise domain)
+      // Strict self-referencing absolute canonicals for www.evonixtec.com
       if (rawPath === '/locations/wazirabad' || rawPath === '/location/wazirabad') {
         canonicalUrl = `${BASE_URL}/locations/wazirabad`;
       } else if (rawPath === '/locations/sambrial' || rawPath === '/location/sambrial') {
         canonicalUrl = `${BASE_URL}/locations/sambrial`;
-      } else if (rawPath === '/sialkot-export-erp') {
-        canonicalUrl = `${BASE_URL}/sialkot-export-erp`;
+      } else if (rawPath === '/sialkot-export-erp' || rawPath === '/sialkot-industrial-export-erp') {
+        canonicalUrl = `${BASE_URL}/sialkot-industrial-export-erp`;
+      } else if (rawPath === '/services/software-pos' || rawPath === '/pos-software-sialkot') {
+        canonicalUrl = `${BASE_URL}/services/erp-pos-software`;
+      } else if (rawPath === '/services/web-development') {
+        canonicalUrl = `${BASE_URL}/services/web-ecommerce-development`;
+      } else if (rawPath === '/etsy-fee-calculator' || rawPath === '/tools/etsy-fee-calculator') {
+        canonicalUrl = `${BASE_URL}/tools/etsy-fee-calculator`;
+      } else if (rawPath === '/doorstep-support' || rawPath === '/services/doorstep-support') {
+        canonicalUrl = `${STORE_BASE_URL}/hardware-repair`;
       } else if (rawPath === '/guidelines') {
         canonicalUrl = `${BASE_URL}/guidelines`;
       } else if (rawPath === '/factory-network-tester') {
@@ -2520,7 +2400,7 @@ export function applyPageSEO(
   updateMetaTag('property', 'og:description', meta.ogDescription);
   updateMetaTag('property', 'og:url', canonicalUrl);
   updateMetaTag('property', 'og:type', meta.ogType);
-  updateMetaTag('property', 'og:site_name', 'evonix technologies');
+  updateMetaTag('property', 'og:site_name', 'Evonix Technologies');
   updateMetaTag('property', 'og:locale', 'en_PK');
   if (meta.ogImage) {
     updateMetaTag('property', 'og:image', meta.ogImage);
@@ -2540,15 +2420,9 @@ export function applyPageSEO(
   // Canonical URL
   updateCanonicalLink(canonicalUrl);
 
-  // Geo / Local Sialkot meta tags
-  updateMetaTag('name', 'geo.region', 'PK-PB');
-  updateMetaTag('name', 'geo.placename', 'Sialkot');
-  updateMetaTag('name', 'geo.position', '32.4945;74.5229');
-  updateMetaTag('name', 'ICBM', '32.4945, 74.5229');
-
-  // Brand Tagline & Micro-kicker meta
-  updateMetaTag('name', 'tagline', 'Dubai Precision Engineering • Sialkot Tech Hub');
-  updateMetaTag('name', 'author', 'evonix technologies');
+  // Brand Tagline & Author
+  updateMetaTag('name', 'tagline', 'Software House in Sialkot · Enterprise Software, ERP & POS Engineering');
+  updateMetaTag('name', 'author', 'Evonix Technologies');
 
   // Dynamically inject Schema.org JSON-LD @graph for the route
   const structuredData = generateRouteStructuredData(pageId);
@@ -2586,7 +2460,7 @@ export function applyBlogPostSEO(blog: BlogPost) {
   updateMetaTag('property', 'og:description', pageDesc);
   updateMetaTag('property', 'og:url', canonicalUrl);
   updateMetaTag('property', 'og:type', 'article');
-  updateMetaTag('property', 'og:site_name', 'evonix technologies');
+  updateMetaTag('property', 'og:site_name', 'Evonix Technologies');
   updateMetaTag('property', 'og:locale', 'en_PK');
   updateMetaTag('property', 'og:image', DEFAULT_OG_IMAGE);
 
@@ -2614,8 +2488,8 @@ export function applyBlogPostSEO(blog: BlogPost) {
     dateModified: '2026-03-01',
     author: {
       '@type': 'Person',
-      name: blog.author?.name || 'evonix Engineering Lead',
-      jobTitle: blog.author?.role || 'Senior Diagnostic Engineer',
+      name: blog.author?.name || 'Evonix Technologies Engineering Lead',
+      jobTitle: blog.author?.role || 'Senior Software Engineer',
     },
     publisher: { '@id': `${BASE_URL}/#organization` },
     mainEntityOfPage: {

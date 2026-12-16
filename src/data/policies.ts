@@ -32,7 +32,7 @@ export const PRIVACY_POLICY: PolicySection = {
   badge: 'Google Play & GDPR Verified',
   lastUpdated: 'October 2026',
   complianceTags: ['Google Play Developer Policy Compliant', 'GDPR / CCPA Ready', 'COPPA 13+ Certified', 'Zero PII Monetization'],
-  summary: 'At Evonix Technologies (SECP Registered SMC-Pvt Ltd, Sialkot, Pakistan & Dubai IT Heritage), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, Android APKs, Progressive Web Apps (PWAs), and diagnostic tools handle information in full alignment with the Google Play Developer Distribution Agreement, Google Search Quality Standards, and international data protection laws.',
+  summary: 'At Evonix Technologies (SECP Registered SMC-Pvt Ltd, Kotli Behram, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, Android APKs, Progressive Web Apps (PWAs), and diagnostic tools handle information in full alignment with the Google Play Developer Distribution Agreement, Google Search Quality Standards, and international data protection laws.',
   sections: [
     {
       heading: '1. Core Architectural Principle: Zero-Cloud Client-Side Privacy',
@@ -193,7 +193,7 @@ export const REFUND_POLICY: PolicySection = {
   badge: 'Customer Satisfaction Guarantee',
   lastUpdated: 'October 2026',
   complianceTags: ['Google Play Billing Synchronized', '30-Day Hardware Warranty', '7-Day Checking Window', '100% Transparent Terms'],
-  summary: 'At Evonix Technologies, we uphold Dubai-caliber engineering standards and customer satisfaction. This policy provides complete, unambiguous rules regarding refunds and warranties across our Google Play mobile apps, custom software projects, hardware laboratory repairs, and refurbished store products.',
+  summary: 'At Evonix Technologies, we uphold strict engineering standards and customer satisfaction. This policy provides complete, unambiguous rules regarding refunds and warranties across our Google Play mobile apps, custom software projects, hardware laboratory repairs, and refurbished store products.',
   sections: [
     {
       heading: '1. Google Play Store In-App Purchases & Subscriptions',
@@ -308,7 +308,7 @@ export const DISCLAIMER_POLICY: PolicySection = {
     {
       heading: '1. Informational & Educational Estimates Only',
       content: [
-        'All e-commerce profit, processing fee, and payout calculators provided across evonixtec.com and tools.evonixtec.com (including Stripe, Amazon FBA, Amazon FBM, eBay, Temu, Etsy, PayPal, and TikTok Shop tools) are offered exclusively for general informational, planning, and educational purposes.',
+        'All e-commerce profit, processing fee, and payout calculators provided across evonixtec.com (including Stripe, Amazon FBA, Amazon FBM, eBay, Temu, Etsy, PayPal, and TikTok Shop tools) are offered exclusively for general informational, planning, and educational purposes.',
         'Calculations represent mathematical models generated client-side from publicly documented base merchant rates and user-submitted numerical inputs. They are not binding financial commitments.'
       ],
       bulletPoints: [
@@ -320,7 +320,7 @@ export const DISCLAIMER_POLICY: PolicySection = {
     {
       heading: '2. Independent Software Company — Zero Affiliation with Third Parties',
       content: [
-        'Evonix Technologies is an independent software engineering and enterprise IT services company registered with SECP in Sialkot, Pakistan, with international UAE heritage.',
+        'Evonix Technologies is an independent software engineering and enterprise IT services company registered with SECP in Sialkot, Pakistan, serving clients across Pakistan, UAE, UK, and global markets.',
         'We are NOT affiliated, endorsed, sponsored, authorized, or in any way officially connected with Stripe, Inc., Amazon.com, Inc., eBay Inc., Temu (PDD Holdings), PayPal Holdings, Inc., Etsy, Inc., ByteDance / TikTok, or any of their subsidiaries or affiliates.',
         'All product names, brand names, logos, and registered trademarks referenced across our tools belong exclusively to their respective owners. Their use on this website is solely for nominative fair use to describe the platform for which the fee formula is designed.'
       ]

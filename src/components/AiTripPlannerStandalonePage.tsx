@@ -121,23 +121,11 @@ export const AiTripPlannerStandalonePage: React.FC<AiTripPlannerStandalonePagePr
               You also get packing tips and estimated daily costs. It runs 100% in your browser. No sign-up or credit card required.
             </p>
           </div>
-
-          {/* Interlinking Callout to Article */}
-          <div className="pt-2">
-            <button
-              onClick={() => onNavigatePage('ai-travel-tools')}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-850 border border-teal-500/30 text-teal-300 text-xs sm:text-sm font-bold transition-all cursor-pointer"
-            >
-              <BookOpen className="w-4 h-4 text-teal-400" />
-              <span>Read our complete guide: 10 Best AI Tools Name for Travel Itinerary (2026)</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
-          </div>
         </header>
 
         {/* Live Interactive Generator */}
         <section id="trip-planner-engine">
-          <AiTripPlannerTool onOpenArticle={() => onNavigatePage('ai-travel-tools')} />
+          <AiTripPlannerTool />
         </section>
 
         {/* Key Benefits Grid */}

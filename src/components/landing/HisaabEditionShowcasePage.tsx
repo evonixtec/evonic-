@@ -1215,10 +1215,13 @@ export const HisaabEditionShowcasePage: React.FC<HisaabEditionShowcasePageProps>
             </div>
 
             <a
-              href="/services/software-pos"
+              href="/services/erp-pos-software#hisaab-pro-pricing"
               onClick={(e) => {
                 e.preventDefault();
-                onNavigatePage('services', 'software-pos');
+                onNavigatePage('erp-pos-software');
+                setTimeout(() => {
+                  document.getElementById('hisaab-pro-pricing')?.scrollIntoView({ behavior: 'smooth' });
+                }, 80);
               }}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#C81E1E] hover:underline whitespace-nowrap shrink-0"
             >

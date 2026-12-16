@@ -22,20 +22,26 @@
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
   RewriteRule ^robots\.txt$ /robots-store.txt [L]
 
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^robots\.txt$ /robots-tools.txt [L]
+
   # ========================================================
   # STORE.EVONIXTEC.COM TOOL 301s, TRAILING-SLASH & DEPRECATED SLUG 301s
   # ========================================================
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
-  RewriteRule ^tools/?$ https://tools.evonixtec.com/ [R=301,L]
+  RewriteRule ^tools/etsy-trend-finder/?$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
-  RewriteRule ^tools/(.+?)/?$ https://tools.evonixtec.com/$1 [R=301,L]
+  RewriteRule ^tools/?$ https://www.evonixtec.com/tools [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
-  RewriteRule ^ai-trip-planner/?$ https://tools.evonixtec.com/ai-trip-planner [R=301,L]
+  RewriteRule ^tools/(.+?)/?$ https://www.evonixtec.com/tools/$1 [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
-  RewriteRule ^export-barcode-studio/?$ https://tools.evonixtec.com/export-barcode-studio [R=301,L]
+  RewriteRule ^ai-trip-planner/?$ https://www.evonixtec.com/tools/ai-trip-planner [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^export-barcode-studio/?$ https://www.evonixtec.com/tools/barcode-label-studio [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
   RewriteRule ^(.+)/$ https://store.evonixtec.com/$1 [R=301,L]
@@ -66,40 +72,82 @@
   RewriteRule ^(.+)$ /store-site/$1/index.html [L]
 
   # ========================================================
-  # SINGLE HOST AUTHORITY & TRAILING SLASH NORMALIZATION FOR ETSY TOOLS
-  # Consolidates all ranking signals onto https://tools.evonixtec.com/etsy-*
+  # DUPLICATE CONSOLIDATION & ETSY TOOLS SINGLE HOST AUTHORITY
   # ========================================================
-  RewriteRule ^etsy-trend-finder/$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
-  RewriteRule ^etsy-fee-calculator/$ https://tools.evonixtec.com/etsy-fee-calculator [R=301,L]
-  RewriteRule ^tools/etsy-trend-finder/?$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
-  RewriteRule ^tools/etsy-fee-calculator/?$ https://tools.evonixtec.com/etsy-fee-calculator [R=301,L]
+  RewriteRule ^sialkot-export-erp/?$ https://www.evonixtec.com/sialkot-industrial-export-erp [R=301,L]
+  RewriteRule ^tools/sialkot-export-erp/?$ https://www.evonixtec.com/sialkot-industrial-export-erp [R=301,L]
+  RewriteRule ^services/software-pos/?$ https://www.evonixtec.com/services/erp-pos-software [R=301,L]
+  RewriteRule ^pos-software-sialkot/?$ https://www.evonixtec.com/services/erp-pos-software [R=301,L]
+  RewriteRule ^services/software-pos/computer-it-printers/?$ https://www.evonixtec.com/services/erp-pos-software/computer-it-printers [R=301,L]
+  RewriteRule ^services/web-development/?$ https://www.evonixtec.com/services/web-ecommerce-development [R=301,L]
 
+  RewriteCond %{HTTP_HOST} ^(www\.)?evonixtec\.com$ [NC]
+  RewriteRule ^laptop-repairing-sialkot/?$ https://store.evonixtec.com/laptop-repairing-sialkot [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^(www\.)?evonixtec\.com$ [NC]
+  RewriteRule ^services/doorstep-support(/.*)?$ https://store.evonixtec.com/hardware-repair [R=301,L]
+
+  RewriteRule ^etsy-trend-finder/$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
+  RewriteRule ^tools/etsy-trend-finder/?$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
   RewriteCond %{HTTP_HOST} ^(www\.)?evonixtec\.com$ [NC]
   RewriteRule ^etsy-trend-finder/?$ https://tools.evonixtec.com/etsy-trend-finder [R=301,L]
 
-  RewriteCond %{HTTP_HOST} ^(www\.)?evonixtec\.com$ [NC]
-  RewriteRule ^etsy-fee-calculator/?$ https://tools.evonixtec.com/etsy-fee-calculator [R=301,L]
+  RewriteRule ^etsy-fee-calculator/?$ https://www.evonixtec.com/tools/etsy-fee-calculator [R=301,L]
+  RewriteRule ^tools/etsy-fee-calculator/$ https://www.evonixtec.com/tools/etsy-fee-calculator [R=301,L]
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^tools/etsy-fee-calculator/?$ https://www.evonixtec.com/tools/etsy-fee-calculator [R=301,L]
+
+  # Clean non-tool paths accidentally nested under /tools/*
+  RewriteRule ^tools/blog/(.+)$ https://www.evonixtec.com/blog/$1 [R=301,L]
+  RewriteRule ^tools/locations/?$ https://www.evonixtec.com/locations [R=301,L]
+  RewriteRule ^tools/locations/(.+)$ https://www.evonixtec.com/locations/$1 [R=301,L]
+  RewriteRule ^tools/about/?$ https://www.evonixtec.com/about [R=301,L]
+  RewriteRule ^tools/contact/?$ https://www.evonixtec.com/contact [R=301,L]
+  RewriteRule ^tools/privacy-policy/?$ https://www.evonixtec.com/privacy-policy [R=301,L]
+  RewriteRule ^tools/terms-and-conditions/?$ https://www.evonixtec.com/terms-and-conditions [R=301,L]
+  RewriteRule ^tools/services/doorstep-support/?$ https://store.evonixtec.com/hardware-repair [R=301,L]
+  RewriteRule ^tools/services/web-development/?$ https://www.evonixtec.com/services/web-ecommerce-development [R=301,L]
+  RewriteRule ^tools/services/software-pos/?$ https://www.evonixtec.com/services/erp-pos-software [R=301,L]
+  RewriteRule ^tools/services/(.+)$ https://www.evonixtec.com/services/$1 [R=301,L]
 
   # ========================================================
-  # 301 SEO REDIRECTS FOR LEGACY TOOLS SUBDOMAIN PATHS -> www.evonixtec.com/tools/
-  # Exempts native Etsy tools, sitemaps, robots/llms, API, and static assets
+  # 301 SEO REDIRECTS FOR LEGACY TOOLS SUBDOMAIN PATHS -> www.evonixtec.com / store.evonixtec.com
   # ========================================================
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
   RewriteRule ^tools/(.*)$ https://www.evonixtec.com/tools/$1 [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^blog/(.+)$ https://www.evonixtec.com/blog/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^locations/?$ https://www.evonixtec.com/locations [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^locations/(.+)$ https://www.evonixtec.com/locations/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^services/web-development/?$ https://www.evonixtec.com/services/web-ecommerce-development [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^services/software-pos/?$ https://www.evonixtec.com/services/erp-pos-software [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^services/(.+)$ https://www.evonixtec.com/services/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^(about|contact|privacy-policy|terms-and-conditions|warranty-policy|mobile-policy|data-safety|disclaimer|guides|products|portfolio|installation-guide)/?$ https://www.evonixtec.com/$1 [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
+  RewriteRule ^shop(/.*)?$ https://store.evonixtec.com/ [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
   RewriteRule ^hex-code-lookup/?$ https://www.evonixtec.com/tools/hs-code-lookup [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
-  RewriteRule ^/?$ https://www.evonixtec.com/tools [R=301,L]
+  RewriteRule ^(invoice-generator|export-cbm-calculator|barcode-label-studio|ecommerce-margin-calculator|developer-cost-calculator|ai-visibility-checker|ebay-fee-calculator|tiktok-shop-fee-calculator|amazon-fba-calculator|amazon-fbm-calculator|shopify-fee-calculator|stripe-fee-calculator|temu-seller-calculator|uk-eu-vat-calculator|us-duty-nexus-estimator|ce-ukca-compliance-generator|hs-code-lookup|schema-generator|factory-network-tester|live-repair-tracker|printer-diagnostics|trend-intelligence-suite|ai-trip-planner|uae-einvoicing-2027-checker|fbr-tier1-pos-checker)/?$ https://www.evonixtec.com/tools/$1 [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^tools\.evonixtec\.com$ [NC]
-  RewriteCond %{REQUEST_URI} !^/(etsy-trend-finder|etsy-fee-calculator)$ [NC]
-  RewriteCond %{REQUEST_URI} !^/(sitemap\.xml|sitemap-tools\.xml|robots\.txt|llms\.txt|llms-full\.txt|manifest\.json|og-image\.jpg|BingSiteAuth\.xml)$ [NC]
-  RewriteCond %{REQUEST_URI} !^/(google[a-z0-9]+\.html|pinterest-[a-z0-9_]+\.html)$ [NC]
-  RewriteCond %{REQUEST_URI} !^/(api|assets|images)/ [NC]
-  RewriteCond %{REQUEST_URI} !^/(favicon|logo-|apple-touch-icon) [NC]
-  RewriteRule ^(.+)$ https://www.evonixtec.com/tools/$1 [R=301,L]
+  RewriteRule ^/?$ https://www.evonixtec.com/tools [R=301,L]
 
   # ========================================================
   # 301 SEO REDIRECTS FOR LEGACY ROOT CALCULATOR URLs -> /tools/[slug]
@@ -114,6 +162,8 @@
   RewriteRule ^temu-seller-calculator/?$ https://www.evonixtec.com/tools/temu-seller-calculator [R=301,L]
   RewriteRule ^amazon-fbm-calculator/?$ https://www.evonixtec.com/tools/amazon-fbm-calculator [R=301,L]
   RewriteRule ^invoice/?$ https://www.evonixtec.com/tools/invoice-generator [R=301,L]
+  RewriteRule ^tools/invoice/?$ https://www.evonixtec.com/tools/invoice-generator [R=301,L]
+  RewriteRule ^tools/micro-invoice-generator/?$ https://www.evonixtec.com/tools/invoice-generator [R=301,L]
   RewriteRule ^export-barcode-studio/?$ https://www.evonixtec.com/tools/barcode-label-studio [R=301,L]
   RewriteRule ^cbm-calculator/?$ https://www.evonixtec.com/tools/export-cbm-calculator [R=301,L]
   RewriteRule ^ecommerce-calculator/?$ https://www.evonixtec.com/tools/ecommerce-margin-calculator [R=301,L]
@@ -130,7 +180,6 @@
   RewriteRule ^tools/hex-code-lookup/?$ https://www.evonixtec.com/tools/hs-code-lookup [R=301,L]
   RewriteRule ^schema-generator/?$ https://www.evonixtec.com/tools/schema-generator [R=301,L]
   RewriteRule ^trend-intelligence-suite/?$ https://www.evonixtec.com/tools/trend-intelligence-suite [R=301,L]
-  RewriteRule ^tools/sialkot-export-erp/?$ https://www.evonixtec.com/sialkot-export-erp [R=301,L]
 
   # Prevent Apache mod_dir from issuing a 301 trailing-slash redirect on pre-rendered folders
   DirectorySlash Off
@@ -162,5 +211,8 @@
   Header set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
   <If "%{REQUEST_URI} =~ m#^/api/#">
     Header set X-Robots-Tag "noindex, nofollow"
+  </If>
+  <If "%{REQUEST_URI} =~ m#^/sitemap.*\.xml$#">
+    Header set X-Robots-Tag "noindex, follow"
   </If>
 </IfModule>

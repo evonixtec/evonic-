@@ -8,14 +8,14 @@ Evonix Technologies builds 100% offline Windows ERP & POS software (Evonix Hisaa
 - [Custom Software Development Company](https://www.evonixtec.com/services/custom-software-development): Custom Windows desktop software, cloud SaaS apps, B2B portals, and AI business automation for Retail, Healthcare & Clinics, Wholesale, Manufacturing, and Logistics across UAE, Saudi Arabia, UK, USA, and Pakistan.
 - [Evonix Hisaab Pro — Offline-First ERP & POS Software](https://www.evonixtec.com/services/erp-pos-software): Native Windows desktop ERP & POS with zero internet dependency, instant 80mm/58mm thermal receipt printing, automated daily backups, and industry editions (Pharmacy, Mobile Shop, Garments & Footwear, Computer/IT & Printer Service, Restaurants, Retail/Supermarkets, UAE Printing & Advertising VAT 201 / PINT-AE ready, and Sialkot Export ERP). Start with a 100% free 15-day evaluation trial on your Windows PC; final pricing is tailored after your trial based on edition, PC/counter count, and customizations.
 - [Custom Web & E-Commerce Development Agency](https://www.evonixtec.com/services/web-ecommerce-development): Fast, SEO-ready corporate websites and independent e-commerce stores (Shopify/Next.js/Custom) with direct payment gateways, multi-currency checkout (AED, SAR, GBP, USD, PKR), and live ERP/POS stock sync.
-- [Software Development Company in UAE (Dubai, Sharjah, Ajman & Abu Dhabi)](https://www.evonixtec.com/software-development-company-uae): Dedicated UAE engineering desk backed by 20+ years of Dubai IT experience. Delivers UAE VAT 5% POS & ERP systems, English/Arabic bilingual invoices, 2027 PINT-AE Peppol E-Invoicing readiness, auto spare parts and clinic systems, and UAE corporate websites.
+- [Software Development Company in UAE (Dubai, Sharjah, Ajman & Abu Dhabi)](https://www.evonixtec.com/software-development-company-uae): Dedicated UAE engineering desk delivering UAE VAT 5% POS & ERP systems, English/Arabic bilingual invoices, 2027 PINT-AE Peppol E-Invoicing readiness, auto spare parts and clinic systems, and UAE corporate websites.
 
 ## Additional ERP, POS & Agency Pages
 
-- [Our Products — 45 Offline ERP, POS & Business Systems](https://www.evonixtec.com/products): Complete filterable catalog of 45 ready-to-deploy offline-first ERP, POS, healthcare, e-commerce, education, and business software systems across 8 categories (Evonix Signature ERPs, Retail & POS, Industry & Trade, Healthcare, E-Commerce, Education, Business & Services, and Fitness & Beauty). All systems start with a 15-day free trial via WhatsApp onboarding.
+- [Our Products — 7 Industry Editions, 45 Configurations](https://www.evonixtec.com/products): Complete filterable catalog of 7 dedicated industry editions available in 45 offline-first ERP, POS, healthcare, e-commerce, education, and business software configurations across 8 categories. All systems start with a 15-day free trial via WhatsApp onboarding.
 - [Evonix Hisaab Pro — Computer, IT & Printer Services Edition](https://www.evonixtec.com/services/erp-pos-software/computer-it-printers): Offline Windows POS & ERP with serial/warranty tracking, container lot splitting, 80mm thermal receipts, unified Customer & Supplier Khata, and 15-day free trial request.
 - [Evonix Hisaab Pro Installation & Setup Guide (Windows Offline ERP & POS)](https://www.evonixtec.com/installation-guide): Step-by-step installation, license activation, and 80mm thermal printer setup guide for Evonix Hisaab Pro desktop ERP & POS software.
-- [Sialkot Export ERP Software](https://www.evonixtec.com/sialkot-export-erp): Offline-first ERP for Sialkot surgical, sports, and leather manufacturers covering raw material lots, Bill of Materials (BOM), batch costing, and WeBOC/customs export docs.
+- [Sialkot Industrial Export ERP Software](https://www.evonixtec.com/sialkot-industrial-export-erp): Offline-first ERP for Sialkot surgical, sports, and leather manufacturers covering raw material lots, Bill of Materials (BOM), batch costing, and WeBOC/customs export docs.
 - [All Software & Agency Services (7 Core Pillars)](https://www.evonixtec.com/services): Full-service catalog covering Software & ERP, Web & App Development, E-Commerce Solutions, AI & Business Automation, Design & Branding, Digital Growth & Marketing, and Cloud & IT Infrastructure, plus UAE 2027 E-Invoicing readiness.
 - [Client Portfolio](https://www.evonixtec.com/portfolio): Delivered UAE corporate portals, retail POS rollouts, and Sialkot manufacturing systems.
 
@@ -26,14 +26,14 @@ Evonix Technologies builds 100% offline Windows ERP & POS software (Evonix Hisaa
 - [Pillar 3 — Leather ERP Sialkot](https://www.evonixtec.com/leather-erp-sialkot): Specialized tannery and leather garment ERP covering [Leather Stock Sq.Ft Management](https://www.evonixtec.com/leather-stock-sq-ft-management), [Cow & Goat Leather Types](https://www.evonixtec.com/cow-goat-leather-types), [Jacket, Belt & Wallet BOM Software](https://www.evonixtec.com/jacket-belt-wallet-bom-software), [Tannery Drum Yield](https://www.evonixtec.com/tannery-drum-yield), and [Leather Cutting Wastage Report](https://www.evonixtec.com/leather-cutting-wastage-report).
 - [Pillar 4 — Trusted Software House in Sialkot](https://www.evonixtec.com/software-house-in-sialkot): Engineering trust & IP hub covering [Custom Software Development Sialkot](https://www.evonixtec.com/custom-software-development-sialkot), [Source Code Ownership](https://www.evonixtec.com/source-code-ownership), and [Offline-First Software Company](https://www.evonixtec.com/offline-first-software-company).
 
-## Standalone Etsy Seller Tools (`tools.evonixtec.com`)
+## Standalone Etsy Trend Intelligence (`tools.evonixtec.com`)
 
 - [Free Etsy Trend & Keyword Finder (2026–2027)](https://tools.evonixtec.com/etsy-trend-finder): Free Etsy niche tool combining live Google Trends momentum (90D, 12M, 5Y), Etsy buyer autocomplete, Page-1 competition & Opportunity Score (0–100), 60–90 day Holiday Radar, Listing SEO Grader, and 13-tag SEO generator with CSV export.
-- [Etsy Fee & Profit Calculator (USD, GBP, EUR, AED & Payoneer)](https://tools.evonixtec.com/etsy-fee-calculator): Companion Etsy seller calculator modeling $0.20 listing fees, 6.5% transaction fees, payment processing, 15%/12% Offsite Ads ($100 cap), Payoneer payouts, and independent store fee savings.
 
 ## Canonical Free Business, E-Commerce & Export Tools (`www.evonixtec.com/tools/*`)
 
 - [Free Business Tools Hub](https://www.evonixtec.com/tools): Complete directory of zero-login browser calculators and seller tools.
+- [Etsy Fee & Profit Calculator (USD, GBP, EUR, AED & Payoneer)](https://www.evonixtec.com/tools/etsy-fee-calculator): Etsy seller calculator modeling $0.20 listing fees, 6.5% transaction fees, payment processing, 15%/12% Offsite Ads ($100 cap), and Payoneer payouts.
 - [Shopify Fee & Profit Calculator](https://www.evonixtec.com/tools/shopify-fee-calculator): Compare Shopify Basic, Grow, and Advanced transaction fees, Shopify Payments vs. third-party gateway fees, and exact net margins.
 - [Temu Seller Fee Calculator (2026–2027)](https://www.evonixtec.com/tools/temu-seller-calculator): Interactive Semi-Managed vs. Fully-Managed Temu profit calculator with 2026–2027 category commission and local warehouse margin breakdown.
 - [eBay Fee & Profit Calculator](https://www.evonixtec.com/tools/ebay-fee-calculator): Calculate eBay final value fees by category, promoted listing ad rates, international fees, and net payouts.
@@ -60,14 +60,14 @@ Evonix Technologies builds 100% offline Windows ERP & POS software (Evonix Hisaa
 ## Featured Technical Guides
 
 - [Automated Audit Trails: Preventing Employee Theft](https://www.evonixtec.com/blog/automated-audit-trails-preventing-employee-theft)
-- [Diagnosing Laptop Motherboard Short Circuits at Chip Level](https://www.evonixtec.com/blog/diagnosing-laptop-motherboard-short-circuits-chip-level)
+- [Diagnosing Laptop Motherboard Short Circuits at Chip Level](https://store.evonixtec.com/blog/diagnosing-laptop-motherboard-short-circuits-chip-level)
 - [High-Performance Landing Pages: Structure, Speed & SEO](https://www.evonixtec.com/blog/high-performance-landing-pages-structure-speed-seo)
 - [Export SEO: Ranking #1 on Google for Daska Road Exporters](https://www.evonixtec.com/blog/export-seo-ranking-first-page-google-daska-road-sialkot)
 
 ## Contact & Company Info
 
 - [Official Website](https://www.evonixtec.com): Primary portal for Evonix Technologies.
-- [About Evonix Technologies](https://www.evonixtec.com/about): 20+ years UAE enterprise technology heritage operating in Sialkot.
+- [About Evonix Technologies](https://www.evonixtec.com/about): Software house in Sialkot building ERP, POS, and custom software for Pakistan, UAE, UK, and global exporters.
 - [Contact Us](https://www.evonixtec.com/contact): Got a question? Call us. We reply in 2 hours.
 - Direct Desk: +92 326 324 0002 | info@evonixtec.com | Kotli Behram, Sialkot, Pakistan.
 

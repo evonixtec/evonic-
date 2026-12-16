@@ -231,7 +231,7 @@ export const TOOL_SEO_GUIDES: Record<string, ToolSeoGuide> = {
   'cbm-calculator': {
     toolId: 'cbm-calculator',
     title: 'Precision CBM & Volumetric Freight Optimization: Air vs Sea Container Packing Limits',
-    metaTitle: 'B2B Industrial CBM & Freight Engine | evonix',
+    metaTitle: 'B2B Industrial CBM & Freight Engine | Evonix Technologies',
     metaDescription: 'Calculate Cubic Meters (CBM), air express volumetric weight (1:5000 / 1:6000), and 20ft / 40ft High Cube container stuffing percentages for export cargo.',
     keywords: [
       'cbm cargo calculator',
@@ -305,7 +305,7 @@ export const TOOL_SEO_GUIDES: Record<string, ToolSeoGuide> = {
   'developer-cost-calculator': {
     toolId: 'developer-cost-calculator',
     title: 'Offshore Engineering Capital Efficiency: USA/UK In-House vs Dedicated Engineering Hubs',
-    metaTitle: 'Dedicated Developer Cost Calculator | Save 70%',
+    metaTitle: 'Dedicated Developer Cost Calculator | Evonix',
     metaDescription: 'Benchmark software engineering hiring costs in the USA, UK, and UAE against dedicated offshore development squads in Sialkot with net annual savings projections.',
     keywords: [
       'developer hiring cost calculator',
@@ -320,7 +320,7 @@ export const TOOL_SEO_GUIDES: Record<string, ToolSeoGuide> = {
     imageCaption: 'Capital efficiency benchmark comparing in-house hiring overhead with dedicated engineering retainers.',
     badge: 'Workforce Budgeting · 160h/Month Standard',
     gradientClass: 'from-blue-950/40 via-slate-900 to-slate-950 border-blue-500/20',
-    articleSummary: 'Hiring senior full-stack software engineers in Tier-1 tech hubs now requires immense capital commitments when accounting for recruitment fees, employer taxes, health insurance, and office infrastructure. Dedicated offshore engineering partnerships in Sialkot offer high-performing technical parity at up to 70% net capital savings.',
+    articleSummary: 'Hiring senior full-stack software engineers in Tier-1 tech hubs now requires immense capital commitments when accounting for recruitment fees, employer taxes, health insurance, and office infrastructure. Dedicated offshore engineering partnerships in Sialkot offer high-performing technical parity with significant net capital savings.',
     sections: [
       {
         heading: 'True Total Cost of In-House Tech Employment',
@@ -368,7 +368,7 @@ export const TOOL_SEO_GUIDES: Record<string, ToolSeoGuide> = {
   'ai-visibility-checker': {
     toolId: 'ai-visibility-checker',
     title: 'Generative Engine Optimization (GEO): Structuring Brand Entities for AI Search Engines',
-    metaTitle: 'AI Visibility & GEO Readiness Auditor | evonix',
+    metaTitle: 'AI Visibility & GEO Readiness Auditor | Evonix Technologies',
     metaDescription: 'Audit your website for AI search engine visibility across Google AI Overviews, Perplexity, Claude, and ChatGPT Search. Analyze Schema.org entity graphs and E-E-A-T signals.',
     keywords: [
       'GEO_and_E-E-A-T_Diagnostic',
@@ -475,7 +475,7 @@ export const TOOL_SEO_GUIDES: Record<string, ToolSeoGuide> = {
   'live-repair-tracker': {
     toolId: 'live-repair-tracker',
     title: 'Chip-Level Hardware Quality Control: Bench Testing, Standby Current & Logic Repairs',
-    metaTitle: 'Live RMA Bench Repair Status Tracker | evonix',
+    metaTitle: 'Live RMA Bench Repair Status Tracker | Evonix Technologies',
     metaDescription: 'Track hardware diagnostic tickets, logic board micro-soldering stages, DC power supply standby current readings, and 90-day warranty verification certificates.',
     keywords: [
       'rma hardware repair tracker',
@@ -518,7 +518,7 @@ export const TOOL_SEO_GUIDES: Record<string, ToolSeoGuide> = {
   'printer-diagnostics': {
     toolId: 'printer-diagnostics',
     title: 'Point-of-Sale Hardware Diagnostics: Resolving ESC/POS Cutter Jam & Thermal Head Errors',
-    metaTitle: 'Thermal Receipt & POS Printer Diagnostics | evonix',
+    metaTitle: 'Thermal Receipt & POS Printer Diagnostics | Evonix Technologies',
     metaDescription: 'Diagnose 80mm and 58mm ESC/POS thermal receipt printers, USB/LAN connectivity dropouts, cutter lockups, and blurry barcode prints with step-by-step bench fixes.',
     keywords: [
       'thermal receipt printer diagnostics',

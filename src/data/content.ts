@@ -1,16 +1,16 @@
 import { ServiceItem, ShopProduct, PortfolioCategory, FaqItem } from '../types';
 
 export const COMPANY_INFO = {
-  name: 'EVONIX TECHNOLOGIES',
-  legalName: 'evonix technologies Sialkot',
-  tagline: 'Dubai-Standard Engineering & Enterprise Solutions',
-  tagline1: 'Dubai-Standard Engineering & Enterprise Solutions',
-  urduTagline: 'دبئی کے بین الاقوامی معیار کا سافٹ ویئر اور انٹرپرائز حل',
+  name: 'Evonix Technologies',
+  legalName: 'Evonix Technologies (Sialkot)',
+  tagline: 'Software House in Sialkot | ERP, POS & Custom Web Systems',
+  tagline1: 'Custom Software, Evonix Hisaab Pro ERP/POS & Websites',
+  urduTagline: 'سیالکوٹ اور عالمی کاروبار کے لیے جدید سافٹ ویئر، ای آر پی اور پی او ایس حل',
   about: {
-    title: 'Pioneering Global IT Engineering in Sialkot',
-    story: 'Founded with 20+ years of enterprise experience in Dubai, UAE, evonix brings international engineering standards, bespoke software architecture, and high-performance AI solutions to businesses worldwide.',
-    mission: 'To provide global enterprises, exporters, and retailers with international-grade software architecture, rapid deployment, and clean B2B software solutions.',
-    vision: 'To establish Sialkot as a premier hub for digital export commerce backed by world-class software engineering and AI-driven automation.',
+    title: 'Software House in Sialkot Serving Pakistan, UAE & UK',
+    story: 'Headquartered in Kotli Behram, Sialkot with 20+ years of software engineering experience across Pakistan and the UAE, Evonix Technologies builds custom software, Evonix Hisaab Pro ERP/POS, and websites for businesses in Pakistan, UAE, UK and USA.',
+    mission: 'To provide exporters, retailers, and international enterprises with dependable offline-first ERP/POS systems, custom web architecture, and responsive local support.',
+    vision: 'To equip Sialkot manufacturers and cross-border sellers with production-grade software, WeBOC automation, and practical digital workflows.',
   },
   contact: {
     email: 'info@evonixtec.com',
@@ -38,9 +38,9 @@ export const COMPANY_INFO = {
     },
   },
   stats: [
-    { value: '20+', label: 'Years Dubai & Global Experience' },
+    { value: '20+', label: 'Years Engineering Experience' },
     { value: '100%', label: 'Client-Side Privacy Guarantee' },
-    { value: '28', label: 'Cross-Border Workstation Tools' },
+    { value: '27', label: 'Free Business & Export Tools' },
     { value: '500+', label: 'Enterprises & Exporters Served' },
   ],
 };
@@ -68,17 +68,17 @@ export const HERO_SLIDES: HeroSlide[] = [
     bgImage: '/images/hero_dubai_tech_1790044690065.webp',
     headingPrefix: 'Enterprise Software &',
     headingGradient: 'B2B Engineering',
-    subHeading: 'Over 20 Years of Commercial Tech Practice in Dubai & Global Markets',
+    subHeading: 'Custom Software, Offline ERP/POS & High-Speed Web Systems from Sialkot',
     paragraph:
-      'We bring two decades of international IT expertise to high-growth enterprises. From bespoke web applications to high-capacity ERP backbones and cloud infrastructure, we engineer systems that run with sub-second response times.',
+      'Headquartered in Kotli Behram, Sialkot, we bring two decades of commercial engineering experience to growing companies across Pakistan, UAE, and the UK. From bespoke web platforms to high-capacity ERP backbones, we engineer systems with sub-second response times.',
     primaryCta: 'Request Enterprise Quote',
     primaryAction: 'quote',
     servicePrefill: 'Full Enterprise Software Consultancy',
     secondaryCta: 'View B2B Services',
     secondaryAction: 'services',
-    pills: ['20+ Years UAE Pedigree', 'Dedicated Engineering Team', 'Direct Architect Consultation'],
-    floatingBadge: 'Dubai ⟶ Global',
-    floatingText: 'Enterprise Software House',
+    pills: ['20+ Years Experience', 'Dedicated Engineering Team', 'Direct Architect Consultation'],
+    floatingBadge: 'Sialkot ⟶ Global',
+    floatingText: 'Evonix Technologies Software House',
   },
   {
     id: 'hero-ai-solutions',
@@ -244,10 +244,10 @@ export const SERVICES: (ServiceItem & {
     ],
     imageUrl: '/images/service_web_dev_1790044711551.jpg',
     imageWebp: '/images/service_web_dev_1790044711551.webp',
-    imageAlt: 'Custom website development and web applications by evonix technologies in Sialkot',
+    imageAlt: 'Custom website development and web applications by Evonix Technologies in Sialkot',
   },
   {
-    id: 'software-pos',
+    id: 'erp-pos-software',
     number: '02',
     title: 'Retail POS, Billing Software & Inventory Systems',
     category: 'software',
@@ -294,7 +294,7 @@ export const SERVICES: (ServiceItem & {
     ],
     imageUrl: '/src/assets/images/portfolio_pos_retail.jpg',
     imageWebp: '/src/assets/images/portfolio_pos_retail.jpg',
-    imageAlt: 'Enterprise AI solutions and workflow automation by evonix technologies',
+    imageAlt: 'Enterprise AI solutions and workflow automation by Evonix Technologies',
   },
   {
     id: 'cloud-architecture',
@@ -319,7 +319,7 @@ export const SERVICES: (ServiceItem & {
     ],
     imageUrl: '/src/assets/images/portfolio_logistics_cloud_1791375396392.jpg',
     imageWebp: '/src/assets/images/portfolio_logistics_cloud_1791375396392.jpg',
-    imageAlt: 'High-scale enterprise cloud infrastructure and architecture by evonix technologies',
+    imageAlt: 'High-scale enterprise cloud infrastructure and architecture by Evonix Technologies',
   },
 ];
 
@@ -396,10 +396,10 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-dubai-transition-1',
     category: 'dubai-transition',
-    highlightBadge: 'Dubai Pedigree',
-    question: 'How does your Dubai experience benefit clients in Sialkot?',
+    highlightBadge: 'Enterprise Experience',
+    question: 'How does your UAE & international project experience benefit clients in Sialkot?',
     answer:
-      'We spent over 20 years engineering high-volume retail software and web portals in Dubai. We bring those same strict quality standards, clean code, and reliable hardware testing directly to Sialkot, without enterprise consulting agency markups.',
+      'Our senior engineers spent over 20 years delivering high-volume retail POS, ERP, and web portals across the UAE and Pakistan. We bring clean code architecture, written SLAs, and reliable hardware testing directly to Sialkot businesses.',
   },
   {
     id: 'faq-onsite-support-1',
@@ -447,7 +447,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     highlightBadge: '100% Free Tools',
     question: 'Are all Evonix online calculators and eCommerce tools free to use?',
     answer:
-      'Yes! Under our Special Launch Offer, all 20+ Evonix fee calculators, export tools, and shipping workstations are 100% free with unlimited calculations. There are no payment requirements, no credit card checks, and no license key locks needed.',
+      'Yes. All 27 Evonix Technologies fee calculators, export tools, and shipping workstations are 100% free with unlimited browser-based calculations. There are no payment requirements, credit card checks, or license locks.',
   },
   {
     id: 'faq-how-to-start-etsy-shop',

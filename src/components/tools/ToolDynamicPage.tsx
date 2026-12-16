@@ -25,11 +25,10 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
 }) => {
   const tool: ToolMetadata | undefined = resolveToolSlug(toolSlug);
   const isEtsyTool = tool?.slug === 'etsy-trend-finder' || tool?.slug === 'etsy-fee-calculator';
+  const isToolsSubdomainHost = tool?.slug === 'etsy-trend-finder';
   const canonicalUrl = tool
     ? tool.slug === 'etsy-trend-finder'
       ? 'https://tools.evonixtec.com/etsy-trend-finder'
-      : tool.slug === 'etsy-fee-calculator'
-      ? 'https://tools.evonixtec.com/etsy-fee-calculator'
       : `https://www.evonixtec.com/tools/${tool.slug}`
     : 'https://www.evonixtec.com/tools';
 
@@ -82,9 +81,9 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
     updateOrCreateMeta(
       'property',
       'og:site_name',
-      isEtsyTool ? 'Evonix Tools' : 'Evonix Technologies'
+      isToolsSubdomainHost ? 'Evonix Tools' : 'Evonix Technologies'
     );
-    if (isEtsyTool) {
+    if (isToolsSubdomainHost) {
       updateOrCreateMeta('property', 'og:locale', 'en_US');
     }
     updateOrCreateMeta('property', 'og:title', resolvedOgTitle);
@@ -603,7 +602,7 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
               onClick={onNavigateToolsHub}
               className="text-xs font-semibold text-teal-400 hover:text-teal-300 transition-colors inline-flex items-center gap-1 cursor-pointer"
             >
-              <span>View All 28 Business Tools</span>
+              <span>View All 27 Business Tools</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
           </div>
@@ -621,8 +620,6 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
               const relHref =
                 relTool.slug === 'etsy-trend-finder'
                   ? 'https://tools.evonixtec.com/etsy-trend-finder'
-                  : relTool.slug === 'etsy-fee-calculator'
-                  ? 'https://tools.evonixtec.com/etsy-fee-calculator'
                   : `/tools/${relTool.slug}`;
               return (
               <a
