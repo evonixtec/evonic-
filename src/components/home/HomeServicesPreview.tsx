@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 
 import { NavPageId } from '../../types';
+import { ServiceVisualShowcase } from '../services/ServiceVisualShowcase';
 
 interface HomeServicesPreviewProps {
   onNavigateToServices: () => void;
@@ -199,6 +200,13 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
             </div>
           ))}
         </div>
+
+        <ServiceVisualShowcase
+          variant="compact"
+          sectionId="home-service-visual-catalog"
+          onSelectServiceForQuote={onOpenQuote}
+          onNavigatePage={onNavigatePage}
+        />
 
         {/* Why Local & International Businesses Choose Evonix Technologies */}
         <div className="bg-[#FAFAF9] rounded-xl border border-[#E5E7EB] p-6 sm:p-8 mb-6 text-left space-y-3">

@@ -26,6 +26,7 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import { EXPANDED_SERVICE_PILLARS } from '../data/softwareProducts';
+import { ServiceVisualShowcase } from './services/ServiceVisualShowcase';
 
 interface CoreServiceItem {
   id: string;
@@ -316,6 +317,12 @@ export const Services: React.FC<ServicesProps> = ({
 
   return (
     <div className="bg-white text-slate-900">
+      <ServiceVisualShowcase
+        variant="full"
+        onSelectServiceForQuote={onSelectServiceForQuote}
+        onNavigatePage={onNavigatePage}
+      />
+
       {/* ========================================================
           0. EXPANDED 7-PILLAR AGENCY SERVICES CATALOG
          ======================================================== */}

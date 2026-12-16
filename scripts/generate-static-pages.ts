@@ -11,6 +11,7 @@ import {
   SOFTWARE_PRODUCTS,
   EXPANDED_SERVICE_PILLARS,
 } from '../src/data/softwareProducts';
+import { SERVICE_SHOWCASE_ITEMS } from '../src/data/serviceShowcase';
 import {
   TOPICAL_CLUSTER_PAGES,
   TOPICAL_CLUSTER_BY_SLUG,
@@ -556,6 +557,27 @@ pages.push({
       <p class="text-base sm:text-lg leading-relaxed">
         Evonix Technologies builds custom software, 45 ready-to-deploy ERP &amp; POS systems, e-commerce storefronts, WhatsApp AI chatbots, technical SEO funnels, and POS hardware infrastructure across the UAE, UK, USA, Saudi Arabia, and Pakistan.
       </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        ${SERVICE_SHOWCASE_ITEMS.map((item) => `
+          <article class="rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex flex-col justify-between">
+            <div>
+              <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt)}" class="w-full aspect-[4/3] object-contain bg-white border-b border-[#E5E7EB]" loading="lazy" />
+              <div class="p-5 space-y-2.5">
+                <p class="text-xs font-mono font-semibold text-[#C81E1E]">${escapeHtml(item.num)} &middot; ${escapeHtml(item.categoryLabel)}</p>
+                <h2 class="text-lg font-semibold text-slate-900">${escapeHtml(item.title)}</h2>
+                <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.summary)}</p>
+                <ul class="space-y-1 text-xs text-slate-800 pt-2">
+                  ${item.highlights.map((h) => `<li>&check; ${escapeHtml(h)}</li>`).join('')}
+                </ul>
+              </div>
+            </div>
+            <div class="px-5 py-3 bg-[#FAFAF9] border-t border-[#E5E7EB]">
+              <a href="${escapeHtml(item.targetHref)}" class="text-xs font-semibold text-[#C81E1E] hover:underline">${escapeHtml(item.ctaLabel)} &rarr;</a>
+            </div>
+          </article>
+        `).join('')}
+      </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         ${EXPANDED_SERVICE_PILLARS.map((pillar) => `
