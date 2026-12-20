@@ -1,14 +1,16 @@
 // EVONIX TECHNOLOGIES Service Worker - Ultra-Fast Mobile Caching
-const CACHE_NAME = 'evonix-v3';
+const CACHE_NAME = 'evonix-v4';
 const PRECACHE_ASSETS = [
   '/',
   '/index.html',
   '/tools/invoice-generator',
   '/manifest.json',
-  '/favicon.svg',
+  '/favicon.ico',
+  '/apple-touch-icon.png',
   '/logo.png',
   '/logo-mark.png',
-  '/logo-small.png'
+  '/logo-small.png',
+  '/assets/aistudio/final_logo-01-01_8adf8484.png'
 ];
 
 self.addEventListener('install', (event) => {

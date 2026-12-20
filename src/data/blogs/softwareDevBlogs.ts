@@ -145,6 +145,20 @@ Where Custom ERP Dominates
 2. Exact Workflow Matching: Generic software forces your staff to adapt their workflow to the software; custom software is built directly around your operational flow.
 3. Data Sovereignty and Privacy: Keep sensitive customer ledgers, supplier price books, and margin data locked safely on your own private cloud or on-premise servers.
     `,
+    faqs: [
+      {
+        question: 'What determines the cost of custom ERP or business software development?',
+        answer: 'Pricing depends on module count (inventory, accounting, production, HR, export docs), number of integrations (FBR/PRA, payment gateways, courier APIs, e-commerce), deployment model (local LAN, cloud, or hybrid), and reporting complexity—not simply a single flat price tag.',
+      },
+      {
+        question: 'Can a custom ERP integrate with an existing e-commerce website or marketplace?',
+        answer: 'Yes. REST/webhook APIs can synchronize SKUs, stock quantities, pricing tiers, and dispatch statuses between custom factory ERPs and Shopify, WooCommerce, or B2B buyer portals.',
+      },
+      {
+        question: 'Who owns the source code and database with custom software?',
+        answer: 'Under a bespoke ownership agreement, your business retains control over its database, customer ledgers, and agreed source code deliverables, avoiding per-user seat lock-in from recurring SaaS vendors.',
+      },
+    ],
   },
   {
     id: 'sd-02',
@@ -392,6 +406,24 @@ Modern restaurants, bakeries, and cafes in Sialkot require instant synchronizati
 Evonix Technologies Real-Time KDS Architecture
 Our restaurant POS integrates lightweight capacitive waiter tablets with dynamic Kitchen Display System (KDS) wall monitors over a local private Wi-Fi network. When a waiter submits an order table-side, the kitchen screen chimes instantly with color-coded prep timers. Items ready for serving alert waitstaff with a vibration buzz on their handheld devices.
     `,
+    faqs: [
+      {
+        question: 'Does a restaurant POS in Pakistan support FBR, PRA, or SRB tax integration?',
+        answer: 'Yes. Evonix configures fiscalized billing integrations where required (FBR POS, PRA, or SRB) so qualifying restaurants print verified invoice numbers and QR codes directly on customer receipts.',
+      },
+      {
+        question: 'Will waiter tablets and Kitchen Display Systems (KDS) keep working if internet drops?',
+        answer: 'Yes. Because waiter tablets, cashier counters, and KDS screens communicate over your local restaurant Wi-Fi/LAN server, dine-in ordering and multi-station KOT routing continue seamlessly during internet outages.',
+      },
+      {
+        question: 'How does multi-station KOT routing save time in busy kitchens?',
+        answer: 'Order items split automatically by prep zone—grill, tandoor, fryer, and drinks—so each chef sees only their assigned items, modifiers, and live preparation timers without shuffling paper chits.',
+      },
+      {
+        question: 'What affects the price of restaurant POS software and hardware?',
+        answer: 'Total cost varies by branch count, number of waiter tablets and KDS monitors, thermal KOT/receipt printers, fiscal tax integration needs, and whether you choose an annual subscription or one-time desktop license.',
+      },
+    ],
   },
   {
     id: 'sd-09',

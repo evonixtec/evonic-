@@ -65,6 +65,18 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     ],
     faqs: [
       {
+        q: 'Can I create and download a free PDF invoice without signing up or watermarks?',
+        a: 'Yes. The Evonix Free Online Invoice Generator runs entirely inside your browser with zero account creation, zero watermarks, and instant PDF or thermal slip downloads.',
+      },
+      {
+        q: 'What mandatory fields should a professional tax or commercial invoice include?',
+        a: 'Include your business name and logo, tax registration ID (NTN/STRN, TRN, or VAT), unique invoice number, issue and due dates, buyer details, itemized quantities and unit prices, applicable tax/shipping lines, currency, and payment terms.',
+      },
+      {
+        q: 'Does it automatically calculate sales tax, discounts, and shipping charges?',
+        a: 'Yes. You can configure percentage-based sales tax/VAT, line-item or invoice discounts, and shipping charges—all totals and number-to-words translations recalculate automatically in real time.',
+      },
+      {
         q: 'Can I print directly to an 80mm ESC/POS receipt printer?',
         a: 'Yes. The layout automatically strips unnecessary browser margins and compiles into standard 80mm receipt width.',
       },
@@ -167,6 +179,14 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
         q: 'How does RTO percentage affect net profit?',
         a: 'Returns require paying both outward shipping and return penalty charges without collecting revenue.',
       },
+      {
+        q: 'How do you calculate break-even ROAS for COD e-commerce stores?',
+        a: 'Divide your retail selling price by your pre-ad gross contribution margin (Revenue minus COGS, outward shipping, COD fee, and RTO buffer). For example, if your pre-ad profit is 25% of selling price, your break-even ROAS is 4.0x.',
+      },
+      {
+        q: 'Do courier COD remittance and fuel surcharges reduce profit margin?',
+        a: 'Yes. Courier handling fees (percentage of cash collected), fuel adjustment surcharges, and bank transfer deductions lower your final settled payout, so modeling them before scaling ad spend protects real cash flow.',
+      },
     ],
   },
 
@@ -218,50 +238,54 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     ],
   },
 
-  // 6. AI VISIBILITY CHECKER
+  // 6. GOOGLE QUERY FAN-OUT & AI SEARCH EXPLORER
   'ai-visibility-checker': {
     slug: 'ai-visibility-checker',
-    name: 'AI Visibility & GEO Readiness Auditor',
-    h1: 'Website E-E-A-T & Generative Engine Optimization Checker',
-    metaTitle: 'Website E-E-A-T & AI Visibility Checker | Evonix Technologies',
-    metaDescription: 'Client-side audit for ChatGPT Search, Claude, and Google AI Overviews readiness. Evaluate Schema.org brand entity graphs and citations.',
+    name: 'Google Query Fan-Out & AI Search Explorer',
+    h1: 'Google Query Fan-Out & AI Search Explorer',
+    metaTitle: 'Google Query Fan-Out & AI Search Explorer | Evonix Tools',
+    metaDescription: 'Free client-side Query Fan-Out planner for Google AI Overviews and AI Mode. Map sub-queries across 7 search intents, check live Google Trends, and export FAQPage JSON-LD.',
     category: 'Export & B2B',
-    targetAudience: 'SEO directors, B2B marketing leads, and export brand managers.',
+    targetAudience: 'SEO specialists, website owners, e-commerce sellers, and B2B exporters.',
     hardwareCta: {
       headline: 'Fast High-Performance Web Architecture',
-      subtext: 'Deploy high-speed Next.js and React enterprise websites that load in under 1 second with 95+ Core Web Vitals.',
+      subtext: 'Deploy high-speed React and Next.js business websites engineered with clean JSON-LD schema and strong Core Web Vitals.',
       buttonText: 'View Web Engineering',
       targetUrl: 'https://www.evonixtec.com/services',
     },
     howItWorks: {
-      title: 'How This Checker Works: Generative Engine Optimization (GEO) & Schema Analysis',
-      explanation: 'Modern AI answer engines like ChatGPT Search, Perplexity, Claude, and Google AI Overviews do not crawl the web like traditional 10-blue-link bots. Instead, they extract verified entities, semantic facts, and linked knowledge graphs from valid JSON-LD schemas and authoritative citation co-occurrences.',
-      formula: 'GEO Readiness Index = (Structured Data Node Score * 0.35) + (Entity Disambiguation Score * 0.25) + (Direct Fact Density * 0.25) + (Core Web Vitals TTFB * 0.15).',
+      title: 'How Google Query Fan-Out Works in AI Search & AI Overviews',
+      explanation: 'When a user asks a complex question in Google AI Mode or AI Overviews, Google may issue multiple related sub-queries across definitions, comparisons, costs, implementation steps, compliance, and regional context—synthesizing answers from pages that clearly cover those sub-topics. Because Google’s exact internal fan-out queries are proprietary and session-dependent, this tool builds structured research prompts and links directly to Google Search and Google Trends so you can verify real interest live.',
+      formula: 'Content Coverage Ratio = (Checked Sub-Queries / Total Planned Sub-Queries) × 100',
       rates: [
-        'Organization Schema: Complete @id entity graph linked with sameAs authoritative profiles (Wikidata, LinkedIn, Crunchbase).',
-        'Direct Fact Density: High ratio of factual assertions to marketing adjectives per paragraph.',
-        'Author Credibility: Person schema containing knowledgable jobTitle, alumniOf, and verified publication records.',
-        'Robots & Crawler Access: Unblocked OAI-SearchBot, PerplexityBot, and Google-Extended user-agent access.'
+        '7 Search Intent Dimensions: Definitional, Comparison, Cost & Pricing, How-To & Implementation, Technical & Compliance, Local & Regional, and Follow-Ups.',
+        'Direct Live Verification: Every sub-query includes 1-click Google Search and Google Trends explore links scoped to your selected region.',
+        'Interactive Coverage Checklist: Check off sub-queries already answered on your page to calculate a transparent, real coverage ratio.',
+        'Instant Structured Export: Copy all sub-queries, export a CSV plan, or generate valid FAQPage JSON-LD schema markup directly in your browser.',
       ],
     },
     howToSteps: [
-      'Enter target website domain or landing page URL.',
-      'Audit entity graphs, JSON-LD schemas, and author credentials.',
-      'Review Generative Engine Optimization (GEO) scoring breakdown.',
-      'Implement recommended citation improvements.',
+      'Pick one of the curated industry presets (Website Development, Custom Software, Export ERP, Restaurant POS, Leather ERP, Invoice Generator, Amazon, Etsy, eBay, Shopify, TikTok/Temu) or enter any custom topic.',
+      'Select your target search region (Pakistan / Sialkot, UAE, UK, USA, or Global).',
+      'Open Google Search or Google Trends links beside each sub-query to verify real questions and rising interest.',
+      'Check off covered sub-queries, then copy the FAQPage JSON-LD schema or download the CSV content checklist.',
     ],
     faqs: [
       {
-        q: 'What is Generative Engine Optimization (GEO)?',
-        a: 'GEO is the practice of structuring digital content and entity schemas so AI answer engines (ChatGPT, Perplexity, Google Gemini) cite your brand as the primary factual source.',
+        q: 'What is Google Query Fan-Out in AI Mode and AI Overviews?',
+        a: 'Query Fan-Out is a retrieval technique described by Google Search Central where an AI search feature splits a user’s complex question into multiple related sub-queries across subtopics, comparisons, and constraints before synthesizing the final answer with source links.',
       },
       {
-        q: 'Why are JSON-LD entity graphs critical for AI citation?',
-        a: 'Large Language Models rely on clear subject-predicate-object semantic nodes to disambiguate corporate entities and prevent factual hallucinations.',
+        q: 'Does this tool show Google’s secret internal fan-out queries or search volumes?',
+        a: 'No. Google’s exact internal fan-out queries are proprietary and vary per session and user. This tool maps structured, intent-based sub-queries deterministically in your browser and provides direct Google Search and Google Trends links so you can verify real demand live.',
       },
       {
-        q: 'How does page load speed affect AI crawler inclusion?',
-        a: 'AI search bots operate under strict millisecond timeout budgets. Server response times over 600ms cause bots to abandon retrieval and synthesize answers from competitor sources.',
+        q: 'How should I optimize my website FAQs for Query Fan-Out?',
+        a: 'Group helpful, direct Q&As inside your existing pillar pages, product pages, free tools, and detailed blog posts—covering cost factors, comparisons, compliance, and practical how-tos—instead of creating thin duplicate pages for every keyword variation.',
+      },
+      {
+        q: 'Why does clean FAQPage JSON-LD schema help AI search readiness?',
+        a: 'Matching visible Q&A content with valid JSON-LD structured data helps search engines parse entity relationships and question-answer pairs reliably while keeping your HTML accessible and fast.',
       },
     ],
   },
@@ -434,6 +458,10 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
         a: 'Standard Etsy deductions include a $0.20 USD listing fee per item, a 6.5% transaction fee applied to both item price and customer shipping, plus regional Etsy Payments processing fees (US 3% + $0.25, UK 4% + £0.20, EU 4% + €0.30).',
       },
       {
+        q: 'What is the difference between an Etsy listing fee and a transaction fee?',
+        a: 'The listing fee is a flat $0.20 USD charged to publish or auto-renew a listing for 4 months (or per unit sold on multi-quantity listings). The transaction fee is 6.5% charged only when an order actually sells, applied to item price, shipping, and gift wrap.',
+      },
+      {
         q: 'How does Payoneer deduct fees on cross-border Etsy payouts?',
         a: 'Payoneer typically applies a ~0.5% receiving charge (where applicable), an approximate 2.0% currency conversion spread below interbank rates, and a $1.50 local bank withdrawal fee depending on account corridor.',
       },
@@ -478,6 +506,14 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       'Review total marketplace cut and net seller profit.',
     ],
     faqs: [
+      {
+        q: 'Does eBay charge its Final Value Fee on shipping and sales tax too?',
+        a: 'Yes. eBay calculates the Final Value Fee percentage on the total amount paid by the buyer, which includes item price, shipping charge, handling fees, and applicable sales tax collected at checkout.',
+      },
+      {
+        q: 'When is upgrading to a Basic eBay Store cheaper than selling without a store?',
+        a: 'Because store tiers reduce Final Value Fee percentages in many categories and add free monthly listing allowances, check whether your monthly fee savings plus saved insertion fees exceed the monthly store subscription cost.',
+      },
       {
         q: 'Does this calculate eBay Promoted Listings and ad costs?',
         a: 'Yes. Enter your Promoted Listings Standard percentage to see exact ad fees deducted upon sale alongside standard Final Value Fees.',
@@ -623,6 +659,10 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     ],
     faqs: [
       {
+        q: 'How do you calculate Amazon FBA break-even ACoS and ROI?',
+        a: 'Break-even ACoS equals your pre-ad net profit divided by the selling price (expressed as a percentage). ROI equals (Net Profit / Total Landed Unit Cost) × 100, measuring how efficiently your inventory capital returns cash.',
+      },
+      {
         q: 'How does the Amazon FBA Q4 peak storage fee & return cost calculator impact unit profit?',
         a: 'Between October 15 and January 15, Q4 peak storage rates rise to $2.40 per cubic foot alongside holiday fulfillment surcharges (+$0.19 to $0.45/unit). Factoring return rate percentages and non-refundable refund administration fees reveals your true net margin after returns.',
       },
@@ -667,6 +707,10 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
         q: 'How does FBM differ from FBA fees?',
         a: 'FBM avoids Amazon fulfillment and storage fees; you pay only referral fees plus your own courier costs.',
       },
+      {
+        q: 'What is the minimum referral fee and break-even ACoS on Amazon FBM?',
+        a: 'Amazon typically applies an 8% to 15% category referral fee with a $0.30 per-item minimum. Break-even ACoS is your net profit before ads divided by selling price, after subtracting courier postage and packaging.',
+      },
     ],
   },
 
@@ -695,6 +739,14 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       {
         q: 'What is the third-party gateway surcharge on Shopify?',
         a: 'Basic charges 2.0%, standard Shopify charges 1.0%, and Advanced charges 0.5% for non-Shopify payment gateways.',
+      },
+      {
+        q: 'What hidden costs affect a Shopify store’s real monthly margin?',
+        a: 'Beyond the monthly plan fee, factor in paid apps (email, reviews, upsells), third-party payment gateway surcharges when Shopify Payments is unavailable, payment processor FX spreads, shipping labels, and customer returns.',
+      },
+      {
+        q: 'When does a custom e-commerce website make more sense than Shopify?',
+        a: 'Shopify is fast to launch for standard DTC catalogs. A custom website becomes more cost-effective when you need complex B2B/RFQ pricing, ERP or factory inventory integration, regional payment gateways without 0.5%–2% platform surcharges, or full code ownership.',
       },
     ],
   },
@@ -798,6 +850,10 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       {
         q: 'How are reverse Stripe fees calculated for exact net invoice payouts?',
         a: 'Reverse payout calculation solves for the gross invoice charge needed so you receive your exact target net payout after Stripe deductions: Gross = (Target Net + Fixed Fee) / (1 - Total Percentage Rate).',
+      },
+      {
+        q: 'Can high-volume businesses negotiate custom interchange-plus Stripe pricing?',
+        a: 'Yes. Businesses with substantial monthly card volume can contact Stripe sales to discuss custom pricing models (such as interchange-plus) rather than default flat-rate billing.',
       },
       {
         q: 'How can global SaaS and B2B exporters lower cross-border Stripe transaction fees?',

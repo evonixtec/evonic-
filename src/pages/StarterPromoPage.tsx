@@ -13,6 +13,7 @@ import {
   ArrowRight,
   HelpCircle,
 } from 'lucide-react';
+import { EvonixLogo } from '../components/EvonixLogo';
 
 export const StarterPromoPage: React.FC = () => {
   const whatsappNumber = '923263240002';
@@ -56,10 +57,9 @@ export const StarterPromoPage: React.FC = () => {
       {/* Header Bar */}
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur sticky top-0 z-50">
         <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="font-black text-xl tracking-tight text-white">
-              Evonix Technologies <span className="text-blue-500 font-medium text-sm">PROMO</span>
-            </span>
+          <div className="flex items-center gap-3">
+            <EvonixLogo size="sm" forceTheme="dark" />
+            <span className="text-blue-400 font-semibold text-xs tracking-wider uppercase">Promo</span>
           </div>
           <div className="flex items-center gap-3">
             <a

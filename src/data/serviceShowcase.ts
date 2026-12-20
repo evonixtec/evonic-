@@ -18,6 +18,7 @@ export interface ServiceShowcaseItem {
   summary: string;
   highlights: string[];
   imageUrl: string;
+  webpUrl: string;
   imageAlt: string;
   targetPage: NavPageId;
   subTarget?: string;
@@ -51,6 +52,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Daily Sales Reporting',
     ],
     imageUrl: '/assets/aistudio/Evonix_Hisaab_Pro_is_the_a1eb40b6_92386285.jpg',
+    webpUrl: '/assets/aistudio/Evonix_Hisaab_Pro_is_the_a1eb40b6_92386285.webp',
     imageAlt:
       'Evonix Hisaab Pro flagship ERP and Point of Sale software dashboard and retail counter hardware by Evonix Technologies Sialkot',
     targetPage: 'erp-pos-software',
@@ -75,6 +77,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Dispatch & Export Logistics',
     ],
     imageUrl: '/assets/aistudio/Surgical___Export_Business_ERP_4a999925_040c6ab2.jpg',
+    webpUrl: '/assets/aistudio/Surgical___Export_Business_ERP_4a999925_040c6ab2.webp',
     imageAlt:
       'Evonix ERP Surgical and Export Business Software built for Sialkot manufacturers by Evonix Technologies',
     targetPage: 'sialkot-industrial-export-erp',
@@ -99,6 +102,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Daily Sales Summaries',
     ],
     imageUrl: '/assets/aistudio/Change_design_Retail___Wholesale_ccf86282_45899b58.jpg',
+    webpUrl: '/assets/aistudio/Change_design_Retail___Wholesale_ccf86282_45899b58.webp',
     imageAlt:
       'Evonix Hisaab Pro Retail and Wholesale POS Billing Software showcase by Evonix Technologies Sialkot',
     targetPage: 'erp-pos-software',
@@ -123,6 +127,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Automated Stock Alerts',
     ],
     imageUrl: '/assets/aistudio/Change_design_Pharmacy___Medical_150375e5_3c908af0.jpg',
+    webpUrl: '/assets/aistudio/Change_design_Pharmacy___Medical_150375e5_3c908af0.webp',
     imageAlt:
       'Evonix Hisaab Pro Pharmacy and Medical Store POS Software with batch and expiry tracking',
     targetPage: 'erp-pos-software',
@@ -147,6 +152,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Real-Time Stock & Inventory',
     ],
     imageUrl: '/assets/aistudio/Mobile___Electronics_Shop_POS_054e50eb_8988c822.jpg',
+    webpUrl: '/assets/aistudio/Mobile___Electronics_Shop_POS_054e50eb_8988c822.webp',
     imageAlt:
       'Mobile and Electronics Shop POS Software with IMEI and serial number tracking by Evonix Technologies',
     targetPage: 'erp-pos-software',
@@ -171,6 +177,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Cash Flow & Bank Ledger',
     ],
     imageUrl: '/assets/aistudio/Business_Accounting___Ledger_Software_53e7de6c.jpg',
+    webpUrl: '/assets/aistudio/Business_Accounting___Ledger_Software_53e7de6c.webp',
     imageAlt:
       'Business Accounting and Ledger Software with Khata and cash flow management by Evonix Technologies',
     targetPage: 'products',
@@ -195,6 +202,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Customer History & Analytics',
     ],
     imageUrl: '/assets/aistudio/CRM_Software___Workflow_Automation_ac5af5e6.jpg',
+    webpUrl: '/assets/aistudio/CRM_Software___Workflow_Automation_ac5af5e6.webp',
     imageAlt:
       'Evonix CRM Software and Workflow Automation suite built for Sialkot manufacturers and exporters',
     targetPage: 'custom-software-development',
@@ -219,6 +227,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'Order & Inquiry Updates',
     ],
     imageUrl: '/assets/aistudio/AI_Chatbots___WhatsApp_Automation_Suite_3c29584a.jpg',
+    webpUrl: '/assets/aistudio/AI_Chatbots___WhatsApp_Automation_Suite_3c29584a.webp',
     imageAlt:
       'Evonix AI Chatbots and WhatsApp Business Automation Suite by Evonix Technologies',
     targetPage: 'custom-software-development',
@@ -243,6 +252,7 @@ export const SERVICE_SHOWCASE_ITEMS: ServiceShowcaseItem[] = [
       'International Buyer Portal',
     ],
     imageUrl: '/assets/aistudio/B2B_Export_Catalogue___RFQ_Portal_2d75f8a2.jpg',
+    webpUrl: '/assets/aistudio/B2B_Export_Catalogue___RFQ_Portal_2d75f8a2.webp',
     imageAlt:
       'B2B Export Catalogue and RFQ Portal software engineered for Sialkot exporters by Evonix Technologies',
     targetPage: 'web-ecommerce-development',

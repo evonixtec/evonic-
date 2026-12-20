@@ -1,6 +1,84 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { animate, motion, useInView, useMotionValue, useReducedMotion } from 'motion/react';
 import { NavPageId, SectionId } from '../types';
 import { ArrowRight, Search, Check, Server, Calculator } from 'lucide-react';
+
+interface HeroMetric {
+  value: string;
+  target: number;
+  start?: number;
+  decimals?: number;
+  prefix?: string;
+  suffix?: string;
+  label: string;
+  note: string;
+}
+
+const STATS_CONTAINER_VARIANTS = {
+  hidden: { opacity: 0 },
+  visible: {
+    opacity: 1,
+    transition: {
+      staggerChildren: 0.08,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const STAT_ITEM_VARIANTS = {
+  hidden: { opacity: 0, y: 14 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.45,
+      ease: [0.16, 1, 0.3, 1] as const,
+    },
+  },
+};
+
+const AnimatedStatCounter: React.FC<{ metric: HeroMetric; triggerInView: boolean }> = ({
+  metric,
+  triggerInView,
+}) => {
+  const shouldReduceMotion = useReducedMotion();
+  const decimals = metric.decimals ?? 0;
+  const startValue = metric.start ?? 0;
+  const count = useMotionValue(shouldReduceMotion ? metric.target : startValue);
+  const [displayNumber, setDisplayNumber] = useState<string>(() =>
+    (shouldReduceMotion ? metric.target : startValue).toFixed(decimals)
+  );
+
+  useEffect(() => {
+    if (shouldReduceMotion) {
+      setDisplayNumber(metric.target.toFixed(decimals));
+      return;
+    }
+
+    if (!triggerInView) return;
+
+    const controls = animate(count, metric.target, {
+      duration: 0.95,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => {
+        setDisplayNumber(latest.toFixed(decimals));
+      },
+    });
+
+    return () => controls.stop();
+  }, [count, decimals, metric.target, shouldReduceMotion, triggerInView]);
+
+  return (
+    <span className="inline-block tabular-nums">
+      <span className="sr-only">{metric.value}</span>
+      <span aria-hidden="true">
+        {metric.prefix ?? ''}
+        {displayNumber}
+        {metric.suffix ?? ''}
+      </span>
+    </span>
+  );
+};
 
 interface HeroProps {
   onOpenQuote: (servicePrefill?: string) => void;
@@ -17,6 +95,9 @@ export const Hero: React.FC<HeroProps> = ({
   const [erpVertical, setErpVertical] = useState<'surgical' | 'sports' | 'leather'>('surgical');
   const [salePrice, setSalePrice] = useState<number>(48);
   const [itemCost, setItemCost] = useState<number>(14);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const statsInView = useInView(statsRef, { once: true, amount: 0.25 });
+  const shouldReduceMotion = useReducedMotion();
 
   const erpData = {
     surgical: {
@@ -58,24 +139,36 @@ export const Hero: React.FC<HeroProps> = ({
   const netProfit = +(salePrice - itemCost - marketplaceFee).toFixed(2);
   const marginPct = salePrice > 0 ? +((netProfit / salePrice) * 100).toFixed(1) : 0;
 
-  const metrics = [
+  const metrics: HeroMetric[] = [
     {
       value: '20+ Years',
+      target: 20,
+      suffix: '+ Years',
       label: 'Enterprise Engineering Experience',
       note: 'Custom software, ERP & POS systems serving Pakistan, UAE & UK',
     },
     {
       value: '500+',
+      target: 500,
+      suffix: '+',
       label: 'Production Deployments',
       note: 'Custom web platforms, POS & manufacturing ERPs',
     },
     {
       value: '99.9% SLA',
+      target: 99.9,
+      start: 90,
+      decimals: 1,
+      suffix: '% SLA',
       label: 'Uptime Guarantee',
       note: 'Monitored cloud infrastructure & local LAN failover',
     },
     {
       value: '< 2 Hours',
+      target: 2,
+      start: 0,
+      prefix: '< ',
+      suffix: ' Hours',
       label: 'Direct Architect Response',
       note: 'Senior engineering desk in Kotli Behram, Sialkot',
     },
@@ -320,11 +413,21 @@ export const Hero: React.FC<HeroProps> = ({
         </div>
 
         {/* Full-Width 4-Column Quantitative Proof Strip */}
-        <div className="mt-14 pt-8 border-t border-[#E5E7EB] grid grid-cols-2 lg:grid-cols-4 gap-8">
+        <motion.div
+          ref={statsRef}
+          variants={STATS_CONTAINER_VARIANTS}
+          initial={shouldReduceMotion ? 'visible' : 'hidden'}
+          animate={statsInView || shouldReduceMotion ? 'visible' : 'hidden'}
+          className="mt-14 pt-8 border-t border-[#E5E7EB] grid grid-cols-2 lg:grid-cols-4 gap-8"
+        >
           {metrics.map((metric) => (
-            <div key={metric.label} className="space-y-1 text-left">
+            <motion.div
+              key={metric.label}
+              variants={STAT_ITEM_VARIANTS}
+              className="space-y-1 text-left"
+            >
               <div className="text-2xl sm:text-3xl font-semibold tracking-tight text-slate-900 tabular-nums">
-                {metric.value}
+                <AnimatedStatCounter metric={metric} triggerInView={statsInView} />
               </div>
               <div className="text-xs sm:text-sm font-semibold text-slate-800">
                 {metric.label}
@@ -332,9 +435,9 @@ export const Hero: React.FC<HeroProps> = ({
               <p className="text-xs text-slate-500 leading-relaxed">
                 {metric.note}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

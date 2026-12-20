@@ -2004,6 +2004,18 @@ export const TOPICAL_CLUSTER_PAGES: TopicalClusterPageEntry[] = [
         q: 'How do we book a demo tailored to our tannery or leather goods unit?',
         a: 'Click Get Free Demo - Evonix Technologies and share whether you process hides, jackets, gloves, or belts.',
       },
+      {
+        q: 'Does Leather ERP manage chemical consumption, dyes, and multi-level BOMs for jackets and gloves?',
+        a: 'Yes. It tracks tanning drum chemical recipes, linings, zippers, hardware trims, and size/color BOM variants (S–XXL) so exact unit manufacturing cost is calculated per production order.',
+      },
+      {
+        q: 'Can we manage outside contractor stitching and karigar gate-pass returns?',
+        a: 'Yes. Gate passes record issued cut-panels and accessories per contractor, verify returned finished garments against expected wastage, and calculate piece-rate wages automatically.',
+      },
+      {
+        q: 'Does the system handle leather export documentation, WeBOC packing lists, and duty rebates?',
+        a: 'Yes. Commercial invoices, multi-currency buyer ledgers (USD, EUR, GBP), carton packing lists, and rebate tracking exports are linked directly to shipped production batches.',
+      },
     ],
     quoteSubject: 'Leather ERP Software Sialkot — Free Demo',
     whatsappMessage:

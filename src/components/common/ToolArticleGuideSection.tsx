@@ -232,15 +232,12 @@ export const ToolArticleGuideSection: React.FC<ToolArticleGuideSectionProps> = (
             </span>
           </div>
 
-          <div className="space-y-3" itemScope itemType="https://schema.org/FAQPage">
+          <div className="space-y-3">
             {guide.faqs.map((faq, fIdx) => {
               const isOpen = openFaqIndex === fIdx;
               return (
                 <div
                   key={fIdx}
-                  itemScope
-                  itemProp="mainEntity"
-                  itemType="https://schema.org/Question"
                   className="border border-slate-200 rounded-2xl overflow-hidden transition-all duration-200 hover:border-slate-300 bg-white"
                 >
                   <button
@@ -248,7 +245,7 @@ export const ToolArticleGuideSection: React.FC<ToolArticleGuideSectionProps> = (
                     onClick={() => toggleFaq(fIdx)}
                     className="w-full text-left p-4 sm:p-5 flex items-center justify-between gap-4 bg-slate-50/60 hover:bg-slate-50 transition-colors cursor-pointer"
                   >
-                    <span itemProp="name" className="font-bold text-xs sm:text-sm text-slate-900 pr-2">
+                    <span className="font-bold text-xs sm:text-sm text-slate-900 pr-2">
                       {faq.question}
                     </span>
                     <span className="p-1 rounded-full bg-white border border-slate-200 flex-shrink-0 text-slate-500">
@@ -260,12 +257,9 @@ export const ToolArticleGuideSection: React.FC<ToolArticleGuideSectionProps> = (
                     </span>
                   </button>
                   <div
-                    itemScope
-                    itemProp="acceptedAnswer"
-                    itemType="https://schema.org/Answer"
                     className={`${isOpen ? 'block' : 'hidden'} p-4 sm:p-5 bg-white border-t border-slate-100 text-xs sm:text-sm text-slate-600 leading-relaxed animate-fadeIn`}
                   >
-                    <div itemProp="text">
+                    <div>
                       <p>{faq.answer}</p>
                     </div>
                   </div>

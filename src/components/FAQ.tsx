@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { HelpCircle, ChevronDown, Search, Sparkles, MessageSquare, PhoneCall } from 'lucide-react';
 import { FAQ_ITEMS, COMPANY_INFO } from '../data/content';
 import { FaqItem, SectionId } from '../types';
@@ -27,40 +27,6 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
     });
   }, [activeCategory, searchQuery]);
 
-  // Google Rich Snippet FAQPage Schema JSON-LD
-  const faqSchema = useMemo(() => {
-    return {
-      '@context': 'https://schema.org',
-      '@type': 'FAQPage',
-      '@id': 'https://www.evonixtec.com/#faq-schema',
-      mainEntity: FAQ_ITEMS.map((item) => ({
-        '@type': 'Question',
-        name: item.question,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: item.answer,
-        },
-      })),
-    };
-  }, []);
-
-  useEffect(() => {
-    // Inject or update in document head for maximum crawler and Googlebot compatibility
-    let scriptTag = document.getElementById('faq-rich-snippet-schema') as HTMLScriptElement;
-    if (!scriptTag) {
-      scriptTag = document.createElement('script');
-      scriptTag.id = 'faq-rich-snippet-schema';
-      scriptTag.type = 'application/ld+json';
-      document.head.appendChild(scriptTag);
-    }
-    scriptTag.textContent = JSON.stringify(faqSchema);
-
-    return () => {
-      const existing = document.getElementById('faq-rich-snippet-schema');
-      if (existing) existing.remove();
-    };
-  }, [faqSchema]);
-
   const toggleAccordion = (id: string) => {
     setExpandedId((prev) => (prev === id ? null : id));
   };
@@ -68,8 +34,23 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
   const categories = [
     { id: 'all', label: 'All Questions', count: FAQ_ITEMS.length },
     {
+      id: 'web-software',
+      label: 'Web & Software',
+      count: FAQ_ITEMS.filter((f) => f.category === 'web-software').length,
+    },
+    {
+      id: 'erp-pos-leather',
+      label: 'ERP, Restaurant POS & Leather',
+      count: FAQ_ITEMS.filter((f) => f.category === 'erp-pos-leather').length,
+    },
+    {
+      id: 'free-tools',
+      label: 'Free Tools & Fees',
+      count: FAQ_ITEMS.filter((f) => f.category === 'free-tools').length,
+    },
+    {
       id: 'dubai-transition',
-      label: 'Dubai-to-Pakistan Transition',
+      label: 'UAE & International',
       count: FAQ_ITEMS.filter((f) => f.category === 'dubai-transition').length,
     },
     {
@@ -79,17 +60,17 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
     },
     {
       id: 'onsite-support',
-      label: 'Sialkot Doorstep & On-Site',
+      label: 'Sialkot On-Site',
       count: FAQ_ITEMS.filter((f) => f.category === 'onsite-support').length,
     },
     {
       id: 'software-hardware',
-      label: 'Software, POS & Hardware Repair',
+      label: 'POS & Hardware',
       count: FAQ_ITEMS.filter((f) => f.category === 'software-hardware').length,
     },
     {
       id: 'ecommerce-etsy',
-      label: 'Etsy & E-Commerce FAQ',
+      label: 'Etsy & E-Commerce',
       count: FAQ_ITEMS.filter((f) => f.category === 'ecommerce-etsy').length,
     },
   ];
@@ -98,29 +79,37 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
     <section id="faq" className="py-20 md:py-24 bg-[#FAFAF9] border-b border-[#E5E7EB]">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-2xl mb-10 space-y-2.5 text-left">
+        <div className="max-w-3xl mb-10 space-y-2.5 text-left">
           <p className="text-xs font-semibold text-[#C81E1E]">
-            05 · Frequently Asked Questions
+            05 · Frequently Asked Questions &amp; Google Search Answers
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
             Clear answers before you start
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Details on our Sialkot software engineering workflow, Evonix Hisaab Pro ERP/POS licensing, UAE/UK delivery, and project timelines.
+            Direct answers to the most searched questions on custom web development, ERP &amp; restaurant POS, leather manufacturing software, free invoice &amp; fee calculators, and UAE/UK delivery.
           </p>
 
           {/* Search bar */}
-          <div className="pt-3 max-w-md relative">
-            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-            <input
-              id="faq-search-input"
-              aria-label="Search frequently asked questions"
-              type="text"
-              placeholder="Search questions..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C81E1E]"
-            />
+          <div className="pt-3 flex flex-wrap items-center gap-3">
+            <div className="relative flex-1 min-w-[240px] max-w-md">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <input
+                id="faq-search-input"
+                aria-label="Search frequently asked questions"
+                type="text"
+                placeholder="Search ERP, POS, leather, invoice, Etsy, Amazon..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C81E1E]"
+              />
+            </div>
+            <a
+              href="/tools/ai-visibility-checker"
+              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] text-xs font-semibold text-slate-800 hover:text-[#C81E1E] transition-colors whitespace-nowrap"
+            >
+              <span>Open Query Fan-Out Explorer</span>
+            </a>
           </div>
 
           {/* Category Tabs */}
@@ -129,7 +118,7 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
                   activeCategory === cat.id
                     ? 'bg-slate-900 text-white'
                     : 'bg-white text-slate-700 hover:bg-slate-100 border border-[#E5E7EB]'
@@ -142,23 +131,14 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
           </div>
         </div>
 
-        {/* Dedicated FAQ Schema Markup Block for Google Rich Snippets */}
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-        />
-
-        {/* FAQ Accordion List with Microdata Integration */}
-        <div className="space-y-3" itemScope itemType="https://schema.org/FAQPage">
+        {/* FAQ Accordion List (JSON-LD FAQPage lives strictly in document head) */}
+        <div className="space-y-3">
           {filteredFaqs.map((faq) => {
             const isOpen = expandedId === faq.id;
             return (
               <div
                 key={faq.id}
                 id={faq.id}
-                itemScope
-                itemProp="mainEntity"
-                itemType="https://schema.org/Question"
                 className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden transition-colors"
               >
                 <button
@@ -167,7 +147,7 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
                   aria-expanded={isOpen}
                 >
                   <div className="flex items-center gap-3">
-                    <span itemProp="name" className="text-sm sm:text-base font-semibold text-slate-900">
+                    <span className="text-sm sm:text-base font-semibold text-slate-900">
                       {faq.question}
                     </span>
                   </div>
@@ -179,13 +159,8 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
                 </button>
 
                 {isOpen && (
-                  <div
-                    itemScope
-                    itemProp="acceptedAnswer"
-                    itemType="https://schema.org/Answer"
-                    className="px-5 sm:px-6 pb-5 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed text-left border-t border-[#E5E7EB]"
-                  >
-                    <p itemProp="text">{faq.answer}</p>
+                  <div className="px-5 sm:px-6 pb-5 pt-2 text-xs sm:text-sm text-slate-600 leading-relaxed text-left border-t border-[#E5E7EB]">
+                    <p>{faq.answer}</p>
                   </div>
                 )}
               </div>

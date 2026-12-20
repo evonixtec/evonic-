@@ -1,24 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import {
   Search,
-  Sparkles,
-  ShieldCheck,
-  CheckCircle2,
-  AlertTriangle,
-  Globe,
-  Cpu,
-  Award,
-  Zap,
-  RefreshCw,
+  Check,
+  Copy,
+  Download,
+  ExternalLink,
+  Code2,
   ArrowRight,
-  FileCheck,
-  Layers,
-  HelpCircle,
+  RotateCcw,
   TrendingUp,
-  Share2,
-  Calculator
+  Globe,
+  CheckSquare,
+  Square,
+  Info,
 } from 'lucide-react';
-import { COMPANY_INFO } from '../data/content';
+import {
+  FAN_OUT_DIMENSIONS,
+  FAN_OUT_REGIONS,
+  QUERY_FAN_OUT_PRESETS,
+  buildDynamicFanOut,
+  buildFaqPageSchemaJson,
+  buildGoogleSearchUrl,
+  buildGoogleTrendsUrl,
+  type FanOutDimensionId,
+  type FanOutQueryItem,
+} from '../data/queryFanOutPresets';
 import { ToolArticleGuideSection } from './common/ToolArticleGuideSection';
 
 interface AiVisibilityCheckerProps {
@@ -26,380 +32,495 @@ interface AiVisibilityCheckerProps {
 }
 
 export default function AiVisibilityChecker({ onOpenQuote }: AiVisibilityCheckerProps) {
-  const [targetUrl, setTargetUrl] = useState<string>('https://www.evonixtec.com');
-  const [isScanning, setIsScanning] = useState<boolean>(false);
+  const [selectedPresetId, setSelectedPresetId] = useState<string>(QUERY_FAN_OUT_PRESETS[0].id);
+  const [customTopic, setCustomTopic] = useState<string>('');
+  const [isCustomMode, setIsCustomMode] = useState<boolean>(false);
+  const [regionId, setRegionId] = useState<string>('PK');
+  const [activeDimension, setActiveDimension] = useState<'all' | FanOutDimensionId>('all');
+  const [checkedIds, setCheckedIds] = useState<Record<string, boolean>>({});
+  const [copiedAction, setCopiedAction] = useState<'all' | 'schema' | null>(null);
 
-  // Dynamic Score Aggregations
-  const [eeatScore, setEeatScore] = useState<number>(0);
-  const [geoScore, setGeoScore] = useState<number>(0);
-  const [citationScore, setCitationScore] = useState<number>(0);
-  const [globalVisibility, setGlobalVisibility] = useState<number>(0);
-  const [diagnosticLogs, setDiagnosticLogs] = useState<string[]>([]);
+  const selectedRegion = useMemo(
+    () => FAN_OUT_REGIONS.find((r) => r.id === regionId) || FAN_OUT_REGIONS[0],
+    [regionId]
+  );
 
-  useEffect(() => {
-    if (targetUrl) {
-      executeVisibilityAudit();
+  const activePreset = useMemo(
+    () => QUERY_FAN_OUT_PRESETS.find((p) => p.id === selectedPresetId) || QUERY_FAN_OUT_PRESETS[0],
+    [selectedPresetId]
+  );
+
+  const currentTopicLabel = isCustomMode && customTopic.trim()
+    ? customTopic.trim()
+    : activePreset.topic;
+
+  const fanOutQueries: FanOutQueryItem[] = useMemo(() => {
+    if (isCustomMode && customTopic.trim()) {
+      return buildDynamicFanOut(customTopic, selectedRegion);
     }
-  }, [targetUrl]);
+    return activePreset.queries;
+  }, [isCustomMode, customTopic, selectedRegion, activePreset]);
 
-  const executeVisibilityAudit = () => {
-    const rawUrl = targetUrl.trim().toLowerCase();
-    if (!rawUrl) {
-      setEeatScore(0);
-      setGeoScore(0);
-      setCitationScore(0);
-      setGlobalVisibility(0);
-      setDiagnosticLogs(['Input block vacant. Please specify a platform URL to initiate the diagnostic scan.']);
-      return;
-    }
+  const visibleQueries = useMemo(() => {
+    if (activeDimension === 'all') return fanOutQueries;
+    return fanOutQueries.filter((q) => q.dimension === activeDimension);
+  }, [fanOutQueries, activeDimension]);
 
-    let logs: string[] = [];
-    let baseEeat = 45;
-    let baseGeo = 40;
-    let baseCitation = 35;
+  const checkedCount = useMemo(
+    () => fanOutQueries.filter((q) => checkedIds[q.id]).length,
+    [fanOutQueries, checkedIds]
+  );
 
-    // 1. Semantic Schema Data Layer Fingerprint Parsing
-    if (rawUrl.includes('tech') || rawUrl.includes('solutions') || rawUrl.includes('evonix')) {
-      baseEeat += 25;
-      baseCitation += 20;
-      logs.push('✓ E-E-A-T SECURE: Valid organization identity profile found. Entity node connection verified.');
-    } else {
-      baseEeat -= 15;
-      logs.push('✕ E-E-A-T ALERT: Structural brand schema parameters missing. Organizational profile requires optimization.');
-    }
+  const coveragePercent = fanOutQueries.length > 0
+    ? Math.round((checkedCount / fanOutQueries.length) * 100)
+    : 0;
 
-    // 2. Security Protocol and Encryption Footprints
-    if (rawUrl.startsWith('https')) {
-      baseEeat += 20;
-      baseGeo += 15;
-      logs.push('✓ GEO SECURE: Absolute TLS/SSL transport layer verified. Safe communication data path active.');
-    } else {
-      baseEeat -= 25;
-      baseGeo -= 20;
-      logs.push('✕ GEO WARNING: Unencrypted connection endpoint. Generative search engines penalize non-HTTPS domain matrices.');
-    }
-
-    // 3. Domain TLD Parsing & Authority Checks
-    if (rawUrl.endsWith('.com') || rawUrl.endsWith('.org') || rawUrl.endsWith('.net')) {
-      baseCitation += 25;
-      baseGeo += 20;
-      logs.push('✓ CITATION SECURE: Top-Level Domain mapping satisfies standard international LLM crawl parameters.');
-    } else {
-      baseCitation += 10;
-      logs.push('✓ CITATION COGNIZANT: Regional data extension observed. Local search graph priority applied.');
-    }
-
-    // Aggregate normalization filters
-    const finalEeat = Math.min(Math.max(baseEeat, 10), 100);
-    const finalGeo = Math.min(Math.max(baseGeo, 10), 100);
-    const finalCitation = Math.min(Math.max(baseCitation, 10), 100);
-    const compiledAggregate = Math.round((finalEeat + finalGeo + finalCitation) / 3);
-
-    setEeatScore(finalEeat);
-    setGeoScore(finalGeo);
-    setCitationScore(finalCitation);
-    setGlobalVisibility(compiledAggregate);
-    setDiagnosticLogs(logs);
+  const handleSelectPreset = (presetId: string) => {
+    setSelectedPresetId(presetId);
+    setIsCustomMode(false);
+    setActiveDimension('all');
   };
 
-  const handleMockScanTrigger = () => {
-    setIsScanning(true);
-    setTimeout(() => {
-      setIsScanning(false);
-      executeVisibilityAudit();
-    }, 600);
+  const handleCustomSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (customTopic.trim()) {
+      setIsCustomMode(true);
+      setActiveDimension('all');
+    }
+  };
+
+  const toggleChecked = (id: string) => {
+    setCheckedIds((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const handleToggleAllVisible = () => {
+    const allChecked = visibleQueries.every((q) => checkedIds[q.id]);
+    setCheckedIds((prev) => {
+      const next = { ...prev };
+      visibleQueries.forEach((q) => {
+        next[q.id] = !allChecked;
+      });
+      return next;
+    });
+  };
+
+  const handleResetChecks = () => {
+    setCheckedIds((prev) => {
+      const next = { ...prev };
+      fanOutQueries.forEach((q) => {
+        delete next[q.id];
+      });
+      return next;
+    });
+  };
+
+  const copyText = async (text: string, action: 'all' | 'schema') => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const el = document.createElement('textarea');
+      el.value = text;
+      document.body.appendChild(el);
+      el.select();
+      document.execCommand('copy');
+      document.body.removeChild(el);
+    }
+    setCopiedAction(action);
+    window.setTimeout(() => setCopiedAction(null), 2000);
+  };
+
+  const handleCopyAll = () => {
+    const lines = fanOutQueries.map((item, idx) => {
+      const dim = FAN_OUT_DIMENSIONS.find((d) => d.id === item.dimension)?.shortLabel || item.dimension;
+      return `${idx + 1}. [${dim}] ${item.query}\n   Answer outline: ${item.suggestedAnswer}`;
+    });
+    copyText(`Topic: ${currentTopicLabel} (${selectedRegion.label})\n\n${lines.join('\n\n')}`, 'all');
+  };
+
+  const handleCopySchema = () => {
+    const targetItems = checkedCount > 0
+      ? fanOutQueries.filter((q) => checkedIds[q.id])
+      : fanOutQueries;
+    copyText(buildFaqPageSchemaJson(targetItems), 'schema');
+  };
+
+  const handleDownloadCsv = () => {
+    const esc = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const rows = [
+      ['Dimension', 'Sub-Query', 'Covered', 'Recommended Answer Outline', 'Google Search URL', 'Google Trends URL'].map(esc).join(','),
+      ...fanOutQueries.map((item) => {
+        const dimLabel = FAN_OUT_DIMENSIONS.find((d) => d.id === item.dimension)?.label || item.dimension;
+        return [
+          dimLabel,
+          item.query,
+          checkedIds[item.id] ? 'Yes' : 'No',
+          item.suggestedAnswer,
+          buildGoogleSearchUrl(item.query, selectedRegion),
+          buildGoogleTrendsUrl(item.query, selectedRegion),
+        ]
+          .map(esc)
+          .join(',');
+      }),
+    ];
+    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `query-fan-out-${(isCustomMode ? customTopic : activePreset.id).toLowerCase().replace(/[^a-z0-9]+/g, '-')}.csv`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
   };
 
   const handleConsultation = () => {
-    const consultationStr = `AI Visibility & E-E-A-T Audit Consultation for: ${targetUrl} (Score: ${globalVisibility}%)`;
+    const serviceLabel = `Semantic SEO & Query Fan-Out Optimization for: ${currentTopicLabel} (${selectedRegion.label})`;
     if (onOpenQuote) {
-      onOpenQuote(consultationStr);
+      onOpenQuote(serviceLabel);
     } else {
-      window.location.href = `/contact?service=${encodeURIComponent(consultationStr)}`;
+      window.location.href = `/contact?service=${encodeURIComponent(serviceLabel)}`;
     }
   };
 
-  // Structured Data Schema for Google Rich Snippets
-  const jsonLdSoftwareApp = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Website E-E-A-T & AI Visibility Checker - Evonix Technologies',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'All',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-    provider: {
-      '@type': 'Organization',
-      name: 'Evonix Technologies',
-      url: 'https://www.evonixtec.com',
-    },
-    description:
-      'Evaluates top-level URL footprints client-side against Google E-E-A-T and Generative Engine Optimization (GEO) metrics for ChatGPT, Claude, and Google AI Overviews.',
-  };
-
   return (
-    <div className="w-full min-h-screen py-10 sm:py-16 apple-tool-layout text-[#1d1d1f]">
-      {/* Schema.org injection */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLdSoftwareApp) }}
-      />
-
+    <div className="w-full min-h-screen py-10 sm:py-14 bg-[#FAFAF9] text-[#111827]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-        {/* Apple Clean Hero Header */}
-        <div className="apple-glass-box p-6 sm:p-8 text-center max-w-4xl mx-auto space-y-3">
-          <div className="inline-flex items-center gap-2">
-            <span className="apple-badge">
-              <Cpu className="w-3.5 h-3.5 text-[#0071e3]" />
-              <span>Generative Engine Optimization (GEO) &amp; E-E-A-T Engine</span>
-            </span>
+        {/* Clean Editorial Header */}
+        <header className="bg-white border border-[#E5E7EB] rounded-2xl p-6 sm:p-8 shadow-sm">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-semibold uppercase tracking-widest text-[#C81E1E]">
+              Semantic SEO &amp; AI Search Planning
+            </p>
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#111827]">
+              Google Query Fan-Out &amp; AI Search Explorer
+            </h2>
+            <p className="text-sm sm:text-base text-[#4B5563] leading-relaxed">
+              Map the sub-queries users explore across Google Search, AI Overviews, and AI Mode—covering definitions, comparisons, costs, setup steps, compliance, and regional intent. Check off what your page already answers, verify live trends on Google, and export ready-to-use FAQPage JSON-LD schema.
+            </p>
           </div>
+        </header>
 
-          <h2 className="apple-tool-title text-2xl sm:text-3xl lg:text-4xl">
-            Website E-E-A-T &amp; AI Visibility Checker
-          </h2>
+        {/* Main Workspace Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Controls */}
+          <aside className="lg:col-span-4 space-y-5">
+            {/* Custom Topic Input + Region */}
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-sm space-y-4">
+              <form onSubmit={handleCustomSubmit} className="space-y-3">
+                <div>
+                  <label htmlFor="fanout-topic-input" className="block text-xs font-semibold uppercase tracking-wider text-[#374151] mb-1.5">
+                    Explore Any Topic or Service
+                  </label>
+                  <div className="relative">
+                    <Search className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <input
+                      id="fanout-topic-input"
+                      type="text"
+                      value={customTopic}
+                      onChange={(e) => setCustomTopic(e.target.value)}
+                      placeholder="e.g. surgical ERP software, Shopify store..."
+                      className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-[#D1D5DB] bg-white text-[#111827] placeholder:text-[#9CA3AF] focus:outline-none focus:ring-2 focus:ring-[#C81E1E]/20 focus:border-[#C81E1E]"
+                    />
+                  </div>
+                </div>
 
-          <p className="apple-tool-subtitle max-w-2xl mx-auto text-sm sm:text-base">
-            Audit your domain's readiness for Google AI Overviews, ChatGPT, Claude, and Perplexity. Evaluate brand entity node connectivity, TLS security footprints, and structured citation indexes with zero database latency.
-          </p>
-        </div>
+                <div>
+                  <label htmlFor="fanout-region-select" className="block text-xs font-semibold uppercase tracking-wider text-[#374151] mb-1.5">
+                    Target Region (Search &amp; Trends)
+                  </label>
+                  <div className="relative">
+                    <Globe className="w-4 h-4 text-[#9CA3AF] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    <select
+                      id="fanout-region-select"
+                      value={regionId}
+                      onChange={(e) => setRegionId(e.target.value)}
+                      className="w-full pl-9 pr-3 py-2.5 text-sm rounded-lg border border-[#D1D5DB] bg-white text-[#111827] focus:outline-none focus:ring-2 focus:ring-[#C81E1E]/20 focus:border-[#C81E1E]"
+                    >
+                      {FAN_OUT_REGIONS.map((reg) => (
+                        <option key={reg.id} value={reg.id}>
+                          {reg.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
 
-        {/* CORE TOOL CANVAS: 2-COLUMN GRID */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
-          {/* LEFT COLUMN: URL CONFIGURATION CONTROL FORMS */}
-          <div className="lg:col-span-1 apple-glass-box p-6 space-y-4">
-            <div className="border-b border-black/[0.06] pb-3">
-              <h2 className="text-base font-semibold text-[#1d1d1f] flex items-center gap-2">
-                <Search className="w-4 h-4 text-[#0071e3]" />
-                <span>AI Visibility Workspace</span>
-              </h2>
-              <p className="text-xs text-[#86868b] mt-0.5">
-                Audit site readiness for conversational search models.
+                <button
+                  type="submit"
+                  className="w-full py-2.5 px-4 rounded-lg bg-[#C81E1E] hover:bg-[#A61717] text-white text-sm font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                >
+                  Generate Sub-Query Plan
+                </button>
+              </form>
+
+              <div className="pt-3 border-t border-[#F3F4F6] space-y-2.5">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">
+                  Curated Evonix Topic Presets
+                </p>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {QUERY_FAN_OUT_PRESETS.map((preset) => {
+                    const isSelected = !isCustomMode && selectedPresetId === preset.id;
+                    return (
+                      <button
+                        key={preset.id}
+                        type="button"
+                        onClick={() => handleSelectPreset(preset.id)}
+                        className={`w-full text-left px-3 py-2 rounded-lg border text-xs font-medium transition-colors flex items-center justify-between gap-2 cursor-pointer ${
+                          isSelected
+                            ? 'bg-[#FEF2F2] border-[#C81E1E]/40 text-[#991B1B]'
+                            : 'bg-white border-[#E5E7EB] text-[#374151] hover:bg-[#F9FAFB]'
+                        }`}
+                      >
+                        <span className="truncate">{preset.label}</span>
+                        <span className="text-[10px] text-[#6B7280] whitespace-nowrap shrink-0">
+                          {preset.queries.length} Qs
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Honest Transparency Note */}
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-4 shadow-sm flex items-start gap-2.5">
+              <Info className="w-4 h-4 text-[#6B7280] shrink-0 mt-0.5" />
+              <p className="text-xs text-[#4B5563] leading-relaxed">
+                Google’s internal AI Mode fan-out queries are proprietary and session-dependent. This tool runs 100% in your browser to structure intent coverage—use the direct <strong>Google</strong> and <strong>Trends</strong> links beside every row to verify real questions and demand live.
               </p>
             </div>
+          </aside>
 
-            <div className="space-y-1.5">
-              <label htmlFor="ai-target-url" className="block text-xs font-medium text-[#86868b]">
-                Target Digital Property URL
-              </label>
-              <input
-                id="ai-target-url"
-                aria-label="Target Digital Property URL"
-                type="url"
-                value={targetUrl}
-                onChange={(e) => setTargetUrl(e.target.value)}
-                placeholder="https://example.com"
-                className="apple-input w-full font-mono font-medium"
-              />
-              <span className="text-[11px] text-[#86868b] block">
-                Evaluates HTTPS protocol, TLD extension, and brand entity keywords.
-              </span>
-            </div>
+          {/* Right Explorer Results */}
+          <section className="lg:col-span-8 space-y-5">
+            {/* Summary & Export Bar */}
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5 sm:p-6 shadow-sm space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#6B7280]">
+                    Active Topic &bull; {selectedRegion.label}
+                  </p>
+                  <h3 className="text-lg sm:text-xl font-bold text-[#111827] mt-0.5 break-words">
+                    {currentTopicLabel}
+                  </h3>
+                </div>
 
-            {/* Apple Blue Calculate / Scan Button */}
-            <button
-              type="button"
-              onClick={handleMockScanTrigger}
-              disabled={isScanning}
-              className="apple-calculate-btn mt-2"
-            >
-              {isScanning ? (
-                <>
-                  <RefreshCw className="w-4 h-4 animate-spin" />
-                  <span>Processing Content Graphs...</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4" />
-                  <span>Calculate AI Visibility &amp; Footprint</span>
-                </>
-              )}
-            </button>
-
-            {/* Quick URL Presets */}
-            <div className="pt-3 border-t border-black/[0.06] space-y-2">
-              <span className="text-[10px] font-semibold uppercase tracking-wider text-[#86868b] block">
-                Quick Property Presets
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {[
-                  'https://www.evonixtec.com',
-                  'https://store.evonixtec.com',
-                  'https://technologies-global.org',
-                  'http://insecure-domain.net',
-                ].map((preset) => (
-                  <button
-                    key={preset}
-                    type="button"
-                    onClick={() => setTargetUrl(preset)}
-                    className="text-[10px] font-mono px-2 py-1 rounded-lg bg-black/[0.03] hover:bg-[#0071e3]/10 hover:text-[#0071e3] text-[#1d1d1f] transition-colors border border-black/[0.04] cursor-pointer"
-                  >
-                    {preset.replace('https://', '')}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Local Sandbox Guarantee Badge */}
-            <div className="p-3 bg-white/70 border border-black/[0.04] rounded-xl flex items-center gap-2.5 text-xs text-[#86868b]">
-              <ShieldCheck className="w-4 h-4 text-[#0071e3] shrink-0" />
-              <span className="text-[11px] leading-tight">
-                Runs 100% in your local browser sandbox. Zero data stored on remote database.
-              </span>
-            </div>
-          </div>
-
-          {/* RIGHT COLUMN: CORE VISIBILITY INDEX CANVAS */}
-          <div className="lg:col-span-2 apple-result-box p-6 sm:p-7 flex flex-col justify-between space-y-6">
-            <div className="space-y-6">
-              <div className="border-b border-black/[0.06] pb-4 flex flex-col sm:flex-row justify-between sm:items-end gap-3">
-                <div>
-                  <h2 className="text-xl sm:text-2xl font-bold text-[#1d1d1f] tracking-tight">
-                    AI Overview Index Report
-                  </h2>
-                  <p className="text-xs text-[#86868b] mt-1 font-medium">
-                    Dynamic algorithmic authority evaluation compiled via Evonix Technologies
+                <div className="shrink-0 sm:text-right">
+                  <p className="text-xs font-medium text-[#6B7280]">Checklist Coverage</p>
+                  <p className="text-2xl font-bold tabular-nums text-[#111827]">
+                    {coveragePercent}%
+                    <span className="text-xs font-medium text-[#6B7280] ml-1.5">
+                      ({checkedCount}/{fanOutQueries.length})
+                    </span>
                   </p>
                 </div>
-                <div className="bg-white/90 border border-black/[0.06] px-4 py-2 rounded-2xl self-start sm:self-auto shadow-xs">
-                  <span className="text-[10px] font-semibold text-[#86868b] uppercase tracking-wider block">
-                    Global Index Visibility
+              </div>
+
+              {/* Real Progress Bar derived solely from checked boxes */}
+              <div className="w-full h-2 rounded-full bg-[#F3F4F6] overflow-hidden">
+                <div
+                  className="h-full bg-[#C81E1E] transition-all duration-300"
+                  style={{ width: `${coveragePercent}%` }}
+                />
+              </div>
+
+              {/* Action Buttons */}
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={handleCopyAll}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827] whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  {copiedAction === 'all' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+                  <span>{copiedAction === 'all' ? 'Copied Queries' : 'Copy All Queries'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleCopySchema}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827] whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  {copiedAction === 'schema' ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Code2 className="w-3.5 h-3.5" />}
+                  <span>
+                    {copiedAction === 'schema'
+                      ? 'Copied JSON-LD'
+                      : checkedCount > 0
+                        ? `Copy Checked FAQ JSON-LD (${checkedCount})`
+                        : 'Copy FAQPage JSON-LD'}
                   </span>
-                  <span
-                    className={`text-2xl sm:text-3xl font-bold ${
-                      globalVisibility >= 70
-                        ? 'text-emerald-600'
-                        : globalVisibility >= 40
-                        ? 'text-[#0071e3]'
-                        : 'text-rose-600'
-                    }`}
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadCsv}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827] whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  <span>Download CSV</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={handleToggleAllVisible}
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-[#E5E7EB] bg-[#F9FAFB] hover:bg-[#F3F4F6] text-xs font-medium text-[#374151] whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  <CheckSquare className="w-3.5 h-3.5" />
+                  <span>{visibleQueries.every((q) => checkedIds[q.id]) ? 'Uncheck Visible' : 'Check Visible'}</span>
+                </button>
+
+                {checkedCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={handleResetChecks}
+                    className="inline-flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-[#6B7280] hover:text-[#111827] whitespace-nowrap cursor-pointer"
                   >
-                    {globalVisibility}%
-                  </span>
-                </div>
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>Reset</span>
+                  </button>
+                )}
               </div>
 
-              {/* Three-Dimensional Metric Matrix Badges Row */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                <div className="p-4 rounded-xl border border-black/[0.06] bg-white/80 space-y-1">
-                  <span className="text-[11px] font-semibold text-[#0071e3] uppercase tracking-wider block">
-                    E-E-A-T Compliance
-                  </span>
-                  <span className="text-2xl font-bold text-[#1d1d1f] block mt-1">
-                    {eeatScore}%
-                  </span>
-                  <span className="text-[10px] text-[#86868b] block">
-                    Experience, Expertise, Authority, Trust
-                  </span>
-                </div>
-
-                <div className="p-4 rounded-xl border border-black/[0.06] bg-white/80 space-y-1">
-                  <span className="text-[11px] font-semibold text-[#0071e3] uppercase tracking-wider block">
-                    GEO Vector Index
-                  </span>
-                  <span className="text-2xl font-bold text-[#1d1d1f] block mt-1">
-                    {geoScore}%
-                  </span>
-                  <span className="text-[10px] text-[#86868b] block">
-                    Generative Search Engine compatibility
-                  </span>
-                </div>
-
-                <div className="p-4 rounded-xl border border-black/[0.06] bg-white/80 space-y-1">
-                  <span className="text-[11px] font-semibold text-[#0071e3] uppercase tracking-wider block">
-                    LLM Citation Probability
-                  </span>
-                  <span className="text-2xl font-bold text-[#1d1d1f] block mt-1">
-                    {citationScore}%
-                  </span>
-                  <span className="text-[10px] text-[#86868b] block">
-                    Crawl accessibility &amp; TLD authority
-                  </span>
-                </div>
-              </div>
-
-              {/* Real-time Diagnostics Audit Message Feeds */}
-              <div className="space-y-2 border-t border-black/[0.06] pt-4">
-                <label className="block text-xs font-semibold uppercase tracking-wider text-[#1d1d1f] mb-2 flex items-center justify-between">
-                  <span>Algorithmic Assessment Summary</span>
-                  <span className="text-[10px] text-[#86868b] font-normal">Live Heuristic Output</span>
-                </label>
-                <div className="space-y-2">
-                  {diagnosticLogs.map((log, index) => (
-                    <div
-                      key={index}
-                      className={`p-3 rounded-xl text-xs border font-medium leading-relaxed ${
-                        log.includes('✓')
-                          ? 'bg-emerald-50/70 border-emerald-200 text-emerald-900'
-                          : 'bg-rose-50/70 border-rose-200 text-rose-900'
+              {/* Dimension Filter Row */}
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-[#F3F4F6]">
+                <button
+                  type="button"
+                  onClick={() => setActiveDimension('all')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                    activeDimension === 'all'
+                      ? 'bg-[#111827] text-white border-[#111827]'
+                      : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-[#F9FAFB]'
+                  }`}
+                >
+                  All ({fanOutQueries.length})
+                </button>
+                {FAN_OUT_DIMENSIONS.map((dim) => {
+                  const count = fanOutQueries.filter((q) => q.dimension === dim.id).length;
+                  if (count === 0) return null;
+                  return (
+                    <button
+                      key={dim.id}
+                      type="button"
+                      onClick={() => setActiveDimension(dim.id)}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap border transition-colors cursor-pointer ${
+                        activeDimension === dim.id
+                          ? 'bg-[#111827] text-white border-[#111827]'
+                          : 'bg-white text-[#4B5563] border-[#E5E7EB] hover:bg-[#F9FAFB]'
                       }`}
                     >
-                      {log}
+                      {dim.shortLabel} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Sub-Query Checklist Cards */}
+            <div className="space-y-3">
+              {visibleQueries.map((item) => {
+                const isChecked = !!checkedIds[item.id];
+                const dim = FAN_OUT_DIMENSIONS.find((d) => d.id === item.dimension);
+                return (
+                  <article
+                    key={item.id}
+                    className={`bg-white border rounded-xl p-4 sm:p-5 transition-colors ${
+                      isChecked ? 'border-emerald-300 bg-emerald-50/30' : 'border-[#E5E7EB]'
+                    }`}
+                  >
+                    <div className="flex items-start gap-3">
+                      <button
+                        type="button"
+                        onClick={() => toggleChecked(item.id)}
+                        aria-label={isChecked ? `Mark "${item.query}" as uncovered` : `Mark "${item.query}" as covered`}
+                        className="mt-0.5 text-[#6B7280] hover:text-[#111827] shrink-0 cursor-pointer"
+                      >
+                        {isChecked ? (
+                          <CheckSquare className="w-5 h-5 text-emerald-600" />
+                        ) : (
+                          <Square className="w-5 h-5" />
+                        )}
+                      </button>
+
+                      <div className="flex-1 min-w-0 space-y-2">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C81E1E]">
+                            {dim?.label || item.dimension}
+                          </span>
+                          <div className="flex items-center gap-3">
+                            <a
+                              href={buildGoogleSearchUrl(item.query, selectedRegion)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#374151] hover:text-[#C81E1E] whitespace-nowrap"
+                            >
+                              <Search className="w-3.5 h-3.5" />
+                              <span>Google</span>
+                              <ExternalLink className="w-3 h-3 opacity-60" />
+                            </a>
+                            <a
+                              href={buildGoogleTrendsUrl(item.query, selectedRegion)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 text-xs font-medium text-[#374151] hover:text-[#C81E1E] whitespace-nowrap"
+                            >
+                              <TrendingUp className="w-3.5 h-3.5" />
+                              <span>Trends</span>
+                              <ExternalLink className="w-3 h-3 opacity-60" />
+                            </a>
+                          </div>
+                        </div>
+
+                        <h4 className="text-sm sm:text-base font-semibold text-[#111827] leading-snug">
+                          {item.query}
+                        </h4>
+
+                        <p className="text-xs sm:text-sm text-[#4B5563] leading-relaxed">
+                          {item.suggestedAnswer}
+                        </p>
+                      </div>
                     </div>
-                  ))}
-                </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            {/* Contextual Related Resource + Consultation Strip */}
+            <div className="bg-white border border-[#E5E7EB] rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-[#111827]">
+                  Need semantic SEO, schema, or a fast page for this topic?
+                </p>
+                <p className="text-xs text-[#4B5563]">
+                  Explore our matching resource or request a structured SEO &amp; content audit for your website.
+                </p>
+              </div>
+              <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+                {!isCustomMode && (
+                  <a
+                    href={activePreset.relatedPath}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-[#D1D5DB] bg-white hover:bg-[#F9FAFB] text-xs font-semibold text-[#111827] whitespace-nowrap transition-colors"
+                  >
+                    <span>{activePreset.relatedLabel}</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={handleConsultation}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-[#111827] hover:bg-[#1F2937] text-white text-xs font-semibold whitespace-nowrap cursor-pointer transition-colors"
+                >
+                  <span>Request SEO Audit</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
-
-            {/* Lead Capture Banner */}
-            <div className="mt-6 p-4 rounded-xl border border-black/[0.06] bg-white/80 flex flex-col md:flex-row justify-between items-center gap-3">
-              <div className="text-left space-y-0.5">
-                <p className="text-xs sm:text-sm font-semibold text-[#1d1d1f]">
-                  Domain footprint invisible to generative answer models?
-                </p>
-                <p className="text-xs text-[#86868b]">
-                  Integrate advanced entity node mapping arrays into your brand architecture structure.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleConsultation}
-                className="bg-[#0071e3] hover:bg-[#0077ed] text-white font-semibold py-2 px-4 rounded-xl text-xs transition-colors whitespace-nowrap shadow-xs cursor-pointer flex items-center gap-1.5 self-start md:self-auto shrink-0"
-              >
-                <span>Contact Evonix Technologies</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
+          </section>
         </div>
 
-        {/* SEMANTICALLY OPTIMIZED CONTENT LAYER TEXT */}
-        <div className="apple-glass-box p-6 sm:p-8 space-y-4">
-          <div className="inline-flex items-center gap-2">
-            <span className="apple-badge">
-              <Award className="w-3.5 h-3.5 text-[#0071e3]" />
-              <span>Semantic Architecture &amp; Algorithmic Indexing</span>
-            </span>
-          </div>
-
-          <h2 className="text-lg sm:text-xl font-bold text-[#1d1d1f] tracking-tight">
-            Generative Search Optimization: Structuring Corporate Data Footprints for Advanced LLM Synthesizers
-          </h2>
-
-          <p className="text-xs sm:text-sm text-[#86868b] leading-relaxed">
-            Securing authoritative brand visibility across modern digital touchpoints requires deep alignment with semantic search indexing variables and structured knowledge graph architectures. Traditional content monetization methodologies often overlook clean technical metadata layers, leading to domain omission from real-time model queries. The Evonix Technologies Website E-E-A-T &amp; AI Visibility Checker functions as an objective diagnostic framework that breaks down domain visibility parameters directly inside your browser workspace. By processing uniform resource footprints against algorithmic verification modules, this client-side utility evaluates structural compliance benchmarks without remote network dependencies. Digital content strategists can instantly verify entity connectivity states and citation parameters to isolate presence blockages, protect brand authority records, and optimize target web surfaces safely within a single system panel view.
-          </p>
-
-          <div className="pt-3 border-t border-black/[0.06] flex flex-wrap items-center justify-between gap-3 text-xs text-[#86868b]">
-            <div className="flex items-center gap-4">
-              <span>Audited under Google Search Quality Rater Guidelines (2026)</span>
-              <span>&bull;</span>
-              <span>Generative Engine Optimization (GEO)</span>
-            </div>
-            <button
-              type="button"
-              onClick={handleConsultation}
-              className="text-[#0071e3] font-semibold hover:underline cursor-pointer flex items-center gap-1"
-            >
-              <span>Schedule Architecture Audit with Senior Consultant</span>
-              <ArrowRight className="w-3 h-3" />
-            </button>
-          </div>
-        </div>
-
-        {/* Semantically Optimized Technical Article, FAQs & Generated High-Res Mockup */}
+        {/* SEO Technical Guide & Registry-Synced FAQs */}
         <ToolArticleGuideSection toolId="ai-visibility-checker" onOpenQuote={onOpenQuote} />
       </div>
     </div>
   );
 }
+
 export { AiVisibilityChecker };

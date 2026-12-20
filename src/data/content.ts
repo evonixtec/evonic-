@@ -242,9 +242,9 @@ export const SERVICES: (ServiceItem & {
       'WhatsApp Click-to-Chat Button',
       'Automated Sitemap & Schema Markup',
     ],
-    imageUrl: '/images/service_web_dev_1790044711551.jpg',
-    imageWebp: '/images/service_web_dev_1790044711551.webp',
-    imageAlt: 'Custom website development and web applications by Evonix Technologies in Sialkot',
+    imageUrl: '/assets/aistudio/B2B_Export_Catalogue___RFQ_Portal_2d75f8a2.jpg',
+    imageWebp: '/assets/aistudio/B2B_Export_Catalogue___RFQ_Portal_2d75f8a2.webp',
+    imageAlt: 'B2B Export Catalogue and RFQ web portal engineered by Evonix Technologies in Sialkot',
   },
   {
     id: 'erp-pos-software',
@@ -267,9 +267,9 @@ export const SERVICES: (ServiceItem & {
       'Daily Sales Profit Reports',
       'Doorstep Training in Sialkot',
     ],
-    imageUrl: '/images/service_software_pos_1790044733191.jpg',
-    imageWebp: '/images/service_software_pos_1790044733191.webp',
-    imageAlt: 'Point of sale billing software and inventory tracking in Sialkot',
+    imageUrl: '/assets/aistudio/Evonix_Hisaab_Pro_is_the_a1eb40b6_92386285.jpg',
+    imageWebp: '/assets/aistudio/Evonix_Hisaab_Pro_is_the_a1eb40b6_92386285.webp',
+    imageAlt: 'Evonix Hisaab Pro ERP and Point of Sale billing software in Sialkot',
   },
   {
     id: 'ai-automation',
@@ -292,9 +292,9 @@ export const SERVICES: (ServiceItem & {
       'Real-Time Semantic Knowledge Retrieval',
       'End-to-End Enterprise Role Security',
     ],
-    imageUrl: '/src/assets/images/portfolio_pos_retail.jpg',
-    imageWebp: '/src/assets/images/portfolio_pos_retail.jpg',
-    imageAlt: 'Enterprise AI solutions and workflow automation by Evonix Technologies',
+    imageUrl: '/assets/aistudio/AI_Chatbots___WhatsApp_Automation_Suite_3c29584a.jpg',
+    imageWebp: '/assets/aistudio/AI_Chatbots___WhatsApp_Automation_Suite_3c29584a.webp',
+    imageAlt: 'Evonix AI Chatbots and WhatsApp Business Automation Suite by Evonix Technologies',
   },
   {
     id: 'cloud-architecture',
@@ -317,9 +317,9 @@ export const SERVICES: (ServiceItem & {
       'DDoS Mitigation & SOC-2 Compliance Ready',
       '24/7 Dedicated Cloud Infrastructure Support',
     ],
-    imageUrl: '/src/assets/images/portfolio_logistics_cloud_1791375396392.jpg',
-    imageWebp: '/src/assets/images/portfolio_logistics_cloud_1791375396392.jpg',
-    imageAlt: 'High-scale enterprise cloud infrastructure and architecture by Evonix Technologies',
+    imageUrl: '/assets/aistudio/CRM_Software___Workflow_Automation_ac5af5e6.jpg',
+    imageWebp: '/assets/aistudio/CRM_Software___Workflow_Automation_ac5af5e6.webp',
+    imageAlt: 'Evonix CRM Software and Workflow Automation platform by Evonix Technologies',
   },
 ];
 
@@ -497,5 +497,129 @@ export const FAQ_ITEMS: FaqItem[] = [
     answer:
       'For an Etsy UK only account open, overseas sellers register a legal UK Ltd company through UK Companies House. Next, open a verified UK business bank account with Wise or Payoneer, and submit genuine company paperwork to Etsy. Avoid fake details or VPNs.',
   },
+  // Web Development & Custom Software (Query Fan-Out)
+  {
+    id: 'faq-web-dev-cost',
+    category: 'web-software',
+    highlightBadge: 'Web Development',
+    question: 'How much does a custom business website or B2B export portal cost in Pakistan, UAE, or UK?',
+    answer:
+      'Project cost depends on scope, number of templates, and backend integrations. Brochure and B2B export sites typically cost far less than custom e-commerce stores or buyer portals with live RFQ workflows and ERP sync. We provide fixed-price milestone quotes after scoping your exact requirements, with no hidden license lock-in.',
+  },
+  {
+    id: 'faq-custom-vs-shopify',
+    category: 'web-software',
+    highlightBadge: 'Platform Comparison',
+    question: 'Custom website vs. WordPress or Shopify: which is better long term?',
+    answer:
+      'Shopify and WordPress are faster for launching simple catalogs, while custom React/Next.js builds excel when you need sub-second speed, complex B2B RFQ quotes, ERP integration, or zero recurring third-party plugin fees. On Shopify, external payment gateways also incur an extra 0.5% to 2.0% transaction surcharge depending on your plan tier.',
+  },
+  {
+    id: 'faq-custom-software-vs-saas',
+    category: 'web-software',
+    highlightBadge: 'Code Ownership',
+    question: 'Should a growing business build custom ERP software or pay monthly for off-the-shelf SaaS?',
+    answer:
+      'Off-the-shelf SaaS works well for standard teams of 1–5 users, but per-seat subscriptions and add-ons escalate quickly as branches grow. Custom software built with Evonix Technologies gives you 100% source code ownership, offline LAN capability, exact workflow matching, and zero per-user licensing penalties.',
+  },
+  {
+    id: 'faq-erp-ecommerce-sync',
+    category: 'web-software',
+    highlightBadge: 'Integration',
+    question: 'Can you integrate an existing ERP or retail POS system with an online e-commerce store?',
+    answer:
+      'Yes. We build bidirectional APIs and scheduled sync pipelines that connect offline desktop POS/ERP stock ledgers with Shopify, WooCommerce, or custom web storefronts so online orders automatically reserve warehouse stock and prevent overselling.',
+  },
+  {
+    id: 'faq-google-ai-overviews-seo',
+    category: 'web-software',
+    highlightBadge: 'AI Search SEO',
+    question: 'How can a business website rank in Google AI Overviews and Query Fan-Out results?',
+    answer:
+      'Google AI Mode splits broad prompts into concurrent sub-queries covering definitions, comparisons, costs, compliance, and how-to steps. Ranking relies on comprehensive topic pages, clear direct answers, accurate Schema.org structured data (Organization, Service, FAQPage, BlogPosting), fast Core Web Vitals, and verifiable experience—never spammy duplicate thin pages.',
+  },
+  // ERP, Restaurant POS & Leather Manufacturing ERP (Query Fan-Out)
+  {
+    id: 'faq-restaurant-pos-fbr-pra',
+    category: 'erp-pos-leather',
+    highlightBadge: 'Restaurant POS',
+    question: 'What features should a restaurant POS software in Pakistan include (KDS, KOT, FBR & PRA)?',
+    answer:
+      'A complete restaurant POS handles table management, dine-in/takeaway/delivery tickets, multi-station KOT (Kitchen Order Tickets), digital Kitchen Display Systems (KDS), waiter tablet ordering, recipe/ingredient inventory deduction, offline-first billing during internet outages, and FBR/PRA/SRB tax invoicing readiness.',
+  },
+  {
+    id: 'faq-restaurant-pos-offline',
+    category: 'erp-pos-leather',
+    highlightBadge: 'KDS & Offline Mode',
+    question: 'Does Evonix restaurant and café POS keep working with kitchen printers if Wi-Fi internet drops?',
+    answer:
+      'Yes. Waiter tablets, cashier terminals, and thermal KOT/KDS stations communicate over your local router/LAN using an offline-first database, so orders continue firing to grill, fryer, and beverage counters even when external broadband goes down.',
+  },
+  {
+    id: 'faq-leather-erp-hide-yield',
+    category: 'erp-pos-leather',
+    highlightBadge: 'Leather ERP',
+    question: 'How does leather manufacturing ERP software track raw hides, grading, and cutting yield?',
+    answer:
+      'Evonix Leather ERP records every raw and finished skin by both piece count and exact square footage (sq.ft), hide grade, thickness, and drum lot. During cutting, it compares actual pattern consumption against standard BOM specs to report cutting yield and usable off-cuts for wallets, belts, or gloves.',
+  },
+  {
+    id: 'faq-leather-erp-subcontracting',
+    category: 'erp-pos-leather',
+    highlightBadge: 'Karigar & BOM',
+    question: 'Can leather goods and surgical export ERP manage outside contractor stitching and piece-rate wages?',
+    answer:
+      'Yes. It issues tracked gate passes for raw hides, hardware trims, or forged blanks sent to external karigars and stitching units, tracks multi-size/color BOMs (jackets, gloves, garments), reconciles returned finished pieces against wastage allowances, and calculates piece-rate payroll automatically.',
+  },
+  {
+    id: 'faq-export-erp-weboc',
+    category: 'erp-pos-leather',
+    highlightBadge: 'Export Compliance',
+    question: 'Does Sialkot industrial export ERP generate WeBOC packing lists, commercial invoices, and CBM reports?',
+    answer:
+      'Yes. Our export ERP automates buyer purchase orders, batch/lot traceability, master carton dimensions, CBM container fill calculations, multi-currency commercial invoices (USD, EUR, GBP), and WeBOC-ready packing list exports.',
+  },
+  // Free Online Tools & Marketplace Fee Calculators (Query Fan-Out)
+  {
+    id: 'faq-free-invoice-no-signup',
+    category: 'free-tools',
+    highlightBadge: 'Invoice Generator',
+    question: 'How do I create a free PDF invoice online without signing up or watermarks?',
+    answer:
+      'Open the Evonix Free Invoice Generator, enter your business name/logo, client details, itemized products or services, optional sales tax and shipping, choose your currency (PKR, USD, GBP, EUR, AED), and click download/print for a clean watermark-free PDF or 80mm thermal receipt directly in your browser.',
+  },
+  {
+    id: 'faq-amazon-fba-acos-profit',
+    category: 'free-tools',
+    highlightBadge: 'Amazon FBA',
+    question: 'How do you calculate Amazon FBA net profit, Q4 storage fees, and break-even ACoS?',
+    answer:
+      'Net Profit equals Sale Price minus landed COGS, Amazon referral fee (typically 8%–15%), FBA fulfillment fee, monthly/Q4 peak storage, and estimated return cost. Break-even ACoS equals your pre-ad net profit margin percentage—any PPC campaign below that percentage stays profitable per unit.',
+  },
+  {
+    id: 'faq-etsy-total-fees',
+    category: 'free-tools',
+    highlightBadge: 'Etsy Fees',
+    question: 'How much does Etsy take per sale including Offsite Ads and Payoneer payouts?',
+    answer:
+      'Standard Etsy deductions include a $0.20 listing fee, a 6.5% transaction fee on item plus shipping, and regional Etsy Payments processing (typically 3%–4% + fixed fee). Offsite Ads add 15% (under $10,000/yr sales) or mandatory 12% (over $10,000/yr, capped at $100/order), plus Payoneer currency conversion spreads if withdrawing internationally.',
+  },
+  {
+    id: 'faq-ebay-fees-promoted',
+    category: 'free-tools',
+    highlightBadge: 'eBay Fees',
+    question: 'How are eBay Final Value Fees, Promoted Listings, and store tiers calculated?',
+    answer:
+      'eBay calculates Final Value Fees on the total buyer payment (item + shipping + applicable tax) plus a fixed per-order fee ($0.30–$0.40). Non-store accounts pay higher base percentages than Basic/Premium Store tiers, while Promoted Listings add your chosen ad rate only when a buyer purchases via an ad click.',
+  },
+  {
+    id: 'faq-shopify-tiktok-temu-stripe',
+    category: 'free-tools',
+    highlightBadge: 'Multi-Channel Fees',
+    question: 'How do Stripe, Shopify, TikTok Shop, and Temu seller fees compare?',
+    answer:
+      'Standard US Stripe card charges are 2.9% + $0.30 (+1.5% international, +1% FX). Shopify adds 0.5%–2.0% only when using third-party gateways instead of Shopify Payments. TikTok Shop charges category referral commissions (e.g., 9% UK VAT-inclusive, 6%–8% US) plus optional creator affiliate cuts, while Temu Semi-Managed focuses on lower category commissions with seller-managed local fulfillment.',
+  },
 ];
+
 

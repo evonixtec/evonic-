@@ -143,7 +143,7 @@ export const DynamicBreadcrumb: React.FC<DynamicBreadcrumbProps> = ({
   variant = 'light',
   className = '',
   showHomeIcon = true,
-  includeSchema = true,
+  includeSchema = false,
 }) => {
   // Resolve navigation items automatically if not provided custom
   const items: BreadcrumbSegment[] = React.useMemo(() => {

@@ -18,8 +18,18 @@ import {
   PILLAR_CLUSTER_PAGES,
 } from '../src/data/topicalClusters';
 
+import {
+  formatSiteLastUpdated,
+  formatSiteLastUpdatedDate,
+  getSiteCopyrightYear,
+} from '../src/data/siteMeta';
+
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const DOMAIN = 'https://www.evonixtec.com';
+const BUILD_TIMESTAMP_ISO = new Date().toISOString();
+const BUILD_LAST_UPDATED_DATE = formatSiteLastUpdatedDate(BUILD_TIMESTAMP_ISO);
+const BUILD_LAST_UPDATED_LABEL = formatSiteLastUpdated(BUILD_TIMESTAMP_ISO);
+const BUILD_COPYRIGHT_YEAR = getSiteCopyrightYear(BUILD_TIMESTAMP_ISO);
 
 interface StaticPageDef {
   route: string;
@@ -189,8 +199,8 @@ function buildSeoHeader(_currentRoute: string): string {
   return `
     <header class="border-b border-[#E5E7EB] bg-white text-slate-900 px-4 py-4 sm:px-8">
       <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-        <a href="/" class="flex items-center gap-2 text-slate-900 font-bold text-lg tracking-tight">
-          <span class="text-[#C81E1E] font-extrabold">Evonix</span> Technologies
+        <a href="/" class="flex items-center shrink-0" aria-label="Evonix Technologies Home">
+          <img src="/assets/aistudio/final_logo-01-01_8adf8484.png" alt="Evonix Technologies logo" class="h-9 sm:h-10 w-auto object-contain" width="133" height="40" />
         </a>
         <nav aria-label="Primary Navigation" class="flex flex-wrap items-center gap-4 sm:gap-5 text-sm text-slate-700 font-medium">
           <a href="/products" class="hover:text-[#C81E1E]">Products (45)</a>
@@ -215,7 +225,10 @@ function buildSeoFooter(): string {
     <footer class="border-t border-slate-800 bg-[#111827] text-slate-200 mt-20 pt-12 pb-16 px-4 sm:px-8">
       <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
         <div>
-          <h3 class="text-white font-bold text-base mb-3">Evonix Technologies</h3>
+          <div class="inline-flex items-center bg-white rounded-xl px-3 py-2 mb-3 shadow-xs">
+            <img src="/assets/aistudio/final_logo-01-01_8adf8484.png" alt="Evonix Technologies logo" class="h-9 w-auto object-contain" width="120" height="36" />
+          </div>
+          <h3 class="sr-only">Evonix Technologies</h3>
           <p class="text-xs text-slate-300 leading-relaxed mb-4">
             ${COMPANY_INFO.about.story}
           </p>
@@ -283,7 +296,7 @@ function buildSeoFooter(): string {
 
       <div class="max-w-7xl mx-auto pt-8 border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-4">
         <div>
-          &copy; ${new Date().getFullYear()} Evonix Technologies. All rights reserved. Sialkot, Pakistan.
+          &copy; ${BUILD_COPYRIGHT_YEAR} Evonix Technologies. All rights reserved. SECP Registered IT Company in Sialkot, Pakistan.
         </div>
         <nav aria-label="Policies Navigation" class="flex flex-wrap items-center gap-4">
           <a href="/privacy-policy" class="text-slate-300 hover:text-white">Privacy Policy</a>
@@ -293,6 +306,12 @@ function buildSeoFooter(): string {
           <a href="/about" class="text-slate-300 hover:text-white">About Evonix Technologies</a>
           <a href="/contact" class="text-slate-300 hover:text-white">Contact Us</a>
         </nav>
+      </div>
+      <div class="max-w-7xl mx-auto mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+        <span>Verified Evonix Technologies build &middot; Sialkot, Pakistan</span>
+        <span class="text-slate-300 tabular-nums">
+          Last updated: <time datetime="${BUILD_LAST_UPDATED_DATE}" class="font-medium text-white">${escapeHtml(BUILD_LAST_UPDATED_LABEL)}</time>
+        </span>
       </div>
     </footer>
   `;
@@ -552,6 +571,53 @@ pages.push({
   heading: 'Full-Spectrum Software & Digital Agency Services',
   subheading: '7 Core Pillars: Offline ERP/POS, Web & Apps, E-Commerce, AI Automation & Cloud',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Services', url: '/services' }],
+  schemaType: 'WebPage',
+  schemaJson: {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'WebPage',
+        '@id': `${DOMAIN}/services#webpage`,
+        url: `${DOMAIN}/services`,
+        name: 'Software Development Services | Evonix',
+        description:
+          'Full-service software & digital agency covering offline ERP/POS, custom software, e-commerce, AI WhatsApp automation, technical SEO, and POS hardware.',
+        mainEntity: { '@id': `${DOMAIN}/services#catalog` },
+      },
+      {
+        '@type': 'OfferCatalog',
+        '@id': `${DOMAIN}/services#catalog`,
+        name: 'Evonix Technologies Software, ERP, POS & Automation Services Catalog',
+        itemListElement: SERVICE_SHOWCASE_ITEMS.map((item) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: item.title,
+            serviceType: item.categoryLabel,
+            url: `${DOMAIN}${item.targetHref}`,
+            image: `${DOMAIN}${item.imageUrl}`,
+            description: item.summary,
+            provider: {
+              '@type': 'Organization',
+              name: 'Evonix Technologies',
+              url: `${DOMAIN}/`,
+            },
+          },
+        })),
+      },
+      ...EXPANDED_SERVICE_PILLARS.map((pillar) => ({
+        '@type': 'Service',
+        name: pillar.title,
+        description: pillar.summary,
+        url: `${DOMAIN}/services`,
+        provider: {
+          '@type': 'Organization',
+          name: 'Evonix Technologies',
+          url: `${DOMAIN}/`,
+        },
+      })),
+    ],
+  },
   bodyHtml: `
     <div class="space-y-8 text-slate-300">
       <p class="text-base sm:text-lg leading-relaxed">
@@ -562,7 +628,7 @@ pages.push({
         ${SERVICE_SHOWCASE_ITEMS.map((item) => `
           <article class="rounded-xl bg-white border border-[#E5E7EB] overflow-hidden flex flex-col justify-between">
             <div>
-              <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt)}" class="w-full aspect-[4/3] object-contain bg-white border-b border-[#E5E7EB]" loading="lazy" />
+              <img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.imageAlt)}" class="w-full aspect-[16/10] object-contain bg-white border-b border-[#E5E7EB]" loading="lazy" />
               <div class="p-5 space-y-2.5">
                 <p class="text-xs font-mono font-semibold text-[#C81E1E]">${escapeHtml(item.num)} &middot; ${escapeHtml(item.categoryLabel)}</p>
                 <h2 class="text-lg font-semibold text-slate-900">${escapeHtml(item.title)}</h2>
@@ -3216,12 +3282,21 @@ ALL_BLOGS.forEach((blog) => {
     return;
   }
   const contentHtml = formatMarkdownToHtml(blog.content);
+  const blogCanonical = `${DOMAIN}/blog/${blog.slug}`;
+  const blogImage = blog.imageUrl
+    ? blog.imageUrl.startsWith('http')
+      ? blog.imageUrl
+      : `${DOMAIN}${blog.imageUrl.startsWith('/') ? '' : '/'}${blog.imageUrl}`
+    : `${DOMAIN}/og-image.jpg`;
   const blogPostingNode = {
     '@type': 'BlogPosting',
+    '@id': `${blogCanonical}#article`,
     headline: blog.title,
     description: blog.excerpt || blog.title,
+    image: blogImage,
     datePublished: blog.publishedDate || '2026-10-01',
-    dateModified: '2026-12-01',
+    dateModified: BUILD_LAST_UPDATED_DATE,
+    keywords: Array.isArray(blog.targetKeywords) ? blog.targetKeywords.join(', ') : '',
     author: {
       '@type': 'Person',
       name: blog.author?.name || 'Evonix Technologies Engineering Team'
@@ -3233,7 +3308,7 @@ ALL_BLOGS.forEach((blog) => {
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${DOMAIN}/blog/${blog.slug}`
+      '@id': blogCanonical
     }
   };
   const blogSchemaJson =
@@ -3916,12 +3991,65 @@ function generateStaticPages() {
   // 4. Store Hardware Repair & Maintenance Blogs (/blog/<slug>)
   for (const blog of HARDWARE_STORE_BLOGS) {
     const blogCanonical = `${STORE_DOMAIN}/blog/${blog.slug}`;
+    const storeBlogImage = blog.imageUrl
+      ? blog.imageUrl.startsWith('http')
+        ? blog.imageUrl
+        : `${STORE_DOMAIN}${blog.imageUrl.startsWith('/') ? '' : '/'}${blog.imageUrl}`
+      : `${STORE_DOMAIN}/og-image.jpg`;
+    const storeBlogPosting = {
+      '@type': 'BlogPosting',
+      '@id': `${blogCanonical}#article`,
+      headline: blog.title,
+      description: blog.excerpt || blog.title,
+      image: storeBlogImage,
+      datePublished: blog.publishedDate || '2026-10-01',
+      dateModified: BUILD_LAST_UPDATED_DATE,
+      keywords: Array.isArray(blog.targetKeywords) ? blog.targetKeywords.join(', ') : '',
+      author: {
+        '@type': 'Person',
+        name: blog.author?.name || 'Evonix Hardware Diagnostics Lab',
+      },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Evonix Technologies',
+        url: DOMAIN,
+      },
+      mainEntityOfPage: {
+        '@type': 'WebPage',
+        '@id': blogCanonical,
+      },
+    };
+    const storeBlogSchema =
+      blog.faqs && blog.faqs.length > 0
+        ? {
+            '@context': 'https://schema.org',
+            '@graph': [
+              storeBlogPosting,
+              {
+                '@type': 'FAQPage',
+                mainEntity: blog.faqs.map((faq) => ({
+                  '@type': 'Question',
+                  name: faq.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: faq.answer,
+                  },
+                })),
+              },
+            ],
+          }
+        : {
+            '@context': 'https://schema.org',
+            ...storeBlogPosting,
+          };
+
     storePages.push({
       route: `blog/${blog.slug}`,
       title: formatConciseTitle(blog.title, ' | Evonix Store', 58),
       description: blog.excerpt || blog.title,
       canonical: blogCanonical,
       ogSiteName: 'Evonix Store',
+      ogImage: storeBlogImage,
       heading: blog.title,
       subheading: `${blog.category} · ${blog.readTime}`,
       breadcrumb: [
@@ -3929,6 +4057,8 @@ function generateStaticPages() {
         { name: 'Hardware Repair', url: `${STORE_DOMAIN}/hardware-repair` },
         { name: blog.title, url: blogCanonical },
       ],
+      schemaType: 'BlogPosting',
+      schemaJson: storeBlogSchema,
       bodyHtml: formatMarkdownToHtml(blog.content || blog.excerpt || ''),
     });
   }
@@ -4062,7 +4192,10 @@ function generateStaticPages() {
         <div class="min-h-screen bg-white text-slate-900 flex flex-col font-sans">
           <header class="border-b border-[#E5E7EB] bg-white text-slate-900 px-4 py-4 sm:px-8">
             <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-              <a href="/" class="font-bold text-lg text-slate-900"><span class="text-[#C81E1E]">Evonix</span> Hardware Store</a>
+              <a href="/" class="flex items-center gap-2.5 shrink-0" aria-label="Evonix Hardware Store Home">
+                <img src="/assets/aistudio/final_logo-01-01_8adf8484.png" alt="Evonix Technologies logo" class="h-9 w-auto object-contain" width="120" height="36" />
+                <span class="hidden sm:inline-block text-xs font-semibold text-slate-500 border-l border-slate-200 pl-2.5">Hardware Store</span>
+              </a>
               <nav aria-label="Store Navigation" class="flex flex-wrap items-center gap-4 text-sm text-slate-700 font-medium">
                 <a href="/pos-terminals">POS Terminals</a>
                 <a href="/printers">Printers</a>
@@ -4269,11 +4402,54 @@ function generateStaticPages() {
               </a>
             </div>
           </section>
+          <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+              <h2 class="text-2xl font-bold text-slate-900">Frequently Asked Questions (${FAQ_ITEMS.length})</h2>
+              <a href="/tools/ai-visibility-checker" class="text-xs font-semibold text-[#C81E1E] hover:underline">Open Google Query Fan-Out Explorer &rarr;</a>
+            </div>
+            <div class="space-y-2.5">
+              ${FAQ_ITEMS.map((item) => `
+              <details class="p-4 rounded-xl bg-white border border-[#E5E7EB]">
+                <summary class="text-sm font-bold text-slate-900 cursor-pointer">${escapeHtml(item.question)}</summary>
+                <p class="text-xs text-slate-600 mt-2 leading-relaxed">${escapeHtml(item.answer)}</p>
+              </details>`).join('')}
+            </div>
+          </section>
         </main>
         ${buildSeoFooter()}
       </div>
     </div>
   `.trim();
+  const homeFaqSchemaNode = {
+    '@type': 'FAQPage',
+    '@id': `${DOMAIN}/#faq`,
+    mainEntity: FAQ_ITEMS.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  };
+  homeHtml = homeHtml.replace(
+    /(<script\s+type="application\/ld\+json">)([\s\S]*?)(<\/script>)/i,
+    (fullMatch, openTag, jsonText, closeTag) => {
+      try {
+        const parsed = JSON.parse(jsonText);
+        if (Array.isArray(parsed?.['@graph'])) {
+          const alreadyHasFaq = parsed['@graph'].some((n: any) => n?.['@type'] === 'FAQPage');
+          if (!alreadyHasFaq) {
+            parsed['@graph'].push(homeFaqSchemaNode);
+          }
+          return `${openTag}\n    ${JSON.stringify(parsed, null, 2)}\n    ${closeTag}`;
+        }
+      } catch {
+        // leave untouched on unexpected parse error
+      }
+      return fullMatch;
+    }
+  );
   homeHtml = homeHtml.replace(/<noscript>[\s\S]*?<\/noscript>/gi, '');
   homeHtml = homeHtml.replace('<div id="root"></div>', homeBody);
   const rootIndexPath = path.join(DIST_DIR, 'index.html');

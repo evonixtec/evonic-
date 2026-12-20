@@ -123,12 +123,12 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
             >
               <div className="space-y-4">
                 {service.imageUrl && (
-                  <div className="rounded-lg overflow-hidden h-40 w-full border border-[#E5E7EB] bg-[#FAFAF9]">
+                  <div className="rounded-lg overflow-hidden aspect-[16/10] w-full border border-[#E5E7EB] bg-white">
                     <OptimizedImage
                       src={service.imageUrl}
                       webpSrc={service.imageWebp}
                       alt={service.imageAlt || service.title}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                      className="w-full h-full object-contain bg-white group-hover:scale-[1.02] transition-transform duration-300"
                     />
                   </div>
                 )}

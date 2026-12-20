@@ -25,6 +25,8 @@ async function optimizeImages() {
         processed.add(fullPath);
 
         const isAvatar = /avatar/i.test(entry.name);
+        const isPng = /\.png$/i.test(entry.name);
+        const isBrandAsset = /^(favicon|logo-|logo\.png|logo-mark\.png|logo-small\.png|final_logo|apple-touch-icon)/i.test(entry.name);
         const webpPath = fullPath.replace(/\.(jpe?g|png)$/i, '.webp');
 
         try {
@@ -45,8 +47,25 @@ async function optimizeImages() {
               .toFile(fullPath + '.tmp');
             fs.renameSync(fullPath + '.tmp', fullPath);
             console.log(`Optimized avatar: ${entry.name}`);
+          } else if (isPng) {
+            // Preserve genuine PNG format and alpha transparency
+            const targetWidth = !isBrandAsset && metadata.width && metadata.width > 1280 ? 1280 : undefined;
+            const webpPipeline = targetWidth ? sharp(fullPath).resize(targetWidth) : sharp(fullPath);
+            await webpPipeline
+              .webp({ quality: 88, alphaQuality: 100, effort: 5 })
+              .toFile(webpPath + '.tmp');
+            fs.renameSync(webpPath + '.tmp', webpPath);
+
+            if (!isBrandAsset) {
+              const pngPipeline = targetWidth ? sharp(fullPath).resize(targetWidth) : sharp(fullPath);
+              await pngPipeline
+                .png({ compressionLevel: 9, effort: 8 })
+                .toFile(fullPath + '.tmp');
+              fs.renameSync(fullPath + '.tmp', fullPath);
+            }
+            console.log(`Optimized PNG (alpha preserved): ${entry.name}`);
           } else {
-            // General images: max 1280 width
+            // General JPEG images: max 1280 width
             const targetWidth = metadata.width && metadata.width > 1280 ? 1280 : undefined;
             const resizer = targetWidth ? sharp(fullPath).resize(targetWidth) : sharp(fullPath);
 

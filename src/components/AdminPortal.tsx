@@ -23,6 +23,7 @@ import {
   Check,
   Copy,
 } from 'lucide-react';
+import { EvonixMark } from './EvonixLogo';
 import {
   authenticateAdmin,
   getActiveAdminSession,
@@ -257,8 +258,8 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
       <header className="bg-slate-900 border-b border-slate-800 sticky top-0 z-30">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-red-600 flex items-center justify-center font-black text-white text-sm">
-              EVX
+            <div className="w-9 h-9 rounded-xl bg-white flex items-center justify-center p-1 shadow-xs">
+              <EvonixMark className="w-7 h-7" />
             </div>
             <div>
               <div className="flex items-center gap-2">

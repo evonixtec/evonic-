@@ -19,6 +19,7 @@ import {
 import { COMPANY_INFO } from '../../data/content';
 import { NavPageId } from '../../types';
 import { PILLAR_CLUSTER_PAGES } from '../../data/topicalClusters';
+import { SERVICE_SHOWCASE_ITEMS } from '../../data/serviceShowcase';
 import { EvonixLogo } from '../EvonixLogo';
 import posCounterImg from '../../assets/images/pos_counter_ui_1795293613062.jpg';
 import posKhataImg from '../../assets/images/pos_khata_ui_1795293612761.jpg';
@@ -1945,6 +1946,115 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
               </div>
             </div>
           </div>
+
+          {/* Matching Official Solution Banners */}
+          {(() => {
+            const bannerIdsByPage: Record<InternationalLandingId, string[]> = {
+              'erp-pos-software': [
+                'evonix-hisaab-pro-flagship',
+                'retail-wholesale-pos-billing',
+                'pharmacy-medical-store-pos',
+              ],
+              'custom-software-development': [
+                'evonix-crm-workflow-automation',
+                'ai-chatbots-whatsapp-automation',
+                'surgical-export-business-erp',
+              ],
+              'web-ecommerce-development': [
+                'b2b-export-catalogue-rfq-portal',
+                'evonix-crm-workflow-automation',
+                'ai-chatbots-whatsapp-automation',
+              ],
+              'software-development-company-uae': [
+                'surgical-export-business-erp',
+                'evonix-crm-workflow-automation',
+                'b2b-export-catalogue-rfq-portal',
+              ],
+            };
+            const matchingIds = bannerIdsByPage[pageId] || [];
+            const matchingBanners = SERVICE_SHOWCASE_ITEMS.filter((item) =>
+              matchingIds.includes(item.id)
+            );
+            if (matchingBanners.length === 0) return null;
+            return (
+              <div className="space-y-4 text-left pt-2">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                  <div>
+                    <p className="text-xs font-semibold text-[#C81E1E]">
+                      Solution Visual Specifications
+                    </p>
+                    <h3 className="text-lg sm:text-xl font-semibold text-slate-900 tracking-tight">
+                      Official Software &amp; Service Banners
+                    </h3>
+                  </div>
+                  <a
+                    href="/services"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigatePage('services');
+                    }}
+                    className="text-xs font-semibold text-[#C81E1E] hover:text-[#A6171E] inline-flex items-center gap-1 whitespace-nowrap"
+                  >
+                    <span>View All 9 Banners</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                  {matchingBanners.map((banner) => (
+                    <div
+                      key={banner.id}
+                      className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden flex flex-col justify-between"
+                    >
+                      <div>
+                        <picture className="block w-full aspect-[16/10] bg-white border-b border-[#E5E7EB]">
+                          <source srcSet={banner.webpUrl} type="image/webp" />
+                          <img
+                            src={banner.imageUrl}
+                            alt={banner.imageAlt}
+                            loading="lazy"
+                            decoding="async"
+                            referrerPolicy="no-referrer"
+                            className="w-full h-full object-contain bg-white"
+                          />
+                        </picture>
+                        <div className="p-4 space-y-1.5">
+                          <div className="font-mono text-[11px] font-semibold text-[#C81E1E]">
+                            {banner.num} · {banner.categoryLabel}
+                          </div>
+                          <h4 className="text-sm font-semibold text-slate-900 leading-snug">
+                            {banner.title}
+                          </h4>
+                          <p className="text-xs text-slate-600 line-clamp-2 leading-relaxed">
+                            {banner.summary}
+                          </p>
+                        </div>
+                      </div>
+                      <div className="px-4 py-3 bg-[#FAFAF9] border-t border-[#E5E7EB] flex items-center justify-between gap-2">
+                        <button
+                          type="button"
+                          onClick={() => onOpenQuote(banner.quoteSubject)}
+                          className="text-xs font-semibold text-[#C81E1E] hover:text-[#A6171E] cursor-pointer whitespace-nowrap"
+                        >
+                          Request Demo
+                        </button>
+                        <a
+                          href="/services"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            onNavigatePage('services');
+                          }}
+                          className="text-xs font-medium text-slate-700 hover:text-slate-900 inline-flex items-center gap-1 whitespace-nowrap"
+                        >
+                          <span>Full Catalog</span>
+                          <ArrowRight className="w-3 h-3" />
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* Contextual Internal Links */}
           <div className="space-y-4 text-left">

@@ -20,7 +20,14 @@ import {
   Building2,
   Briefcase,
   BookOpen,
+  CalendarDays,
 } from 'lucide-react';
+import {
+  SITE_LAST_UPDATED_ISO,
+  formatSiteLastUpdated,
+  formatSiteLastUpdatedDate,
+  getSiteCopyrightYear,
+} from '../data/siteMeta';
 
 interface FooterProps {
   onNavigate: (section: SectionId | string, subTarget?: string) => void;
@@ -923,7 +930,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         {/* 4. Legal Policies & Copyright */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {new Date().getFullYear()} Evonix Technologies. All rights reserved. SECP Registered IT Company in Sialkot, Pakistan.
+            © {getSiteCopyrightYear()} Evonix Technologies. All rights reserved. SECP Registered IT Company in Sialkot, Pakistan.
           </div>
 
           <nav className="flex flex-wrap items-center gap-2.5 sm:gap-3" aria-label="Footer Quick Links Navigation">
@@ -1120,6 +1127,20 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               <ArrowUp className="w-3.5 h-3.5" />
             </button>
           </nav>
+        </div>
+
+        {/* 5. Bottom Corner Last Updated Date */}
+        <div className="mt-4 pt-3 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>
+            Verified Evonix Technologies build · Sialkot, Pakistan
+          </span>
+          <span className="inline-flex items-center gap-1.5 text-slate-300 tabular-nums">
+            <CalendarDays className="w-3.5 h-3.5 text-[#F87171] shrink-0" aria-hidden="true" />
+            <span>Last updated:</span>
+            <time dateTime={formatSiteLastUpdatedDate(SITE_LAST_UPDATED_ISO)} className="font-medium text-white">
+              {formatSiteLastUpdated(SITE_LAST_UPDATED_ISO)}
+            </time>
+          </span>
         </div>
       </div>
     </footer>

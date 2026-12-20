@@ -5,6 +5,9 @@ import tailwindcss from '@tailwindcss/vite';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react(), tailwindcss()],
+  define: {
+    __SITE_BUILD_ISO__: JSON.stringify(new Date().toISOString()),
+  },
   resolve: {
     dedupe: ['react', 'react-dom'],
   },

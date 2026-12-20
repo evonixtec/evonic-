@@ -498,6 +498,20 @@ Our Frontend Optimization Blueprint
 - Critical CSS Inlining: Inline critical layout styles directly into the HTML document head, deferring non-essential font weights until after first paint.
 - Zero Bloated Third-Party Trackers: Eliminating unoptimized foreign scripts guarantees instant sub-0.8s First Contentful Paint worldwide.
     `,
+    faqs: [
+      {
+        question: 'What are the target thresholds for Google Core Web Vitals (LCP, INP, CLS)?',
+        answer: 'Good thresholds defined by Google are Largest Contentful Paint (LCP) under 2.5 seconds, Interaction to Next Paint (INP) under 200 milliseconds, and Cumulative Layout Shift (CLS) under 0.1.',
+      },
+      {
+        question: 'How do page speed and clean HTML help with Google AI Overviews and Query Fan-Out?',
+        answer: 'Fast server response, clean semantic headings, accessible static/pre-rendered HTML, and valid structured data make it easier for search crawlers to retrieve and understand your answers reliably across desktop and mobile connections.',
+      },
+      {
+        question: 'How can I stop images and banners from causing Cumulative Layout Shift (CLS)?',
+        answer: 'Always declare explicit width and height attributes or responsive CSS aspect ratios on image containers, serve compressed WebP/AVIF formats, and reserve space for dynamic widgets and fonts before they load.',
+      },
+    ],
   },
   {
     id: 'wg-18',

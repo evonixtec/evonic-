@@ -96,6 +96,20 @@ Verified Client Testimonial (Rangpura, Sialkot)
 "Before Evonix Technologies rebuilt our platform, our Rangpura factory relied entirely on trade exhibitions. Within 90 days of launching the new website, we closed two direct OEM contracts with German distributors. The international design aesthetic reflects corporate export maturity."
 Client: Chaudhry Bilal Farooq, CEO, Crown Leather Craft, Rangpura Road, Sialkot
     `,
+    faqs: [
+      {
+        question: 'What features should a leather export website include to attract international buyers?',
+        answer: 'Include fast-loading high-resolution product galleries (hide grain, stitching, sizing specs), MOQ tiers, OEM private-label customization options, structured RFQ inquiry carts, export compliance badges, and clear lead-time/Incoterms guidance (FOB/CIF).',
+      },
+      {
+        question: 'What is the difference between a static leather catalog website and a B2B RFQ portal?',
+        answer: 'A static catalog only displays images and a contact email. A B2B RFQ portal lets overseas distributors build a sample or bulk basket by size/color variant, specify custom logos or leather thickness, and submit structured quote requests that convert straight into proforma invoices.',
+      },
+      {
+        question: 'Can a leather manufacturer website connect to leather ERP inventory and production?',
+        answer: 'Yes. Custom export websites can sync SKU availability, sampling stages, hide/raw-material costing, and buyer inquiry histories with your internal Leather ERP so merchandisers work from one unified record.',
+      },
+    ],
   },
 
   // 3. Rangpura - Retail POS & Inventory System

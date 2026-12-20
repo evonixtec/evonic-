@@ -3,6 +3,8 @@ import type { BlogPost } from '../data/blogs/types';
 import type { ShopProduct } from '../types';
 import type { StoreCategoryDef } from '../data/storeCategories';
 import { SOFTWARE_PRODUCTS } from '../data/softwareProducts';
+import { FAQ_ITEMS } from '../data/content';
+import { SERVICE_SHOWCASE_ITEMS } from '../data/serviceShowcase';
 import { getTopicalClusterBySlug, TOPICAL_CLUSTER_BY_SLUG } from '../data/topicalClusters';
 
 export interface PageMetadata {
@@ -80,10 +82,15 @@ export const ORGANIZATION_SCHEMA = {
   knowsAbout: [
     'Enterprise Software Engineering',
     'Custom Industrial ERP Systems',
+    'Leather Manufacturing & Tannery ERP',
+    'Surgical & Sports Export ERP',
+    'Offline Retail POS Software',
+    'Restaurant POS & Kitchen Display Systems (KDS)',
+    'FBR Tier-1 POS Integration',
+    'B2B Export Website Development',
     'Cloud Architecture & Microservices',
     'Autonomous AI Automation Pipelines',
-    'High-Throughput Web Applications',
-    'Export Manufacturing Supply Chain Software',
+    'E-Commerce Fee & Profit Calculators',
     'WeBOC Customs & Tax Integration',
   ],
   sameAs: [
@@ -337,48 +344,14 @@ export const INDIVIDUAL_SERVICES_SCHEMAS = [
 export const FAQ_PAGE_SCHEMA = {
   '@type': 'FAQPage',
   '@id': `${BASE_URL}/#faq`,
-  mainEntity: [
-    {
-      '@type': 'Question',
-      name: 'What software, ERP, and IT services does Evonix Technologies provide in Sialkot?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Evonix Technologies provides custom enterprise software, offline-first POS and ERP systems, B2B web engineering, factory IT infrastructure AMC contracts, WeBOC customs networking, and precision hardware repair from Kotli Behram, Sialkot.',
-      },
+  mainEntity: FAQ_ITEMS.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
     },
-    {
-      '@type': 'Question',
-      name: 'Where is Evonix Technologies located in Sialkot, and do you offer on-site visits?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Our software house and engineering lab is located at Kotli Behram, Sialkot. We offer on-site ERP deployment and IT support across Sialkot City, Daska, Small Industrial Estate, Sambrial Dry Port, and Wazirabad.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Can Evonix Technologies repair laptop motherboards and thermal receipt printers at the chip level?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, our hardware laboratory features stereo microscopes, DC bench power supplies, thermal infrared cameras, and precision SMD micro-soldering stations for component-level repair of blown MOSFETs, shorted capacitors, charging ICs, thermal printheads, and auto-cutters.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'Does Evonix Technologies develop custom export ERP and retail POS software?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'Yes, Evonix Technologies engineers custom offline-first POS systems, multilingual export trade portals, barcode inventory engines, and automated billing software tailored for Sialkot surgical, sportswear, leather, and retail businesses.',
-      },
-    },
-    {
-      '@type': 'Question',
-      name: 'How can I request a free quote or book a demo with Evonix Technologies?',
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: 'You can request a free demo or quote directly through our website or message our engineering desk via WhatsApp at +92 326 324 0002.',
-      },
-    },
-  ],
+  })),
 };
 
 /**
@@ -865,19 +838,21 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   'ai-visibility-checker': {
-    title: 'AI Visibility & E-E-A-T Checker | Evonix',
+    title: 'Google Query Fan-Out & AI Search Explorer | Evonix',
     description:
-      'Audit your domain Google E-E-A-T signals and Generative Engine Optimization readiness for ChatGPT, Claude, and AI Overviews.',
-    ogTitle: 'AI Visibility & E-E-A-T Checker | Evonix',
+      'Free client-side Query Fan-Out planner for Google AI Overviews and AI Mode. Map sub-queries across 7 intents, verify Google Trends live, and export FAQPage JSON-LD.',
+    ogTitle: 'Google Query Fan-Out & AI Search Explorer | Evonix',
     ogDescription:
-      'Free client-side E-E-A-T and AI search readiness checker for domain structured data and entity visibility.',
+      'Plan Semantic SEO sub-queries across 7 Google AI Mode intent dimensions with direct Google Search and Google Trends links plus FAQPage JSON-LD export.',
     ogType: 'website',
     ogImage: `${BASE_URL}/images/ai-visibility-checker-2026.png`,
     canonicalUrl: `${BASE_URL}/tools/ai-visibility-checker`,
     keywords: [
-      'ai visibility checker',
-      'website eeat checker',
-      'generative engine optimization tool',
+      'google query fan-out tool',
+      'query fan-out explorer',
+      'semantic seo planner',
+      'ai overviews seo tool',
+      'faqpage json-ld generator',
     ],
   },
 
@@ -1600,7 +1575,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     'ecommerce-calculator': { name: 'E-Commerce Margin Calculator', slug: 'ecommerce-margin-calculator' },
     'cbm-calculator': { name: 'Export CBM Freight Calculator', slug: 'export-cbm-calculator' },
     'developer-cost-calculator': { name: 'Developer Cost Calculator', slug: 'developer-cost-calculator' },
-    'ai-visibility-checker': { name: 'AI Visibility Checker', slug: 'ai-visibility-checker' },
+    'ai-visibility-checker': { name: 'Google Query Fan-Out Explorer', slug: 'ai-visibility-checker' },
     'export-barcode-studio': { name: 'Barcode Label Studio', slug: 'barcode-label-studio' },
     'live-repair-tracker': { name: 'Live RMA Repair Tracker', slug: 'live-repair-tracker' },
     'printer-diagnostics': { name: 'Thermal Printer Diagnostics', slug: 'printer-diagnostics' },
@@ -1731,17 +1706,33 @@ function generateRouteStructuredData(pageId: NavPageId): object {
       mainEntity: { '@id': `${BASE_URL}/services#catalog` },
     });
 
-    // Master Service Catalog
+    // Master OfferCatalog covering core engineering services and 9 visual software suites
     graph.push({
-      '@type': 'ServiceCatalog',
+      '@type': 'OfferCatalog',
       '@id': `${BASE_URL}/services#catalog`,
-      name: 'Evonix Technologies Sialkot IT & Engineering Services Catalog',
-      itemListElement: INDIVIDUAL_SERVICES_SCHEMAS.map((svc) => ({
-        '@type': 'Service',
-        name: svc.name,
-        url: `${BASE_URL}/services`,
-        description: svc.description,
-      })),
+      name: 'Evonix Technologies Software, ERP, POS & Automation Services Catalog',
+      itemListElement: [
+        ...INDIVIDUAL_SERVICES_SCHEMAS.map((svc) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: svc.name,
+            url: `${BASE_URL}/services`,
+            description: svc.description,
+          },
+        })),
+        ...SERVICE_SHOWCASE_ITEMS.map((item) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: item.title,
+            serviceType: item.categoryLabel,
+            url: `${BASE_URL}${item.targetHref}`,
+            image: `${BASE_URL}${item.imageUrl}`,
+            description: item.summary,
+          },
+        })),
+      ],
     });
 
     // Inject all individual Service schemas
@@ -1919,7 +1910,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     graph.push({
       '@type': 'SoftwareApplication',
       '@id': `${BASE_URL}/tools/ai-visibility-checker#app`,
-      name: 'Website E-E-A-T & AI Visibility Checker - Evonix Technologies',
+      name: 'Google Query Fan-Out & AI Search Explorer - Evonix Technologies',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'All',
       offers: {
@@ -2449,7 +2440,14 @@ export function applyBlogPostSEO(blog: BlogPost) {
     ? blog.excerpt.trim()
     : `${uniqueContext}${blog.excerpt.trim()}`;
   const pageDesc = rawDesc.length > 158 ? `${rawDesc.slice(0, 155)}...` : rawDesc;
-  const canonicalUrl = `${BASE_URL}/blog/${blog.slug}`;
+  const isStoreBlog = blog.category === 'hardware-repair';
+  const blogOrigin = isStoreBlog ? STORE_BASE_URL : BASE_URL;
+  const canonicalUrl = `${blogOrigin}/blog/${blog.slug}`;
+  const blogImage = blog.imageUrl
+    ? blog.imageUrl.startsWith('http')
+      ? blog.imageUrl
+      : `${blogOrigin}${blog.imageUrl.startsWith('/') ? '' : '/'}${blog.imageUrl}`
+    : DEFAULT_OG_IMAGE;
 
   document.title = pageTitle;
 
@@ -2460,32 +2458,41 @@ export function applyBlogPostSEO(blog: BlogPost) {
   updateMetaTag('property', 'og:description', pageDesc);
   updateMetaTag('property', 'og:url', canonicalUrl);
   updateMetaTag('property', 'og:type', 'article');
-  updateMetaTag('property', 'og:site_name', 'Evonix Technologies');
+  updateMetaTag('property', 'og:site_name', isStoreBlog ? 'Evonix Store' : 'Evonix Technologies');
   updateMetaTag('property', 'og:locale', 'en_PK');
-  updateMetaTag('property', 'og:image', DEFAULT_OG_IMAGE);
+  updateMetaTag('property', 'og:image', blogImage);
 
   updateMetaTag('name', 'twitter:card', 'summary_large_image');
   updateMetaTag('name', 'twitter:title', pageTitle);
   updateMetaTag('name', 'twitter:description', pageDesc);
-  updateMetaTag('name', 'twitter:image', DEFAULT_OG_IMAGE);
+  updateMetaTag('name', 'twitter:image', blogImage);
 
   updateCanonicalLink(canonicalUrl);
 
   // Dynamic Breadcrumb for Blog Post: Home -> Guides -> Article
-  const breadcrumb = buildBreadcrumbSchema([
-    { name: 'Home', url: `${BASE_URL}/` },
-    { name: 'Technical Guides', url: `${BASE_URL}/guides` },
-    { name: blog.title, url: canonicalUrl },
-  ]);
+  const breadcrumb = buildBreadcrumbSchema(
+    isStoreBlog
+      ? [
+          { name: 'Evonix Store', url: `${STORE_BASE_URL}/` },
+          { name: 'Hardware Repair', url: `${STORE_BASE_URL}/hardware-repair` },
+          { name: blog.title, url: canonicalUrl },
+        ]
+      : [
+          { name: 'Home', url: `${BASE_URL}/` },
+          { name: 'Technical Guides', url: `${BASE_URL}/guides` },
+          { name: blog.title, url: canonicalUrl },
+        ]
+  );
 
   // Article Schema
   const articleSchema = {
-    '@type': 'TechArticle',
+    '@type': 'BlogPosting',
     '@id': `${canonicalUrl}#article`,
     headline: blog.title,
     description: blog.excerpt,
+    image: blogImage,
     datePublished: blog.publishedDate || '2025-01-15',
-    dateModified: '2026-03-01',
+    dateModified: '2026-12-17',
     author: {
       '@type': 'Person',
       name: blog.author?.name || 'Evonix Technologies Engineering Lead',
