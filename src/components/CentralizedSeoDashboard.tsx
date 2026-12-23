@@ -702,7 +702,7 @@ export const CentralizedSeoDashboard: React.FC<CentralizedSeoDashboardProps> = (
     "name": "Evonix Technologies",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Kotli Behram, Sialkot, Pakistan",
+      "streetAddress": "Kotli Behram, Khadim Ali Road, Street No. 3",
       "addressLocality": "Sialkot",
       "addressRegion": "Punjab",
       "postalCode": "51310",

@@ -55,8 +55,8 @@ export const sialkotHardwareHub: CityHubConfig = {
     lng: 74.5229,
   },
   officeAddress: {
-    street: 'Kotli Behram',
-    area: 'Defense Road / Sialkot Bypass',
+    street: 'Kotli Behram, Khadim Ali Road, Street No. 3',
+    area: 'Khadim Ali Road, Street No. 3',
     city: 'Sialkot',
     postalCode: '51310',
     country: 'PK',

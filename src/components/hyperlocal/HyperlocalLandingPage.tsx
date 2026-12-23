@@ -214,7 +214,7 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
     },
     {
       q: 'Can I physically inspect and test the hardware in my hands before buying?',
-      a: 'Yes, absolutely. You can visit our physical testing depot at Kotli Behram (Defense Road / Sialkot Bypass) to hold the hardware, feel the grip in your hand, test print speeds, cutter durability, and scanner decoders with your own laptop or sample medicine boxes.',
+      a: 'Yes, absolutely. You can visit our physical testing depot at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot to hold the hardware, feel the grip in your hand, test print speeds, cutter durability, and scanner decoders with your own laptop or sample medicine boxes.',
     },
     {
       q: 'What is your warranty policy in Sialkot?',

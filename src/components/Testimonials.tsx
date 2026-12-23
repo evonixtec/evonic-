@@ -381,7 +381,7 @@ export const Testimonials: React.FC<TestimonialsProps> = ({
 
           <div className="flex items-center gap-2.5">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=Evonix+Technologies+Kotli+Behram+Sialkot"
+              href="https://www.google.com/maps/search/?api=1&query=Evonix+Technologies+Kotli+Behram+Khadim+Ali+Road+Street+No+3+Sialkot+Pakistan"
               target="_blank"
               rel="noopener noreferrer"
               className="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs flex items-center gap-2 transition-colors whitespace-nowrap"

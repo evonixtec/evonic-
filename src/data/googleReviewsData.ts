@@ -17,11 +17,11 @@ export interface GoogleReviewItem {
 
 export const GOOGLE_BUSINESS_PROFILE = {
   name: 'Evonix Technologies',
-  address: 'Kotli Behram, Paris Road & Sialkot Cantt, Sialkot, Punjab, Pakistan',
+  address: 'Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan',
   category: 'IT Consultancy & Hardware Maintenance Service',
-  googleMapsUrl: 'https://maps.google.com/?q=Evonix+Technologies+Kotli+Behram+Sialkot',
-  writeReviewUrl: 'https://www.google.com/maps/search/?api=1&query=Evonix+Technologies+Kotli+Behram+Sialkot',
-  shareReviewShortUrl: 'https://maps.google.com/?q=Kotli+Behram+Sialkot',
+  googleMapsUrl: 'https://maps.google.com/?q=Kotli+Behram+Khadim+Ali+Road+Street+No+3+Sialkot+Pakistan',
+  writeReviewUrl: 'https://www.google.com/maps/search/?api=1&query=Evonix+Technologies+Kotli+Behram+Khadim+Ali+Road+Street+No+3+Sialkot+Pakistan',
+  shareReviewShortUrl: 'https://maps.google.com/?q=Kotli+Behram+Khadim+Ali+Road+Street+No+3+Sialkot+Pakistan',
   phone: '+92 326 324 0002',
 };
 

@@ -296,7 +296,7 @@ function buildSeoFooter(): string {
 
       <div class="max-w-7xl mx-auto pt-8 border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-4">
         <div>
-          &copy; ${BUILD_COPYRIGHT_YEAR} Evonix Technologies. All rights reserved. Sialkot, Pakistan.
+          &copy; ${BUILD_COPYRIGHT_YEAR} ${COMPANY_INFO.legalName} (NTN: ${COMPANY_INFO.ntn}). All rights reserved. <a href="${COMPANY_INFO.contact.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">${COMPANY_INFO.contact.address}</a>
         </div>
         <nav aria-label="Policies Navigation" class="flex flex-wrap items-center gap-4">
           <a href="/privacy-policy" class="text-slate-300 hover:text-white">Privacy Policy</a>
@@ -473,9 +473,11 @@ pages.push({
               <span>Security: <a href="mailto:security@evonixtec.com" class="text-teal-400 hover:underline">security@evonixtec.com</a></span>
             </div>
           </div>
-          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
-            <span class="text-xs text-slate-400 block font-semibold uppercase">Diagnostic Lab Address</span>
-            <span class="text-sm font-medium text-slate-200">${COMPANY_INFO.contact.address}</span>
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
+            <span class="text-xs text-slate-400 block font-semibold uppercase">Official Office Address &amp; NTN</span>
+            <span class="text-sm font-medium text-slate-200 block">${COMPANY_INFO.contact.address}</span>
+            <span class="text-xs text-slate-400 block">${COMPANY_INFO.legalName} &middot; NTN: ${COMPANY_INFO.ntn}</span>
+            <a href="${COMPANY_INFO.contact.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-teal-400 hover:underline pt-1">Open on Google Maps &rarr;</a>
           </div>
         </div>
       </div>
@@ -1591,7 +1593,7 @@ pages.push({
     paymentAccepted: 'Cash on Delivery, Bank Transfer, JazzCash, EasyPaisa',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Kotli Behram',
+      streetAddress: 'Kotli Behram, Khadim Ali Road, Street No. 3',
       addressLocality: 'Sialkot',
       addressRegion: 'Punjab',
       postalCode: '51310',
@@ -1900,7 +1902,7 @@ pages.push({
       <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
         <h2 class="text-xl font-bold text-white">Physical Walk-In Depot in Sialkot</h2>
         <p class="text-sm text-slate-300">
-          Visit our physical testing bench at <strong>Kotli Behram, Defense Road / Sialkot Bypass, Sialkot (51310)</strong> to hold the hardware, feel the grip in your hand, test print speeds, and verify compatibility with your software before purchasing.
+          Visit our physical testing bench at <strong>Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan</strong> to hold the hardware, feel the grip in your hand, test print speeds, and verify compatibility with your software before purchasing.
         </p>
         <div class="pt-2 flex flex-wrap gap-4 text-xs font-semibold text-teal-400">
           <span>Phone: +92 326 324 0002</span>
@@ -2769,12 +2771,12 @@ pages.push({
   description: 'Official privacy policy and data governance practices of Evonix Technologies, including Google AdSense and third-party advertising disclosures.',
   canonical: `${DOMAIN}/privacy-policy`,
   heading: 'Privacy Policy & Data Safety Declaration',
-  subheading: 'Effective Date: November 2026 • Evonix Technologies (Sialkot, Pakistan)',
+  subheading: 'Effective Date: November 2026 • M/s. Evonix Technologies (NTN: 1549706-2)',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Privacy Policy', url: '/privacy-policy' }],
   bodyHtml: `
     <div class="prose prose-invert max-w-none space-y-6 text-slate-300">
       <p class="text-base leading-relaxed">
-        At Evonix Technologies (Kotli Behram, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, tools, and calculators handle user data in full alignment with Google AdSense, GDPR, and international data standards.
+        At M/s. Evonix Technologies (NTN: 1549706-2, Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, tools, and calculators handle user data in full alignment with Google AdSense, GDPR, and international data standards.
       </p>
 
       <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
@@ -2809,8 +2811,8 @@ pages.push({
           Under applicable data protection laws, you hold the right to access, rectify, or request permanent deletion of any quotation service records. For inquiries, contact our Data Privacy Officer:
         </p>
         <div class="text-xs text-slate-400 font-mono space-y-1 pt-2 border-t border-slate-800">
-          <p>Company: Evonix Technologies (SMC-Pvt Ltd)</p>
-          <p>Operating Location: Kotli Behram, Sialkot 51310, Punjab, Pakistan</p>
+          <p>Company: M/s. Evonix Technologies &middot; NTN: 1549706-2</p>
+          <p>Operating Location: Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan</p>
           <p>Privacy Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone: +92 326 324 0002</p>
           <p class="text-teal-400 font-bold">Got a question? Call or WhatsApp our desk during business hours.</p>
         </div>
@@ -2843,7 +2845,7 @@ pages.push({
       <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
         <h2 class="text-xl font-bold text-white">2. Independent Company — Zero Third-Party Affiliation</h2>
         <p class="text-sm leading-relaxed text-slate-300">
-          Evonix Technologies is an independent software development and enterprise IT company headquartered in Kotli Behram, Sialkot, Pakistan. We are NOT affiliated, endorsed, sponsored, authorized, or in any way officially connected with Stripe, Inc., Amazon.com, Inc., eBay Inc., Temu (PDD Holdings), PayPal Holdings, Inc., Etsy, Inc., ByteDance / TikTok, or any of their subsidiaries or affiliates. All brand names and trademarks belong exclusively to their respective owners and are used strictly under nominative fair use to describe the platform for which the calculation formula applies.
+          M/s. Evonix Technologies (NTN: 1549706-2) is an independent software development and IT company headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan. We are NOT affiliated, endorsed, sponsored, authorized, or in any way officially connected with Stripe, Inc., Amazon.com, Inc., eBay Inc., Temu (PDD Holdings), PayPal Holdings, Inc., Etsy, Inc., ByteDance / TikTok, or any of their subsidiaries or affiliates. All brand names and trademarks belong exclusively to their respective owners and are used strictly under nominative fair use to describe the platform for which the calculation formula applies.
         </p>
       </div>
 
@@ -2860,7 +2862,7 @@ pages.push({
           Calculations and commentary do not constitute financial, legal, tax, or investment advice. For formal tax compliance, nexus determinations, or VAT filings, consult a certified tax professional or licensed accountant.
         </p>
         <div class="text-xs text-slate-400 font-mono space-y-1 pt-2 border-t border-slate-800">
-          <p>Evonix Technologies • Kotli Behram, Sialkot 51310, Punjab, Pakistan</p>
+          <p>M/s. Evonix Technologies &bull; NTN: 1549706-2 &bull; Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan</p>
           <p>Official Email: info@evonixtec.com • Support: support@evonixtec.com • Direct Phone / WhatsApp: +92 326 324 0002</p>
           <p class="text-teal-400 font-bold">Got a question? Call or WhatsApp our desk during business hours.</p>
         </div>
@@ -4284,7 +4286,7 @@ function generateStaticPages() {
               Software House in Sialkot: Custom Software, POS &amp; ERP Systems
             </h1>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-              Headquartered in Kotli Behram, Sialkot, serving businesses across Pakistan, UAE, UK &amp; USA. We build custom software, Evonix Hisaab Pro ERP &amp; POS (7 industry editions, available in 45 configurations), Leather ERP, and high-speed business websites.
+              Headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot (NTN: 1549706-2), serving businesses across Pakistan, UAE, UK &amp; USA. We build custom software, Evonix Hisaab Pro ERP &amp; POS (7 industry editions, available in 45 configurations), Leather ERP, and high-speed business websites.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get Free Demo &rarr;</a>

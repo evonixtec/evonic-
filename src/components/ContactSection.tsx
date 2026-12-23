@@ -157,7 +157,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
                   >
                     {COMPANY_INFO.contact.phoneDisplay}
                   </a>
-                  <p className="text-xs text-slate-600 mt-1 font-medium">Mon - Sat: 9:00 AM - 8:00 PM • Kotli Behram, Sialkot, Pakistan</p>
+                  <p className="text-xs text-slate-600 mt-1 font-medium">Mon - Sat: 9:00 AM - 8:00 PM • {COMPANY_INFO.contact.address}</p>
                 </div>
               </div>
             </div>
@@ -249,10 +249,24 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
                   <p className="text-sm font-bold text-slate-900 mt-1">
                     {COMPANY_INFO.contact.address}
                   </p>
-                  <p className="text-xs text-emerald-800 font-bold mt-1.5 flex items-center gap-1">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-                    <span>Doorstep on-site technician dispatch across Sialkot</span>
+                  <p className="text-xs text-slate-600 mt-1 font-medium">
+                    {COMPANY_INFO.legalName} • NTN: {COMPANY_INFO.ntn}
                   </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-3">
+                    <a
+                      href={COMPANY_INFO.contact.googleMapsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 hover:text-amber-900 underline underline-offset-2"
+                    >
+                      <MapPin className="w-3.5 h-3.5 flex-shrink-0" />
+                      <span>Open on Google Maps →</span>
+                    </a>
+                    <span className="text-xs text-emerald-800 font-bold flex items-center gap-1">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                      <span>Doorstep support across Sialkot</span>
+                    </span>
+                  </div>
                 </div>
               </div>
             </div>

@@ -100,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         <div className="pb-10 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-2">
             <p className="text-xs font-medium text-slate-400">
-              Engineering Desk · Kotli Behram, Sialkot · Pakistan &amp; UAE
+              Engineering Desk · Kotli Behram, Khadim Ali Road, St. 3, Sialkot · NTN: 1549706-2
             </p>
             <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
               {COMPANY_INFO.tagline1}
@@ -910,7 +910,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div className="flex items-center gap-2 text-slate-200">
               <ShieldCheck className="w-4 h-4 text-[#F87171] shrink-0" />
-              <span className="font-medium">Sialkot Office · Local Support</span>
+              <span className="font-medium">NTN: {COMPANY_INFO.ntn}</span>
             </div>
             <div className="flex items-center gap-2 text-slate-200">
               <Globe className="w-4 h-4 text-[#F87171] shrink-0" />
@@ -930,7 +930,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         {/* 4. Legal Policies & Copyright */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {getSiteCopyrightYear()} Evonix Technologies. All rights reserved. Sialkot, Pakistan.
+            © {getSiteCopyrightYear()} {COMPANY_INFO.legalName} (NTN: {COMPANY_INFO.ntn}). All rights reserved.{' '}
+            <a
+              href={COMPANY_INFO.contact.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-white underline underline-offset-2 transition-colors"
+            >
+              {COMPANY_INFO.contact.address}
+            </a>
           </div>
 
           <nav className="flex flex-wrap items-center gap-2.5 sm:gap-3" aria-label="Footer Quick Links Navigation">
