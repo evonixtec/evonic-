@@ -44,34 +44,24 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
       count: FAQ_ITEMS.filter((f) => f.category === 'erp-pos-leather').length,
     },
     {
-      id: 'free-tools',
-      label: 'Free Tools & Fees',
-      count: FAQ_ITEMS.filter((f) => f.category === 'free-tools').length,
-    },
-    {
       id: 'dubai-transition',
       label: 'UAE & International',
       count: FAQ_ITEMS.filter((f) => f.category === 'dubai-transition').length,
     },
     {
       id: 'pricing',
-      label: 'Pricing & Currency',
+      label: 'Pricing & Trial',
       count: FAQ_ITEMS.filter((f) => f.category === 'pricing').length,
     },
     {
       id: 'onsite-support',
-      label: 'Sialkot On-Site',
+      label: 'Sialkot Setup',
       count: FAQ_ITEMS.filter((f) => f.category === 'onsite-support').length,
     },
     {
       id: 'software-hardware',
-      label: 'POS & Hardware',
+      label: 'Offline POS',
       count: FAQ_ITEMS.filter((f) => f.category === 'software-hardware').length,
-    },
-    {
-      id: 'ecommerce-etsy',
-      label: 'Etsy & E-Commerce',
-      count: FAQ_ITEMS.filter((f) => f.category === 'ecommerce-etsy').length,
     },
   ];
 
@@ -81,13 +71,16 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
         {/* Section Header */}
         <div className="max-w-3xl mb-10 space-y-2.5 text-left">
           <p className="text-xs font-semibold text-[#C81E1E]">
-            05 · Frequently Asked Questions &amp; Google Search Answers
+            05 · Software, ERP &amp; POS FAQs
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
             Clear answers before you start
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Direct answers to the most searched questions on custom web development, ERP &amp; restaurant POS, leather manufacturing software, free invoice &amp; fee calculators, and UAE/UK delivery.
+            Direct answers on custom software, web development, retail &amp; restaurant POS, leather &amp; export ERP, pricing, and our 15-day free trial. Looking for Etsy, Amazon, eBay, or Invoice tool FAQs?{' '}
+            <a href="/tools" className="font-semibold text-[#C81E1E] hover:underline">
+              Visit Free Tools &rarr;
+            </a>
           </p>
 
           {/* Search bar */}
@@ -98,17 +91,17 @@ export const FAQ: React.FC<FAQProps> = ({ onOpenQuote, onNavigateSection }) => {
                 id="faq-search-input"
                 aria-label="Search frequently asked questions"
                 type="text"
-                placeholder="Search ERP, POS, leather, invoice, Etsy, Amazon..."
+                placeholder="Search software, ERP, restaurant POS, leather, pricing..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] text-xs sm:text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C81E1E]"
               />
             </div>
             <a
-              href="/tools/ai-visibility-checker"
+              href="/leather-erp-sialkot"
               className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-white border border-[#E5E7EB] hover:border-[#C81E1E] text-xs font-semibold text-slate-800 hover:text-[#C81E1E] transition-colors whitespace-nowrap"
             >
-              <span>Open Query Fan-Out Explorer</span>
+              <span>Leather ERP Page</span>
             </a>
           </div>
 

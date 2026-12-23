@@ -80,7 +80,7 @@ export const SchemaGenerator: React.FC = () => {
     },
     {
       question: 'How fast do you respond to service calls?',
-      answer: 'Our technicians reply within 2 hours. We visit Paris Road and Cantt for on-site checks.',
+      answer: 'Our team replies during business hours. We schedule local visits across Paris Road and Cantt.',
     },
     {
       question: 'Are online business calculators free to use?',

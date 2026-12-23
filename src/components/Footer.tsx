@@ -100,13 +100,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         <div className="pb-10 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-2">
             <p className="text-xs font-medium text-slate-400">
-              Engineering Desk · Kotli Behram, Sialkot · UAE Heritage Since 2004
+              Engineering Desk · Kotli Behram, Sialkot · Pakistan &amp; UAE
             </p>
             <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
               {COMPANY_INFO.tagline1}
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Got a question? Call us. We reply in 2 hours. Twenty years of enterprise software standards deployed in Sialkot and the UAE.
+              Got a question? Call or WhatsApp our Sialkot engineering desk during business hours for ERP, POS, and web consultations.
             </p>
           </div>
 
@@ -143,11 +143,11 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
             <div className="space-y-1.5 pt-1 text-[11px] text-slate-300">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                <span>SECP Registered IT Company (SMC)</span>
+                <span>Sialkot HQ · Local On-Site &amp; Remote Support</span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                <span>Sialkot HQ · UAE Enterprise Heritage Since 2004</span>
+                <span>Pakistan &amp; UAE Operations</span>
               </div>
             </div>
 
@@ -910,7 +910,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div className="flex items-center gap-2 text-slate-200">
               <ShieldCheck className="w-4 h-4 text-[#F87171] shrink-0" />
-              <span className="font-medium">SECP Registered</span>
+              <span className="font-medium">Sialkot Office · Local Support</span>
             </div>
             <div className="flex items-center gap-2 text-slate-200">
               <Globe className="w-4 h-4 text-[#F87171] shrink-0" />
@@ -930,7 +930,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         {/* 4. Legal Policies & Copyright */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {getSiteCopyrightYear()} Evonix Technologies. All rights reserved. SECP Registered IT Company in Sialkot, Pakistan.
+            © {getSiteCopyrightYear()} Evonix Technologies. All rights reserved. Sialkot, Pakistan.
           </div>
 
           <nav className="flex flex-wrap items-center gap-2.5 sm:gap-3" aria-label="Footer Quick Links Navigation">

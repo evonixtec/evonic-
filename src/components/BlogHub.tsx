@@ -167,7 +167,7 @@ export const BlogHub: React.FC<BlogHubProps> = ({
             <p className="text-sm sm:text-base text-slate-600 leading-[1.55] font-sans text-left">
               {isStore
                 ? 'Step-by-step bench diagnostics from our Sialkot hardware lab. Covering motherboard chip repair, laser fusers, thermal receipt printers, and power sequencing.'
-                : 'Written by Evonix Technologies engineers in Sialkot with 20+ years of UAE enterprise experience. Covering custom software architecture, offline-first POS systems, export portals, and cloud databases.'}
+                : 'Written by the Evonix Technologies team in Sialkot serving businesses in Pakistan and the UAE. Covering custom software architecture, offline-first POS systems, export portals, and cloud databases.'}
             </p>
             {!isStore && (
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs font-semibold">

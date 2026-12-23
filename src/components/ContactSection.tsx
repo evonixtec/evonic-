@@ -131,7 +131,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
             Contact Us & Sialkot Office
           </h2>
           <p className="text-slate-700 text-base sm:text-lg font-bold">
-            Got a question? Call us. We reply in 2 hours.
+            Got a question? Call or WhatsApp our desk during business hours.
           </p>
         </div>
 

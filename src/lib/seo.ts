@@ -40,7 +40,7 @@ export const ORGANIZATION_SCHEMA = {
   image: `${BASE_URL}/logo-192x192.png`,
   telephone: '+923263240002',
   email: 'info@evonixtec.com',
-  priceRange: 'PKR 50000 - PKR 1500000',
+  priceRange: 'PKR 15,000 - PKR 1,500,000',
   currenciesAccepted: 'PKR, USD, AED, EUR',
   paymentAccepted: 'Bank Transfer, Wire, Credit Card, Raast',
   hasMap: 'https://maps.google.com/?q=Evonix+Technologies+Kotli+Behram+Sialkot',
@@ -728,10 +728,10 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   contact: {
     title: 'Contact Evonix | Sialkot IT Consultants',
     description:
-      'Got a question? Call us at +92 326 324 0002. We reply in 2 hours with doorstep IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
+      'Got a question? Call us at +92 326 324 0002 for software demos and local IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
     ogTitle: 'Contact Evonix | Sialkot IT Consultants',
     ogDescription:
-      'Got a question? Call us. We reply in 2 hours. Rapid doorstep dispatch across Kotli Behram, Cantt, Sambrial, and Daska Road.',
+      'Got a question? Call or WhatsApp our Sialkot desk for scheduled software demos and local IT support.',
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
     canonicalUrl: `${BASE_URL}/contact`,
@@ -2056,7 +2056,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
             name: 'Is there a free trial before purchasing a license?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or one-time lifetime license.',
+              text: 'Yes. We provide a live guided demo and a 15-day full evaluation trial on your shop computer before you commit to a yearly or one-time lifetime license.',
             },
           },
         ],
@@ -2198,7 +2198,7 @@ function generateRouteStructuredData(pageId: NavPageId): object {
             name: 'How quickly can we start a consultation call for our UAE project?',
             acceptedAnswer: {
               '@type': 'Answer',
-              text: 'Message us on WhatsApp or submit a consultation request—our senior engineering desk replies within 2 hours to schedule a technical call in UAE time.',
+              text: 'Message us on WhatsApp or submit a consultation request—our engineering desk replies during business hours to schedule a technical call in UAE time.',
             },
           },
         ],

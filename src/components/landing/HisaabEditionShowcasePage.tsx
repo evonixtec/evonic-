@@ -846,7 +846,7 @@ export const HisaabEditionShowcasePage: React.FC<HisaabEditionShowcasePageProps>
 
               <div className="pt-6 border-t border-white/10 space-y-3">
                 <p className="text-xs text-slate-300 leading-relaxed">
-                  Got a question? Call us. We reply in 2 hours.
+                  Got a question? Call or WhatsApp our desk during business hours.
                 </p>
                 <div className="space-y-1.5 text-xs">
                   <a

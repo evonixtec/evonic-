@@ -95,16 +95,9 @@ const HARDWARE_AND_ERP_LINKS: {
   external?: boolean;
 }[] = [
   {
-    label: 'Touchscreen POS Billing Units & Hardware',
-    detail: 'store.evonixtec.com · Warranty & Same-Day Sialkot Dispatch',
-    href: getStoreDomainUrl(),
-    external: true,
-  },
-  {
-    label: 'Sialkot POS & Thermal Printer Depot',
-    detail: '/locations/sialkot/pos-hardware · Local Lab Testing',
-    href: '/locations/sialkot/pos-hardware',
-    pageId: 'sialkot-pos-hardware',
+    label: 'Leather Manufacturing & Tannery ERP',
+    detail: '/leather-erp-sialkot · Hide Grading, Yield & Contractor Tracking',
+    href: '/leather-erp-sialkot',
   },
   {
     label: 'Sialkot Industrial Export ERP',
@@ -113,9 +106,15 @@ const HARDWARE_AND_ERP_LINKS: {
     pageId: 'sialkot-industrial-export-erp',
   },
   {
-    label: 'Doorstep IT & Hardware Repair Lab',
-    detail: 'store.evonixtec.com/hardware-repair · On-Site Engineers',
-    href: getStoreDomainUrl('/hardware-repair'),
+    label: 'Evonix Hisaab Pro Offline POS',
+    detail: '/services/erp-pos-software · 15-Day Free Trial, Retail & Restaurant',
+    href: '/services/erp-pos-software',
+    pageId: 'erp-pos-software',
+  },
+  {
+    label: 'Separate Hardware Store (Optional)',
+    detail: 'store.evonixtec.com · Printers, Scanners & POS Hardware',
+    href: getStoreDomainUrl(),
     external: true,
   },
 ];
@@ -130,13 +129,13 @@ export const HomeToolsStoreSection: React.FC<HomeToolsStoreSectionProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 text-left">
           <div className="space-y-2.5 max-w-2xl">
             <p className="text-xs font-semibold text-[#C81E1E]">
-              04 · Tools &amp; Commercial Hardware
+              04 · Dedicated ERP Pages &amp; Free Tools
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-              Free seller calculators and tested POS hardware
+              Industry ERP guides and free seller calculators
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Direct access to our 27 free browser-based e-commerce fee calculators at www.evonixtec.com/tools and commercial POS terminals at store.evonixtec.com.
+              Direct links to our Leather &amp; Export ERP pages and 27 free browser-based calculators at evonixtec.com/tools. POS hardware &amp; accessories live separately at store.evonixtec.com.
             </p>
           </div>
 
@@ -153,12 +152,10 @@ export const HomeToolsStoreSection: React.FC<HomeToolsStoreSectionProps> = ({
               <ArrowRight className="w-4 h-4" />
             </a>
             <a
-              href={getStoreDomainUrl()}
-              target="_blank"
-              rel="noopener noreferrer"
+              href="/leather-erp-sialkot"
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-900 font-semibold text-sm border border-[#E5E7EB] transition-colors whitespace-nowrap"
             >
-              <span>Open Hardware Store</span>
+              <span>Leather ERP</span>
             </a>
           </div>
         </div>
@@ -238,15 +235,15 @@ export const HomeToolsStoreSection: React.FC<HomeToolsStoreSectionProps> = ({
                   </div>
                   <div>
                     <h3 className="text-lg font-semibold text-slate-900">
-                      POS Hardware &amp; ERP Systems
+                      Dedicated ERP &amp; POS Pages
                     </h3>
                     <p className="text-xs text-slate-500">
-                      store.evonixtec.com · Sialkot Dispatch
+                      Shareable links · Separate store at store.evonixtec.com
                     </p>
                   </div>
                 </div>
                 <span className="font-mono text-xs text-slate-600 tabular-nums">
-                  SLA 99.9%
+                  15-Day Trial
                 </span>
               </div>
 

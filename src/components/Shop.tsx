@@ -923,7 +923,7 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
               </div>
               <h3 className="text-sm sm:text-base font-bold text-[#1E1E1E]">Sialkot Doorstep Delivery</h3>
               <p className="text-xs text-slate-600 leading-[1.55]">
-                Got a question? Call us. We reply in 2 hours. Doorstep delivery across Paris Road and Cantt.
+                Got a question? Call or WhatsApp us during business hours. Local delivery across Paris Road and Cantt.
               </p>
             </div>
           </div>

@@ -1032,7 +1032,7 @@ export default function EbaySaleCalculator() {
 
               {isFeedbackOpen && (
                 <form onSubmit={handleFeedbackSubmit} className="p-4 space-y-3 border-t border-slate-200 text-xs">
-                  <p className="text-slate-600 font-medium">Got a question? Call us. We reply in 2 hours.</p>
+                  <p className="text-slate-600 font-medium">Got a question? Call or WhatsApp our desk during business hours.</p>
                   <div>
                     <input 
                       type="email" 

@@ -38,7 +38,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     quote:
       'Being a Sialkot exporter, having a website that looks international and loads instantly in Germany, France, and the UK is everything. Evonix Technologies brought enterprise engineering quality right to our doorstep. Their team understood our export catalog requirements down to RFQ forms, high-res 3D previews, and SSL certificates. Our buyers are genuinely impressed.',
     rating: 5,
-    verifiedBadge: 'SECP Verified Sialkot Exporter',
+    verifiedBadge: 'Verified Sialkot Exporter',
     avatarBg: 'from-emerald-600 to-teal-700',
   },
   {
@@ -73,7 +73,7 @@ export const TESTIMONIALS_DATA: TestimonialItem[] = [
     projectContext: {
       serviceType: 'Batch Traceability Software & Doorstep Hardware Lab Support',
       timeline: 'Delivered 2024 • Active Sialkot SLA Support',
-      keyOutcome: 'Passed European MDR batch-tracking audit; 2-hour technician doorstep dispatch on demand.',
+      keyOutcome: 'Passed European MDR batch-tracking audit; local doorstep IT support on demand.',
     },
     quote:
       'When our factory laser marking computer went down before an urgent shipment to Frankfurt, Evonix Technologies sent their mobile technician to our factory on Defense Road within 90 minutes. They diagnosed a blown motherboard capacitor, took it to their clean-room lab, and returned it calibrated by evening. Their "Zero Charge If Unresolved" policy gave us 100% confidence.',

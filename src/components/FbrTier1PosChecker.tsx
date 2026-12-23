@@ -296,7 +296,7 @@ export const FbrTier1PosChecker: React.FC<FbrTier1PosCheckerProps> = ({
             <div className="text-[11px] text-slate-400">Best Fit for {shopCategory}:</div>
             <div className="text-sm font-bold text-white">{verdict.recommendedPlan}</div>
             <p className="text-[11px] text-slate-400">
-              Includes 14-day free trial, Excel stock import, 80mm thermal billing, and local USB backup.
+              Includes 15-day free trial, Excel stock import, 80mm thermal billing, and local USB backup.
             </p>
           </div>
 

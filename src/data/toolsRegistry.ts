@@ -1374,7 +1374,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       },
       {
         q: 'Medical store ya kiryana shop ke liye offline POS software price kya hai?',
-        a: 'Non-Tier-1 dukaanon ke liye Evonix Hisaab Pro Starter Yearly Rs 15,000/year aur Business Lifetime sirf Rs 38,000 one-time key mein milta hai, 14-day free trial ke sath.',
+        a: 'Non-Tier-1 dukaanon ke liye Evonix Hisaab Pro Starter Yearly Rs 15,000/year aur Business Lifetime sirf Rs 38,000 one-time key mein milta hai, 15-day free trial ke sath.',
       },
     ],
   },

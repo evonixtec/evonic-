@@ -233,7 +233,7 @@ const DELIVERY_STEPS = [
   {
     step: '04',
     title: 'Deployment & Support',
-    text: 'Full staff onboarding, data migration, and direct WhatsApp or phone support. We reply in under 2 hours when you need help.',
+    text: 'Full staff onboarding, data migration, and direct WhatsApp or phone support during business hours when you need help.',
   },
 ];
 
@@ -523,7 +523,7 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
     },
     quoteSubject: 'Evonix Hisaab Pro — Live Demo & Free Trial Request',
     whatsappMessage:
-      'Hello Evonix Technologies, I want to book a live demo and 14-day free trial of Evonix Hisaab Pro ERP/POS software.',
+      'Hello Evonix Technologies, I want to book a live demo and 15-day free trial of Evonix Hisaab Pro ERP/POS software.',
     keyStats: [
       { value: '100% Offline', label: 'Works Without Internet Freeze' },
       { value: '7 Editions', label: 'Industry-Specific Workflows' },
@@ -634,7 +634,7 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
       },
       {
         q: 'Is there a free trial before purchasing a license?',
-        a: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or one-time lifetime license.',
+        a: 'Yes. We provide a live guided demo and a 15-day full evaluation trial on your shop computer before you commit to a yearly or one-time lifetime license.',
       },
     ],
     relatedLinks: [
@@ -943,7 +943,7 @@ const LANDING_CONFIGS: Record<InternationalLandingId, LandingPageConfig> = {
       },
       {
         q: 'How quickly can we start a consultation call for our UAE project?',
-        a: 'Message us on WhatsApp or submit a consultation request—our senior engineering desk replies within 2 hours to schedule a technical call in UAE time.',
+        a: 'Message us on WhatsApp or submit a consultation request—our engineering desk replies during business hours to schedule a technical call in UAE time.',
       },
     ],
     relatedLinks: [
@@ -1123,7 +1123,7 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Clock className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
-                  <span>Fast reply within 2 hours during UAE, UK &amp; PK hours.</span>
+                  <span>Direct reply during UAE, UK &amp; PK business hours.</span>
                 </div>
                 <div className="flex items-start gap-2.5">
                   <Globe className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
@@ -1133,7 +1133,7 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
 
               <div className="pt-4 border-t border-[#E5E7EB] space-y-1">
                 <p className="text-xs font-semibold text-slate-900">
-                  Got a question? Call us. We reply in 2 hours.
+                  Got a question? Call or WhatsApp our Sialkot desk during business hours.
                 </p>
                 <a
                   href={`tel:${COMPANY_INFO.contact.phoneRaw}`}
@@ -1368,7 +1368,7 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                     Evonix Hisaab Pro POS Pricing &amp; Lifetime Plans
                   </h2>
                   <p className="text-sm text-slate-600 leading-relaxed">
-                    Start with a 14-day free evaluation on your own shop PC, pick Starter Yearly for single counters, or own Business Lifetime outright with one-time licensing.
+                    Start with a 15-day free evaluation on your own shop PC, pick Starter Yearly for single counters, or own Business Lifetime outright with one-time licensing.
                   </p>
                 </div>
               </div>
@@ -1377,9 +1377,9 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                 {[
                   {
                     tier: 'Free Trial',
-                    subtitle: '14-Day Full Evaluation',
+                    subtitle: '15-Day Full Evaluation',
                     priceLabel: 'Rs 0',
-                    priceNote: 'For 14 Days',
+                    priceNote: 'For 15 Days',
                     description: 'Test full offline POS billing, product search, and Digital Khata on your own shop PC before buying.',
                     features: ['100% Offline Windows POS', 'Up to 500 Products', '1 PC / 1 User', 'Digital Khata & Billing', 'Local Backup'],
                     ctaLabel: 'Download Free Trial',
@@ -1813,7 +1813,7 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                 Direct Engineering Desk · Live Timezone Overlap
               </p>
               <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
-                Got a question? Call us. We reply in 2 hours.
+                Got a question? Call or WhatsApp our desk during business hours.
               </h2>
               <p className="text-sm text-slate-600 leading-relaxed">
                 Pick a 15-minute technical call slot in your local timezone. Talk straight to a senior engineer and get an honest timeline and cost breakdown.

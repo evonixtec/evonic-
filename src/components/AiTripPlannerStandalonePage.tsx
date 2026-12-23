@@ -200,7 +200,7 @@ export const AiTripPlannerStandalonePage: React.FC<AiTripPlannerStandalonePagePr
         <section className="p-6 rounded-2xl bg-slate-900 border border-teal-500/30 flex flex-wrap items-center justify-between gap-4 mt-8">
           <div>
             <h3 className="text-lg font-bold text-white">Got a question? Call us.</h3>
-            <p className="text-sm text-slate-400">We reply in 2 hours.</p>
+            <p className="text-sm text-slate-400">Replies during business hours.</p>
           </div>
           <a
             href={`tel:${COMPANY_INFO.contact.phoneRaw}`}

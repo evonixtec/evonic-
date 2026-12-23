@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useMotionValue, useReducedMotion } from 'motion/react';
 import { NavPageId, SectionId } from '../types';
-import { ArrowRight, Search, Check, Server, Calculator } from 'lucide-react';
+import { ArrowRight, Search, Check, Server, Calculator, MessageCircle } from 'lucide-react';
 
 interface HeroMetric {
   value: string;
@@ -141,36 +141,32 @@ export const Hero: React.FC<HeroProps> = ({
 
   const metrics: HeroMetric[] = [
     {
-      value: '20+ Years',
-      target: 20,
-      suffix: '+ Years',
-      label: 'Enterprise Engineering Experience',
-      note: 'Custom software, ERP & POS systems serving Pakistan, UAE & UK',
+      value: '7 Editions',
+      target: 7,
+      suffix: ' Editions',
+      label: 'Evonix Hisaab Pro ERP & POS',
+      note: 'Available in 45 retail, pharmacy, restaurant & export configs',
     },
     {
-      value: '500+',
-      target: 500,
-      suffix: '+',
-      label: 'Production Deployments',
-      note: 'Custom web platforms, POS & manufacturing ERPs',
+      value: '15 Days',
+      target: 15,
+      suffix: ' Days',
+      label: 'Free Evaluation Trial',
+      note: 'Test offline POS & Khata on your own Windows PC before buying',
     },
     {
-      value: '99.9% SLA',
-      target: 99.9,
-      start: 90,
-      decimals: 1,
-      suffix: '% SLA',
-      label: 'Uptime Guarantee',
-      note: 'Monitored cloud infrastructure & local LAN failover',
+      value: '27 Tools',
+      target: 27,
+      suffix: ' Tools',
+      label: 'Free Browser Calculators',
+      note: 'Invoice, CBM, Etsy, Amazon, eBay & tax utilities with zero signup',
     },
     {
-      value: '< 2 Hours',
-      target: 2,
-      start: 0,
-      prefix: '< ',
-      suffix: ' Hours',
-      label: 'Direct Architect Response',
-      note: 'Senior engineering desk in Kotli Behram, Sialkot',
+      value: '100% Local',
+      target: 100,
+      suffix: '% Local',
+      label: 'Offline-First Billing Mode',
+      note: 'Keeps running on counter PCs & factory LAN without internet',
     },
   ];
 
@@ -200,24 +196,33 @@ export const Hero: React.FC<HeroProps> = ({
               We build custom software, Evonix Hisaab Pro ERP/POS (7 industry editions, available in 45 configurations), and high-speed websites for businesses in Sialkot, Pakistan, UAE &amp; UK.
             </p>
 
-            {/* Primary CTA & Clean Secondary Actions */}
+            {/* Primary CTA: Get Free Demo + WhatsApp + Leather ERP Link */}
             <div className="pt-2 flex flex-wrap items-center gap-3">
               <button
                 type="button"
-                onClick={() => onOpenQuote('Enterprise Software Architecture Consultation')}
+                onClick={() => onOpenQuote('Free Live Demo — ERP, POS & Custom Software (15-Day Trial)')}
                 className="px-5 py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span>Schedule Architecture Review</span>
+                <span>Get Free Demo</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
 
-              <button
-                type="button"
-                onClick={() => onNavigate('portfolio')}
-                className="px-5 py-3 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-900 font-semibold text-sm border border-[#E5E7EB] transition-colors cursor-pointer whitespace-nowrap"
+              <a
+                href="https://wa.me/923263240002?text=Hi%20Evonix%20Technologies%2C%20I%20would%20like%20a%20free%20demo%20of%20your%20ERP%2FPOS%20or%20custom%20software."
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm transition-colors flex items-center gap-2 whitespace-nowrap"
               >
-                View Client Work
-              </button>
+                <MessageCircle className="w-4 h-4" />
+                <span>WhatsApp Demo</span>
+              </a>
+
+              <a
+                href="/leather-erp-sialkot"
+                className="px-4 py-3 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-900 font-semibold text-sm border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors whitespace-nowrap"
+              >
+                Leather ERP
+              </a>
 
               {onOpenSearch && (
                 <button

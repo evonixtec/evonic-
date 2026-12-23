@@ -400,7 +400,7 @@ Calculated via Evonix Technologies: https://www.evonixtec.com/tools/amazon-fbm-c
         {/* Direct Contact Notice */}
         <div className="p-4 rounded-xl bg-slate-900 text-white flex flex-col sm:flex-row justify-between items-center gap-3">
           <div>
-            <p className="font-bold text-sm">Got a question? Call us. We reply in 2 hours.</p>
+            <p className="font-bold text-sm">Got a question? Call or WhatsApp our desk during business hours.</p>
             <p className="text-xs text-slate-400">On-site IT and cross-border ecommerce consulting in Sialkot.</p>
           </div>
           <a

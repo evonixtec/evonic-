@@ -1628,7 +1628,7 @@ export default function App() {
             <div className="bg-[#FAFAF9] py-14 border-b border-[#E5E7EB]">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
                 <h3 className="text-2xl font-semibold text-slate-900">
-                  Got a question? Call us. We reply in 2 hours.
+                  Got a question? Call or WhatsApp our desk during business hours.
                 </h3>
                 <p className="text-sm text-slate-600 max-w-xl mx-auto">
                   Get a technical consultation and formal quote tailored to your Sialkot or UAE operations.

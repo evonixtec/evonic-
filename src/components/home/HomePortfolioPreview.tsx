@@ -94,29 +94,29 @@ export const HomePortfolioPreview: React.FC<HomePortfolioPreviewProps> = ({
           ))}
         </div>
 
-        {/* Adjacent Client Verification Strip */}
+        {/* Direct Export & Leather ERP Strip (no anonymous quotes) */}
         <div className="bg-white rounded-xl border border-[#E5E7EB] p-6 sm:p-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center text-left">
           <div className="lg:col-span-8 space-y-2">
             <div className="flex items-center gap-2 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1 font-semibold text-slate-900">
                 <ShieldCheck className="w-3.5 h-3.5 text-[#C81E1E]" />
-                <span>Sialkot &amp; UAE Production Deployments</span>
+                <span>Dedicated Sialkot Manufacturing Software</span>
               </span>
             </div>
-            <blockquote className="text-sm sm:text-base text-slate-800 leading-relaxed">
-              “Before Evonix Technologies built our local ERP, tracing micro-forged surgical batches for European buyers required manual spreadsheets. Every lot now carries a barcode label from raw steel to export packing.”
-            </blockquote>
+            <p className="text-sm sm:text-base text-slate-800 leading-relaxed font-medium">
+              Need hide grading, sq.ft cutting yield, contractor gate passes, or barcode batch tracking for surgical and sports exports? Open our dedicated ERP guides directly.
+            </p>
             <p className="text-xs text-slate-500">
-              Surgical Instrument Export Deployment · Daska Road, Sialkot
+              Direct prospect links: evonixtec.com/leather-erp-sialkot &middot; evonixtec.com/sialkot-industrial-export-erp
             </p>
           </div>
           <div className="lg:col-span-4 flex flex-wrap lg:justify-end gap-3">
-            <button
-              onClick={() => onOpenQuote('Confidential Architecture Walkthrough')}
-              className="px-4 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
+            <a
+              href="/leather-erp-sialkot"
+              className="px-4 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
             >
-              Book Consultation
-            </button>
+              Leather ERP Page
+            </a>
             <button
               onClick={onNavigateToPortfolio}
               className="px-4 py-2.5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-800 font-semibold text-xs sm:text-sm border border-[#E5E7EB] transition-colors cursor-pointer whitespace-nowrap"

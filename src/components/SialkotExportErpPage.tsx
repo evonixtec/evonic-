@@ -448,7 +448,7 @@ export const SialkotExportErpPage: React.FC<SialkotExportErpPageProps> = ({
 
         {/* Direct Contact Banner Rule 4 */}
         <div className="bg-slate-900 text-white p-8 rounded-3xl text-center space-y-4">
-          <h2 className="text-2xl font-bold">Got a question? Call us. We reply in 2 hours.</h2>
+          <h2 className="text-2xl font-bold">Got a question? Call or WhatsApp our desk during business hours.</h2>
           <p className="text-slate-300 text-sm">
             We provide on-site installation and free staff training across Sialkot.
           </p>

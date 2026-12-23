@@ -1085,7 +1085,7 @@ Calculated via Evonix Technologies: https://www.evonixtec.com/tools/amazon-fba-c
             {/* Direct Contact Snippet */}
             <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <div>
-                <span className="text-xs font-bold text-blue-900 block">Got a question? Call us. We reply in 2 hours.</span>
+                <span className="text-xs font-bold text-blue-900 block">Got a question? Call or WhatsApp our desk during business hours.</span>
                 <span className="text-xs text-blue-700">Doorstep IT consultancy &amp; cross-border seller assistance.</span>
               </div>
               <a

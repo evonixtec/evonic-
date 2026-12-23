@@ -233,7 +233,7 @@ function buildSeoFooter(): string {
             ${COMPANY_INFO.about.story}
           </p>
           <p class="text-xs text-[#F87171] font-bold">
-            Got a question? Call us. We reply in 2 hours.
+            Got a question? Call or WhatsApp our desk during business hours.
           </p>
           <p class="text-xs text-slate-300 mt-1">
             Phone: ${COMPANY_INFO.contact.phoneDisplay}
@@ -296,7 +296,7 @@ function buildSeoFooter(): string {
 
       <div class="max-w-7xl mx-auto pt-8 border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-4">
         <div>
-          &copy; ${BUILD_COPYRIGHT_YEAR} Evonix Technologies. All rights reserved. SECP Registered IT Company in Sialkot, Pakistan.
+          &copy; ${BUILD_COPYRIGHT_YEAR} Evonix Technologies. All rights reserved. Sialkot, Pakistan.
         </div>
         <nav aria-label="Policies Navigation" class="flex flex-wrap items-center gap-4">
           <a href="/privacy-policy" class="text-slate-300 hover:text-white">Privacy Policy</a>
@@ -437,7 +437,7 @@ pages.push({
 
       <div class="p-6 rounded-2xl bg-slate-900/80 border border-teal-500/30">
         <h3 class="text-xl font-bold text-white mb-2">Got a question? Call us.</h3>
-        <p class="text-sm text-slate-300 mb-4">We reply in 2 hours with direct technician support.</p>
+        <p class="text-sm text-slate-300 mb-4">Direct support from our Kotli Behram, Sialkot desk during business hours.</p>
         <a href="tel:${COMPANY_INFO.contact.phoneRaw}" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm">
           Call ${COMPANY_INFO.contact.phoneDisplay}
         </a>
@@ -449,16 +449,16 @@ pages.push({
 pages.push({
   route: 'contact',
   title: 'Contact Evonix Technologies | Sialkot IT Consultants',
-  description: 'Got a question? Call us at +92 326 324 0002. We reply in 2 hours with software demos and IT support across Kotli Behram, Paris Road, and Sialkot.',
+  description: 'Got a question? Call us at +92 326 324 0002 for software demos and local IT support across Kotli Behram, Paris Road, and Sialkot.',
   canonical: `${DOMAIN}/contact`,
   heading: 'Contact Evonix Technologies',
-  subheading: 'Got a question? Call us. We reply in 2 hours.',
+  subheading: 'Got a question? Call or WhatsApp our desk during business hours.',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Contact', url: '/contact' }],
   bodyHtml: `
     <div class="space-y-6 text-slate-300">
       <div class="p-6 sm:p-8 rounded-3xl bg-slate-900 border border-teal-500/40 text-center max-w-xl mx-auto my-6">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-2">Got a question? Call us.</h2>
-        <p class="text-teal-400 font-bold text-lg mb-6">We reply in 2 hours.</p>
+        <p class="text-teal-400 font-bold text-lg mb-6">Replies during business hours.</p>
         <div class="space-y-3 text-left">
           <div class="p-4 rounded-xl bg-slate-950 border border-slate-800">
             <span class="text-xs text-slate-400 block font-semibold uppercase">Direct Phone</span>
@@ -808,7 +808,7 @@ const internationalLandingPages = [
       },
       {
         q: 'Is there a free trial before purchasing a license?',
-        a: 'Yes. We provide a live guided demo and a 14-day full evaluation trial on your shop computer before you commit to a yearly or lifetime license.',
+        a: 'Yes. We provide a live guided demo and a 15-day full evaluation trial on your shop computer before you commit to a yearly or lifetime license.',
       },
     ],
     extraHtml: `
@@ -816,16 +816,16 @@ const internationalLandingPages = [
         <div class="space-y-2">
           <p class="text-xs font-semibold text-[#C81E1E]">Transparent Offline Licensing Plans</p>
           <h2 class="text-2xl font-semibold text-slate-900">Evonix Hisaab Pro Pricing in Pakistan</h2>
-          <p class="text-sm text-slate-600">Evaluate Evonix Hisaab Pro free for 14 days on your shop PC, or pick an annual or lifetime Windows license.</p>
+          <p class="text-sm text-slate-600">Evaluate Evonix Hisaab Pro free for 15 days on your shop PC, or pick an annual or lifetime Windows license.</p>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           <div class="bg-[#FAFAF9] border border-[#E5E7EB] rounded-xl p-5 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
-              <div class="font-mono text-xs text-slate-500">14-Day Full Evaluation</div>
+              <div class="font-mono text-xs text-slate-500">15-Day Full Evaluation</div>
               <h3 class="text-lg font-semibold text-slate-900">Free Trial</h3>
               <div class="py-2 border-y border-[#E5E7EB] font-mono">
                 <span class="text-xl font-semibold text-slate-900">Rs 0</span>
-                <span class="text-xs text-slate-500"> / For 14 Days</span>
+                <span class="text-xs text-slate-500"> / For 15 Days</span>
               </div>
               <ul class="space-y-1.5 text-xs text-slate-700">
                 <li>&check; 100% Offline Windows POS</li>
@@ -1004,7 +1004,7 @@ const internationalLandingPages = [
     faqs: [
       {
         q: 'Do you support businesses in Dubai, Sharjah, Ajman, and Abu Dhabi directly?',
-        a: 'Yes. Our engineering desk brings 20+ years of enterprise systems experience and operates across full GCC (UTC+4) business hours with direct WhatsApp, phone, and Zoom consultations.',
+        a: 'Yes. Our engineering desk operates across full GCC (UTC+4) business hours with direct WhatsApp, phone, and Zoom consultations.',
       },
       {
         q: 'Are your ERP and POS systems ready for UAE VAT 5% and 2027 E-Invoicing?',
@@ -1122,7 +1122,7 @@ internationalLandingPages.forEach((lp: any) => {
             <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">01. Scope &amp; Planning</strong><span class="text-xs text-slate-600">Clear specs, fixed milestones, and timeline.</span></div>
             <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">02. UI/UX Design</strong><span class="text-xs text-slate-600">Clean, mobile-ready screens built for daily speed.</span></div>
             <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">03. Agile Development</strong><span class="text-xs text-slate-600">Weekly working builds and QA in your timezone.</span></div>
-            <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">04. Deployment &amp; Support</strong><span class="text-xs text-slate-600">Onboarding, data migration &amp; 2-hour support desk.</span></div>
+            <div class="p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB]"><strong class="text-[#C81E1E] block">04. Deployment &amp; Support</strong><span class="text-xs text-slate-600">Onboarding, data migration &amp; direct support desk.</span></div>
           </div>
         </section>
 
@@ -1146,7 +1146,7 @@ internationalLandingPages.forEach((lp: any) => {
 
         <section class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-semibold text-slate-900">Got a question? Call us. We reply in 2 hours.</h2>
+            <h2 class="text-lg font-semibold text-slate-900">Got a question? Call or WhatsApp our desk during business hours.</h2>
             <p class="text-xs sm:text-sm text-slate-600 mt-1">Direct WhatsApp &amp; consultation desk for UAE, Saudi Arabia, UK, USA &amp; Pakistan.</p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
@@ -1504,7 +1504,7 @@ TOPICAL_CLUSTER_PAGES.forEach((tc) => {
 pages.push({
   route: 'sialkot-it-services',
   title: 'IT Services in Sialkot | Enterprise Software, POS & Web Engineering | Evonix Technologies',
-  description: 'Top IT services in Sialkot. Custom website engineering, retail POS systems, and factory software backed by over 20 years of enterprise systems experience.',
+  description: 'Top IT services in Sialkot. Custom website engineering, retail POS systems, and factory software built for Pakistan and UAE businesses.',
   canonical: `${DOMAIN}/services`,
   isRedirect: true,
   redirectTo: 'services',
@@ -2436,7 +2436,7 @@ Object.values(toolsRegistry).forEach((tool) => {
         </div>
 
         <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/30 space-y-2">
-          <h3 class="text-lg font-bold text-white">Got a question? Call us. We reply in 2 hours.</h3>
+          <h3 class="text-lg font-bold text-white">Got a question? Call or WhatsApp our desk during business hours.</h3>
           <p class="text-sm text-slate-300">
             Need a customized software module, thermal printer, or industrial barcode system for your business?
           </p>
@@ -2769,12 +2769,12 @@ pages.push({
   description: 'Official privacy policy and data governance practices of Evonix Technologies, including Google AdSense and third-party advertising disclosures.',
   canonical: `${DOMAIN}/privacy-policy`,
   heading: 'Privacy Policy & Data Safety Declaration',
-  subheading: 'Effective Date: November 2026 • Evonix Technologies (SECP Registered IT Company, Sialkot, Pakistan)',
+  subheading: 'Effective Date: November 2026 • Evonix Technologies (Sialkot, Pakistan)',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Privacy Policy', url: '/privacy-policy' }],
   bodyHtml: `
     <div class="prose prose-invert max-w-none space-y-6 text-slate-300">
       <p class="text-base leading-relaxed">
-        At Evonix Technologies (SECP Registered SMC-Pvt Ltd, Kotli Behram, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, tools, and calculators handle user data in full alignment with Google AdSense, GDPR, and international data standards.
+        At Evonix Technologies (Kotli Behram, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, tools, and calculators handle user data in full alignment with Google AdSense, GDPR, and international data standards.
       </p>
 
       <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
@@ -2812,7 +2812,7 @@ pages.push({
           <p>Company: Evonix Technologies (SMC-Pvt Ltd)</p>
           <p>Operating Location: Kotli Behram, Sialkot 51310, Punjab, Pakistan</p>
           <p>Privacy Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone: +92 326 324 0002</p>
-          <p class="text-teal-400 font-bold">Got a question? Call us. We reply in 2 hours.</p>
+          <p class="text-teal-400 font-bold">Got a question? Call or WhatsApp our desk during business hours.</p>
         </div>
       </div>
     </div>
@@ -2862,7 +2862,7 @@ pages.push({
         <div class="text-xs text-slate-400 font-mono space-y-1 pt-2 border-t border-slate-800">
           <p>Evonix Technologies • Kotli Behram, Sialkot 51310, Punjab, Pakistan</p>
           <p>Official Email: info@evonixtec.com • Support: support@evonixtec.com • Direct Phone / WhatsApp: +92 326 324 0002</p>
-          <p class="text-teal-400 font-bold">Got a question? Call us. We reply in 2 hours.</p>
+          <p class="text-teal-400 font-bold">Got a question? Call or WhatsApp our desk during business hours.</p>
         </div>
       </div>
     </div>
@@ -3076,7 +3076,7 @@ citySlugs.forEach((city) => {
         ` : ''}
 
         <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/30 space-y-2">
-          <h3 class="text-lg font-bold text-white">Got a question? Call us. We reply in 2 hours.</h3>
+          <h3 class="text-lg font-bold text-white">Got a question? Call or WhatsApp our desk during business hours.</h3>
           <p class="text-sm text-slate-300">
             Direct engineering consultation &amp; on-site deployment support in ${escapeHtml(cityData.name)}.
           </p>
@@ -3191,7 +3191,7 @@ citySlugs.forEach((city) => {
           ` : ''}
 
           <div class="p-6 rounded-2xl bg-slate-900 border border-teal-500/30 space-y-2">
-            <h3 class="text-lg font-bold text-white">Got a question? Call us. We reply in 2 hours.</h3>
+            <h3 class="text-lg font-bold text-white">Got a question? Call or WhatsApp our desk during business hours.</h3>
             <p class="text-sm text-slate-300">
               Direct field engineering team serving ${escapeHtml(cityData.name)} (${escapeHtml(cityData.dispatchEtaMinutes)} typical dispatch ETA).
             </p>
@@ -3465,7 +3465,7 @@ ALL_BLOGS.forEach((blog) => {
 
         <div class="p-6 rounded-2xl bg-slate-900/80 border border-teal-500/30 my-8">
           <h3 class="text-xl font-bold text-white mb-2">Got a question? Call us.</h3>
-          <p class="text-sm text-slate-300 mb-4">We reply in 2 hours with direct technician support.</p>
+          <p class="text-sm text-slate-300 mb-4">Direct support from our Kotli Behram, Sialkot desk during business hours.</p>
           <a href="/contact" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm">
             Contact Evonix Technologies Engineering Desk
           </a>
@@ -4284,12 +4284,12 @@ function generateStaticPages() {
               Software House in Sialkot: Custom Software, POS &amp; ERP Systems
             </h1>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-              Headquartered in Kotli Behram, Sialkot with over 20 years of enterprise systems architecture serving Pakistan, UAE, UK &amp; USA. We build custom software, Evonix Hisaab Pro ERP &amp; POS (7 industry editions, available in 45 configurations), high-speed business websites, and ${totalToolCount} free browser calculators.
+              Headquartered in Kotli Behram, Sialkot, serving businesses across Pakistan, UAE, UK &amp; USA. We build custom software, Evonix Hisaab Pro ERP &amp; POS (7 industry editions, available in 45 configurations), Leather ERP, and high-speed business websites.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get Free Demo - Evonix Technologies &rarr;</a>
-              <a href="/products" class="px-6 py-3 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Browse 7 Editions (45 Configurations)</a>
-              <a href="https://store.evonixtec.com/" class="px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Visit Hardware Store</a>
+              <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get Free Demo &rarr;</a>
+              <a href="https://wa.me/923263240002?text=Hello%20Evonix%20Technologies%2C%20I%20want%20a%20free%20demo%20of%20your%20ERP%20%2F%20POS%20software." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg bg-[#15803D] text-white font-semibold text-sm">WhatsApp Demo</a>
+              <a href="/leather-erp-sialkot" class="px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Leather ERP Sialkot</a>
             </div>
           </section>
 

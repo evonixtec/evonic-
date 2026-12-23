@@ -16,6 +16,7 @@ import {
   Printer,
   Layers,
   MessageSquare,
+  MessageCircle,
   Store,
   Pill,
   Shirt,
@@ -595,7 +596,7 @@ export const HISAAB_PRO_FAQS = [
     question:
       'Medical store software price in Pakistan kitni hai aur kya salt/formula search milta hai?',
     answer:
-      'Evonix Hisaab Pro pharmacy aur medical store edition mein 35,500+ medicines, generic salt/formula search, strip-to-box rate conversion aur 90-day expiry alerts shamil hain. Starter Yearly plan Rs 15,000/year aur Business Lifetime sirf Rs 38,000 one-time key hai (14-day free trial ke sath).',
+      'Evonix Hisaab Pro pharmacy aur medical store edition mein 35,500+ medicines, generic salt/formula search, strip-to-box rate conversion aur 90-day expiry alerts shamil hain. Starter Yearly plan Rs 15,000/year aur Business Lifetime sirf Rs 38,000 one-time key hai (15-day free trial ke sath).',
   },
   {
     question:
@@ -749,12 +750,23 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                 <div className="flex flex-wrap items-center gap-3 pt-1">
                   <button
                     type="button"
-                    onClick={() => onOpenQuote('Evonix Hisaab Pro — 14-Day Free Trial')}
+                    onClick={() => onOpenQuote('Evonix Hisaab Pro — 15-Day Free Trial')}
                     className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <span>Start 14-Day Free Evaluation</span>
+                    <span>Get Free Demo</span>
                     <ArrowRight className="w-4 h-4" />
                   </button>
+                  <a
+                    href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
+                      'Hello Evonix Technologies, I want a free demo and 15-day trial details for Evonix Hisaab Pro POS.'
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-xs sm:text-sm transition-colors whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4" />
+                    <span>WhatsApp Demo</span>
+                  </a>
                   <a
                     href="#hisaab-pro-plans"
                     onClick={(e) => {
@@ -782,7 +794,7 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                 <div className="pt-3 border-t border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <p className="text-xs text-slate-700 leading-relaxed">
                     <span className="font-semibold text-[#C81E1E]">Pre-Ramadan 2027 Setup Open:</span>{' '}
-                    Upgrade your kiryana, pharmacy, garments, or footwear counter before the February Ramadan rush with same-day Sialkot install &amp; free Excel stock import.
+                    Upgrade your kiryana, pharmacy, garments, or footwear counter before the February Ramadan rush with scheduled local Sialkot install &amp; free Excel stock import.
                   </p>
                   {onNavigatePage && (
                     <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 shrink-0">
@@ -871,7 +883,7 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                   <span>Includes Excel catalog &amp; paper register migration</span>
                   <a
                     href={`https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(
-                      'Hello Evonix Technologies, please share the 14-day Evonix Hisaab Pro POS trial details.'
+                      'Hello Evonix Technologies, please share the 15-day Evonix Hisaab Pro POS trial details.'
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -1575,7 +1587,7 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
               Simple Offline Licensing for Every Shop Size
             </h2>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-              Evaluate Evonix Hisaab Pro for 14 days on your own shop counter before choosing your single-shop, multi-branch, or custom ERP setup.
+              Evaluate Evonix Hisaab Pro for 15 days on your own shop counter before choosing your single-shop, multi-branch, or custom ERP setup.
             </p>
           </div>
 

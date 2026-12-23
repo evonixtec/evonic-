@@ -436,7 +436,7 @@ export const SEO_KEYWORD_MAPPING_MATRIX: KeywordMapEntry[] = [
     ],
     pageTitle: 'Contact IT Consultants Sialkot – Kotli Behram & Paris Road | Evonix Technologies',
     metaDescription:
-      'Got a question? Call us. We reply in 2 hours. Doorstep IT support in Kotli Behram, Paris Road, and Sialkot Cantt. Free bench diagnosis.',
+      'Got a question? Call or WhatsApp our Sialkot desk during business hours. Local IT support across Kotli Behram, Paris Road, and Sialkot Cantt.',
     schemaType: 'ContactPage, PostalAddress',
     healthScore: 100,
     priorityScore: 0.95,

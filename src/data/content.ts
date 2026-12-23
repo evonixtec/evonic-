@@ -8,9 +8,9 @@ export const COMPANY_INFO = {
   urduTagline: 'سیالکوٹ اور عالمی کاروبار کے لیے جدید سافٹ ویئر، ای آر پی اور پی او ایس حل',
   about: {
     title: 'Software House in Sialkot Serving Pakistan, UAE & UK',
-    story: 'Headquartered in Kotli Behram, Sialkot with 20+ years of software engineering experience across Pakistan and the UAE, Evonix Technologies builds custom software, Evonix Hisaab Pro ERP/POS, and websites for businesses in Pakistan, UAE, UK and USA.',
-    mission: 'To provide exporters, retailers, and international enterprises with dependable offline-first ERP/POS systems, custom web architecture, and responsive local support.',
-    vision: 'To equip Sialkot manufacturers and cross-border sellers with production-grade software, WeBOC automation, and practical digital workflows.',
+    story: 'Headquartered in Kotli Behram, Sialkot, Evonix Technologies builds custom software, Evonix Hisaab Pro ERP/POS, leather and export ERP systems, and fast websites for businesses in Pakistan, UAE, UK and USA.',
+    mission: 'To provide exporters, retailers, and growing businesses with dependable offline-first ERP/POS systems, custom web architecture, and practical local support.',
+    vision: 'To equip Sialkot manufacturers and cross-border businesses with reliable software, WeBOC-ready documentation workflows, and clear digital systems.',
   },
   contact: {
     email: 'info@evonixtec.com',
@@ -38,10 +38,10 @@ export const COMPANY_INFO = {
     },
   },
   stats: [
-    { value: '20+', label: 'Years Engineering Experience' },
-    { value: '100%', label: 'Client-Side Privacy Guarantee' },
+    { value: '7 Editions', label: 'Available in 45 Software Configs' },
+    { value: '15-Day', label: 'Free Evaluation Trial' },
     { value: '27', label: 'Free Business & Export Tools' },
-    { value: '500+', label: 'Enterprises & Exporters Served' },
+    { value: 'Offline-First', label: 'Local Windows & LAN Architecture' },
   ],
 };
 
@@ -396,34 +396,34 @@ export const FAQ_ITEMS: FaqItem[] = [
   {
     id: 'faq-dubai-transition-1',
     category: 'dubai-transition',
-    highlightBadge: 'Enterprise Experience',
-    question: 'How does your UAE & international project experience benefit clients in Sialkot?',
+    highlightBadge: 'International Delivery',
+    question: 'How does your Pakistan & UAE software experience benefit clients in Sialkot?',
     answer:
-      'Our senior engineers spent over 20 years delivering high-volume retail POS, ERP, and web portals across the UAE and Pakistan. We bring clean code architecture, written SLAs, and reliable hardware testing directly to Sialkot businesses.',
+      'Our team builds retail POS, export ERP, and custom web platforms for businesses in Pakistan, the UAE, and the UK. We focus on clean maintainable code, clear milestone scopes, and practical ongoing support.',
   },
   {
     id: 'faq-onsite-support-1',
     category: 'onsite-support',
-    highlightBadge: 'Doorstep Visits',
-    question: 'Do you visit factories and shops in Sialkot for on-site repairs?',
+    highlightBadge: 'Sialkot Visits',
+    question: 'Do you offer on-site setup and support for factories and shops in Sialkot?',
     answer:
-      'Yes. Our technicians travel directly to your facility in Paris Road, Cantt, Daska Road, Sambrial, and surrounding industrial zones. We bring diagnostic tools and replacement parts to fix problems on the spot.',
+      'Yes. For software deployments in Paris Road, Cantt, Daska Road, Sambrial, and nearby industrial zones, we arrange scheduled on-site installation, staff training, and local support visits.',
   },
   {
     id: 'faq-pricing-1',
     category: 'pricing',
     highlightBadge: 'Transparent Pricing',
-    question: 'How do you charge for IT services and hardware repair?',
+    question: 'How is Evonix software and custom ERP priced?',
     answer:
-      'We provide straightforward quotes before touching any equipment. Simple diagnosis at our bench is free, and we only charge once you approve the fix. Software projects receive fixed-price milestone agreements.',
+      'Evonix Hisaab Pro retail POS starts at Rs 15,000/year (with a 15-day free trial) and Rs 38,000 one-time Business Lifetime key. Custom ERP, leather manufacturing, and bespoke web projects are quoted with fixed milestones after scoping your modules.',
   },
   {
     id: 'faq-software-hardware-1',
     category: 'software-hardware',
-    highlightBadge: 'POS Warranty',
-    question: 'What warranty do you offer on POS systems and imported hardware?',
+    highlightBadge: 'POS Setup',
+    question: 'Do I need to buy new POS hardware to run Evonix Hisaab Pro?',
     answer:
-      'All brand new POS terminals and thermal printers include a 1-year local replacement warranty. Our imported business laptops include a 3-month lab warranty and 10-day testing guarantee with full local support.',
+      'No. Evonix Hisaab Pro installs on standard Windows 10/11 PCs or laptops and connects with common 58mm/80mm thermal printers and barcode scanners. If you also need POS hardware, browse our separate store at store.evonixtec.com.',
   },
   {
     id: 'faq-software-hardware-2',
@@ -431,7 +431,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     highlightBadge: 'Offline Failsafe',
     question: 'Does your POS billing software continue working if the internet goes down?',
     answer:
-      'Yes. Our point-of-sale systems run on an offline-first architecture. You can keep scanning barcodes, printing receipts, and taking cash. The system automatically syncs transactions to the cloud once internet reconnects.',
+      'Yes. Our point-of-sale systems run on an offline-first architecture. You can keep scanning barcodes, printing receipts, and taking cash on your local PC or LAN without internet dependency.',
   },
   {
     id: 'faq-dubai-transition-2',
@@ -439,63 +439,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     highlightBadge: 'Custom Builds',
     question: 'Can you build custom web software for export manufacturers?',
     answer:
-      'Yes. We build custom B2B web catalogs, quotation request engines, and internal production tracking systems designed specifically for sports goods, surgical instruments, and leather exporters in Sialkot.',
-  },
-  {
-    id: 'faq-free-calculators',
-    category: 'pricing',
-    highlightBadge: '100% Free Tools',
-    question: 'Are all Evonix online calculators and eCommerce tools free to use?',
-    answer:
-      'Yes. All 27 Evonix Technologies fee calculators, export tools, and shipping workstations are 100% free with unlimited browser-based calculations. There are no payment requirements, credit card checks, or license locks.',
-  },
-  {
-    id: 'faq-how-to-start-etsy-shop',
-    category: 'ecommerce-etsy',
-    highlightBadge: 'Etsy 2026 Guide',
-    question: 'How to start an Etsy shop in 2026?',
-    answer:
-      'Starting an Etsy shop is simple. You first decide what handmade, vintage, or custom crafted goods you want to sell. Next, set up your payment account like Payoneer or a UK business bank, and create your first product listings with clear photos. Calculate seller fees beforehand with our free Etsy Fee Calculator.',
-  },
-  {
-    id: 'faq-etsy-course',
-    category: 'ecommerce-etsy',
-    highlightBadge: 'Etsy Course Advice',
-    question: 'Do I need to pay for an expensive Etsy course to make sales?',
-    answer:
-      'No, you do not need an expensive Etsy course. Most paid courses repeat basic information that is free in the Etsy Seller Handbook and YouTube. You learn faster by publishing test listings, researching real buyer search terms, and pricing items accurately.',
-  },
-  {
-    id: 'faq-is-etsy-safe-to-buy-from',
-    category: 'ecommerce-etsy',
-    highlightBadge: 'Buyer Protection',
-    question: 'Is Etsy safe to buy from for international customers?',
-    answer:
-      'Yes, Etsy is very safe to buy from worldwide. Etsy uses strong buyer protection that refunds your money if an order arrives damaged or fails to arrive. Payments go through secure encrypted gateways, so sellers never see your card or bank details.',
-  },
-  {
-    id: 'faq-ali-express',
-    category: 'ecommerce-etsy',
-    highlightBadge: 'AliExpress Rules',
-    question: 'Can I dropship products from Ali Express directly on Etsy?',
-    answer:
-      'No, direct dropshipping from Ali Express to Etsy is strictly against Etsy policy. Etsy requires goods to be handmade, unique craft supplies, or vintage items older than 20 years. If Etsy detects mass-produced factory items, they will close your shop permanently.',
-  },
-  {
-    id: 'faq-etsy-uk-only',
-    category: 'ecommerce-etsy',
-    highlightBadge: 'UK Market Focus',
-    question: 'What is Etsy UK only and why do sellers prefer the UK market?',
-    answer:
-      'Etsy UK only means selling specifically inside the United Kingdom market with domestic Royal Mail shipping and GBP currency. Many international sellers prefer the UK because it offers Etsy Payments support, lower return rates, and high buyer purchasing power.',
-  },
-  {
-    id: 'faq-etsy-uk-only-account-open',
-    category: 'ecommerce-etsy',
-    highlightBadge: 'UK Account Setup',
-    question: 'How does Etsy UK only account open work for non-UK residents?',
-    answer:
-      'For an Etsy UK only account open, overseas sellers register a legal UK Ltd company through UK Companies House. Next, open a verified UK business bank account with Wise or Payoneer, and submit genuine company paperwork to Etsy. Avoid fake details or VPNs.',
+      'Yes. We build custom B2B web catalogs, quotation request (RFQ) engines, and internal production tracking systems designed specifically for sports goods, surgical instruments, and leather exporters in Sialkot.',
   },
   // Web Development & Custom Software (Query Fan-Out)
   {
@@ -578,47 +522,6 @@ export const FAQ_ITEMS: FaqItem[] = [
     question: 'Does Sialkot industrial export ERP generate WeBOC packing lists, commercial invoices, and CBM reports?',
     answer:
       'Yes. Our export ERP automates buyer purchase orders, batch/lot traceability, master carton dimensions, CBM container fill calculations, multi-currency commercial invoices (USD, EUR, GBP), and WeBOC-ready packing list exports.',
-  },
-  // Free Online Tools & Marketplace Fee Calculators (Query Fan-Out)
-  {
-    id: 'faq-free-invoice-no-signup',
-    category: 'free-tools',
-    highlightBadge: 'Invoice Generator',
-    question: 'How do I create a free PDF invoice online without signing up or watermarks?',
-    answer:
-      'Open the Evonix Free Invoice Generator, enter your business name/logo, client details, itemized products or services, optional sales tax and shipping, choose your currency (PKR, USD, GBP, EUR, AED), and click download/print for a clean watermark-free PDF or 80mm thermal receipt directly in your browser.',
-  },
-  {
-    id: 'faq-amazon-fba-acos-profit',
-    category: 'free-tools',
-    highlightBadge: 'Amazon FBA',
-    question: 'How do you calculate Amazon FBA net profit, Q4 storage fees, and break-even ACoS?',
-    answer:
-      'Net Profit equals Sale Price minus landed COGS, Amazon referral fee (typically 8%–15%), FBA fulfillment fee, monthly/Q4 peak storage, and estimated return cost. Break-even ACoS equals your pre-ad net profit margin percentage—any PPC campaign below that percentage stays profitable per unit.',
-  },
-  {
-    id: 'faq-etsy-total-fees',
-    category: 'free-tools',
-    highlightBadge: 'Etsy Fees',
-    question: 'How much does Etsy take per sale including Offsite Ads and Payoneer payouts?',
-    answer:
-      'Standard Etsy deductions include a $0.20 listing fee, a 6.5% transaction fee on item plus shipping, and regional Etsy Payments processing (typically 3%–4% + fixed fee). Offsite Ads add 15% (under $10,000/yr sales) or mandatory 12% (over $10,000/yr, capped at $100/order), plus Payoneer currency conversion spreads if withdrawing internationally.',
-  },
-  {
-    id: 'faq-ebay-fees-promoted',
-    category: 'free-tools',
-    highlightBadge: 'eBay Fees',
-    question: 'How are eBay Final Value Fees, Promoted Listings, and store tiers calculated?',
-    answer:
-      'eBay calculates Final Value Fees on the total buyer payment (item + shipping + applicable tax) plus a fixed per-order fee ($0.30–$0.40). Non-store accounts pay higher base percentages than Basic/Premium Store tiers, while Promoted Listings add your chosen ad rate only when a buyer purchases via an ad click.',
-  },
-  {
-    id: 'faq-shopify-tiktok-temu-stripe',
-    category: 'free-tools',
-    highlightBadge: 'Multi-Channel Fees',
-    question: 'How do Stripe, Shopify, TikTok Shop, and Temu seller fees compare?',
-    answer:
-      'Standard US Stripe card charges are 2.9% + $0.30 (+1.5% international, +1% FX). Shopify adds 0.5%–2.0% only when using third-party gateways instead of Shopify Payments. TikTok Shop charges category referral commissions (e.g., 9% UK VAT-inclusive, 6%–8% US) plus optional creator affiliate cuts, while Temu Semi-Managed focuses on lower category commissions with seller-managed local fulfillment.',
   },
 ];
 

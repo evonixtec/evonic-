@@ -88,7 +88,7 @@ export default function FooterLinks() {
           </p>
           <div className="pt-2 text-xs">
             <span className="text-slate-300 font-semibold block mb-1">Direct Help Desk:</span>
-            <p className="text-slate-400 text-[11px]">Got a question? Call us at +92 326 324 0002. We reply within 2 hours.</p>
+            <p className="text-slate-400 text-[11px]">Got a question? Call or WhatsApp us at +92 326 324 0002 during business hours.</p>
           </div>
         </div>
 

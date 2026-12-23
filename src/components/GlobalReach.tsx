@@ -69,21 +69,21 @@ const HUBS: Record<'dubai' | 'sialkot', HubInfo> = {
     country: 'Punjab, Pakistan',
     flag: '🇵🇰',
     role: 'Primary Software House, ERP/POS Hub & Hardware Lab',
-    established: 'Kotli Behram HQ – SECP Registered SMC',
+    established: 'Kotli Behram, Sialkot HQ',
     coordinates: [74.5229, 32.4945],
     coordsLabel: '32.4945° N, 74.5229° E',
     badge: 'Sialkot Headquarters',
     description:
       'Headquartered in Kotli Behram, Sialkot. Building custom export ERP software for surgical, sports & leather manufacturers, offline-first Evonix Hisaab Pro POS setups, and fast e-commerce websites for Pakistan, UAE & UK.',
     highlights: [
-      'SECP Registered Single Member Company (IT Sector)',
+      'Permanent Kotli Behram, Sialkot office & local team',
       'On-site deployment across Sialkot, Daska, Sambrial & Wazirabad',
       'Evonix Hisaab Pro offline POS across 7 editions (45 configurations)',
       '100% source code & local database ownership options',
     ],
     metrics: [
-      { label: 'Support Response', value: '< 2 Hours' },
-      { label: 'Free Trial', value: '14 Days' },
+      { label: 'Support Response', value: 'Business Hours' },
+      { label: 'Free Trial', value: '15 Days' },
       { label: 'Sialkot Office', value: 'Kotli Behram' },
     ],
     accentColor: '#34d399', // Emerald
@@ -122,7 +122,7 @@ const MILESTONES = [
     year: '2024+',
     title: 'Evonix Technologies Sialkot HQ',
     location: 'Kotli Behram, Sialkot',
-    description: 'Established Evonix Technologies in Sialkot with SECP registration, delivering custom software, Evonix Hisaab Pro POS, and export ERP systems across Pakistan, UAE, UK, and USA.',
+    description: 'Established Evonix Technologies in Kotli Behram, Sialkot, delivering custom software, Evonix Hisaab Pro POS, and export ERP systems across Pakistan, UAE, UK, and USA.',
   },
 ];
 

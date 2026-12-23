@@ -48,7 +48,7 @@ export const NotFoundPage: React.FC<NotFoundPageProps> = ({
       label: 'Contact Engineering Desk',
       href: '/contact',
       page: 'contact',
-      note: 'Got a question? Call us. We reply in 2 hours.',
+      note: 'Got a question? Call or WhatsApp our desk during business hours.',
     },
   ];
 
