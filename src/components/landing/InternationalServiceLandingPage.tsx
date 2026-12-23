@@ -4,6 +4,7 @@ import {
   Check,
   MessageSquare,
   Phone,
+  Mail,
   Clock,
   ShieldCheck,
   WifiOff,
@@ -1142,6 +1143,15 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                   <Phone className="w-3.5 h-3.5" />
                   <span>{COMPANY_INFO.contact.phoneDisplay}</span>
                 </a>
+                <div>
+                  <a
+                    href={`mailto:${COMPANY_INFO.contact.emails.support}`}
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-700 hover:text-[#C81E1E] transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#C81E1E]" />
+                    <span>Support: {COMPANY_INFO.contact.emails.support}</span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -1833,6 +1843,15 @@ export const InternationalServiceLandingPage: React.FC<InternationalServiceLandi
                     className="font-mono font-semibold text-slate-900 hover:text-[#C81E1E] transition-colors"
                   >
                     {COMPANY_INFO.contact.phoneDisplay}
+                  </a>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Mail className="w-4 h-4 text-[#C81E1E] shrink-0" />
+                  <a
+                    href={`mailto:${COMPANY_INFO.contact.emails.support}`}
+                    className="font-medium text-slate-800 hover:text-[#C81E1E] transition-colors"
+                  >
+                    Support: {COMPANY_INFO.contact.emails.support}
                   </a>
                 </div>
               </div>

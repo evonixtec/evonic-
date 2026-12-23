@@ -20,7 +20,8 @@ import {
   Barcode,
   Clock,
   ShoppingCart,
-  TrendingUp
+  TrendingUp,
+  Mail,
 } from 'lucide-react';
 import { NavPageId } from '../types';
 import { incrementToolUsage } from '../lib/toolUsageTracker';
@@ -1061,6 +1062,16 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
             <p className="text-xs sm:text-sm text-slate-400 leading-relaxed max-w-4xl">
               From HMRC 0% VAT Reverse Charge and US Section 321 de minimis tariff calculations to UKCA / CE Declarations of Conformity and zero-database commercial invoices, every tool runs completely offline on your device with localStorage telemetry that never leaks commercial secrets.
             </p>
+            <div className="pt-2 border-t border-slate-800 flex flex-wrap items-center gap-2 text-xs text-slate-300">
+              <Mail className="w-4 h-4 text-red-400 shrink-0" />
+              <span className="font-semibold text-white">Tool Support:</span>
+              <a
+                href="mailto:support@evonixtec.com"
+                className="text-red-300 hover:text-white underline underline-offset-2 font-medium transition-colors"
+              >
+                support@evonixtec.com
+              </a>
+            </div>
           </div>
         </div>
       </div>

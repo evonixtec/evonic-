@@ -86,9 +86,21 @@ export default function FooterLinks() {
               ? 'Bench-tested 80mm thermal receipt printers, barcode scanners, touch POS terminals, and commercial-grade business laptops with Sialkot lab warranty.'
               : 'Software house in Sialkot delivering custom software, Evonix Hisaab Pro ERP/POS, websites, and free online business calculators for Pakistan, UAE & UK.'}
           </p>
-          <div className="pt-2 text-xs">
+          <div className="pt-2 text-xs space-y-1">
             <span className="text-slate-300 font-semibold block mb-1">Direct Help Desk:</span>
             <p className="text-slate-400 text-[11px]">Got a question? Call or WhatsApp us at +92 326 324 0002 during business hours.</p>
+            <p className="text-[11px] text-slate-400">
+              <span className="text-slate-300 font-semibold">Sales/Info: </span>
+              <a href="mailto:info@evonixtec.com" className="text-slate-200 hover:text-white underline underline-offset-2">
+                info@evonixtec.com
+              </a>
+            </p>
+            <p className="text-[11px] text-slate-400">
+              <span className="text-slate-300 font-semibold">Support: </span>
+              <a href="mailto:support@evonixtec.com" className="text-slate-200 hover:text-white underline underline-offset-2">
+                support@evonixtec.com
+              </a>
+            </p>
           </div>
         </div>
 

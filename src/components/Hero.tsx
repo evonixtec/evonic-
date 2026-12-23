@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useMotionValue, useReducedMotion } from 'motion/react';
 import { NavPageId, SectionId } from '../types';
-import { ArrowRight, Search, Check, Server, Calculator, MessageCircle } from 'lucide-react';
+import { ArrowRight, Search, Check, Server, Calculator, MessageCircle, Mail } from 'lucide-react';
 
 interface HeroMetric {
   value: string;
@@ -251,6 +251,13 @@ export const Hero: React.FC<HeroProps> = ({
                 <Check className="w-3.5 h-3.5 text-[#C81E1E]" />
                 <span>Offline-First Factory &amp; POS Sync</span>
               </span>
+              <a
+                href="mailto:info@evonixtec.com"
+                className="inline-flex items-center gap-1.5 text-slate-800 hover:text-[#C81E1E] font-medium transition-colors"
+              >
+                <Mail className="w-3.5 h-3.5 text-[#C81E1E]" />
+                <span>Sales/Info: info@evonixtec.com</span>
+              </a>
             </div>
           </div>
 

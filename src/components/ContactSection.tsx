@@ -206,18 +206,18 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-bold text-blue-800 uppercase tracking-wider">Official Email</h3>
+                    <h3 className="text-xs font-bold text-blue-800 uppercase tracking-wider">Sales/Info Email</h3>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">
-                      Corporate RFQ
+                      New Inquiries &amp; Pricing
                     </span>
                   </div>
                   <a
-                    href={`mailto:${COMPANY_INFO.contact.email}`}
+                    href={`mailto:${COMPANY_INFO.contact.emails.info}`}
                     className="text-base sm:text-lg font-bold text-blue-900 hover:text-blue-700 transition-colors block mt-1"
                   >
-                    {COMPANY_INFO.contact.email}
+                    {COMPANY_INFO.contact.emails.info}
                   </a>
-                  <p className="text-xs text-slate-600 mt-1 font-medium">For formal tenders, export proposals & AMC agreements</p>
+                  <p className="text-xs text-slate-600 mt-1 font-medium">For new customers, quotes, pricing &amp; export proposals</p>
                   <div className="mt-2.5 pt-2.5 border-t border-blue-100 flex flex-wrap gap-x-3 gap-y-1 text-[11px] font-semibold">
                     <a href={`mailto:${COMPANY_INFO.contact.emails.support}`} className="text-blue-700 hover:underline">
                       Support: {COMPANY_INFO.contact.emails.support}

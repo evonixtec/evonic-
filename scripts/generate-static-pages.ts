@@ -238,7 +238,15 @@ function buildSeoFooter(): string {
           <p class="text-xs text-slate-300 mt-1">
             Phone: ${COMPANY_INFO.contact.phoneDisplay}
           </p>
-          <p class="text-xs text-slate-300">
+          <p class="text-xs text-slate-300 mt-1">
+            <span class="font-semibold text-white">Sales/Info:</span>
+            <a href="mailto:${COMPANY_INFO.contact.emails.info}" class="text-slate-200 hover:text-white underline underline-offset-2">${COMPANY_INFO.contact.emails.info}</a>
+          </p>
+          <p class="text-xs text-slate-300 mt-0.5">
+            <span class="font-semibold text-white">Support:</span>
+            <a href="mailto:${COMPANY_INFO.contact.emails.support}" class="text-slate-200 hover:text-white underline underline-offset-2">${COMPANY_INFO.contact.emails.support}</a>
+          </p>
+          <p class="text-xs text-slate-300 mt-1">
             Address: ${COMPANY_INFO.contact.address}
           </p>
         </div>
@@ -465,8 +473,8 @@ pages.push({
             <a href="tel:${COMPANY_INFO.contact.phoneRaw}" class="text-lg font-bold text-white hover:text-teal-400">${COMPANY_INFO.contact.phoneDisplay}</a>
           </div>
           <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
-            <span class="text-xs text-slate-400 block font-semibold uppercase">Official Email</span>
-            <a href="mailto:${COMPANY_INFO.contact.email}" class="text-lg font-bold text-white hover:text-teal-400 block">${COMPANY_INFO.contact.email}</a>
+            <span class="text-xs text-slate-400 block font-semibold uppercase">Sales/Info Email (New Inquiries &amp; Pricing)</span>
+            <a href="mailto:${COMPANY_INFO.contact.emails.info}" class="text-lg font-bold text-white hover:text-teal-400 block">${COMPANY_INFO.contact.emails.info}</a>
             <div class="text-xs text-slate-400 pt-2 border-t border-slate-800 flex flex-wrap gap-x-4 gap-y-1">
               <span>Support: <a href="mailto:support@evonixtec.com" class="text-teal-400 hover:underline">support@evonixtec.com</a></span>
               <span>Privacy: <a href="mailto:privacy@evonixtec.com" class="text-teal-400 hover:underline">privacy@evonixtec.com</a></span>
@@ -1149,7 +1157,10 @@ internationalLandingPages.forEach((lp: any) => {
         <section class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 class="text-lg font-semibold text-slate-900">Got a question? Call or WhatsApp our desk during business hours.</h2>
-            <p class="text-xs sm:text-sm text-slate-600 mt-1">Direct WhatsApp &amp; consultation desk for UAE, Saudi Arabia, UK, USA &amp; Pakistan.</p>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1">
+              Direct WhatsApp &amp; consultation desk for UAE, Saudi Arabia, UK, USA &amp; Pakistan.
+              <span class="block mt-1"><strong class="text-slate-800">Support:</strong> <a href="mailto:${COMPANY_INFO.contact.emails.support}" class="text-[#C81E1E] hover:underline font-medium">${COMPANY_INFO.contact.emails.support}</a></span>
+            </p>
           </div>
           <div class="flex flex-wrap items-center gap-3 shrink-0">
             <a href="/contact" class="px-5 py-2.5 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get a Free Consultation &rarr;</a>
@@ -4293,6 +4304,10 @@ function generateStaticPages() {
               <a href="https://wa.me/923263240002?text=Hello%20Evonix%20Technologies%2C%20I%20want%20a%20free%20demo%20of%20your%20ERP%20%2F%20POS%20software." target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-lg bg-[#15803D] text-white font-semibold text-sm">WhatsApp Demo</a>
               <a href="/leather-erp-sialkot" class="px-5 py-3 rounded-lg bg-white border border-[#E5E7EB] text-slate-900 font-semibold text-sm">Leather ERP Sialkot</a>
             </div>
+            <p class="text-xs text-slate-600 pt-1">
+              <strong class="text-slate-900">Sales/Info:</strong>
+              <a href="mailto:info@evonixtec.com" class="text-[#C81E1E] hover:underline font-medium">info@evonixtec.com</a>
+            </p>
           </section>
 
           <section aria-label="Core Metrics" class="grid grid-cols-2 lg:grid-cols-4 gap-4">

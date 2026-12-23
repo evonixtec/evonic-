@@ -17,6 +17,7 @@ import {
   Layers,
   MessageSquare,
   MessageCircle,
+  Mail,
   Store,
   Pill,
   Shirt,
@@ -788,6 +789,14 @@ export const EvonixHisaabProSection: React.FC<EvonixHisaabProSectionProps> = ({
                   <span>58mm &amp; 80mm Thermal Ready</span>
                   <span aria-hidden="true">·</span>
                   <span>Silent Daily USB Backups</span>
+                  <span aria-hidden="true">·</span>
+                  <a
+                    href={`mailto:${COMPANY_INFO.contact.emails.support}`}
+                    className="inline-flex items-center gap-1 text-slate-700 hover:text-[#C81E1E] font-semibold font-sans transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#C81E1E]" />
+                    <span>Support: {COMPANY_INFO.contact.emails.support}</span>
+                  </a>
                 </div>
 
                 {/* Pre-Ramadan Retail Setup Strip + FBR Tier-1 Checker Quick Link */}

@@ -799,21 +799,30 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               <div className="flex items-start gap-2">
                 <Mail className="w-3.5 h-3.5 text-slate-400 flex-shrink-0 mt-0.5" />
                 <div className="space-y-1">
-                  <a
-                    href={`mailto:${COMPANY_INFO.contact.email}`}
-                    className="text-slate-200 hover:text-white font-medium transition-colors block"
-                  >
-                    {COMPANY_INFO.contact.email}
-                  </a>
-                  <div className="text-[11px] text-slate-400 flex flex-col gap-0.5">
-                    <a href={`mailto:${COMPANY_INFO.contact.emails.support}`} className="hover:text-white transition-colors">
+                  <div className="text-xs text-slate-400">
+                    <span className="font-semibold text-slate-300">Sales/Info: </span>
+                    <a
+                      href={`mailto:${COMPANY_INFO.contact.emails.info}`}
+                      className="text-slate-200 hover:text-white font-medium transition-colors"
+                    >
+                      {COMPANY_INFO.contact.emails.info}
+                    </a>
+                  </div>
+                  <div className="text-xs text-slate-400">
+                    <span className="font-semibold text-slate-300">Support: </span>
+                    <a
+                      href={`mailto:${COMPANY_INFO.contact.emails.support}`}
+                      className="text-slate-200 hover:text-white font-medium transition-colors"
+                    >
                       {COMPANY_INFO.contact.emails.support}
                     </a>
+                  </div>
+                  <div className="text-[11px] text-slate-400 flex flex-col gap-0.5 pt-0.5">
                     <a href={`mailto:${COMPANY_INFO.contact.emails.privacy}`} className="hover:text-white transition-colors">
-                      {COMPANY_INFO.contact.emails.privacy}
+                      Privacy: {COMPANY_INFO.contact.emails.privacy}
                     </a>
                     <a href={`mailto:${COMPANY_INFO.contact.emails.security}`} className="hover:text-white transition-colors">
-                      {COMPANY_INFO.contact.emails.security}
+                      Security: {COMPANY_INFO.contact.emails.security}
                     </a>
                   </div>
                 </div>

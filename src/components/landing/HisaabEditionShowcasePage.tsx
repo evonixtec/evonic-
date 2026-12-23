@@ -859,11 +859,11 @@ export const HisaabEditionShowcasePage: React.FC<HisaabEditionShowcasePageProps>
                     <span>{COMPANY_INFO.contact.whatsappDisplay}</span>
                   </a>
                   <a
-                    href={`mailto:${COMPANY_INFO.contact.email}`}
+                    href={`mailto:${COMPANY_INFO.contact.emails.support}`}
                     className="flex items-center gap-2 text-slate-300 hover:text-white"
                   >
                     <Mail className="w-4 h-4 shrink-0 text-slate-400" />
-                    <span>{COMPANY_INFO.contact.email}</span>
+                    <span>Support: {COMPANY_INFO.contact.emails.support}</span>
                   </a>
                 </div>
               </div>
