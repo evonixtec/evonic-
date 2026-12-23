@@ -25,7 +25,6 @@ import {
 import {
   SITE_LAST_UPDATED_ISO,
   formatSiteLastUpdated,
-  formatSiteLastUpdatedDate,
   getSiteCopyrightYear,
 } from '../data/siteMeta';
 
@@ -1145,7 +1144,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
           <span className="inline-flex items-center gap-1.5 text-slate-300 tabular-nums">
             <CalendarDays className="w-3.5 h-3.5 text-[#F87171] shrink-0" aria-hidden="true" />
             <span>Last updated:</span>
-            <time dateTime={formatSiteLastUpdatedDate(SITE_LAST_UPDATED_ISO)} className="font-medium text-white">
+            <time dateTime={SITE_LAST_UPDATED_ISO} className="font-medium text-white">
               {formatSiteLastUpdated(SITE_LAST_UPDATED_ISO)}
             </time>
           </span>

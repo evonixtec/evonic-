@@ -30,17 +30,21 @@ export function formatSiteLastUpdatedDate(iso: string = SITE_LAST_UPDATED_ISO): 
 }
 
 /**
- * Formats an ISO timestamp into a clean date label (month, day, year)
- * in Pakistan Standard Time (Asia/Karachi) without clock time.
+ * Formats an ISO timestamp into a clean date & time label
+ * in Pakistan Standard Time (Asia/Karachi).
  */
 export function formatSiteLastUpdated(iso: string = SITE_LAST_UPDATED_ISO): string {
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return 'Dec 20, 2026';
+  if (Number.isNaN(d.getTime())) return 'Dec 23, 2026, 12:00 PM PKT';
 
-  return new Intl.DateTimeFormat('en-US', {
+  const formatted = new Intl.DateTimeFormat('en-US', {
     timeZone: 'Asia/Karachi',
     month: 'short',
     day: 'numeric',
     year: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    hour12: true,
   }).format(d);
+  return `${formatted} PKT`;
 }

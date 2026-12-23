@@ -51,8 +51,8 @@ export const sialkotHardwareHub: CityHubConfig = {
   metaDescription: 'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
   serviceRadiusKm: 45,
   coordinates: {
-    lat: 32.4945,
-    lng: 74.5229,
+    lat: 32.5037,
+    lng: 74.5239,
   },
   officeAddress: {
     street: 'Kotli Behram, Khadim Ali Road, Street No. 3',

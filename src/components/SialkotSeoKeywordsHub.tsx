@@ -499,7 +499,7 @@ export const SialkotSeoKeywordsHub: React.FC<SialkotSeoKeywordsHubProps> = ({ on
               </div>
               <h4 className="text-sm font-bold text-white">Schema.org LocalBusiness Markup</h4>
               <p className="text-xs text-slate-300 leading-relaxed">
-                Rich JSON-LD structured data with precise GPS coordinates (32.4945° N, 74.5229° E), opening hours, phone number, and service areas feeds Google Knowledge Graph directly.
+                Rich JSON-LD structured data with Khadim Ali Road, Sialkot coordinates (32.5037° N, 74.5239° E), opening hours, phone number, and service areas feeds Google Knowledge Graph directly.
               </p>
             </div>
 

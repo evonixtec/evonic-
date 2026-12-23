@@ -16,9 +16,9 @@ const SIALKOT_AREAS: SialkotArea[] = [
     id: 'kotli-behram',
     name: 'Kotli Behram, Sialkot, Pakistan',
     category: 'Commercial Hub',
-    lat: 32.4980,
-    lng: 74.5260,
-    landmark: 'Kotli Behram Commercial Hub & Main Link',
+    lat: 32.5037,
+    lng: 74.5239,
+    landmark: 'Khadim Ali Road, Street No. 3, Kotli Behram',
     description: 'Major commercial, IT retail, and corporate corridor.',
   },
   {

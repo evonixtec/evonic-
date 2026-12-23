@@ -70,8 +70,8 @@ const HUBS: Record<'dubai' | 'sialkot', HubInfo> = {
     flag: '🇵🇰',
     role: 'Primary Software House, ERP/POS Hub & Hardware Lab',
     established: 'Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot',
-    coordinates: [74.5229, 32.4945],
-    coordsLabel: '32.4945° N, 74.5229° E',
+    coordinates: [74.5239, 32.5037],
+    coordsLabel: '32.5037° N, 74.5239° E',
     badge: 'Sialkot Headquarters',
     description:
       'Headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot (NTN: 1549706-2). Building custom export ERP software for surgical, sports & leather manufacturers, offline-first Evonix Hisaab Pro POS setups, and fast e-commerce websites for Pakistan, UAE & UK.',

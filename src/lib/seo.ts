@@ -56,8 +56,8 @@ export const ORGANIZATION_SCHEMA = {
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: 32.4945,
-    longitude: 74.5229,
+    latitude: 32.5037,
+    longitude: 74.5239,
   },
   openingHoursSpecification: [
     {

@@ -310,7 +310,7 @@ function buildSeoFooter(): string {
       <div class="max-w-7xl mx-auto mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
         <span>Verified Evonix Technologies build &middot; Sialkot, Pakistan</span>
         <span class="text-slate-300 tabular-nums">
-          Last updated: <time datetime="${BUILD_LAST_UPDATED_DATE}" class="font-medium text-white">${escapeHtml(BUILD_LAST_UPDATED_LABEL)}</time>
+          Last updated: <time datetime="${BUILD_TIMESTAMP_ISO}" class="font-medium text-white">${escapeHtml(BUILD_LAST_UPDATED_LABEL)}</time>
         </span>
       </div>
     </footer>
@@ -1601,8 +1601,8 @@ pages.push({
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 32.4945,
-      longitude: 74.5229,
+      latitude: 32.5037,
+      longitude: 74.5239,
     },
     openingHoursSpecification: [
       {
