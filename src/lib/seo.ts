@@ -35,7 +35,7 @@ export interface PageMetadata {
 const BASE_URL = 'https://www.evonixtec.com';
 const STORE_BASE_URL = 'https://store.evonixtec.com';
 const TOOLS_BASE_URL = 'https://tools.evonixtec.com';
-const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image.jpg`;
+const DEFAULT_OG_IMAGE = `${BASE_URL}/og-image-v2.jpg`;
 const OFFICIAL_SQUARE_LOGO = {
   '@type': 'ImageObject',
   url: `${BASE_URL}/logo-192x192.png`,
@@ -982,7 +982,7 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ogTitle: 'Admin Security Hub | Evonix',
     ogDescription: 'Protected management console.',
     ogType: 'website',
-    ogImage: `${BASE_URL}/og-image.jpg`,
+    ogImage: `${BASE_URL}/og-image-v2.jpg`,
     keywords: ['admin security', 'internal portal'],
   },
 
@@ -2788,7 +2788,7 @@ export function applyStoreProductSEO(product: ShopProduct): void {
     ? product.imageUrl.startsWith('http')
       ? product.imageUrl
       : `${STORE_BASE_URL}${product.imageUrl}`
-    : `${STORE_BASE_URL}/og-image.jpg`;
+    : `${STORE_BASE_URL}/og-image-v2.jpg`;
   const title = `${product.name} | Evonix Store`;
   const description = `${product.description} Price: PKR ${priceNumber.toLocaleString()}. ${product.warranty}.`;
   const condition = product.condition.toLowerCase().includes('new')

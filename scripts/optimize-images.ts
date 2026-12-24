@@ -92,18 +92,18 @@ async function optimizeImages() {
     await walkAndOptimize(d);
   }
 
-  // Also optimize og-image.jpg if exists
-  const ogPath = path.resolve(process.cwd(), 'public/og-image.jpg');
+  // Also optimize og-image-v2.jpg if exists (keep high quality for crisp text)
+  const ogPath = path.resolve(process.cwd(), 'public/og-image-v2.jpg');
   if (fs.existsSync(ogPath)) {
     try {
       await sharp(ogPath)
         .resize(1200, 630, { fit: 'cover' })
-        .jpeg({ quality: 80, mozjpeg: true })
+        .jpeg({ quality: 92, mozjpeg: true })
         .toFile(ogPath + '.tmp');
       fs.renameSync(ogPath + '.tmp', ogPath);
-      console.log('Optimized public/og-image.jpg');
+      console.log('Optimized public/og-image-v2.jpg');
     } catch (e) {
-      console.error('Failed to optimize og-image.jpg', e);
+      console.error('Failed to optimize og-image-v2.jpg', e);
     }
   }
 

@@ -127,7 +127,7 @@ export const LocalClusterLandingPage: React.FC<LocalClusterLandingPageProps> = (
           '@type': 'LocalBusiness',
           '@id': `https://www.evonixtec.com/locations/${currentCity.slug}#localbusiness`,
           name: `Evonix Technologies – ${currentCity.name} Hub`,
-          image: 'https://www.evonixtec.com/og-image.jpg',
+          image: 'https://www.evonixtec.com/og-image-v2.jpg',
           telephone: currentCity.phoneContact,
           url: `https://www.evonixtec.com/locations/${currentCity.slug}/${currentService.slug}`,
           priceRange: 'PKR 1,500 - 350,000',

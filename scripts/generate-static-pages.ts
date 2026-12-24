@@ -1666,7 +1666,7 @@ pages.push({
     '@type': ['ComputerStore', 'LocalBusiness'],
     name: 'Evonix Sialkot POS Hardware & Thermal Printer Depot',
     description: 'Order 80mm thermal printers, barcode label printers, scanners, and complete shop POS setups in Sialkot with on-site installation and warranty.',
-    image: 'https://www.evonixtec.com/og-image.jpg',
+    image: 'https://www.evonixtec.com/og-image-v2.jpg',
     url: `${DOMAIN}/locations/sialkot/pos-hardware`,
     telephone: '+923263240002',
     priceRange: 'PKR 8,500 - 68,000',
@@ -3392,7 +3392,7 @@ ALL_BLOGS.forEach((blog) => {
     ? blog.imageUrl.startsWith('http')
       ? blog.imageUrl
       : `${DOMAIN}${blog.imageUrl.startsWith('/') ? '' : '/'}${blog.imageUrl}`
-    : `${DOMAIN}/og-image.jpg`;
+    : `${DOMAIN}/og-image-v2.jpg`;
   const blogPostingNode = {
     '@type': 'BlogPosting',
     '@id': `${blogCanonical}#article`,
@@ -4028,7 +4028,7 @@ function generateStaticPages() {
       ? prod.imageUrl.startsWith('http')
         ? prod.imageUrl
         : `${STORE_DOMAIN}${prod.imageUrl}`
-      : `${STORE_DOMAIN}/og-image.jpg`;
+      : `${STORE_DOMAIN}/og-image-v2.jpg`;
     const prodCondition = prod.condition.toLowerCase().includes('new')
       ? 'https://schema.org/NewCondition'
       : 'https://schema.org/RefurbishedCondition';
@@ -4102,7 +4102,7 @@ function generateStaticPages() {
       ? blog.imageUrl.startsWith('http')
         ? blog.imageUrl
         : `${STORE_DOMAIN}${blog.imageUrl.startsWith('/') ? '' : '/'}${blog.imageUrl}`
-      : `${STORE_DOMAIN}/og-image.jpg`;
+      : `${STORE_DOMAIN}/og-image-v2.jpg`;
     const storeBlogPosting = {
       '@type': 'BlogPosting',
       '@id': `${blogCanonical}#article`,
@@ -4701,7 +4701,7 @@ function generateStaticPages() {
     // Exclude /api/*, removed travel-spam routes, and unmatched /product/* or /blog/* slugs so they return true HTTP 404 via 404.html
     const spaFallbackRewrite = {
       source:
-        '/((?!api(?:/|$)|ai-tools-name-for-travel-itinerary(?:/|$)|ai-travel-tools(?:/|$)|ai-tools-for-travel-itinerary(?:/|$)|travel-itinerary-ai(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-tools\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
+        '/((?!api(?:/|$)|ai-tools-name-for-travel-itinerary(?:/|$)|ai-travel-tools(?:/|$)|ai-tools-for-travel-itinerary(?:/|$)|travel-itinerary-ai(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-tools\\.txt|robots-www\\.txt|llms|og-image(?:-v2)?\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
       destination: '/www-home.html',
     };
 

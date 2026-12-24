@@ -79,7 +79,7 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
       '@type': ['ComputerStore', 'LocalBusiness'],
       'name': 'Evonix Sialkot POS Hardware & Thermal Printer Depot',
       'description': hub.metaDescription,
-      'image': 'https://www.evonixtec.com/og-image.jpg',
+      'image': 'https://www.evonixtec.com/og-image-v2.jpg',
       'url': pageHostUrl,
       'telephone': hub.contactPhone,
       'priceRange': 'PKR 8,500 - 68,000',
@@ -135,7 +135,7 @@ export const HyperlocalLandingPage: React.FC<HyperlocalLandingPageProps> = ({
                 'name': 'Evonix',
               },
               'category': item.category,
-              'image': item.images?.[0] ? `https://www.evonixtec.com${item.images[0]}` : 'https://www.evonixtec.com/og-image.jpg',
+              'image': item.images?.[0] ? `https://www.evonixtec.com${item.images[0]}` : 'https://www.evonixtec.com/og-image-v2.jpg',
               'description': item.description,
               'offers': {
                 '@type': 'Offer',
