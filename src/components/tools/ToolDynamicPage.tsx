@@ -4,6 +4,18 @@ import { CheckCircle2, ArrowRight, ShieldCheck, HelpCircle, ArrowLeft, Grid } fr
 import { NavPageId } from '../../types';
 import { EcommerceHardwareBanner } from '../EcommerceHardwareBanner';
 import { B2BConversionBanner } from '../common/B2BConversionBanner';
+import { MarketplaceFeeStatusBar } from './MarketplaceFeeStatusBar';
+import type { MarketplaceFeeId } from '../../data/marketplaceFees';
+
+const EXISTING_TOOL_MARKETPLACE_MAP: Record<string, MarketplaceFeeId> = {
+  'etsy-fee-calculator': 'etsy',
+  'ebay-fee-calculator': 'ebay',
+  'amazon-fba-calculator': 'amazon-fba',
+  'tiktok-shop-fee-calculator': 'tiktok-shop',
+  'shopify-fee-calculator': 'shopify',
+  'stripe-fee-calculator': 'stripe',
+  'temu-seller-calculator': 'temu',
+};
 
 // Lazy-loaded or passed-in tool widgets
 interface ToolDynamicPageProps {
@@ -338,7 +350,10 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
         </div>
 
         {/* WORKSPACE AREA (Isolated Tool Logic with Reserved Dimensions to eliminate CLS) */}
-        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-hidden min-h-[550px]">
+        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-hidden min-h-[550px] space-y-5">
+          {EXISTING_TOOL_MARKETPLACE_MAP[tool.slug] && (
+            <MarketplaceFeeStatusBar marketplaceId={EXISTING_TOOL_MARKETPLACE_MAP[tool.slug]} />
+          )}
           {children}
         </section>
 
@@ -608,14 +623,18 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
             {[
-              { slug: 'etsy-trend-finder', name: 'Etsy Trend & Niche Finder', tag: 'Live Demand & 13 Tags' },
+              { slug: 'depop-fee-calculator', name: 'Depop Fee Calculator', tag: 'US/UK 0% Selling' },
+              { slug: 'poshmark-fee-calculator', name: 'Poshmark Fee Calculator', tag: '20% / $2.95 Flat' },
+              { slug: 'mercari-fee-calculator', name: 'Mercari Fee Calculator', tag: '10% Seller Fee' },
               { slug: 'etsy-fee-calculator', name: 'Etsy Fee & Profit Calc', tag: 'USD / GBP / EUR / AED' },
+              { slug: 'etsy-trend-finder', name: 'Etsy Trend & Niche Finder', tag: 'Live Demand & 13 Tags' },
+              { slug: 'ebay-fee-calculator', name: 'eBay Fee Calculator', tag: '10 Marketplaces' },
+              { slug: 'amazon-fba-calculator', name: 'Amazon FBA Calculator', tag: 'Pick & Pack Profits' },
+              { slug: 'tiktok-shop-fee-calculator', name: 'TikTok Shop Calculator', tag: 'UK 9% & US 6%' },
+              { slug: 'shopify-fee-calculator', name: 'Shopify Fee Calculator', tag: 'Gateway & Tiers' },
+              { slug: 'stripe-fee-calculator', name: 'Stripe Fee Calculator', tag: '2.9% + $0.30 Rates' },
               { slug: 'uae-einvoicing-2027-checker', name: 'UAE E-Invoicing 2027 Checker', tag: 'PINT-AE & Fines' },
               { slug: 'fbr-tier1-pos-checker', name: 'FBR Tier-1 POS Checker', tag: 'Pakistan Retail' },
-              { slug: 'stripe-fee-calculator', name: 'Stripe Fee Calculator', tag: '2.9% + $0.30 Rates' },
-              { slug: 'amazon-fba-calculator', name: 'Amazon FBA Calculator', tag: 'Pick & Pack Profits' },
-              { slug: 'shopify-fee-calculator', name: 'Shopify Fee Calculator', tag: 'Gateway & Tiers' },
-              { slug: 'tiktok-shop-fee-calculator', name: 'TikTok Shop Calculator', tag: 'UK 9% & US 6%' },
             ].map((relTool, idx) => {
               const relHref =
                 relTool.slug === 'etsy-trend-finder'

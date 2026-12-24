@@ -1003,6 +1003,8 @@ export const TOPICAL_CLUSTER_PAGES: TopicalClusterPageEntry[] = [
       'general-trading-software-pakistan',
       'khata-software-in-urdu',
       'fbr-digital-invoicing-software',
+      'accounting-software-pakistan',
+      'uae-vat-pos-software',
     ],
     relatedClusterSlugs: [
       'offline-pos-software-sialkot',
@@ -3320,6 +3322,318 @@ export const TOPICAL_CLUSTER_PAGES: TopicalClusterPageEntry[] = [
       label: 'Explore Software House in Sialkot Hub',
       href: '/software-house-in-sialkot',
       pageId: 'topical-cluster',
+    },
+  },
+  // =========================================================================
+  // HELPFUL-CONTENT LANDING PAGES: PAKISTAN ACCOUNTING & UAE VAT POS
+  // =========================================================================
+  {
+    slug: 'accounting-software-pakistan',
+    topicId: 'evonix-hisaab-pro',
+    topicName: 'Evonix Hisaab Pro — POS & Hisaab',
+    isPillar: false,
+    pillarSlug: 'evonix-hisaab-pro',
+    pillarTitle: 'Evonix Hisaab Pro',
+    relatedClusterSlugs: [
+      'khata-software-in-urdu',
+      'fbr-digital-invoicing-software',
+      'offline-pos-software-sialkot',
+    ],
+    primaryKeyword: 'accounting software in Pakistan',
+    secondaryKeywords: [
+      'business accounting software Pakistan',
+      'invoice and inventory software Pakistan',
+      'khata udhaar customer balance software',
+      'Evonix Hisaab Pro pricing Pakistan',
+    ],
+    metaTitle: 'Accounting Software in Pakistan | Evonix Hisaab Pro',
+    metaDescription:
+      'Practical accounting software in Pakistan with invoicing, inventory, customer balance (udhaar/khata), profit & loss reports, 15-day free trial, and transparent PKR pricing.',
+    breadcrumbLabel: 'Accounting Software in Pakistan',
+    kicker: 'Practical Buyer Guide · Pakistan Retail, Wholesale & Services',
+    h1: 'Accounting Software in Pakistan — Invoice, Inventory, Khata & Clear Reports',
+    introParagraphs: [
+      'Most small and mid-sized businesses in Pakistan do not struggle with complex corporate accounting standards—they lose money because paper bills go missing, customer udhaar balances stay stuck in old registers, and owners cannot see real profit at the end of the day. Evonix Hisaab Pro is built to replace scattered notebooks and fragile Excel sheets with one straightforward Windows desktop system that keeps working even when internet or electricity fluctuates.',
+      'Before you buy, start with a 15-day free trial configured around your actual invoice layout, product units, and sample customers. Pricing starts at PKR 15,000/year for the Starter Yearly license, PKR 38,000 one-time for the Business Lifetime license, and scales up to PKR 1,500,000 for custom multi-branch or factory ERP deployments.',
+    ],
+    keyMetrics: [
+      { value: '15 Days', label: 'Free Trial With Your Own Data' },
+      { value: 'Rs 15,000/yr', label: 'Starter Yearly License' },
+      { value: 'Rs 38,000', label: 'Business Lifetime (One-Time)' },
+      { value: 'PKR 15k–1.5M', label: 'Full Retail to Custom ERP Range' },
+    ],
+    capabilitiesTitle: 'Four Core Things Pakistani Business Owners Check Every Day',
+    capabilitiesLead:
+      'Good accounting software should answer four practical questions in seconds without forcing your staff to learn accounting jargon: who bought what, how much stock is left, who still owes you money, and how much cash you actually earned.',
+    capabilities: [
+      {
+        number: '01',
+        title: 'Fast Cash & Credit Invoicing',
+        description:
+          'Generate clean A4 PDF, half-page, or 80mm thermal invoices in English or Urdu with automatic invoice numbering, discounts, returns, and tax fields.',
+        points: [
+          'Instant cash, credit (udhaar), bank transfer, and partial-payment invoices',
+          'Supports thermal 80mm receipt printers and standard A4 laser printers',
+          'Linked sale returns and credit notes so stock and balance stay accurate',
+          'Configurable tax columns for FBR-ready invoicing workflows',
+        ],
+      },
+      {
+        number: '02',
+        title: 'Accurate Inventory & Purchase Tracking',
+        description:
+          'Every purchase bill adds stock and every sales invoice deducts it automatically—no end-of-month manual counting just to figure out what ran out.',
+        points: [
+          'Supports barcode SKUs, batch/expiry fields, and multi-unit packs (pcs, dozen, carton)',
+          'Low-stock reorder alerts before fast-moving items hit zero',
+          'Tracks supplier purchase invoices, freight/landed cost, and purchase returns',
+          'Weighted average or last-purchase cost valuation for realistic margin tracking',
+        ],
+      },
+      {
+        number: '03',
+        title: 'Customer Balance (Khata / Udhaar) & Supplier Ledgers',
+        description:
+          'Open any customer or supplier name to view every invoice, partial receipt, discount, and remaining balance in chronological order with printable statements.',
+        points: [
+          'Live customer receivable and supplier payable running balances',
+          'One-click PDF/printed account statement for clearing disputes',
+          'Overdue aging reminders (7, 15, 30+ days) and WhatsApp reminder message links',
+          'Optional credit limits that warn staff before issuing new udhaar bills',
+        ],
+      },
+      {
+        number: '04',
+        title: 'Clear Daily & Monthly Business Reports',
+        description:
+          'Close your shop in two minutes with a daily galla summary and review monthly profit, expenses, and slow-moving stock from one reporting menu.',
+        points: [
+          'Daily cashbook / galla closing (opening cash, sales, recoveries, expenses, closing cash)',
+          'Gross profit & net profit estimate after rent, salaries, utility bills, and discounts',
+          'Item-wise and category-wise profit margins so you see which lines actually earn',
+          'Exportable Excel/PDF reports you can hand directly to your tax consultant',
+        ],
+      },
+    ],
+    comparisonTitle: 'Manual Registers & Excel vs. Evonix Hisaab Pro',
+    comparisonRows: [
+      {
+        area: 'Invoicing & Billing',
+        legacyMethod: 'Handwritten bill books prone to calculation mistakes and lost carbon copies',
+        evonixSystem: 'Clean printed or PDF invoices with automatic numbering, discounts, and return links',
+      },
+      {
+        area: 'Customer Balance (Udhaar)',
+        legacyMethod: 'Separate khata registers requiring manual totaling whenever a party calls',
+        evonixSystem: 'Instant running customer balance, payment history, and printable/WhatsApp statements',
+      },
+      {
+        area: 'Stock Visibility',
+        legacyMethod: 'Guessing stock on shelves until a customer asks for an out-of-stock item',
+        evonixSystem: 'Live stock updated on every sale/purchase with low-stock alerts and unit conversions',
+      },
+      {
+        area: 'Profit & Cash Reports',
+        legacyMethod: 'Checking cash drawer at night without knowing real item margin or overdue credit',
+        evonixSystem: 'Daily galla closing, expense ledger, aging list, and net profit reports on demand',
+      },
+      {
+        area: 'Internet Reliability',
+        legacyMethod: 'Browser-only apps stall or fail to save bills during broadband outages',
+        evonixSystem: 'Offline-first Windows local database keeps billing fast with scheduled backups',
+      },
+    ],
+    externalLinks: [
+      {
+        label: 'Federal Board of Revenue (FBR) — Official Portal',
+        url: 'https://www.fbr.gov.pk/',
+        authority: 'FBR Pakistan',
+        note: 'Verify current sales tax, NTN, and digital invoicing or POS integration rules directly on the official FBR portal or with your tax advisor.',
+      },
+      {
+        label: 'State Bank of Pakistan (SBP) — Official Portal',
+        url: 'https://www.sbp.org.pk/',
+        authority: 'SBP Pakistan',
+        note: 'Official banking, digital payment, and trade documentation circulars for Pakistani businesses.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How much does Evonix Hisaab Pro accounting software cost in Pakistan?',
+        a: 'Our transparent pricing starts at PKR 15,000/year for the Starter Yearly license and PKR 38,000 one-time for the Business Lifetime license. Larger multi-branch, wholesale distribution, or custom ERP builds fall within PKR 15,000 – PKR 1,500,000 depending on modules and user count.',
+      },
+      {
+        q: 'Is there a free trial before paying?',
+        a: 'Yes. We provide a 15-day free trial configured with your shop name, sample items, and invoice format so your staff can test real billing, stock, customer balances, and reports before deciding.',
+      },
+      {
+        q: 'Does it track customer udhaar (khata) and partial payments?',
+        a: 'Yes. Every credit sale automatically updates the customer ledger, partial cash/bank recoveries reduce the balance immediately, and you can print or share statements over WhatsApp.',
+      },
+      {
+        q: 'Will it work if our internet connection goes down?',
+        a: 'Yes. Evonix Hisaab Pro runs offline on your Windows computer or local shop LAN, with scheduled backups to a secondary drive or USB. Internet is only needed when you send WhatsApp messages or run optional cloud backups.',
+      },
+    ],
+    quoteSubject: 'Accounting Software in Pakistan — 15-Day Free Trial & Demo',
+    whatsappMessage:
+      'Hello Evonix Technologies, I want a 15-day free trial / demo of Evonix Hisaab Pro accounting software in Pakistan.',
+    relatedServiceLink: {
+      label: 'Explore ERP & Offline POS Services',
+      href: '/services/erp-pos-software',
+      pageId: 'erp-pos-software',
+    },
+  },
+  {
+    slug: 'uae-vat-pos-software',
+    topicId: 'evonix-hisaab-pro',
+    topicName: 'Evonix Hisaab Pro — POS & Hisaab',
+    isPillar: false,
+    pillarSlug: 'evonix-hisaab-pro',
+    pillarTitle: 'Evonix Hisaab Pro',
+    relatedClusterSlugs: [
+      'offline-pos-software-sialkot',
+      'accounting-software-pakistan',
+      'general-trading-software-pakistan',
+    ],
+    primaryKeyword: 'UAE VAT POS software',
+    secondaryKeywords: [
+      'Dubai VAT invoice POS software',
+      '5 percent VAT billing software UAE',
+      'offline POS software Sharjah Abu Dhabi',
+      'UAE retail stock and sales report software',
+    ],
+    metaTitle: 'UAE VAT POS Software | Evonix Hisaab Pro',
+    metaDescription:
+      'Practical UAE VAT POS software for Dubai, Sharjah, and Abu Dhabi shops: 5% VAT tax invoices, live stock tracking, daily Z-reports, offline checkout, and live demo.',
+    breadcrumbLabel: 'UAE VAT POS Software',
+    kicker: 'Practical Retail Guide · Dubai, Sharjah & Abu Dhabi Shops',
+    h1: 'UAE VAT POS Software — 5% Tax Invoices, Stock Control & Clear Sales Reports',
+    introParagraphs: [
+      'Running a retail counter, minimart, electronics shop, perfume boutique, or trading store in the UAE means issuing accurate 5% VAT tax invoices quickly while keeping stock counts and shift cash totals completely accurate. Evonix Hisaab Pro gives UAE shopkeepers a fast, offline-first Windows POS that prints clean AED tax receipts even if mall or street-level Wi-Fi drops during busy evening hours.',
+      'Instead of paying heavy per-terminal subscription fees for bloated apps your cashiers struggle to use, start with a 15-day custom demo configured for your TRN header, receipt layout, and barcode items. Always verify final FTA filing, VAT 201 return, and upcoming e-invoicing (PINT AE) compliance deadlines on the official FTA portal or with your licensed UAE tax advisor.',
+    ],
+    keyMetrics: [
+      { value: '5% VAT', label: 'Line-Item Tax & AED Totals' },
+      { value: '15 Days', label: 'Free Demo & Trial Setup' },
+      { value: 'Offline-First', label: 'Billing Continues Without Wi-Fi' },
+      { value: 'UTC+4 Desk', label: 'Remote Support for UAE Hours' },
+    ],
+    capabilitiesTitle: 'Built for Everyday UAE Retail Counters & Trading Shops',
+    capabilitiesLead:
+      'From printing a TRN-ready tax invoice in two seconds to handing your accountant a clean quarterly sales and VAT summary, every workflow focuses on practical daily reliability.',
+    capabilities: [
+      {
+        number: '01',
+        title: '5% UAE VAT Tax Invoices & Credit Notes',
+        description:
+          'Generate clear simplified (B2C) and full (B2B) tax invoice layouts in AED with seller TRN, customer TRN when applicable, VAT rate breakdown, and linked refund credit notes.',
+        points: [
+          'Tax Invoice header, unique serial number, date/time, and AED currency formatting',
+          'Supports taxable (5%), zero-rated, and exempt item flags configured with your accountant',
+          'Clear display of taxable subtotal, 5% VAT amount, and gross total payable',
+          'Linked sales returns and tax credit notes preserving a clean audit trail',
+        ],
+      },
+      {
+        number: '02',
+        title: 'Barcode Stock & Multi-Unit Inventory',
+        description:
+          'Track exact shelf quantities across retail pieces, boxes, and variants (size, color, scent, model) so you reorder fast-moving goods before losing sales.',
+        points: [
+          'Fast USB barcode scanner billing plus custom barcode sticker printing',
+          'Variant support for apparel, footwear, electronics, perfumes, and spare parts',
+          'Supplier purchase entries (GRN) with instant stock updates and landed cost notes',
+          'Low-stock alerts and quick stock-take reconciliation spreadsheets',
+        ],
+      },
+      {
+        number: '03',
+        title: 'Shift Z-Reports & VAT Summary Worksheets',
+        description:
+          'Close cashiers in under two minutes with separate cash, card, bank transfer, and credit totals alongside exportable VAT summary data for your bookkeeper.',
+        points: [
+          'Daily X/Z shift closing comparing expected drawer cash vs. counted cash',
+          'Payment-method split (Cash, Card/POS Machine, Bank Transfer, Customer Credit)',
+          'Date-range sales & VAT 201 preparation worksheet (net sales, output VAT, input VAT)',
+          'Role-based cashier permissions with discount limits and void/refund logs',
+        ],
+      },
+      {
+        number: '04',
+        title: 'Practical Benefits for Busy UAE Shops',
+        description:
+          'Designed to stay quick on standard Windows POS hardware with optional English/Arabic-friendly receipt labels and zero browser refresh delays.',
+        points: [
+          'Offline-first architecture keeps checkout moving during ISP maintenance or router resets',
+          'Fast thermal 80mm receipt printing and standard A4 PDF invoice export for B2B buyers',
+          'Optional English and Arabic-friendly header/label customization on receipts',
+          'Automated local backups and remote onboarding aligned with UAE business hours',
+        ],
+      },
+    ],
+    comparisonTitle: 'Generic Cash Register / Cloud-Only App vs. Evonix Hisaab Pro UAE',
+    comparisonRows: [
+      {
+        area: 'VAT Tax Invoices',
+        legacyMethod: 'Manually typing VAT amounts in Word/Excel or using basic non-TRN receipts',
+        evonixSystem: 'Automated AED tax invoices with TRN fields, 5% VAT breakdown, and linked credit notes',
+      },
+      {
+        area: 'Internet Outages',
+        legacyMethod: 'Cloud-only checkout tabs hang when Wi-Fi slows down during peak evening rush',
+        evonixSystem: 'Local Windows database keeps barcode billing and receipt printing running offline',
+      },
+      {
+        area: 'Accountant Handover',
+        legacyMethod: 'Sorting stacks of crumpled thermal receipts at quarter-end for VAT 201 prep',
+        evonixSystem: 'Exportable Excel/PDF sales, purchase, and VAT summary worksheets ready for review',
+      },
+      {
+        area: 'Stock Control',
+        legacyMethod: 'No visibility into real shelf count, dead stock, or cashier voids/discounts',
+        evonixSystem: 'Live barcode stock, low-stock alerts, cashier logs, and item margin reporting',
+      },
+    ],
+    externalLinks: [
+      {
+        label: 'Federal Tax Authority (FTA) — Official UAE Portal',
+        url: 'https://tax.gov.ae/',
+        authority: 'FTA UAE',
+        note: 'Always confirm current UAE VAT tax invoice formatting, VAT 201 filing rules, and e-invoicing (PINT AE) rollout timelines directly on the official FTA portal or with a registered UAE tax agent.',
+      },
+      {
+        label: 'Official UAE Government Portal (u.ae)',
+        url: 'https://u.ae/',
+        authority: 'UAE Government',
+        note: 'Official guidance on business licensing, trade, and taxation regulations across Dubai, Sharjah, Abu Dhabi, and the Northern Emirates.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Does Evonix Hisaab Pro support 5% UAE VAT tax invoices?',
+        a: 'Yes. You can configure your TRN, Tax Invoice header, customer TRN for B2B buyers, and 5% VAT (plus zero-rated or exempt flags) directly on 80mm thermal receipts and A4 PDF invoices. Please have your UAE tax advisor review your final tax setup against current FTA guidance.',
+      },
+      {
+        q: 'Is it officially certified by the FTA for future mandatory e-invoicing?',
+        a: 'We cannot claim blanket FTA certification on our own—requirements depend on your business revenue wave and approved Accredited Service Provider (ASP). Our database and invoice records are structured cleanly for export and integration readiness; please verify current e-invoicing obligations on tax.gov.ae or with a licensed UAE tax advisor.',
+      },
+      {
+        q: 'Can our shop keep selling if the internet drops?',
+        a: 'Yes. Evonix Hisaab Pro is offline-first on Windows, so barcode scanning, AED tax-invoice printing, and shift cash tracking continue uninterrupted even when Wi-Fi disconnects.',
+      },
+      {
+        q: 'How do we test the software and get UAE pricing?',
+        a: 'Click Get Free Demo or message us on WhatsApp. We will set up a 15-day demo around your shop items and TRN invoice layout and send a transparent AED/PKR quote based on single-counter vs. multi-branch needs (starting from PKR 15,000/yr equivalent for Starter Yearly or PKR 38,000 one-time equivalent for Business Lifetime base licenses).',
+      },
+    ],
+    quoteSubject: 'UAE VAT POS Software — Free Demo & Quote',
+    whatsappMessage:
+      'Hello Evonix Technologies, I want a free demo of your UAE VAT POS software (Evonix Hisaab Pro) for my shop in the UAE.',
+    relatedServiceLink: {
+      label: 'Explore UAE Software & ERP Solutions',
+      href: '/software-development-company-uae',
+      pageId: 'software-development-company-uae',
     },
   },
 ];

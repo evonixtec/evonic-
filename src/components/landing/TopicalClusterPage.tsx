@@ -20,6 +20,7 @@ import {
   TopicalClusterPageEntry,
 } from '../../data/topicalClusters';
 import { NavPageId } from '../../types';
+import { LeatherTanneryWorkflowModule } from '../leather/LeatherTanneryWorkflowModule';
 
 interface TopicalClusterPageProps {
   slug: string;
@@ -226,6 +227,178 @@ export const TopicalClusterPage: React.FC<TopicalClusterPageProps> = ({
           </div>
         </div>
       </section>
+
+      {/* 2B. Interactive Leather & Tannery ERP Workflow Module */}
+      {page.topicId === 'leather-erp-sialkot' && (
+        <LeatherTanneryWorkflowModule onOpenQuote={onOpenQuote} />
+      )}
+
+      {/* 2C. Helpful Pricing & Daily Workflow Section for /accounting-software-pakistan */}
+      {page.slug === 'accounting-software-pakistan' && (
+        <section className="bg-[#FAFAF9] border-b border-[#E5E7EB] py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto space-y-8 text-left">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-xs font-semibold text-[#C81E1E]">
+                  Transparent Pricing &amp; 15-Day Free Trial
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                  Simple PKR License Options — Try First Before Paying
+                </h2>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Test invoicing, stock updates, customer udhaar balances, and daily profit reports with your own sample items for 15 days. For setup questions, email{' '}
+                  <a
+                    href={`mailto:${COMPANY_INFO.contact.emails.support}`}
+                    className="font-semibold text-[#C81E1E] hover:underline"
+                  >
+                    {COMPANY_INFO.contact.emails.support}
+                  </a>
+                  .
+                </p>
+              </div>
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white text-xs sm:text-sm font-semibold transition-colors whitespace-nowrap"
+              >
+                <MessageSquare className="w-4 h-4 shrink-0" />
+                <span>WhatsApp for 15-Day Trial</span>
+              </a>
+            </div>
+
+            <div className="bg-white border border-[#E5E7EB] rounded-xl overflow-hidden">
+              <div className="overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-[#FAFAF9] border-b border-[#E5E7EB] text-xs font-semibold text-slate-700">
+                      <th className="py-3.5 px-5">Plan</th>
+                      <th className="py-3.5 px-5">Price Range (PKR)</th>
+                      <th className="py-3.5 px-5">Best For</th>
+                      <th className="py-3.5 px-5">Includes</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-[#E5E7EB] text-xs sm:text-sm">
+                    <tr>
+                      <td className="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">15-Day Free Trial</td>
+                      <td className="py-4 px-5 font-mono font-semibold text-[#15803D] whitespace-nowrap">Rs 0 (15 Days)</td>
+                      <td className="py-4 px-5 text-slate-600">Any shop testing workflow</td>
+                      <td className="py-4 px-5 text-slate-700">Invoice format, sample stock, khata ledger, daily reports</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">Starter Yearly</td>
+                      <td className="py-4 px-5 font-mono font-semibold text-slate-900 whitespace-nowrap">PKR 15,000 / year</td>
+                      <td className="py-4 px-5 text-slate-600">Single retail shop or office</td>
+                      <td className="py-4 px-5 text-slate-700">Invoicing, stock, customer balance, galla &amp; P&amp;L reports</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">Business Lifetime</td>
+                      <td className="py-4 px-5 font-mono font-semibold text-[#C81E1E] whitespace-nowrap">PKR 38,000 one-time</td>
+                      <td className="py-4 px-5 text-slate-600">Growing store / wholesaler</td>
+                      <td className="py-4 px-5 text-slate-700">Full offline license, barcode/thermal printing, Urdu khata, backups</td>
+                    </tr>
+                    <tr>
+                      <td className="py-4 px-5 font-semibold text-slate-900 whitespace-nowrap">Custom Multi-Branch / ERP</td>
+                      <td className="py-4 px-5 font-mono font-semibold text-slate-900 whitespace-nowrap">Up to PKR 1,500,000</td>
+                      <td className="py-4 px-5 text-slate-600">Chains, distributors &amp; factories</td>
+                      <td className="py-4 px-5 text-slate-700">Multi-branch sync, custom modules, export/factory workflows</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              {[
+                { step: '01', title: 'Morning Opening', desc: 'Enter opening cash balance (galla) and check low-stock alerts before opening.' },
+                { step: '02', title: 'Sales & Credit Bills', desc: 'Print cash or udhaar invoices in seconds; stock and customer balance update automatically.' },
+                { step: '03', title: 'Purchases & Recoveries', desc: 'Post supplier bills to add inventory and record partial customer recoveries cleanly.' },
+                { step: '04', title: 'Night Closing Report', desc: 'Match drawer cash, review today’s profit & expenses, and run a local USB backup.' },
+              ].map((item) => (
+                <div key={item.step} className="bg-white border border-[#E5E7EB] rounded-xl p-4 space-y-1.5">
+                  <span className="font-mono text-xs font-semibold text-[#C81E1E]">{item.step}</span>
+                  <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
+                  <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* 2D. Helpful 5% UAE VAT Tax Invoice Checklist for /uae-vat-pos-software */}
+      {page.slug === 'uae-vat-pos-software' && (
+        <section className="bg-[#FAFAF9] border-b border-[#E5E7EB] py-12 sm:py-14 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto space-y-8 text-left">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <div className="max-w-2xl space-y-2">
+                <p className="text-xs font-semibold text-[#C81E1E]">
+                  Practical 5% UAE VAT Checklist
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-semibold text-slate-900 tracking-tight">
+                  What Every UAE Shop Receipt &amp; Sales Report Needs
+                </h2>
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  Use this checklist before choosing a billing system for Dubai, Sharjah, or Abu Dhabi counters. Always confirm final VAT 201 and e-invoicing obligations on{' '}
+                  <a href="https://tax.gov.ae/" target="_blank" rel="noopener noreferrer" className="font-semibold text-slate-900 hover:text-[#C81E1E] underline underline-offset-2">
+                    tax.gov.ae
+                  </a>{' '}
+                  or with a licensed UAE tax advisor. Support:{' '}
+                  <a href={`mailto:${COMPANY_INFO.contact.emails.support}`} className="font-semibold text-[#C81E1E] hover:underline">
+                    {COMPANY_INFO.contact.emails.support}
+                  </a>
+                  .
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => onOpenQuote(page.quoteSubject)}
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Get Free Demo</span>
+                <ArrowRight className="w-4 h-4 shrink-0" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {[
+                {
+                  title: 'Tax Invoice Header & TRN',
+                  desc: 'Prints "Tax Invoice", your legal shop name, address, and 15-digit TRN clearly at the top of 80mm thermal or A4 PDF bills.',
+                },
+                {
+                  title: 'Unique Serial & Issue Date',
+                  desc: 'Sequential invoice numbers with exact timestamp and customer TRN field for B2B corporate buyers.',
+                },
+                {
+                  title: '5% VAT Breakdown in AED',
+                  desc: 'Line-by-line net price, taxable/zero-rated/exempt flag, 5% VAT amount, and gross total payable in AED.',
+                },
+                {
+                  title: 'Linked Credit Notes',
+                  desc: 'Refunds reference the original tax invoice number so stock returns and output VAT adjustments stay clean.',
+                },
+                {
+                  title: 'Live Stock & Reorder Control',
+                  desc: 'Barcode sales deduct stock immediately across sizes, colors, or units—no end-of-week manual stock guesses.',
+                },
+                {
+                  title: 'Shift Z-Report & VAT Worksheet',
+                  desc: 'Daily cash/card split plus exportable date-range summaries you can hand directly to your bookkeeper.',
+                },
+              ].map((item) => (
+                <div key={item.title} className="bg-white border border-[#E5E7EB] rounded-xl p-5 flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-[#C81E1E] shrink-0 mt-0.5" />
+                  <div className="space-y-1">
+                    <h3 className="text-sm font-semibold text-slate-900">{item.title}</h3>
+                    <p className="text-xs text-slate-600 leading-relaxed">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 3. Pillar Hub: Complete Cluster Map (Rendered prominently on Pillar Pages) */}
       {page.isPillar && childClusterPages.length > 0 && (

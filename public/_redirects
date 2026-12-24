@@ -49,6 +49,13 @@ https://store.evonixtec.com/blog/*                           /store-site/blog/:s
 /services/software-pos/computer-it-printers https://www.evonixtec.com/services/erp-pos-software/computer-it-printers 301!
 /services/web-development                  https://www.evonixtec.com/services/web-ecommerce-development    301!
 https://www.evonixtec.com/laptop-repairing-sialkot https://store.evonixtec.com/laptop-repairing-sialkot    301!
+https://www.evonixtec.com/ssd-storage              https://store.evonixtec.com/ssd-storage                 301!
+https://www.evonixtec.com/ram-upgrades             https://store.evonixtec.com/ram-upgrades                301!
+https://www.evonixtec.com/pos-terminals            https://store.evonixtec.com/pos-terminals               301!
+https://www.evonixtec.com/printers                 https://store.evonixtec.com/printers                    301!
+https://www.evonixtec.com/laptops                  https://store.evonixtec.com/laptops                     301!
+https://www.evonixtec.com/desktops                 https://store.evonixtec.com/desktops                    301!
+https://www.evonixtec.com/hardware-repair          https://store.evonixtec.com/hardware-repair             301!
 https://www.evonixtec.com/services/doorstep-support https://store.evonixtec.com/hardware-repair            301!
 
 # Etsy Trend Finder -> tools.evonixtec.com | Etsy Fee Calculator -> www.evonixtec.com/tools/etsy-fee-calculator
@@ -119,6 +126,9 @@ https://tools.evonixtec.com/                              https://www.evonixtec.
 /tools/micro-invoice-generator             https://www.evonixtec.com/tools/invoice-generator               301!
 /export-barcode-studio                     https://www.evonixtec.com/tools/barcode-label-studio            301!
 /cbm-calculator                            https://www.evonixtec.com/tools/export-cbm-calculator           301!
+/professional-freight-analyzer             https://www.evonixtec.com/tools/export-cbm-calculator           301!
+/professional-freight-analyzer/*           https://www.evonixtec.com/tools/export-cbm-calculator           301!
+/freight-analyzer                          https://www.evonixtec.com/tools/export-cbm-calculator           301!
 /ecommerce-calculator                      https://www.evonixtec.com/tools/ecommerce-margin-calculator     301!
 /developer-cost-calculator                 https://www.evonixtec.com/tools/developer-cost-calculator       301!
 /ai-visibility-checker                     https://www.evonixtec.com/tools/ai-visibility-checker           301!

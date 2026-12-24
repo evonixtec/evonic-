@@ -262,6 +262,8 @@ function buildSeoFooter(): string {
             <li><a href="/software-development-company-uae" class="text-white font-medium hover:text-red-300">Software Development UAE</a></li>
             <li><a href="/sialkot-industrial-export-erp" class="text-slate-200 hover:text-white">Sialkot Industrial Export ERP</a></li>
             <li><a href="/evonix-hisaab-pro" class="text-slate-200 hover:text-white">Evonix Hisaab Pro POS</a></li>
+            <li><a href="/accounting-software-pakistan" class="text-slate-200 hover:text-white">Accounting Software Pakistan</a></li>
+            <li><a href="/uae-vat-pos-software" class="text-slate-200 hover:text-white">UAE VAT POS Software</a></li>
             <li><a href="/leather-erp-sialkot" class="text-slate-200 hover:text-white">Leather ERP Sialkot</a></li>
             <li><a href="/software-house-in-sialkot" class="text-slate-200 hover:text-white">Software House in Sialkot</a></li>
             <li><a href="/portfolio" class="text-slate-200 hover:text-white">Portfolio</a></li>
@@ -280,6 +282,9 @@ function buildSeoFooter(): string {
             <li><a href="/tools/shopify-fee-calculator" class="text-slate-200 hover:text-white">Shopify Fee &amp; Profit Calculator</a></li>
             <li><a href="/tools/temu-seller-calculator" class="text-slate-200 hover:text-white">Temu Seller Fee Calculator</a></li>
             <li><a href="/tools/ebay-fee-calculator" class="text-slate-200 hover:text-white">eBay Fee &amp; Profit Calculator</a></li>
+            <li><a href="/tools/depop-fee-calculator" class="text-slate-200 hover:text-white">Depop Fee Calculator</a></li>
+            <li><a href="/tools/poshmark-fee-calculator" class="text-slate-200 hover:text-white">Poshmark Fee Calculator</a></li>
+            <li><a href="/tools/mercari-fee-calculator" class="text-slate-200 hover:text-white">Mercari Fee Calculator</a></li>
             <li><a href="/installation-guide" class="text-slate-200 hover:text-white">Evonix Hisaab Pro Installation &amp; Setup Guide</a></li>
             <li><a href="/tools/invoice-generator" class="text-slate-200 hover:text-white">Free Online Invoice Generator</a></li>
             <li><a href="/tools/export-cbm-calculator" class="text-slate-200 hover:text-white">Export CBM Calculator</a></li>
@@ -687,7 +692,10 @@ pages.push({
         <div class="flex flex-wrap gap-3">
           <a href="/services/web-ecommerce-development" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Web &amp; E-Commerce Development</a>
           <a href="/services/erp-pos-software" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">ERP &amp; Offline POS Software</a>
+          <a href="/accounting-software-pakistan" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Accounting Software in Pakistan</a>
+          <a href="/uae-vat-pos-software" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">UAE VAT POS Software</a>
           <a href="/sialkot-industrial-export-erp" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Sialkot Industrial Export ERP</a>
+          <a href="/leather-erp-sialkot" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-400 text-sm font-semibold">Leather ERP Sialkot</a>
         </div>
       </div>
 
@@ -1331,6 +1339,68 @@ TOPICAL_CLUSTER_PAGES.forEach((tc) => {
             )
             .join('')}
         </section>
+
+        ${
+          tc.slug === 'accounting-software-pakistan'
+            ? `
+        <section class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] space-y-5">
+          <div class="space-y-1.5">
+            <p class="text-xs font-semibold text-[#C81E1E]">Transparent Pricing &amp; 15-Day Free Trial</p>
+            <h2 class="text-2xl font-semibold text-slate-900">Simple PKR License Options &mdash; Try First Before Paying</h2>
+            <p class="text-sm text-slate-600">Test invoicing, stock, customer balance (udhaar/khata), and profit/loss reports for 15 days before buying. Support: <a href="mailto:${COMPANY_INFO.contact.emails.support}" class="font-semibold text-[#C81E1E] hover:underline">${COMPANY_INFO.contact.emails.support}</a></p>
+          </div>
+          <div class="overflow-x-auto bg-white border border-[#E5E7EB] rounded-lg">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="bg-[#FAFAF9] border-b border-[#E5E7EB] font-semibold text-slate-700">
+                  <th class="py-3 px-4">Plan</th>
+                  <th class="py-3 px-4">Price Range (PKR)</th>
+                  <th class="py-3 px-4">Best For</th>
+                  <th class="py-3 px-4">Includes</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#E5E7EB]">
+                <tr><td class="py-3 px-4 font-semibold text-slate-900">15-Day Free Trial</td><td class="py-3 px-4 font-mono text-[#15803D] font-semibold">Rs 0 (15 Days)</td><td class="py-3 px-4 text-slate-600">Any shop testing workflow</td><td class="py-3 px-4 text-slate-700">Invoice format, sample stock, khata ledger, daily reports</td></tr>
+                <tr><td class="py-3 px-4 font-semibold text-slate-900">Starter Yearly</td><td class="py-3 px-4 font-mono text-slate-900 font-semibold">PKR 15,000 / year</td><td class="py-3 px-4 text-slate-600">Single retail shop or office</td><td class="py-3 px-4 text-slate-700">Invoicing, stock, customer balance, galla &amp; P&amp;L reports</td></tr>
+                <tr><td class="py-3 px-4 font-semibold text-slate-900">Business Lifetime</td><td class="py-3 px-4 font-mono text-[#C81E1E] font-semibold">PKR 38,000 one-time</td><td class="py-3 px-4 text-slate-600">Growing store / wholesaler</td><td class="py-3 px-4 text-slate-700">Full offline license, barcode/thermal printing, Urdu khata, backups</td></tr>
+                <tr><td class="py-3 px-4 font-semibold text-slate-900">Custom Multi-Branch / ERP</td><td class="py-3 px-4 font-mono text-slate-900 font-semibold">Up to PKR 1,500,000</td><td class="py-3 px-4 text-slate-600">Chains, distributors &amp; factories</td><td class="py-3 px-4 text-slate-700">Multi-branch sync, custom modules, export/factory workflows</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="/contact" class="px-5 py-2.5 rounded-lg bg-[#C81E1E] text-white font-semibold text-xs sm:text-sm">Get Free Demo</a>
+            <a href="https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(tc.whatsappMessage)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-[#15803D] text-white font-semibold text-xs sm:text-sm">WhatsApp for 15-Day Trial</a>
+          </div>
+        </section>
+            `
+            : ''
+        }
+
+        ${
+          tc.slug === 'uae-vat-pos-software'
+            ? `
+        <section class="p-6 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] space-y-5">
+          <div class="space-y-1.5">
+            <p class="text-xs font-semibold text-[#C81E1E]">Practical 5% UAE VAT Checklist</p>
+            <h2 class="text-2xl font-semibold text-slate-900">What Every UAE Shop Receipt &amp; Sales Report Needs</h2>
+            <p class="text-sm text-slate-600">Confirm final VAT 201 and e-invoicing obligations on <a href="https://tax.gov.ae/" target="_blank" rel="noopener noreferrer" class="underline font-semibold text-slate-900">tax.gov.ae</a> or with a licensed UAE tax advisor. Support: <a href="mailto:${COMPANY_INFO.contact.emails.support}" class="font-semibold text-[#C81E1E] hover:underline">${COMPANY_INFO.contact.emails.support}</a></p>
+          </div>
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm text-slate-700">
+            <li class="p-4 rounded-lg bg-white border border-[#E5E7EB]"><strong>Tax Invoice Header &amp; TRN:</strong> Prints legal shop name, address, and 15-digit TRN on 80mm thermal or A4 PDF invoices.</li>
+            <li class="p-4 rounded-lg bg-white border border-[#E5E7EB]"><strong>Unique Serial &amp; Issue Date:</strong> Sequential numbers, timestamp, and customer TRN field for B2B buyers.</li>
+            <li class="p-4 rounded-lg bg-white border border-[#E5E7EB]"><strong>5% VAT Breakdown in AED:</strong> Line-item net price, taxable/zero-rated/exempt flag, 5% VAT amount, and gross total.</li>
+            <li class="p-4 rounded-lg bg-white border border-[#E5E7EB]"><strong>Linked Credit Notes:</strong> Refunds reference the original tax invoice so stock and VAT adjustments stay accurate.</li>
+            <li class="p-4 rounded-lg bg-white border border-[#E5E7EB]"><strong>Live Stock &amp; Reorder Control:</strong> Barcode sales deduct inventory instantly across sizes, colors, and multi-unit packs.</li>
+            <li class="p-4 rounded-lg bg-white border border-[#E5E7EB]"><strong>Shift Z-Report &amp; VAT Worksheet:</strong> Daily cash/card split and exportable summaries for your bookkeeper.</li>
+          </ul>
+          <div class="flex flex-wrap gap-3">
+            <a href="/contact" class="px-5 py-2.5 rounded-lg bg-[#C81E1E] text-white font-semibold text-xs sm:text-sm">Get Free Demo</a>
+            <a href="https://wa.me/${COMPANY_INFO.contact.whatsapp}?text=${encodeURIComponent(tc.whatsappMessage)}" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-lg bg-[#15803D] text-white font-semibold text-xs sm:text-sm">WhatsApp UAE Demo</a>
+          </div>
+        </section>
+            `
+            : ''
+        }
 
         ${
           tc.isPillar && childClusters.length > 0
@@ -2005,6 +2075,10 @@ Object.values(toolsRegistry).forEach((tool) => {
     ? 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools'
     : isEtsyFee
     ? 'Etsy Fee & Profit Calculator (USD, GBP, EUR) | Evonix Technologies'
+    : tool.slug === 'depop-fee-calculator' ||
+      tool.slug === 'poshmark-fee-calculator' ||
+      tool.slug === 'mercari-fee-calculator'
+    ? tool.metaTitle
     : tool.slug === 'invoice-generator'
     ? 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Technologies'
     : formatConciseTitle(tool.metaTitle || tool.name);
@@ -3160,6 +3234,24 @@ citySlugs.forEach((city) => {
             <h2 class="text-xl font-bold text-white">${escapeHtml(cluster.headline)}</h2>
             <p class="text-base text-slate-200 leading-relaxed">${escapeHtml(cluster.heroPitch)}</p>
             <p class="text-sm text-slate-400 leading-relaxed">${escapeHtml(cluster.industrialBenefit)}</p>
+            <p class="text-xs text-slate-400 pt-2">
+              Serving ${escapeHtml(cityData.name)} (Postal Code ${escapeHtml(cityData.postalCode)}, ${escapeHtml(cityData.distanceFromHQLab)} from our Sialkot engineering hub) &middot;
+              <a href="/locations/${city}" class="text-teal-400 hover:underline font-semibold">All ${escapeHtml(cityData.name)} IT Services &rarr;</a>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-white">Key ${escapeHtml(cityData.name)} Commercial Zones Covered</h3>
+              <ul class="space-y-1 text-slate-300">
+                ${cityData.keyCommercialHubs.map((hub) => `<li>&bull; ${escapeHtml(hub)}</li>`).join('')}
+              </ul>
+            </div>
+            <div class="p-5 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
+              <h3 class="text-sm font-bold text-white">Local ${escapeHtml(cityData.name)} Deployment Context</h3>
+              <p class="text-slate-300 leading-relaxed">${escapeHtml(cityData.infraChallenge)}</p>
+              <p class="text-teal-300 leading-relaxed">${escapeHtml(cityData.localSolutionNote)}</p>
+            </div>
           </div>
 
           <div class="space-y-4">
@@ -3528,6 +3620,8 @@ const aliasRedirects = [
   { route: 'guide', redirectTo: 'guides', canonical: `${DOMAIN}/guides`, title: 'Technical Guides | Evonix Technologies' },
   { route: 'invoice-generator', redirectTo: 'tools/invoice-generator', canonical: `${DOMAIN}/tools/invoice-generator`, title: 'Invoice Generator | Evonix Technologies' },
   { route: 'margin-calculator', redirectTo: 'tools/ecommerce-margin-calculator', canonical: `${DOMAIN}/tools/ecommerce-margin-calculator`, title: 'Margin Calculator | Evonix Technologies' },
+  { route: 'professional-freight-analyzer', redirectTo: 'tools/export-cbm-calculator', canonical: `${DOMAIN}/tools/export-cbm-calculator`, title: 'Export CBM & Freight Calculator | Evonix Technologies' },
+  { route: 'freight-analyzer', redirectTo: 'tools/export-cbm-calculator', canonical: `${DOMAIN}/tools/export-cbm-calculator`, title: 'Export CBM & Freight Calculator | Evonix Technologies' },
   { route: 'pos-software-in-sialkot', redirectTo: 'blog/pos-software-in-sialkot', canonical: `${DOMAIN}/blog/pos-software-in-sialkot`, title: 'POS Software in Sialkot Guide | Evonix Technologies' },
   { route: 'locations/paris-road', redirectTo: 'locations/sialkot/pos-hardware', canonical: `${DOMAIN}/locations/sialkot/pos-hardware`, title: 'Paris Road IT Support | Evonix Technologies' },
   { route: 'locations/khadim-ali-road', redirectTo: 'locations/sialkot/pos-hardware', canonical: `${DOMAIN}/locations/sialkot/pos-hardware`, title: 'Khadim Ali Road IT Support | Evonix Technologies' },
@@ -4356,6 +4450,14 @@ function generateStaticPages() {
                 <h3 class="text-base font-bold text-slate-900">Evonix Hisaab Pro Desktop POS</h3>
                 <p class="text-xs text-slate-600">Brand overview, Windows offline SQL synchronization, and multi-branch retail &amp; pharmacy modules.</p>
               </a>
+              <a href="/accounting-software-pakistan" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">Accounting Software in Pakistan</h3>
+                <p class="text-xs text-slate-600">Invoicing, stock tracking, customer balance (udhaar/khata), reports, 15-day free trial, and PKR pricing.</p>
+              </a>
+              <a href="/uae-vat-pos-software" class="p-5 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] block space-y-1.5">
+                <h3 class="text-base font-bold text-slate-900">UAE VAT POS Software</h3>
+                <p class="text-xs text-slate-600">5% UAE VAT tax invoices, live stock, shift Z-reports, offline checkout, and live demo for Dubai &amp; Sharjah shops.</p>
+              </a>
             </div>
           </section>
 
@@ -4549,6 +4651,21 @@ function generateStaticPages() {
         has: [{ type: 'host', value: 'tools.evonixtec.com' }],
         destination: '/etsy-trend-finder/index.html',
       },
+      {
+        source: '/depop-fee-calculator',
+        has: [{ type: 'host', value: 'tools.evonixtec.com' }],
+        destination: '/tools/depop-fee-calculator/index.html',
+      },
+      {
+        source: '/poshmark-fee-calculator',
+        has: [{ type: 'host', value: 'tools.evonixtec.com' }],
+        destination: '/tools/poshmark-fee-calculator/index.html',
+      },
+      {
+        source: '/mercari-fee-calculator',
+        has: [{ type: 'host', value: 'tools.evonixtec.com' }],
+        destination: '/tools/mercari-fee-calculator/index.html',
+      },
     ];
 
     const storeHostRewrites = [
@@ -4581,10 +4698,10 @@ function generateStaticPages() {
       destination: '/www-home.html',
     };
 
-    // Exclude /api/*, removed /ai-tools-name-for-travel-itinerary, and unmatched /product/* or /blog/* slugs so invalid dynamic slugs return true HTTP 404 via 404.html
+    // Exclude /api/*, removed travel-spam routes, and unmatched /product/* or /blog/* slugs so they return true HTTP 404 via 404.html
     const spaFallbackRewrite = {
       source:
-        '/((?!api(?:/|$)|ai-tools-name-for-travel-itinerary(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-tools\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
+        '/((?!api(?:/|$)|ai-tools-name-for-travel-itinerary(?:/|$)|ai-travel-tools(?:/|$)|ai-tools-for-travel-itinerary(?:/|$)|travel-itinerary-ai(?:/|$)|product/|blog/|assets/|images/|favicon|logo-|apple-touch-icon|manifest\\.json|sitemap|robots\\.txt|robots-store\\.txt|robots-tools\\.txt|robots-www\\.txt|llms|og-image\\.jpg|404\\.html|www-home\\.html|google[a-z0-9]+\\.html|BingSiteAuth\\.xml|pinterest-[a-z0-9_]+\\.html).*)',
       destination: '/www-home.html',
     };
 

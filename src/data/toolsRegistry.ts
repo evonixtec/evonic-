@@ -1378,6 +1378,288 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       },
     ],
   },
+
+  // 29. DEPOP FEE CALCULATOR
+  'depop-fee-calculator': {
+    slug: 'depop-fee-calculator',
+    name: 'Depop Fee Calculator',
+    h1: 'Depop Fee Calculator — Seller Profit & Processing Fees',
+    metaTitle: 'Depop Fee Calculator | Seller Profit Calculator',
+    ogTitle: 'Depop Fee Calculator | Seller Profit Calculator',
+    metaDescription:
+      'Free Depop fee calculator for US & UK sellers. Calculate 0% selling fee, payment processing (US 3.3% + $0.45, UK 2.9% + £0.30), optional 12% Boosted fee, shipping, and real net profit.',
+    category: 'Finance & Tax',
+    targetAudience: 'US and UK Depop clothing, vintage, and streetwear sellers.',
+    hardwareCta: {
+      headline: 'Print Depop Shipping Labels Fast',
+      subtext: 'Use direct 4x6 thermal label printers for Depop prepaid labels with zero ink cartridge cost.',
+      buttonText: 'View Shipping Printers',
+      targetUrl: 'https://store.evonixtec.com',
+    },
+    howItWorks: {
+      title: 'Official Depop Fee Schedule & Profit Formula',
+      explanation:
+        'Depop eliminated its standard 10% selling commission in the United States and United Kingdom (0% standard selling fee). However, every transaction still incurs Depop Payments processing fees charged on the total buyer charge (item sale price + shipping + any applicable US sales tax). Optional Boosted Listings add a 12% advertising fee in the US and UK (8% in Australia).',
+      formula:
+        'Net Profit = Item Sale Price - 0% Selling Fee - Payment Processing (US: 3.3% + $0.45 | UK: 2.9% + £0.30 on Item + Ship + Tax) - Optional 12% Boosted Fee - Seller-Paid Shipping - Item Cost.',
+      rates: [
+        'US Selling Fee: 0% (no standard commission).',
+        'UK Selling Fee: 0% (no standard commission).',
+        'US Payment Processing: 3.3% + $0.45 on total transaction (item + shipping + tax).',
+        'UK Payment Processing: 2.9% + £0.30 on total transaction (item + shipping).',
+        'Optional Boosted Listing Fee: 12% (US & UK) / 8% (Australia). Charged on item price with Depop Shipping, or item + shipping when self-shipping.',
+      ],
+    },
+    howToSteps: [
+      'Choose your marketplace region: United States ($ USD) or United Kingdom (£ GBP).',
+      'Enter your item sale price, shipping cost, and item cost (COGS).',
+      'Select whether the buyer pays shipping or you offer free shipping out of pocket.',
+      'Optionally add US sales tax or toggle the 12% Boosted Listing fee to see true net profit and break-even price.',
+    ],
+    editorialSections: {
+      introHeading: 'Depop Seller Fees Explained (US & UK Official Rates)',
+      introParagraphs: [
+        'Keywords: depop fee calculator, depop seller fees, depop profit calculator. Many older guides still show a 10% Depop selling fee—that is outdated for the US and UK. According to the official Depop Help Centre, standard selling fees are 0% in both the US and UK. You keep the full listing price minus payment processing and any optional Boosted Listing ad fee.',
+        'Worked Example (US $45 item + $7.50 buyer-paid shipping, $14.00 item cost, no boost): Total buyer charge before tax = $52.50. Depop selling fee = $0.00. Payment processing (3.3% + $0.45 on $52.50) = $2.18. Net payout (before item cost) = $42.82. After $14.00 item cost, your net profit is $28.82 (64.0% margin on item price).',
+      ],
+      tableTitle: 'Official Depop Fee Comparison (US vs. UK)',
+      tableHeaders: ['Region', 'Standard Selling Fee', 'Payment Processing Fee', 'Optional Boosted Fee'],
+      tableRows: [
+        ['United States (USD)', '0%', '3.3% + $0.45 (item + ship + tax)', '12% (within 28-day click window)'],
+        ['United Kingdom (GBP)', '0%', '2.9% + £0.30 (item + ship)', '12% (within 28-day click window)'],
+        ['Australia (Reference)', 'Check official policy', 'Regional processing applies', '8% Boosted Listing fee'],
+      ],
+      scheduleHeading: 'How Shipping & Boosted Fees Change Your Payout',
+      scheduleParagraphs: [
+        'Because payment processing applies to the entire checkout amount (not just the item price), shipping costs slightly increase the processing fee even when the buyer pays for the label.',
+      ],
+      scheduleBulletPoints: [
+        {
+          title: 'Use Prepaid Depop Shipping When Boosting',
+          desc: 'With Depop Shipping, the 12% Boosted Listing fee applies only to the item price. When arranging your own shipping, the 12% applies to item price plus shipping.',
+        },
+        {
+          title: 'Account for Free Shipping Carefully',
+          desc: 'If you offer free shipping, remember to subtract the real postage label cost from your item price before calculating profit.',
+        },
+        {
+          title: 'Weekly Fee Monitoring',
+          desc: 'Marketplace policies change periodically. We monitor official Depop help pages weekly—always double-check live rates before high-volume drops.',
+        },
+      ],
+      strategiesHeading: 'Tips to Maximize Profit on Depop',
+      strategies: [
+        {
+          title: 'Factor Processing Fees Into Low-Priced Items',
+          desc: 'The fixed $0.45 (US) or £0.30 (UK) charge takes a bigger percentage on $8–$12 items—consider bundling cheaper pieces.',
+        },
+        {
+          title: 'Price Boosted Items for the 12% Ad Fee',
+          desc: 'Only boost items where your margin comfortably absorbs 12% plus payment processing without eroding your sourcing cost.',
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: 'Does Depop charge a selling fee?',
+        a: 'No. In the United States and United Kingdom, Depop charges a 0% standard selling fee on items sold. Sellers only pay the standard payment processing fee (and an optional Boosted Listing fee if they choose to promote a listing).',
+      },
+      {
+        q: 'How much does Depop take from a sale?',
+        a: 'For standard (non-boosted) sales, Depop takes payment processing on the total transaction amount (item + shipping + applicable tax): 3.3% + $0.45 in the US, or 2.9% + £0.30 in the UK. If the item sells through a Boosted Listing, an extra 12% fee applies in the US and UK (8% in Australia).',
+      },
+      {
+        q: 'Who pays shipping on Depop?',
+        a: 'By default, the buyer pays shipping at checkout (either via a prepaid Depop shipping label or a shipping price you set). Sellers can alternatively offer free shipping, in which case the seller pays the shipping label out of pocket.',
+      },
+    ],
+  },
+
+  // 30. POSHMARK FEE CALCULATOR
+  'poshmark-fee-calculator': {
+    slug: 'poshmark-fee-calculator',
+    name: 'Poshmark Fee Calculator',
+    h1: 'Poshmark Fee Calculator — Commission & Seller Earnings',
+    metaTitle: 'Poshmark Fee Calculator | Seller Profit Calculator',
+    ogTitle: 'Poshmark Fee Calculator | Seller Profit Calculator',
+    metaDescription:
+      'Free Poshmark fee calculator for US sellers. Calculate the $2.95 flat fee under $15, 20% commission on $15+, shipping discounts, overweight label upgrades, and net earnings.',
+    category: 'Finance & Tax',
+    targetAudience: 'US Poshmark closet sellers, boutiques, and resellers.',
+    hardwareCta: {
+      headline: 'Print USPS Ground Advantage Labels Easily',
+      subtext: 'Fast 4x6 direct thermal printers work seamlessly with Poshmark shipping labels and plain poly mailers.',
+      buttonText: 'View Shipping Printers',
+      targetUrl: 'https://store.evonixtec.com',
+    },
+    howItWorks: {
+      title: 'Official Poshmark US Fee Schedule & Earnings Formula',
+      explanation:
+        'Poshmark keeps its US commission simple with no separate payment processing charge: sales under $15 pay a flat $2.95 fee, while sales of $15 or more pay a 20% commission (so you keep 80%). Standard buyer-paid shipping is a flat $6.49 via USPS Ground Advantage for packages up to 5 lbs. Note: USPS Priority Mail branded boxes may not be used with Ground Advantage labels.',
+      formula:
+        'Your Earnings = Sale Price - ($2.95 if Sale < $15, else 20% × Sale Price) - Optional Shipping Discount - Optional Overweight Label Upgrade. Net Profit = Your Earnings - Item Cost.',
+      rates: [
+        'Sales Under $15: Flat $2.95 commission (no separate processing fee).',
+        'Sales $15 or More: 20% commission (seller keeps 80%).',
+        'Standard Shipping (US): $6.49 flat rate USPS Ground Advantage (up to 5 lbs), paid by buyer.',
+        'Overweight Upgrades (Seller Paid): +$5.00 for 5.01–10 lbs | +$10.00 for 10.01–15 lbs.',
+        'Payout Release: Immediate when buyer accepts, or automatically after 3 full days (72 hours) post-delivery.',
+      ],
+    },
+    howToSteps: [
+      'Enter your final Poshmark sale price ($) and your sourcing/item cost ($).',
+      'Optionally select any shipping discount offered to likers (e.g., $1.50 off or free $6.49 shipping).',
+      'If your parcel exceeds 5 lbs, select the overweight USPS Ground Advantage label upgrade.',
+      'Review your Poshmark commission, seller earnings, net profit, margin %, and break-even price instantly.',
+    ],
+    editorialSections: {
+      introHeading: 'Poshmark Seller Fees Explained (Official US Rates)',
+      introParagraphs: [
+        'Keywords: poshmark fee calculator, poshmark seller fees, poshmark profit calculator. After a brief test change in late 2024, Poshmark permanently returned to its classic US fee model: a flat $2.95 fee for sales under $15 and a straight 20% commission for sales of $15 or more. There is no separate credit card processing fee stacked on top.',
+        'Worked Example ($40 dress sold at full shipping, $14.00 item cost): Poshmark takes 20% ($8.00). Your earnings = $32.00. After $14.00 item cost, your net profit is $18.00 (45.0% margin). On a $12 top (under $15), Poshmark takes a flat $2.95 fee, leaving $9.05 in seller earnings.',
+      ],
+      tableTitle: 'Official Poshmark US Fee Thresholds',
+      tableHeaders: ['Sale Price Tier', 'Poshmark Commission', 'Payment Processing', 'Seller Keeps (Before COGS)'],
+      tableRows: [
+        ['Under $15.00', '$2.95 flat fee', 'Included ($0 extra)', 'Sale Price - $2.95'],
+        ['$15.00 or more', '20% of sale price', 'Included ($0 extra)', '80% of Sale Price'],
+        ['Shipping (0–5 lbs)', 'Buyer pays $6.49 flat', 'USPS Ground Advantage', '$0 deducted unless discounted'],
+      ],
+      scheduleHeading: 'Shipping Discounts, Packaging & Payout Timing',
+      scheduleParagraphs: [
+        'Standard buyer-paid shipping does not reduce your earnings—only discounts you choose to offer or overweight label upgrades above 5 lbs come out of your payout.',
+      ],
+      scheduleBulletPoints: [
+        {
+          title: 'The $14.75 vs. $15.00 Cliff',
+          desc: 'A $14.75 sale nets $11.80 ($2.95 fee), whereas a $15.00 sale nets $12.00 ($3.00 fee)—so check exact offers near $15 carefully.',
+        },
+        {
+          title: 'Ground Advantage Packaging Rule',
+          desc: 'Since Poshmark US lowered standard shipping to $6.49 using USPS Ground Advantage, use plain boxes or poly mailers instead of Priority Mail branded packaging.',
+        },
+      ],
+      strategiesHeading: 'Tips to Protect Your Poshmark Margin',
+      strategies: [
+        {
+          title: 'Account for Offer-to-Likers Shipping Discounts',
+          desc: 'Offering a $1.50 or full $6.49 shipping discount directly deducts from your net earnings—enter it above before accepting low offers.',
+        },
+        {
+          title: 'Bundle Lightweight Items Under 5 lbs',
+          desc: 'Buyers pay one $6.49 shipping label for bundles up to 5 lbs, making multi-item bundles easier to close without extra seller discounts.',
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: 'How much does Poshmark take?',
+        a: 'For US sales of $15 or more, Poshmark takes a flat 20% commission and you keep 80% (payment processing is included). For sales under $15, Poshmark charges a flat $2.95 fee.',
+      },
+      {
+        q: 'What is the Poshmark fee under $15?',
+        a: 'Any sale under $15.00 on Poshmark US incurs a flat $2.95 selling fee. For example, on a $10 sale you keep $7.05 before item cost, and on a $12 sale you keep $9.05.',
+      },
+      {
+        q: 'When do I get paid on Poshmark?',
+        a: 'Once the carrier marks the package delivered, the buyer has 3 full days (72 hours) to inspect and accept the order. Your earnings release immediately if the buyer accepts early, or automatically on the 4th day if no issue is reported. After release, you can withdraw via direct deposit, Instant Transfer, PayPal, or Venmo.',
+      },
+    ],
+  },
+
+  // 31. MERCARI FEE CALCULATOR
+  'mercari-fee-calculator': {
+    slug: 'mercari-fee-calculator',
+    name: 'Mercari Fee Calculator',
+    h1: 'Mercari Fee Calculator — 10% Seller Fee & Profit',
+    metaTitle: 'Mercari Fee Calculator | Seller Profit Calculator',
+    ogTitle: 'Mercari Fee Calculator | Seller Profit Calculator',
+    metaDescription:
+      'Free Mercari fee calculator updated for Mercari’s official Jan 6, 2025 US fee structure: 10% flat seller fee on item + buyer-paid shipping, $0 seller processing fee, 3.6% buyer fee reference, and net profit.',
+    category: 'Finance & Tax',
+    targetAudience: 'US Mercari resellers, electronics sellers, and side-hustlers.',
+    hardwareCta: {
+      headline: 'Speed Up Mercari Dispatch With Thermal Labels',
+      subtext: 'Print crisp 4x6 Mercari prepaid shipping labels directly from your desktop or phone with zero ink.',
+      buttonText: 'View Shipping Printers',
+      targetUrl: 'https://store.evonixtec.com',
+    },
+    howItWorks: {
+      title: 'Official Mercari US Fee Schedule (Effective Jan 6, 2025)',
+      explanation:
+        'Under Mercari’s current official fee structure (effective January 6, 2025 and active in 2026), sellers pay a flat 10% selling fee calculated on the completed item price plus any buyer-paid shipping. Listing is free, and there is no separate payment processing fee charged to sellers. Buyers separately pay a 3.6% Buyer Protection fee on item price plus buyer-paid shipping.',
+      formula:
+        'Selling Fee = 10% × (Item Sale Price + Buyer-Paid Shipping). Net Profit = Item Sale Price - Selling Fee - Optional Instant Pay ($3) - Seller-Paid Free Shipping - Item Cost.',
+      rates: [
+        'Listing Fee: $0.00 (free to list).',
+        'Seller Selling Fee: 10% of completed item price + buyer-paid shipping.',
+        'Seller Payment Processing Fee: $0.00 (no separate processing fee for sellers).',
+        'Buyer Protection Fee (Paid by Buyer, not Seller): 3.6% of item price + buyer-paid shipping.',
+        'Payout Fees: Standard ACH direct deposit is FREE (1/day) | Instant Pay is $3.00 per withdrawal.',
+      ],
+    },
+    howToSteps: [
+      'Enter your item sale price ($), shipping cost ($), and item cost / COGS ($).',
+      'Toggle whether the buyer pays shipping or you offer free shipping (this changes the 10% fee base).',
+      'Optionally toggle Instant Pay ($3.00) if you do not use free standard ACH direct deposit.',
+      'Review Mercari’s 10% selling fee, buyer’s 3.6% protection reference, net payout, profit, and break-even price.',
+    ],
+    editorialSections: {
+      introHeading: 'Mercari Seller Fees Explained (Updated Official Policy)',
+      introParagraphs: [
+        'Keywords: mercari fee calculator, mercari seller fees, mercari profit calculator. Mercari updated its US fee structure on January 6, 2025 to simplify pricing: sellers now pay a flat 10% selling fee on the item price plus buyer-paid shipping, with no separate payment processing fee. Buyers pay a 3.6% Buyer Protection fee at checkout.',
+        'Worked Example ($45 item + $7.50 buyer-paid shipping, $14.00 item cost, free ACH payout): Fee base = $52.50. Mercari 10% selling fee = $5.25. Separate seller processing fee = $0.00. Seller payout (before COGS) = $39.75. After $14.00 item cost, your net profit is $25.75 (57.2% margin on item price). Separately, the buyer sees a ~$1.89 (3.6%) Buyer Protection fee.',
+      ],
+      tableTitle: 'Official Mercari Fee Breakdown (Seller vs. Buyer)',
+      tableHeaders: ['Fee Type', 'Who Pays', 'Official Rate', 'Applied To'],
+      tableRows: [
+        ['Selling Fee', 'Seller', '10% flat', 'Item price + buyer-paid shipping'],
+        ['Payment Processing', 'Seller / Buyer', '$0 separate fee', 'Removed as a separate line item'],
+        ['Buyer Protection Fee', 'Buyer', '3.6% flat', 'Item price + buyer-paid shipping'],
+        ['Direct Deposit (ACH)', 'Seller', '$0 (1 free/day)', 'Standard bank transfer'],
+        ['Instant Pay', 'Seller (optional)', '$3.00 per transfer', 'Optional fast payout'],
+      ],
+      scheduleHeading: 'How Free Shipping Affects Mercari’s 10% Fee',
+      scheduleParagraphs: [
+        'When the buyer pays shipping, Mercari includes that buyer-paid shipping in the 10% fee calculation. When you offer free shipping, the 10% applies strictly to your item price—but you still cover the actual shipping label cost out of pocket.',
+      ],
+      scheduleBulletPoints: [
+        {
+          title: 'Free Standard ACH vs. $3 Instant Pay',
+          desc: 'Use the free daily ACH direct deposit whenever possible—$3.00 Instant Pay eats 10% of a $30 order’s revenue.',
+        },
+        {
+          title: 'Legacy Pre-2025 Listings',
+          desc: 'Unedited listings created before January 6, 2025 may carry legacy fee terms until edited or updated—confirm directly inside Mercari Seller Hub.',
+        },
+      ],
+      strategiesHeading: 'Tips to Keep More Profit on Mercari',
+      strategies: [
+        {
+          title: 'Compare Buyer-Paid vs. Free Shipping Before Listing',
+          desc: 'Toggle both options above to see which yields higher net profit after Mercari’s 10% fee and real shipping label cost.',
+        },
+        {
+          title: 'Remember the Buyer’s 3.6% Fee When Pricing',
+          desc: 'Because buyers also pay 3.6% Buyer Protection on top of item + shipping, keeping prices competitive helps listings convert faster.',
+        },
+      ],
+    },
+    faqs: [
+      {
+        q: 'Does Mercari charge sellers a fee?',
+        a: 'Yes. Under Mercari’s official US fee structure (effective January 6, 2025), sellers pay a flat 10% selling fee. Listing an item is free, and there is no separate payment processing fee charged to sellers.',
+      },
+      {
+        q: 'How much does Mercari take?',
+        a: 'Mercari takes 10% of the completed item price plus any buyer-paid shipping. Standard ACH bank deposits are free (once per day), while optional Instant Pay withdrawals cost $3.00. Buyers separately pay a 3.6% Buyer Protection fee.',
+      },
+      {
+        q: 'Who pays shipping on Mercari?',
+        a: 'You choose per listing: either the buyer pays shipping (in which case Mercari’s 10% selling fee applies to item price plus buyer-paid shipping), or you offer free shipping (10% applies only to item price, and you pay the shipping label cost).',
+      },
+    ],
+  },
 };
 
 // Aliases mapping older short paths to canonical toolsRegistry keys
@@ -1450,6 +1732,15 @@ export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'fbr-pos-checker': 'fbr-tier1-pos-checker',
   'fbr-tier1-checker': 'fbr-tier1-pos-checker',
   'fbr-tier1': 'fbr-tier1-pos-checker',
+  'depop-calculator': 'depop-fee-calculator',
+  'depop-fee': 'depop-fee-calculator',
+  depop: 'depop-fee-calculator',
+  'poshmark-calculator': 'poshmark-fee-calculator',
+  'poshmark-fee': 'poshmark-fee-calculator',
+  poshmark: 'poshmark-fee-calculator',
+  'mercari-calculator': 'mercari-fee-calculator',
+  'mercari-fee': 'mercari-fee-calculator',
+  mercari: 'mercari-fee-calculator',
 };
 
 export function resolveToolSlug(slugOrAlias: string): ToolMetadata | undefined {

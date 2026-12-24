@@ -92,8 +92,23 @@ const HARDWARE_AND_ERP_LINKS: {
   detail: string;
   href: string;
   pageId?: NavPageId;
+  subTarget?: string;
   external?: boolean;
 }[] = [
+  {
+    label: 'Accounting Software in Pakistan',
+    detail: '/accounting-software-pakistan · Invoice, Stock, Khata & 15-Day Trial',
+    href: '/accounting-software-pakistan',
+    pageId: 'topical-cluster',
+    subTarget: 'accounting-software-pakistan',
+  },
+  {
+    label: 'UAE VAT POS Software',
+    detail: '/uae-vat-pos-software · 5% Tax Invoices, Stock & Sales Reports',
+    href: '/uae-vat-pos-software',
+    pageId: 'topical-cluster',
+    subTarget: 'uae-vat-pos-software',
+  },
   {
     label: 'Leather Manufacturing & Tannery ERP',
     detail: '/leather-erp-sialkot · Hide Grading, Yield & Contractor Tracking',
@@ -258,7 +273,7 @@ export const HomeToolsStoreSection: React.FC<HomeToolsStoreSectionProps> = ({
                       item.pageId
                         ? (e) => {
                             e.preventDefault();
-                            onNavigatePage(item.pageId!);
+                            onNavigatePage(item.pageId!, item.subTarget);
                           }
                         : undefined
                     }

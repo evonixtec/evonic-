@@ -1,0 +1,17 @@
+{
+  "lastCheckedAt": "2026-12-23T16:15:00.000Z",
+  "schedule": "Weekly (Every Monday 06:00 UTC via GitHub Actions)",
+  "note": "Baseline seeded from official help-center verification. Automated weekly checks detect HTML/fee-token drift and open a review alert before changing live calculator math.",
+  "marketplaces": {
+    "depop": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "poshmark": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "mercari": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "etsy": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "ebay": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "amazon-fba": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "tiktok-shop": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "shopify": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "stripe": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "temu": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] }
+  }
+}

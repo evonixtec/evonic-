@@ -22,7 +22,10 @@ import {
   ShoppingCart,
   TrendingUp,
   Mail,
+  ExternalLink,
+  RefreshCw,
 } from 'lucide-react';
+import { ALL_MONITORED_MARKETPLACES } from '../data/marketplaceFees';
 import { NavPageId } from '../types';
 import { incrementToolUsage } from '../lib/toolUsageTracker';
 import { PAGE_TO_TOOL_SLUG } from '../App';
@@ -372,6 +375,66 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   },
 
   {
+    id: 'depop-fee-calculator',
+    navTarget: 'depop-fee-calculator',
+    name: 'Depop Fee Calculator',
+    shortName: 'Depop Fee Calc',
+    category: 'ecommerce-growth',
+    categoryLabel: 'E-Commerce & Export',
+    regionFocus: 'Global',
+    description: 'Calculate Depop 0% selling fee (US & UK), payment processing (US 3.3% + $0.45, UK 2.9% + £0.30), optional 12% Boosted Listing fee, shipping, and net profit.',
+    highlights: [
+      '0% standard selling fee in US & UK (verified official schedule)',
+      'US 3.3% + $0.45 & UK 2.9% + £0.30 processing on item + shipping',
+      'Buyer-paid vs. free shipping toggle & optional 12% Boosted toggle',
+      'Instant net profit, margin %, and break-even sale price',
+    ],
+    techSpec: 'Depop US/UK Official Rates · Weekly Fee Monitor · Net Margin',
+    icon: <Calculator className="w-6 h-6 text-red-600" />,
+    accentColor: 'border-red-200 hover:border-red-400 group-hover:bg-red-50/50',
+  },
+
+  {
+    id: 'poshmark-fee-calculator',
+    navTarget: 'poshmark-fee-calculator',
+    name: 'Poshmark Fee Calculator',
+    shortName: 'Poshmark Fee Calc',
+    category: 'ecommerce-growth',
+    categoryLabel: 'E-Commerce & Export',
+    regionFocus: 'USA',
+    description: 'Calculate Poshmark US commission ($2.95 flat under $15, 20% at $15+), shipping discounts, overweight USPS Ground Advantage upgrades, and seller earnings.',
+    highlights: [
+      'Flat $2.95 fee under $15 & 20% commission at $15 or more',
+      'Optional Offer-to-Likers shipping discount ($1.50 or free $6.49)',
+      'Overweight label upgrade calculator (5–10 lb & 10–15 lb)',
+      'Exact payout, net profit, margin %, and break-even sale price',
+    ],
+    techSpec: 'Poshmark US Official Rates · Weekly Fee Monitor · Earnings Calc',
+    icon: <Calculator className="w-6 h-6 text-rose-600" />,
+    accentColor: 'border-rose-200 hover:border-rose-400 group-hover:bg-rose-50/50',
+  },
+
+  {
+    id: 'mercari-fee-calculator',
+    navTarget: 'mercari-fee-calculator',
+    name: 'Mercari Fee Calculator',
+    shortName: 'Mercari Fee Calc',
+    category: 'ecommerce-growth',
+    categoryLabel: 'E-Commerce & Export',
+    regionFocus: 'USA',
+    description: 'Calculate Mercari’s flat 10% selling fee (item + buyer-paid shipping), $0 seller processing fee, 3.6% Buyer Protection reference, Instant Pay, and net profit.',
+    highlights: [
+      'Updated for Jan 6, 2025 fee schedule: 10% flat seller fee',
+      'Zero separate payment processing fee for sellers',
+      'Buyer-paid vs. free shipping toggle & Instant Pay ($3) option',
+      'Shows buyer’s 3.6% Buyer Protection fee for transparent pricing',
+    ],
+    techSpec: 'Mercari 2025/2026 Official Rates · Weekly Fee Monitor · Profit',
+    icon: <Calculator className="w-6 h-6 text-indigo-600" />,
+    accentColor: 'border-indigo-200 hover:border-indigo-400 group-hover:bg-indigo-50/50',
+  },
+
+  {
     id: 'amazon-fbm-calculator',
     navTarget: 'amazon-fbm-calculator',
     name: 'Amazon FBM Fee & Profit Calculator 2026',
@@ -685,6 +748,9 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
     return (
       tool.id === 'etsy-trend-finder' ||
       tool.id === 'etsy-fee-calculator' ||
+      tool.id === 'depop-fee-calculator' ||
+      tool.id === 'poshmark-fee-calculator' ||
+      tool.id === 'mercari-fee-calculator' ||
       tool.id === 'ebay-fee-calculator' ||
       tool.id === 'tiktok-shop-fee-calculator' ||
       tool.id === 'amazon-fba-calculator' ||
@@ -1042,6 +1108,62 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
               ))}
             </motion.div>
           )}
+
+          {/* Weekly Official Marketplace Fee Monitor */}
+          <section className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xs space-y-4">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div className="space-y-1 text-left">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 uppercase tracking-wider">
+                  <RefreshCw className="w-3.5 h-3.5" />
+                  <span>Weekly Official Fee Monitor</span>
+                </div>
+                <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                  Tracked Marketplace Fee Schedules &amp; Official Sources
+                </h2>
+                <p className="text-xs text-slate-600">
+                  We run an automated weekly check every Monday against official marketplace fee pages to flag policy changes for review before updating live calculators.
+                </p>
+              </div>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {ALL_MONITORED_MARKETPLACES.map((mp) => (
+                <div
+                  key={mp.id}
+                  className="rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-left space-y-1.5"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-slate-900">{mp.name}</span>
+                    <span className="text-[10px] font-mono text-emerald-700 font-semibold">
+                      {mp.lastVerified}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 text-[11px]">
+                    <a
+                      href={`/tools/${mp.toolSlug}`}
+                      onClick={(e) => {
+                        if (!e.ctrlKey && !e.metaKey && !e.shiftKey && !e.altKey) {
+                          e.preventDefault();
+                          handleLaunchWithTrack(mp.toolSlug, mp.toolSlug);
+                        }
+                      }}
+                      className="text-red-600 hover:underline font-semibold"
+                    >
+                      Open Calc
+                    </a>
+                    <a
+                      href={mp.officialFeeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-600 hover:text-slate-900 inline-flex items-center gap-0.5"
+                    >
+                      <span>Official</span>
+                      <ExternalLink className="w-2.5 h-2.5" />
+                    </a>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
 
           {/* B2B Conversion CTA Banner */}
           <B2BConversionBanner

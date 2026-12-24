@@ -138,6 +138,9 @@ const StripeFeeCalculator = lazyWithRetry(() => import('./components/StripeFeeCa
 const TemuSellerCalculator = lazyWithRetry(() => import('./components/TemuSellerCalculator'));
 const EtsyTrendFinder = lazyWithRetry(() => import('./components/EtsyTrendFinder'));
 const EtsyFeeCalculator = lazyWithRetry(() => import('./components/EtsyFeeCalculator'));
+const DepopFeeCalculator = lazyWithRetry(() => import('./components/DepopFeeCalculator'));
+const PoshmarkFeeCalculator = lazyWithRetry(() => import('./components/PoshmarkFeeCalculator'));
+const MercariFeeCalculator = lazyWithRetry(() => import('./components/MercariFeeCalculator'));
 const AmazonFbmCalculator = lazyWithRetry(() => import('./components/AmazonFbmCalculator'));
 const InstallationGuidePage = lazyWithRetry<React.FC<{ onNavigatePage?: (page: any) => void }>>(() => import('./components/InstallationGuidePage').then(m => ({ default: m.InstallationGuidePage })));
 const TrendIntelligenceSuite = lazyWithRetry(() => import('./components/TrendIntelligenceSuite'));
@@ -161,6 +164,9 @@ export const PAGE_TO_TOOL_SLUG: Partial<Record<NavPageId, string>> = {
   'ecommerce-calculator': 'ecommerce-margin-calculator',
   'etsy-trend-finder': 'etsy-trend-finder',
   'etsy-fee-calculator': 'etsy-fee-calculator',
+  'depop-fee-calculator': 'depop-fee-calculator',
+  'poshmark-fee-calculator': 'poshmark-fee-calculator',
+  'mercari-fee-calculator': 'mercari-fee-calculator',
   'ebay-fee-calculator': 'ebay-fee-calculator',
   'tiktok-shop-fee-calculator': 'tiktok-shop-fee-calculator',
   'amazon-fba-calculator': 'amazon-fba-calculator',
@@ -567,6 +573,36 @@ export default function App() {
       path.startsWith('etsyfeepro')
     ) {
       return 'etsy-fee-calculator';
+    }
+
+    if (
+      path === 'depop-fee-calculator' ||
+      path === 'depop-calculator' ||
+      path === 'depop-fee' ||
+      path.startsWith('depop-fee') ||
+      path.startsWith('depop-calculator')
+    ) {
+      return 'depop-fee-calculator';
+    }
+
+    if (
+      path === 'poshmark-fee-calculator' ||
+      path === 'poshmark-calculator' ||
+      path === 'poshmark-fee' ||
+      path.startsWith('poshmark-fee') ||
+      path.startsWith('poshmark-calculator')
+    ) {
+      return 'poshmark-fee-calculator';
+    }
+
+    if (
+      path === 'mercari-fee-calculator' ||
+      path === 'mercari-calculator' ||
+      path === 'mercari-fee' ||
+      path.startsWith('mercari-fee') ||
+      path.startsWith('mercari-calculator')
+    ) {
+      return 'mercari-fee-calculator';
     }
 
     if (
@@ -1231,6 +1267,12 @@ export default function App() {
         return <EtsyTrendFinder onNavigatePage={(p: NavPageId, sub?: string) => navigateToPage(p, sub)} />;
       case 'etsy-fee-calculator':
         return <EtsyFeeCalculator onNavigatePage={(p: NavPageId, sub?: string) => navigateToPage(p, sub)} />;
+      case 'depop-fee-calculator':
+        return <DepopFeeCalculator />;
+      case 'poshmark-fee-calculator':
+        return <PoshmarkFeeCalculator />;
+      case 'mercari-fee-calculator':
+        return <MercariFeeCalculator />;
       case 'amazon-fbm-calculator':
         return <AmazonFbmCalculator />;
       case 'schema-generator':

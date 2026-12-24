@@ -6,6 +6,19 @@ import { SOFTWARE_PRODUCTS } from '../data/softwareProducts';
 import { FAQ_ITEMS } from '../data/content';
 import { SERVICE_SHOWCASE_ITEMS } from '../data/serviceShowcase';
 import { getTopicalClusterBySlug, TOPICAL_CLUSTER_BY_SLUG } from '../data/topicalClusters';
+import { HARDWARE_STORE_BLOGS } from '../data/blogs';
+
+const HARDWARE_BLOG_SLUGS = new Set(HARDWARE_STORE_BLOGS.map((b) => b.slug));
+const STORE_CATEGORY_SLUGS = new Set([
+  '/ssd-storage',
+  '/ram-upgrades',
+  '/pos-terminals',
+  '/printers',
+  '/laptops',
+  '/desktops',
+  '/hardware-repair',
+  '/laptop-repairing-sialkot',
+]);
 
 export interface PageMetadata {
   title: string;
@@ -1214,6 +1227,57 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
+  'depop-fee-calculator': {
+    title: 'Depop Fee Calculator | Seller Profit Calculator',
+    description:
+      'Free Depop fee calculator for US & UK sellers. Calculate 0% selling fee, payment processing (US 3.3% + $0.45, UK 2.9% + £0.30), optional 12% Boosted fee, shipping, and real net profit.',
+    canonicalUrl: `${BASE_URL}/tools/depop-fee-calculator`,
+    ogTitle: 'Depop Fee Calculator | Seller Profit Calculator',
+    ogDescription:
+      'Calculate Depop seller fees, payment processing, optional Boosted listing fee, shipping, and net profit.',
+    ogType: 'website',
+    ogImage: `${BASE_URL}/icon-512.png`,
+    keywords: [
+      'depop fee calculator',
+      'depop seller profit calculator',
+      'depop processing fee',
+    ],
+  },
+
+  'poshmark-fee-calculator': {
+    title: 'Poshmark Fee Calculator | Seller Profit Calculator',
+    description:
+      'Free Poshmark fee calculator for US sellers. Calculate the $2.95 flat fee under $15, 20% commission on $15+, shipping discounts, overweight label upgrades, and net earnings.',
+    canonicalUrl: `${BASE_URL}/tools/poshmark-fee-calculator`,
+    ogTitle: 'Poshmark Fee Calculator | Seller Profit Calculator',
+    ogDescription:
+      'Calculate Poshmark commission, flat fees under $15, shipping discounts, and seller earnings.',
+    ogType: 'website',
+    ogImage: `${BASE_URL}/icon-512.png`,
+    keywords: [
+      'poshmark fee calculator',
+      'poshmark commission calculator',
+      'poshmark seller earnings',
+    ],
+  },
+
+  'mercari-fee-calculator': {
+    title: 'Mercari Fee Calculator | Seller Profit Calculator',
+    description:
+      'Free Mercari fee calculator updated for Mercari’s official Jan 6, 2025 US fee structure: 10% flat seller fee on item + buyer-paid shipping, $0 seller processing fee, 3.6% buyer fee reference, and net profit.',
+    canonicalUrl: `${BASE_URL}/tools/mercari-fee-calculator`,
+    ogTitle: 'Mercari Fee Calculator | Seller Profit Calculator',
+    ogDescription:
+      'Calculate Mercari 10% flat seller fee, shipping costs, and real net profit.',
+    ogType: 'website',
+    ogImage: `${BASE_URL}/icon-512.png`,
+    keywords: [
+      'mercari fee calculator',
+      'mercari seller profit calculator',
+      'mercari 10 percent fee',
+    ],
+  },
+
   'etsy-trend-finder': {
     title: 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools',
     description:
@@ -1592,6 +1656,9 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     'shopify-fee-calculator': { name: 'Shopify Fee Calculator', slug: 'shopify-fee-calculator' },
     'stripe-fee-calculator': { name: 'Stripe Fee Calculator', slug: 'stripe-fee-calculator' },
     'temu-seller-calculator': { name: 'Temu Seller Calculator', slug: 'temu-seller-calculator' },
+    'depop-fee-calculator': { name: 'Depop Fee Calculator', slug: 'depop-fee-calculator' },
+    'poshmark-fee-calculator': { name: 'Poshmark Fee Calculator', slug: 'poshmark-fee-calculator' },
+    'mercari-fee-calculator': { name: 'Mercari Fee Calculator', slug: 'mercari-fee-calculator' },
     'etsy-trend-finder': { name: 'Etsy Trend & Niche Finder', slug: 'etsy-trend-finder' },
     'etsy-fee-calculator': { name: 'Etsy Fee Calculator', slug: 'etsy-fee-calculator' },
     'trend-intelligence-suite': { name: 'Trend Intelligence Suite', slug: 'trend-intelligence-suite' },
@@ -2351,8 +2418,32 @@ export function applyPageSEO(
         canonicalUrl = `${BASE_URL}/services/web-ecommerce-development`;
       } else if (rawPath === '/etsy-fee-calculator' || rawPath === '/tools/etsy-fee-calculator') {
         canonicalUrl = `${BASE_URL}/tools/etsy-fee-calculator`;
-      } else if (rawPath === '/doorstep-support' || rawPath === '/services/doorstep-support') {
+      } else if (rawPath === '/doorstep-support' || rawPath === '/services/doorstep-support' || rawPath === '/tools/services/doorstep-support') {
         canonicalUrl = `${STORE_BASE_URL}/hardware-repair`;
+      } else if (STORE_CATEGORY_SLUGS.has(rawPath.toLowerCase())) {
+        canonicalUrl = `${STORE_BASE_URL}${rawPath.toLowerCase()}`;
+      } else if (rawPath === '/tools/locations') {
+        canonicalUrl = `${BASE_URL}/locations`;
+      } else if (rawPath.startsWith('/tools/locations/')) {
+        canonicalUrl = `${BASE_URL}${rawPath.slice('/tools'.length)}`;
+      } else if (rawPath === '/tools/services/web-development') {
+        canonicalUrl = `${BASE_URL}/services/web-ecommerce-development`;
+      } else if (rawPath === '/tools/services/software-pos') {
+        canonicalUrl = `${BASE_URL}/services/erp-pos-software`;
+      } else if (rawPath.startsWith('/tools/services/')) {
+        canonicalUrl = `${BASE_URL}${rawPath.slice('/tools'.length)}`;
+      } else if (rawPath.startsWith('/tools/blog/')) {
+        const blogSlug = rawPath.slice('/tools/blog/'.length);
+        canonicalUrl = HARDWARE_BLOG_SLUGS.has(blogSlug)
+          ? `${STORE_BASE_URL}/blog/${blogSlug}`
+          : `${BASE_URL}/blog/${blogSlug}`;
+      } else if (
+        rawPath === '/professional-freight-analyzer' ||
+        rawPath.startsWith('/professional-freight-analyzer/') ||
+        rawPath === '/freight-analyzer' ||
+        rawPath === '/cbm-calculator'
+      ) {
+        canonicalUrl = `${BASE_URL}/tools/export-cbm-calculator`;
       } else if (rawPath === '/guidelines') {
         canonicalUrl = `${BASE_URL}/guidelines`;
       } else if (rawPath === '/factory-network-tester') {

@@ -9,7 +9,8 @@
     "build": "tsx scripts/optimize-images.ts && tsx scripts/generate-sitemap.ts && vite build && tsx scripts/generate-static-pages.ts",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "check-fees": "tsx scripts/check-marketplace-fees.ts"
   },
   "dependencies": {
     "@google/genai": "^3.6.1",

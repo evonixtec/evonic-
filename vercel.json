@@ -3170,6 +3170,252 @@
       "permanent": true
     },
     {
+      "source": "/ssd-storage",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/ssd-storage",
+      "permanent": true
+    },
+    {
+      "source": "/ssd-storage",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/ssd-storage",
+      "permanent": true
+    },
+    {
+      "source": "/ssd-storage",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/ssd-storage",
+      "permanent": true
+    },
+    {
+      "source": "/ram-upgrades",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/ram-upgrades",
+      "permanent": true
+    },
+    {
+      "source": "/ram-upgrades",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/ram-upgrades",
+      "permanent": true
+    },
+    {
+      "source": "/ram-upgrades",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/ram-upgrades",
+      "permanent": true
+    },
+    {
+      "source": "/pos-terminals",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/pos-terminals",
+      "permanent": true
+    },
+    {
+      "source": "/pos-terminals",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/pos-terminals",
+      "permanent": true
+    },
+    {
+      "source": "/pos-terminals",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/pos-terminals",
+      "permanent": true
+    },
+    {
+      "source": "/printers",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/printers",
+      "permanent": true
+    },
+    {
+      "source": "/printers",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/printers",
+      "permanent": true
+    },
+    {
+      "source": "/printers",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/printers",
+      "permanent": true
+    },
+    {
+      "source": "/laptops",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/laptops",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/laptops",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/laptops",
+      "permanent": true
+    },
+    {
+      "source": "/desktops",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/desktops",
+      "permanent": true
+    },
+    {
+      "source": "/desktops",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/desktops",
+      "permanent": true
+    },
+    {
+      "source": "/desktops",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/desktops",
+      "permanent": true
+    },
+    {
+      "source": "/hardware-repair",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/hardware-repair",
+      "permanent": true
+    },
+    {
+      "source": "/hardware-repair",
+      "has": [
+        {
+          "type": "host",
+          "value": "evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/hardware-repair",
+      "permanent": true
+    },
+    {
+      "source": "/hardware-repair",
+      "has": [
+        {
+          "type": "host",
+          "value": "tools.evonixtec.com"
+        }
+      ],
+      "destination": "https://store.evonixtec.com/hardware-repair",
+      "permanent": true
+    },
+    {
+      "source": "/professional-freight-analyzer",
+      "destination": "https://www.evonixtec.com/tools/export-cbm-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/professional-freight-analyzer/:path*",
+      "destination": "https://www.evonixtec.com/tools/export-cbm-calculator",
+      "permanent": true
+    },
+    {
+      "source": "/freight-analyzer",
+      "destination": "https://www.evonixtec.com/tools/export-cbm-calculator",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

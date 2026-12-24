@@ -255,9 +255,19 @@ async function startServer(): Promise<void> {
         return;
       }
 
-      // Hardware-repair blogs & laptop-repairing-sialkot belong strictly on store.evonixtec.com
-      if (cleanReqPath === '/laptop-repairing-sialkot') {
-        res.redirect(301, `https://store.evonixtec.com/laptop-repairing-sialkot${querySuffix}`);
+      // Hardware-repair blogs & store-only hardware category pages belong strictly on store.evonixtec.com
+      const STORE_ONLY_CATEGORIES = new Set([
+        '/ssd-storage',
+        '/ram-upgrades',
+        '/pos-terminals',
+        '/printers',
+        '/laptops',
+        '/desktops',
+        '/hardware-repair',
+        '/laptop-repairing-sialkot',
+      ]);
+      if (STORE_ONLY_CATEGORIES.has(cleanReqPath)) {
+        res.redirect(301, `https://store.evonixtec.com${cleanReqPath}${querySuffix}`);
         return;
       }
       if (cleanReqPath === '/services/doorstep-support' || cleanReqPath.startsWith('/services/doorstep-support/')) {
@@ -378,6 +388,9 @@ async function startServer(): Promise<void> {
       '/invoice': '/tools/invoice-generator',
       '/tools/invoice': '/tools/invoice-generator',
       '/tools/micro-invoice-generator': '/tools/invoice-generator',
+      '/professional-freight-analyzer': '/tools/export-cbm-calculator',
+      '/freight-analyzer': '/tools/export-cbm-calculator',
+      '/cbm-calculator': '/tools/export-cbm-calculator',
       '/ai-visibility-checker': '/tools/ai-visibility-checker',
       '/sialkot-export-erp': '/sialkot-industrial-export-erp',
       '/tools/sialkot-export-erp': '/sialkot-industrial-export-erp',
@@ -386,6 +399,10 @@ async function startServer(): Promise<void> {
       '/services/software-pos/computer-it-printers': '/services/erp-pos-software/computer-it-printers',
       '/services/web-development': '/services/web-ecommerce-development',
     };
+    if (cleanReqPath.startsWith('/professional-freight-analyzer/')) {
+      res.redirect(301, `https://www.evonixtec.com/tools/export-cbm-calculator${querySuffix}`);
+      return;
+    }
     if (ROOT_TO_CANONICAL_301[cleanReqPath]) {
       const targetPath = ROOT_TO_CANONICAL_301[cleanReqPath];
       const targetUrl =
@@ -726,8 +743,11 @@ async function startServer(): Promise<void> {
           res.sendFile(candidate);
           return;
         }
-        // Return true HTTP 404 (not soft 200) for invalid /product/*, /blog/*, or /tools/* slugs
-        if (/^(product|blog|tools)\//i.test(cleanPath)) {
+        // Return true HTTP 404 (not soft 200) for removed spam routes or invalid /product/*, /blog/*, /tools/* slugs
+        if (
+          /^(product|blog|tools)\//i.test(cleanPath) ||
+          /^(ai-travel-tools|ai-tools-name-for-travel-itinerary|ai-tools-for-travel-itinerary|travel-itinerary-ai)(\/|$)/i.test(cleanPath)
+        ) {
           sendTrue404();
           return;
         }

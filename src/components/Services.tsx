@@ -1160,6 +1160,73 @@ export const Services: React.FC<ServicesProps> = ({
               </div>
             </div>
           </div>
+
+          {/* Dedicated Software & Market Guides (Internal Linking) */}
+          <div className="mt-10 pt-8 border-t border-[#E5E7EB]">
+            <div className="mb-4 space-y-1 text-left">
+              <p className="text-xs font-semibold text-[#C81E1E]">
+                Dedicated Software Guides · Pakistan &amp; UAE
+              </p>
+              <h3 className="text-lg font-semibold text-slate-900">
+                Explore Practical Product Pages &amp; Pricing Guides
+              </h3>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-left">
+              {[
+                {
+                  href: '/accounting-software-pakistan',
+                  slug: 'accounting-software-pakistan',
+                  title: 'Accounting Software in Pakistan',
+                  note: 'Invoicing, stock, khata, reports & PKR pricing',
+                  pageId: 'topical-cluster',
+                },
+                {
+                  href: '/uae-vat-pos-software',
+                  slug: 'uae-vat-pos-software',
+                  title: 'UAE VAT POS Software',
+                  note: '5% tax invoices, stock & shift sales reports',
+                  pageId: 'topical-cluster',
+                },
+                {
+                  href: '/leather-erp-sialkot',
+                  slug: 'leather-erp-sialkot',
+                  title: 'Leather ERP Sialkot',
+                  note: 'Hide grading, yield & WeBOC customs workflow',
+                  pageId: 'topical-cluster',
+                },
+                {
+                  href: '/evonix-hisaab-pro',
+                  slug: 'evonix-hisaab-pro',
+                  title: 'Evonix Hisaab Pro Hub',
+                  note: '15-day free trial & all offline POS modules',
+                  pageId: 'topical-cluster',
+                },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => {
+                    if (onNavigatePage && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
+                      e.preventDefault();
+                      onNavigatePage(link.pageId, link.slug);
+                    }
+                  }}
+                  className="group p-4 rounded-xl bg-[#FAFAF9] border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors flex flex-col justify-between gap-2"
+                >
+                  <div className="space-y-1">
+                    <div className="text-sm font-semibold text-slate-900 group-hover:text-[#C81E1E] transition-colors">
+                      {link.title}
+                    </div>
+                    <p className="text-xs text-slate-600 leading-relaxed">{link.note}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#C81E1E]">
+                    <span>View Page</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </span>
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
     </div>

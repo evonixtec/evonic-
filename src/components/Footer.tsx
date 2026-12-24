@@ -301,6 +301,30 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                 </li>
                 <li className="text-slate-200">
                   <a
+                    href="/accounting-software-pakistan"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('topical-cluster', 'accounting-software-pakistan');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Accounting Software Pakistan
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/uae-vat-pos-software"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('topical-cluster', 'uae-vat-pos-software');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    UAE VAT POS Software
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
                     href="/sialkot-industrial-export-erp"
                     onClick={(e) => {
                       e.preventDefault();
@@ -490,6 +514,42 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                     className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
                   >
                     Temu Seller Fee Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/depop-fee-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('depop-fee-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Depop Fee Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/poshmark-fee-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('poshmark-fee-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Poshmark Fee Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/mercari-fee-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('mercari-fee-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    Mercari Fee Calculator
                   </a>
                 </li>
                 <li className="text-slate-200">
