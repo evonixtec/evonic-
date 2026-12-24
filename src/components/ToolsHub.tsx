@@ -435,6 +435,66 @@ const TOOLS_COLLECTION: WebToolDefinition[] = [
   },
 
   {
+    id: 'uk-vat-calculator',
+    navTarget: 'uk-vat-calculator',
+    name: 'UK VAT Calculator',
+    shortName: 'UK VAT Calc',
+    category: 'international-compliance',
+    categoryLabel: 'Finance & Tax',
+    regionFocus: 'UK/EU',
+    description: 'Add or remove UK VAT instantly using official GOV.UK / HMRC rates: 20% standard, 5% reduced, and 0% zero-rated. Shows net, VAT, and gross totals.',
+    highlights: [
+      'Official HMRC rates verified on gov.uk/vat-rates',
+      'Instant Add VAT (+20%/+5%/0%) & Remove VAT modes',
+      'Copyable breakdown with exact net, VAT, and gross figures',
+      'Weekly official GOV.UK rate monitor (review-before-update)',
+    ],
+    techSpec: 'GOV.UK HMRC Rates · 20% / 5% / 0% · Add & Remove VAT',
+    icon: <Calculator className="w-6 h-6 text-teal-600" />,
+    accentColor: 'border-teal-200 hover:border-teal-400 group-hover:bg-teal-50/50',
+  },
+
+  {
+    id: 'ebay-uk-fee-calculator',
+    navTarget: 'ebay-uk-fee-calculator',
+    name: 'eBay UK Fee Calculator',
+    shortName: 'eBay UK Fees',
+    category: 'ecommerce-growth',
+    categoryLabel: 'E-Commerce & Export',
+    regionFocus: 'UK/EU',
+    description: 'Calculate eBay UK seller fees and net profit for both business sellers (category FVF, £0.30/£0.40 per order, 0.35% regulatory fee) and UK private sellers (£0 FVF).',
+    highlights: [
+      'Business & UK Private (£0 FVF) seller toggle',
+      'Editable category FVF %, postage toggle & optional +20% VAT',
+      'Includes private-seller Buyer Protection fee reference',
+      'Weekly ebay.co.uk policy monitor (review-before-update)',
+    ],
+    techSpec: 'ebay.co.uk Official Policy · Weekly Monitor · Net Profit',
+    icon: <Calculator className="w-6 h-6 text-blue-600" />,
+    accentColor: 'border-blue-200 hover:border-blue-400 group-hover:bg-blue-50/50',
+  },
+
+  {
+    id: 'eu-ioss-vat-calculator',
+    navTarget: 'eu-ioss-vat-calculator',
+    name: 'EU IOSS VAT Calculator',
+    shortName: 'EU IOSS VAT',
+    category: 'international-compliance',
+    categoryLabel: 'Export & Tax',
+    regionFocus: 'UK/EU',
+    description: 'Calculate EU import VAT and total buyer price for all 27 EU member states (incl. Estonia 24%, Finland 25.5%, Romania 21%, Slovakia 23%) with €150 IOSS limit check.',
+    highlights: [
+      'All 27 EU member states standard VAT rates included',
+      'Automatic €150 intrinsic value IOSS eligibility check',
+      'Calculates import VAT on item price + shipping',
+      'Weekly europa.eu official portal monitor',
+    ],
+    techSpec: 'EU Official Rates · 27 Countries · €150 IOSS Limit',
+    icon: <Calculator className="w-6 h-6 text-emerald-600" />,
+    accentColor: 'border-emerald-200 hover:border-emerald-400 group-hover:bg-emerald-50/50',
+  },
+
+  {
     id: 'amazon-fbm-calculator',
     navTarget: 'amazon-fbm-calculator',
     name: 'Amazon FBM Fee & Profit Calculator 2026',
@@ -751,6 +811,7 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
       tool.id === 'depop-fee-calculator' ||
       tool.id === 'poshmark-fee-calculator' ||
       tool.id === 'mercari-fee-calculator' ||
+      tool.id === 'ebay-uk-fee-calculator' ||
       tool.id === 'ebay-fee-calculator' ||
       tool.id === 'tiktok-shop-fee-calculator' ||
       tool.id === 'amazon-fba-calculator' ||
@@ -769,6 +830,8 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
       tool.id === 'cbm-calculator' ||
       tool.id === 'export-barcode-studio' ||
       tool.id === 'developer-cost-calculator' ||
+      tool.id === 'uk-vat-calculator' ||
+      tool.id === 'eu-ioss-vat-calculator' ||
       tool.id === 'uae-einvoicing-2027-checker' ||
       tool.id === 'fbr-tier1-pos-checker'
     );

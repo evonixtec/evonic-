@@ -99,7 +99,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         <div className="pb-10 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-2">
             <p className="text-xs font-medium text-slate-400">
-              Engineering Desk · Kotli Behram, Khadim Ali Road, St. 3, Sialkot · NTN: 1549706-2
+              Engineering Desk · Kotli Behram, Khadim Ali Road, St. 3, Sialkot · Registered with Sialkot Chamber of Commerce
             </p>
             <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
               {COMPANY_INFO.tagline1}
@@ -554,6 +554,42 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
                 </li>
                 <li className="text-slate-200">
                   <a
+                    href="/tools/uk-vat-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('uk-vat-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    UK VAT Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/ebay-uk-fee-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('ebay-uk-fee-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    eBay UK Fee Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
+                    href="/tools/eu-ioss-vat-calculator"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onNavigate('eu-ioss-vat-calculator');
+                    }}
+                    className="text-slate-200 hover:text-white transition-colors text-left cursor-pointer block"
+                  >
+                    EU IOSS VAT Calculator
+                  </a>
+                </li>
+                <li className="text-slate-200">
+                  <a
                     href="/installation-guide"
                     onClick={(e) => {
                       e.preventDefault();
@@ -978,7 +1014,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
             <div className="flex items-center gap-2 text-slate-200">
               <ShieldCheck className="w-4 h-4 text-[#F87171] shrink-0" />
-              <span className="font-medium">NTN: {COMPANY_INFO.ntn}</span>
+              <span className="font-medium">{COMPANY_INFO.registration}</span>
             </div>
             <div className="flex items-center gap-2 text-slate-200">
               <Globe className="w-4 h-4 text-[#F87171] shrink-0" />
@@ -998,7 +1034,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         {/* 4. Legal Policies & Copyright */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
           <div>
-            © {getSiteCopyrightYear()} {COMPANY_INFO.legalName} (NTN: {COMPANY_INFO.ntn}). All rights reserved.{' '}
+            © {getSiteCopyrightYear()} {COMPANY_INFO.legalName} ({COMPANY_INFO.registration}). All rights reserved.{' '}
             <a
               href={COMPANY_INFO.contact.googleMapsUrl}
               target="_blank"

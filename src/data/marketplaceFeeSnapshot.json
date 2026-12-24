@@ -12,6 +12,9 @@
     "tiktok-shop": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
     "shopify": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
     "stripe": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
-    "temu": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] }
+    "temu": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-23", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "uk-vat": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-24", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "ebay-uk": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-24", "httpStatus": null, "contentHash": null, "missingTokens": [] },
+    "eu-ioss-vat": { "status": "BASELINE_VERIFIED", "lastVerified": "2026-12-24", "httpStatus": null, "contentHash": null, "missingTokens": [] }
   }
 }

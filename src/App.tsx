@@ -141,6 +141,9 @@ const EtsyFeeCalculator = lazyWithRetry(() => import('./components/EtsyFeeCalcul
 const DepopFeeCalculator = lazyWithRetry(() => import('./components/DepopFeeCalculator'));
 const PoshmarkFeeCalculator = lazyWithRetry(() => import('./components/PoshmarkFeeCalculator'));
 const MercariFeeCalculator = lazyWithRetry(() => import('./components/MercariFeeCalculator'));
+const UkVatCalculator = lazyWithRetry(() => import('./components/UkVatCalculator'));
+const EbayUkFeeCalculator = lazyWithRetry(() => import('./components/EbayUkFeeCalculator'));
+const EuIossVatCalculator = lazyWithRetry(() => import('./components/EuIossVatCalculator'));
 const AmazonFbmCalculator = lazyWithRetry(() => import('./components/AmazonFbmCalculator'));
 const InstallationGuidePage = lazyWithRetry<React.FC<{ onNavigatePage?: (page: any) => void }>>(() => import('./components/InstallationGuidePage').then(m => ({ default: m.InstallationGuidePage })));
 const TrendIntelligenceSuite = lazyWithRetry(() => import('./components/TrendIntelligenceSuite'));
@@ -167,6 +170,9 @@ export const PAGE_TO_TOOL_SLUG: Partial<Record<NavPageId, string>> = {
   'depop-fee-calculator': 'depop-fee-calculator',
   'poshmark-fee-calculator': 'poshmark-fee-calculator',
   'mercari-fee-calculator': 'mercari-fee-calculator',
+  'uk-vat-calculator': 'uk-vat-calculator',
+  'ebay-uk-fee-calculator': 'ebay-uk-fee-calculator',
+  'eu-ioss-vat-calculator': 'eu-ioss-vat-calculator',
   'ebay-fee-calculator': 'ebay-fee-calculator',
   'tiktok-shop-fee-calculator': 'tiktok-shop-fee-calculator',
   'amazon-fba-calculator': 'amazon-fba-calculator',
@@ -603,6 +609,33 @@ export default function App() {
       path.startsWith('mercari-calculator')
     ) {
       return 'mercari-fee-calculator';
+    }
+
+    if (
+      path === 'uk-vat-calculator' ||
+      path === 'uk-vat' ||
+      path === 'vat-calculator-uk' ||
+      path === 'add-vat-calculator'
+    ) {
+      return 'uk-vat-calculator';
+    }
+
+    if (
+      path === 'ebay-uk-fee-calculator' ||
+      path === 'ebay-uk-calculator' ||
+      path === 'ebay-seller-fees-uk' ||
+      path === 'ebay-profit-calculator-uk'
+    ) {
+      return 'ebay-uk-fee-calculator';
+    }
+
+    if (
+      path === 'eu-ioss-vat-calculator' ||
+      path === 'ioss-vat-calculator' ||
+      path === 'eu-import-vat-calculator' ||
+      path === 'ioss-calculator'
+    ) {
+      return 'eu-ioss-vat-calculator';
     }
 
     if (
@@ -1273,6 +1306,12 @@ export default function App() {
         return <PoshmarkFeeCalculator />;
       case 'mercari-fee-calculator':
         return <MercariFeeCalculator />;
+      case 'uk-vat-calculator':
+        return <UkVatCalculator />;
+      case 'ebay-uk-fee-calculator':
+        return <EbayUkFeeCalculator />;
+      case 'eu-ioss-vat-calculator':
+        return <EuIossVatCalculator />;
       case 'amazon-fbm-calculator':
         return <AmazonFbmCalculator />;
       case 'schema-generator':

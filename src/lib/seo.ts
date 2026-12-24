@@ -48,7 +48,6 @@ export const ORGANIZATION_SCHEMA = {
   '@id': `${BASE_URL}/#organization`,
   name: 'Evonix Technologies',
   legalName: 'M/s. Evonix Technologies',
-  taxID: '1549706-2',
   alternateName: ['Evonix', 'Evonix Tech', 'EvonixTec'],
   url: `${BASE_URL}/`,
   logo: OFFICIAL_SQUARE_LOGO,
@@ -1278,6 +1277,57 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
     ],
   },
 
+  'uk-vat-calculator': {
+    title: 'UK VAT Calculator | Add or Remove VAT',
+    description:
+      'Free UK VAT calculator using official GOV.UK / HMRC rates (20%, 5%, 0%). Add or remove VAT instantly to see amount with VAT, amount without VAT, and VAT amount.',
+    canonicalUrl: `${BASE_URL}/tools/uk-vat-calculator`,
+    ogTitle: 'UK VAT Calculator | Add or Remove VAT',
+    ogDescription:
+      'Add or remove UK VAT instantly using official HMRC rates: 20% standard, 5% reduced, and 0% zero-rated.',
+    ogType: 'website',
+    ogImage: `${BASE_URL}/og-image-v2.jpg`,
+    keywords: [
+      'uk vat calculator',
+      'vat calculator uk',
+      'add vat calculator',
+    ],
+  },
+
+  'ebay-uk-fee-calculator': {
+    title: 'eBay UK Fee Calculator | Seller Profit Calculator',
+    description:
+      'Free eBay UK fee calculator for ebay.co.uk business and private sellers. Calculate final value fees, per-order fees (£0.30/£0.40), 0.35% regulatory fee, postage, and real net profit.',
+    canonicalUrl: `${BASE_URL}/tools/ebay-uk-fee-calculator`,
+    ogTitle: 'eBay UK Fee Calculator | Seller Profit Calculator',
+    ogDescription:
+      'Calculate eBay UK seller fees, postage costs, and net profit for UK business and private sellers.',
+    ogType: 'website',
+    ogImage: `${BASE_URL}/og-image-v2.jpg`,
+    keywords: [
+      'ebay uk fee calculator',
+      'ebay seller fees uk',
+      'ebay profit calculator uk',
+    ],
+  },
+
+  'eu-ioss-vat-calculator': {
+    title: 'EU IOSS VAT Calculator | Import VAT for Sellers',
+    description:
+      'Free EU IOSS VAT calculator for non-EU and UK sellers shipping to all 27 EU member states. Check the €150 IOSS limit and calculate import VAT and total price for buyers.',
+    canonicalUrl: `${BASE_URL}/tools/eu-ioss-vat-calculator`,
+    ogTitle: 'EU IOSS VAT Calculator | Import VAT for Sellers',
+    ogDescription:
+      'Calculate EU import VAT and buyer checkout total across all 27 EU countries with €150 IOSS eligibility check.',
+    ogType: 'website',
+    ogImage: `${BASE_URL}/og-image-v2.jpg`,
+    keywords: [
+      'ioss vat calculator',
+      'eu import vat calculator',
+      'ioss calculator',
+    ],
+  },
+
   'etsy-trend-finder': {
     title: 'Free Etsy Trend & Keyword Finder (2026–2027) | Live Demand & 13-Tag Tool — Evonix Tools',
     description:
@@ -1659,6 +1709,9 @@ function generateRouteStructuredData(pageId: NavPageId): object {
     'depop-fee-calculator': { name: 'Depop Fee Calculator', slug: 'depop-fee-calculator' },
     'poshmark-fee-calculator': { name: 'Poshmark Fee Calculator', slug: 'poshmark-fee-calculator' },
     'mercari-fee-calculator': { name: 'Mercari Fee Calculator', slug: 'mercari-fee-calculator' },
+    'uk-vat-calculator': { name: 'UK VAT Calculator', slug: 'uk-vat-calculator' },
+    'ebay-uk-fee-calculator': { name: 'eBay UK Fee Calculator', slug: 'ebay-uk-fee-calculator' },
+    'eu-ioss-vat-calculator': { name: 'EU IOSS VAT Calculator', slug: 'eu-ioss-vat-calculator' },
     'etsy-trend-finder': { name: 'Etsy Trend & Niche Finder', slug: 'etsy-trend-finder' },
     'etsy-fee-calculator': { name: 'Etsy Fee Calculator', slug: 'etsy-fee-calculator' },
     'trend-intelligence-suite': { name: 'Trend Intelligence Suite', slug: 'trend-intelligence-suite' },

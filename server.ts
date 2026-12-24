@@ -670,6 +670,21 @@ async function startServer(): Promise<void> {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
 
+  // Return true HTTP 404 (in both dev and prod) for removed travel-spam routes such as /ai-travel-tools
+  app.get(
+    /^\/(ai-travel-tools|ai-tools-name-for-travel-itinerary|ai-tools-for-travel-itinerary|travel-itinerary-ai)(\/|$)/i,
+    (_req: Request, res: Response) => {
+      res.status(404);
+      res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      const notFoundHtml = path.resolve(process.cwd(), 'dist', '404.html');
+      if (fs.existsSync(notFoundHtml)) {
+        res.sendFile(notFoundHtml);
+        return;
+      }
+      res.type('html').send('<!doctype html><html><head><meta name="robots" content="noindex, nofollow"><title>404 Not Found</title></head><body><h1>404 Not Found</h1></body></html>');
+    }
+  );
+
   // 4. Mount Vite Middleware in Development OR Serve Built Static Pages in Production
   if (!IS_PROD) {
     const { createServer: createViteServer } = await import('vite');

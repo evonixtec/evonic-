@@ -285,6 +285,9 @@ function buildSeoFooter(): string {
             <li><a href="/tools/depop-fee-calculator" class="text-slate-200 hover:text-white">Depop Fee Calculator</a></li>
             <li><a href="/tools/poshmark-fee-calculator" class="text-slate-200 hover:text-white">Poshmark Fee Calculator</a></li>
             <li><a href="/tools/mercari-fee-calculator" class="text-slate-200 hover:text-white">Mercari Fee Calculator</a></li>
+            <li><a href="/tools/uk-vat-calculator" class="text-slate-200 hover:text-white">UK VAT Calculator</a></li>
+            <li><a href="/tools/ebay-uk-fee-calculator" class="text-slate-200 hover:text-white">eBay UK Fee Calculator</a></li>
+            <li><a href="/tools/eu-ioss-vat-calculator" class="text-slate-200 hover:text-white">EU IOSS VAT Calculator</a></li>
             <li><a href="/installation-guide" class="text-slate-200 hover:text-white">Evonix Hisaab Pro Installation &amp; Setup Guide</a></li>
             <li><a href="/tools/invoice-generator" class="text-slate-200 hover:text-white">Free Online Invoice Generator</a></li>
             <li><a href="/tools/export-cbm-calculator" class="text-slate-200 hover:text-white">Export CBM Calculator</a></li>
@@ -309,7 +312,7 @@ function buildSeoFooter(): string {
 
       <div class="max-w-7xl mx-auto pt-8 border-t border-slate-800 flex flex-wrap items-center justify-between text-xs text-slate-300 gap-4">
         <div>
-          &copy; ${BUILD_COPYRIGHT_YEAR} ${COMPANY_INFO.legalName} (NTN: ${COMPANY_INFO.ntn}). All rights reserved. <a href="${COMPANY_INFO.contact.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">${COMPANY_INFO.contact.address}</a>
+          &copy; ${BUILD_COPYRIGHT_YEAR} ${COMPANY_INFO.legalName} (${COMPANY_INFO.registration}). All rights reserved. <a href="${COMPANY_INFO.contact.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-white underline">${COMPANY_INFO.contact.address}</a>
         </div>
         <nav aria-label="Policies Navigation" class="flex flex-wrap items-center gap-4">
           <a href="/privacy-policy" class="text-slate-300 hover:text-white">Privacy Policy</a>
@@ -487,9 +490,9 @@ pages.push({
             </div>
           </div>
           <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-1.5">
-            <span class="text-xs text-slate-400 block font-semibold uppercase">Official Office Address &amp; NTN</span>
+            <span class="text-xs text-slate-400 block font-semibold uppercase">Official Office Address</span>
             <span class="text-sm font-medium text-slate-200 block">${COMPANY_INFO.contact.address}</span>
-            <span class="text-xs text-slate-400 block">${COMPANY_INFO.legalName} &middot; NTN: ${COMPANY_INFO.ntn}</span>
+            <span class="text-xs text-slate-400 block">${COMPANY_INFO.legalName} &middot; ${COMPANY_INFO.registration}</span>
             <a href="${COMPANY_INFO.contact.googleMapsUrl}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-semibold text-teal-400 hover:underline pt-1">Open on Google Maps &rarr;</a>
           </div>
         </div>
@@ -2077,7 +2080,10 @@ Object.values(toolsRegistry).forEach((tool) => {
     ? 'Etsy Fee & Profit Calculator (USD, GBP, EUR) | Evonix Technologies'
     : tool.slug === 'depop-fee-calculator' ||
       tool.slug === 'poshmark-fee-calculator' ||
-      tool.slug === 'mercari-fee-calculator'
+      tool.slug === 'mercari-fee-calculator' ||
+      tool.slug === 'uk-vat-calculator' ||
+      tool.slug === 'ebay-uk-fee-calculator' ||
+      tool.slug === 'eu-ioss-vat-calculator'
     ? tool.metaTitle
     : tool.slug === 'invoice-generator'
     ? 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Technologies'
@@ -2856,12 +2862,12 @@ pages.push({
   description: 'Official privacy policy and data governance practices of Evonix Technologies, including Google AdSense and third-party advertising disclosures.',
   canonical: `${DOMAIN}/privacy-policy`,
   heading: 'Privacy Policy & Data Safety Declaration',
-  subheading: 'Effective Date: November 2026 • M/s. Evonix Technologies (NTN: 1549706-2)',
+  subheading: 'Effective Date: November 2026 • M/s. Evonix Technologies (Registered with Sialkot Chamber of Commerce)',
   breadcrumb: [{ name: 'Home', url: '/' }, { name: 'Privacy Policy', url: '/privacy-policy' }],
   bodyHtml: `
     <div class="prose prose-invert max-w-none space-y-6 text-slate-300">
       <p class="text-base leading-relaxed">
-        At M/s. Evonix Technologies (NTN: 1549706-2, Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, tools, and calculators handle user data in full alignment with Google AdSense, GDPR, and international data standards.
+        At M/s. Evonix Technologies (Registered with Sialkot Chamber of Commerce, Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, tools, and calculators handle user data in full alignment with Google AdSense, GDPR, and international data standards.
       </p>
 
       <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
@@ -2896,7 +2902,7 @@ pages.push({
           Under applicable data protection laws, you hold the right to access, rectify, or request permanent deletion of any quotation service records. For inquiries, contact our Data Privacy Officer:
         </p>
         <div class="text-xs text-slate-400 font-mono space-y-1 pt-2 border-t border-slate-800">
-          <p>Company: M/s. Evonix Technologies &middot; NTN: 1549706-2</p>
+          <p>Company: M/s. Evonix Technologies &middot; Registered with Sialkot Chamber of Commerce</p>
           <p>Operating Location: Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan</p>
           <p>Privacy Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone: +92 326 324 0002</p>
           <p class="text-teal-400 font-bold">Got a question? Call or WhatsApp our desk during business hours.</p>
@@ -2930,7 +2936,7 @@ pages.push({
       <div class="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
         <h2 class="text-xl font-bold text-white">2. Independent Company — Zero Third-Party Affiliation</h2>
         <p class="text-sm leading-relaxed text-slate-300">
-          M/s. Evonix Technologies (NTN: 1549706-2) is an independent software development and IT company headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan. We are NOT affiliated, endorsed, sponsored, authorized, or in any way officially connected with Stripe, Inc., Amazon.com, Inc., eBay Inc., Temu (PDD Holdings), PayPal Holdings, Inc., Etsy, Inc., ByteDance / TikTok, or any of their subsidiaries or affiliates. All brand names and trademarks belong exclusively to their respective owners and are used strictly under nominative fair use to describe the platform for which the calculation formula applies.
+          M/s. Evonix Technologies (Registered with Sialkot Chamber of Commerce) is an independent software development and IT company headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan. We are NOT affiliated, endorsed, sponsored, authorized, or in any way officially connected with Stripe, Inc., Amazon.com, Inc., eBay Inc., Temu (PDD Holdings), PayPal Holdings, Inc., Etsy, Inc., ByteDance / TikTok, or any of their subsidiaries or affiliates. All brand names and trademarks belong exclusively to their respective owners and are used strictly under nominative fair use to describe the platform for which the calculation formula applies.
         </p>
       </div>
 
@@ -2947,7 +2953,7 @@ pages.push({
           Calculations and commentary do not constitute financial, legal, tax, or investment advice. For formal tax compliance, nexus determinations, or VAT filings, consult a certified tax professional or licensed accountant.
         </p>
         <div class="text-xs text-slate-400 font-mono space-y-1 pt-2 border-t border-slate-800">
-          <p>M/s. Evonix Technologies &bull; NTN: 1549706-2 &bull; Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan</p>
+          <p>M/s. Evonix Technologies &bull; Registered with Sialkot Chamber of Commerce &bull; Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan</p>
           <p>Official Email: info@evonixtec.com • Support: support@evonixtec.com • Direct Phone / WhatsApp: +92 326 324 0002</p>
           <p class="text-teal-400 font-bold">Got a question? Call or WhatsApp our desk during business hours.</p>
         </div>
@@ -4391,7 +4397,7 @@ function generateStaticPages() {
               Software House in Sialkot: Custom Software, POS &amp; ERP Systems
             </h1>
             <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl">
-              Headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot (NTN: 1549706-2), serving businesses across Pakistan, UAE, UK &amp; USA. We build custom software, Evonix Hisaab Pro ERP &amp; POS (7 industry editions, available in 45 configurations), Leather ERP, and high-speed business websites.
+              Headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot (Registered with Sialkot Chamber of Commerce), serving businesses across Pakistan, UAE, UK &amp; USA. We build custom software, Evonix Hisaab Pro ERP &amp; POS (7 industry editions, available in 45 configurations), Leather ERP, and high-speed business websites.
             </p>
             <div class="flex flex-wrap items-center gap-3 pt-2">
               <a href="/contact" class="px-6 py-3 rounded-lg bg-[#C81E1E] text-white font-semibold text-sm">Get Free Demo &rarr;</a>
@@ -4665,6 +4671,18 @@ function generateStaticPages() {
         source: '/mercari-fee-calculator',
         has: [{ type: 'host', value: 'tools.evonixtec.com' }],
         destination: '/tools/mercari-fee-calculator/index.html',
+      },
+      {
+        source: '/uk-vat-calculator',
+        destination: '/tools/uk-vat-calculator/index.html',
+      },
+      {
+        source: '/ebay-uk-fee-calculator',
+        destination: '/tools/ebay-uk-fee-calculator/index.html',
+      },
+      {
+        source: '/eu-ioss-vat-calculator',
+        destination: '/tools/eu-ioss-vat-calculator/index.html',
       },
     ];
 

@@ -32,7 +32,7 @@ export const PRIVACY_POLICY: PolicySection = {
   badge: 'Google Play & GDPR Verified',
   lastUpdated: 'October 2026',
   complianceTags: ['Google Play Developer Policy Compliant', 'GDPR / CCPA Ready', 'COPPA 13+ Certified', 'Zero PII Monetization'],
-  summary: 'At M/s. Evonix Technologies (NTN: 1549706-2, Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, Android APKs, Progressive Web Apps (PWAs), and diagnostic tools handle information in full alignment with the Google Play Developer Distribution Agreement, Google Search Quality Standards, and international data protection laws.',
+  summary: 'At M/s. Evonix Technologies (Registered with Sialkot Chamber of Commerce, Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan), we engineer software and business productivity utilities with a strict privacy-first architecture. This policy details how our web platforms, Android APKs, Progressive Web Apps (PWAs), and diagnostic tools handle information in full alignment with the Google Play Developer Distribution Agreement, Google Search Quality Standards, and international data protection laws.',
   sections: [
     {
       heading: '1. Core Architectural Principle: Zero-Cloud Client-Side Privacy',
@@ -110,7 +110,7 @@ export const PRIVACY_POLICY: PolicySection = {
       content: [
         'For all inquiries regarding data protection, legal compliance, or Google Play store policy verification, contact our Data Privacy Officer:',
         'Company Name: M/s. Evonix Technologies',
-        'National Tax Number (NTN): 1549706-2',
+        'Registration: Registered with Sialkot Chamber of Commerce',
         'Physical Headquarters: Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan',
         'Privacy & Data Deletion Email: privacy@evonixtec.com | Security Desk: security@evonixtec.com | Phone / WhatsApp: +92 326 324 0002'
       ]
@@ -320,7 +320,7 @@ export const DISCLAIMER_POLICY: PolicySection = {
     {
       heading: '2. Independent Software Company — Zero Affiliation with Third Parties',
       content: [
-        'M/s. Evonix Technologies (NTN: 1549706-2) is an independent software engineering and IT services company located at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan, serving clients across Pakistan, UAE, UK, and global markets.',
+        'M/s. Evonix Technologies (Registered with Sialkot Chamber of Commerce) is an independent software engineering and IT services company located at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan, serving clients across Pakistan, UAE, UK, and global markets.',
         'We are NOT affiliated, endorsed, sponsored, authorized, or in any way officially connected with Stripe, Inc., Amazon.com, Inc., eBay Inc., Temu (PDD Holdings), PayPal Holdings, Inc., Etsy, Inc., ByteDance / TikTok, or any of their subsidiaries or affiliates.',
         'All product names, brand names, logos, and registered trademarks referenced across our tools belong exclusively to their respective owners. Their use on this website is solely for nominative fair use to describe the platform for which the fee formula is designed.'
       ]

@@ -3,7 +3,7 @@ import { ServiceItem, ShopProduct, PortfolioCategory, FaqItem } from '../types';
 export const COMPANY_INFO = {
   name: 'Evonix Technologies',
   legalName: 'M/s. Evonix Technologies',
-  ntn: '1549706-2',
+  registration: 'Registered with Sialkot Chamber of Commerce',
   tagline: 'Software House in Sialkot | ERP, POS & Custom Web Systems',
   tagline1: 'Custom Software, Evonix Hisaab Pro ERP/POS & Websites',
   urduTagline: 'سیالکوٹ اور عالمی کاروبار کے لیے جدید سافٹ ویئر، ای آر پی اور پی او ایس حل',
@@ -79,7 +79,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     servicePrefill: 'Full Enterprise Software Consultancy',
     secondaryCta: 'View B2B Services',
     secondaryAction: 'services',
-    pills: ['NTN: 1549706-2', 'Offline-First ERP/POS', 'Direct Consultation'],
+    pills: ['Registered with Sialkot Chamber of Commerce', 'Offline-First ERP/POS', 'Direct Consultation'],
     floatingBadge: 'Sialkot ⟶ Global',
     floatingText: 'Evonix Technologies Software House',
   },

@@ -141,7 +141,7 @@ export const PolicyModal: React.FC<PolicyModalProps> = ({ policyType, onClose })
                   </span>
                 </div>
                 <p className="text-[11px] text-slate-500 font-mono mt-0.5">
-                  M/s. Evonix Technologies · NTN: 1549706-2 · Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan
+                  M/s. Evonix Technologies · Registered with Sialkot Chamber of Commerce · Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot, Pakistan
                 </p>
               </div>
             </div>

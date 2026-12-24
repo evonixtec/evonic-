@@ -1660,6 +1660,239 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
       },
     ],
   },
+
+  'uk-vat-calculator': {
+    slug: 'uk-vat-calculator',
+    name: 'UK VAT Calculator',
+    h1: 'UK VAT Calculator — Add or Remove UK VAT',
+    metaTitle: 'UK VAT Calculator | Add or Remove VAT',
+    metaDescription:
+      'Free UK VAT calculator using official GOV.UK / HMRC rates (20% standard, 5% reduced, 0% zero-rated). Instantly add or remove VAT and see net amount, VAT amount, and gross total.',
+    ogTitle: 'UK VAT Calculator | Add or Remove VAT',
+    ogDescription:
+      'Add or remove UK VAT instantly using official HMRC rates: 20% standard, 5% reduced, and 0% zero-rated.',
+    category: 'Finance & Tax',
+    targetAudience: 'UK businesses, sole traders, online sellers, and exporters invoicing UK customers.',
+    editorialSections: {
+      introHeading: 'How UK VAT Works (Official HMRC Rates)',
+      introParagraphs: [
+        'Value Added Tax (VAT) in the United Kingdom is administered by HM Revenue & Customs (HMRC). Every taxable supply falls under one of three rates published on gov.uk/vat-rates: Standard (20%), Reduced (5%), or Zero-rated (0%). Exempt and outside-the-scope items do not carry UK VAT.',
+        'Use the calculator above to switch between adding VAT onto a net price (excluding VAT) and removing VAT from a gross price (including VAT). All calculations happen privately in your browser with zero signup required.',
+      ],
+      tableTitle: 'Official UK VAT Rates (GOV.UK / HMRC)',
+      tableHeaders: ['VAT Rate Band', 'Percentage', 'Common Examples'],
+      tableRows: [
+        ['Standard Rate', '20%', 'Most retail goods, electronics, adult clothing, professional services, hot takeaway food'],
+        ['Reduced Rate', '5%', 'Domestic gas & electricity, children’s car seats, certain energy-saving materials'],
+        ['Zero Rate', '0%', 'Most food for human consumption, books & newspapers, children’s clothing & footwear'],
+      ],
+      scheduleHeading: 'Adding vs Removing VAT Formulas',
+      scheduleParagraphs: [
+        'When adding VAT to a net price, multiply by 1 plus the decimal rate (for 20% standard VAT, multiply by 1.20). When removing VAT from a gross price, do not simply subtract 20% — divide by 1.20 instead so you calculate the exact VAT share (1/6 of the gross total).',
+      ],
+      scheduleBulletPoints: [
+        {
+          title: 'Add 20% VAT',
+          desc: 'Gross = Net × 1.20. Example: £100.00 + £20.00 VAT = £120.00 gross.',
+        },
+        {
+          title: 'Remove 20% VAT',
+          desc: 'Net = Gross ÷ 1.20. Example: £120.00 ÷ 1.20 = £100.00 net (£20.00 VAT).',
+        },
+        {
+          title: 'Add / Remove 5% VAT',
+          desc: 'Multiply by 1.05 to add 5% reduced VAT, or divide by 1.05 to remove it.',
+        },
+      ],
+      strategiesHeading: 'Practical Tips for UK VAT Invoices',
+      strategies: [
+        {
+          title: 'Verify Product Rate Band First',
+          desc: 'Check gov.uk/vat-rates or your UK accountant before invoicing, especially for food, children’s items, or mixed bundles.',
+        },
+        {
+          title: 'Monitor HMRC Updates Weekly',
+          desc: 'We monitor gov.uk/vat-rates weekly and open a manual review notice if any official HMRC wording or rate changes.',
+        },
+      ],
+    },
+    howToSteps: [
+      'Choose Add VAT (price excludes VAT) or Remove VAT (price includes VAT).',
+      'Enter your amount in GBP (£).',
+      'Select the official HMRC VAT rate: 20% standard, 5% reduced, or 0% zero-rated.',
+      'Copy the net amount, VAT amount, and gross total for your invoice or quote.',
+    ],
+    faqs: [
+      {
+        q: 'What is the standard UK VAT rate?',
+        a: 'According to GOV.UK / HMRC (gov.uk/vat-rates), the standard UK VAT rate is 20%. It applies to most goods and services sold in the UK, alongside a 5% reduced rate for specific items (such as home energy and children’s car seats) and a 0% zero rate for items such as most food, books, and children’s clothing.',
+      },
+      {
+        q: 'How do I add VAT to a price?',
+        a: 'Multiply the net (VAT-exclusive) price by 1.20 for 20% standard VAT, or by 1.05 for 5% reduced VAT. For example, £100.00 × 1.20 = £120.00 (adding £20.00 VAT).',
+      },
+      {
+        q: 'How do I remove VAT from a price?',
+        a: 'Divide the gross (VAT-inclusive) price by 1.20 for 20% standard VAT, or by 1.05 for 5% reduced VAT. For example, £120.00 ÷ 1.20 = £100.00 excluding VAT, meaning £20.00 of the gross price is VAT (never subtract 20% directly from the gross price).',
+      },
+    ],
+  },
+
+  'ebay-uk-fee-calculator': {
+    slug: 'ebay-uk-fee-calculator',
+    name: 'eBay UK Fee Calculator',
+    h1: 'eBay UK Fee Calculator & Seller Profit Calculator',
+    metaTitle: 'eBay UK Fee Calculator | Seller Profit Calculator',
+    metaDescription:
+      'Free eBay UK fee and seller profit calculator for ebay.co.uk. Compare UK business seller final value fees, per-order fees (£0.30/£0.40), 0.35% regulatory fee, and UK private seller £0 FVF rules.',
+    ogTitle: 'eBay UK Fee Calculator | Seller Profit Calculator',
+    ogDescription:
+      'Calculate eBay UK seller fees, postage impact, item cost, and real net profit for business and private sellers.',
+    category: 'Finance & Tax',
+    targetAudience: 'eBay UK business sellers, resellers, and private sellers.',
+    editorialSections: {
+      introHeading: 'How eBay UK Seller Fees Work (ebay.co.uk Official Policy)',
+      introParagraphs: [
+        'eBay UK separates fees strictly between UK-based private sellers and registered business sellers. Use the toggle at the top of the calculator to model either account type accurately.',
+        'UK business sellers pay a category-based final value fee calculated on the total sale amount (item price, postage charged to the buyer, and applicable taxes), plus a fixed per-order fee and a 0.35% regulatory operating fee. UK private sellers pay £0 final value fee on most standard categories (vehicles excluded), while buyers see a Buyer Protection fee built into the displayed price.',
+      ],
+      tableTitle: 'eBay UK Fee Structure Summary (Verified from ebay.co.uk)',
+      tableHeaders: ['Seller Type', 'Official Fee Components', 'Notes'],
+      tableRows: [
+        ['UK Private Seller', '£0 FVF (most categories)', '300 free listings/month (35p extra). Buyer Protection fee is added to displayed price.'],
+        ['UK Business Seller — FVF', 'Category % (12.8% baseline editable)', 'Charged on item price + buyer-paid postage + applicable tax. Exact % varies by category & Shop tier.'],
+        ['UK Business Seller — Per-Order', '£0.30 (≤ £10) / £0.40 (> £10)', 'Fixed fee applied per order (not strictly per individual item).'],
+        ['Regulatory Operating Fee', '0.35% of total sale amount', 'Applies to UK business sellers, excl. VAT (toggle +20% UK VAT if applicable).'],
+      ],
+      scheduleHeading: 'Official eBay UK Private vs Business Rules',
+      scheduleParagraphs: [
+        'Because eBay UK business category rates and Shop subscription discounts vary across dozens of categories, this calculator provides an editable Final Value Fee % field alongside common presets so you can match your exact eBay Seller Centre rate table.',
+      ],
+      scheduleBulletPoints: [
+        {
+          title: 'Private Buyer Protection Ref',
+          desc: 'On UK private listings, eBay includes a Buyer Protection fee in the displayed price: £0.10 + 7% up to £20, 4% (£20–£300), and 2% (£300–£4,000).',
+        },
+        {
+          title: 'Fees on Postage',
+          desc: 'Final value fees and regulatory operating fees apply to the total buyer payment, including any postage charged separately.',
+        },
+        {
+          title: 'Weekly Official Check',
+          desc: 'We monitor ebay.co.uk business fee pages weekly and wait for manual confirmation before updating baseline rates.',
+        },
+      ],
+      strategiesHeading: 'How UK Sellers Protect Profit Margin',
+      strategies: [
+        {
+          title: 'Match Your Exact Category Rate',
+          desc: 'Check your active category and Shop tier on ebay.co.uk/help/selling/fees-credits-invoices/fees-business-sellers?id=4809 and enter the exact FVF % above.',
+        },
+        {
+          title: 'Account for UK VAT on Fees',
+          desc: 'If you are not reclaiming VAT on seller fees, turn on the +20% UK VAT toggle so your net profit estimate reflects your true invoice.',
+        },
+      ],
+    },
+    howToSteps: [
+      'Select Business Seller or Private Seller (£0 FVF).',
+      'Enter your item sale price (£), postage cost (£), and item cost / COGS (£).',
+      'Choose whether the buyer pays postage or you offer free postage.',
+      'For business accounts, verify your category final value fee % and optional 20% VAT on fees.',
+    ],
+    faqs: [
+      {
+        q: 'How much does eBay UK charge sellers?',
+        a: 'It depends on your account type. UK-based private sellers pay £0 final value fee on most categories (excluding vehicles) and get 300 free listings per month (35p per extra listing). Registered UK business sellers pay a category-based final value fee percentage on the total sale amount (item + postage + tax), a per-order fee (£0.30 for orders up to £10, £0.40 above £10), and a 0.35% regulatory operating fee (excl. VAT).',
+      },
+      {
+        q: 'Does eBay UK charge private sellers?',
+        a: 'eBay UK does not charge final value fees or regulatory operating fees to UK-based private sellers on most standard categories (vehicles like cars and motorcycles are excluded, and international sales or optional listing upgrades can still incur charges). Instead, eBay includes a Buyer Protection fee in the displayed price paid by the buyer.',
+      },
+      {
+        q: 'What is the final value fee on eBay UK?',
+        a: 'For UK private sellers on most categories, the final value fee is £0. For UK business sellers, the final value fee is a variable percentage of the total amount of the sale (including postage and taxes) that varies by product category and Shop subscription — check your exact category rate on the official eBay UK business seller fees page (id=4809) and adjust the percentage input in this calculator.',
+      },
+    ],
+  },
+
+  'eu-ioss-vat-calculator': {
+    slug: 'eu-ioss-vat-calculator',
+    name: 'EU IOSS VAT Calculator',
+    h1: 'EU IOSS VAT Calculator — Import VAT for Sellers',
+    metaTitle: 'EU IOSS VAT Calculator | Import VAT for Sellers',
+    metaDescription:
+      'Free EU IOSS import VAT calculator covering all 27 EU member states (including Estonia 24%, Finland 25.5%, Romania 21%, Slovakia 23%) and the €150 intrinsic value threshold check.',
+    ogTitle: 'EU IOSS VAT Calculator | Import VAT for Sellers',
+    ogDescription:
+      'Calculate EU import VAT and total buyer checkout price across all 27 EU countries with automatic €150 IOSS threshold checking.',
+    category: 'Finance & Tax',
+    targetAudience: 'Non-EU and UK e-commerce exporters shipping B2C parcels into the European Union.',
+    editorialSections: {
+      introHeading: 'How EU IOSS Import VAT Works (Official EU Rules)',
+      introParagraphs: [
+        'The Import One-Stop Shop (IOSS) lets online sellers and marketplaces ship B2C goods from outside the EU directly to European consumers while collecting, declaring, and paying VAT in one monthly electronic filing. VAT is charged at the destination EU member state’s VAT rate rather than the seller’s country rate.',
+        'This calculator uses standard VAT rates across all 27 EU member states — including recent legislative increases in Finland (25.5%), Slovakia (23%), Estonia (24%), and Romania (21%) — and checks whether the shipment’s intrinsic item value sits within the €150 IOSS cap.',
+      ],
+      tableTitle: 'Key IOSS Calculation Rules & Upcoming EU Reforms',
+      tableHeaders: ['Rule / Milestone', 'Official Status', 'Seller Impact'],
+      tableRows: [
+        ['€150 Intrinsic Value Limit', 'Active (excl. separate shipping)', 'Determines whether IOSS currently applies to the consignment.'],
+        ['Taxable VAT Base', 'Item Price + Shipping', 'Import VAT applies to both goods and shipping/transport charged to the buyer.'],
+        ['July 2026 Customs Changes', 'EU Customs Reform transition', 'Transitional duty rules apply to low-value e-commerce parcels — confirm latest customs notice on europa.eu.'],
+        ['1 July 2028 Planned Reform', 'Scheduled EU agreement', 'Planned removal of the €150 IOSS threshold aligned with the EU Customs Data Hub.'],
+      ],
+      scheduleHeading: 'Recent EU Standard VAT Rate Updates Included',
+      scheduleParagraphs: [
+        'Under the EU VAT Directive, every member state sets its own standard rate (minimum 15%). Always verify product-specific reduced rates using the official European Commission Taxes in Europe Database (TEDB).',
+      ],
+      scheduleBulletPoints: [
+        {
+          title: 'Finland & Slovakia',
+          desc: 'Finland standard VAT is 25.5% (updated Sep 2024). Slovakia standard VAT is 23% (updated Jan 2025).',
+        },
+        {
+          title: 'Estonia & Romania',
+          desc: 'Estonia standard VAT is 24% (updated Jul 2025). Romania standard VAT is 21% (updated Aug 2025).',
+        },
+        {
+          title: 'Weekly EU Portal Monitor',
+          desc: 'We check europa.eu weekly and wait for manual review and confirmation before changing any live rate.',
+        },
+      ],
+      strategiesHeading: 'Best Practices for Non-EU Sellers Using IOSS',
+      strategies: [
+        {
+          title: 'State Shipping Separately on Invoices',
+          desc: 'Separately stated transport and insurance costs are excluded from the €150 intrinsic value test, though they are still included when calculating VAT.',
+        },
+        {
+          title: 'Check Reduced Rates for Special Goods',
+          desc: 'Books, certain food items, and other Annex III goods may qualify for reduced rates in specific countries — confirm on TEDB before charging checkout VAT.',
+        },
+      ],
+    },
+    howToSteps: [
+      'Enter the item price (intrinsic value in € EUR).',
+      'Enter the shipping amount charged to the buyer (€ EUR).',
+      'Select the buyer’s destination EU member state from all 27 countries.',
+      'Check the €150 IOSS eligibility badge, VAT amount, and total price payable by the buyer.',
+    ],
+    faqs: [
+      {
+        q: 'What is IOSS?',
+        a: 'IOSS (Import One-Stop Shop) is the official European Union electronic portal that allows sellers and marketplaces importing B2C goods from outside the EU to collect, declare, and pay import VAT upfront at checkout in a single monthly return — avoiding surprise VAT bills or courier handling delays at the buyer’s doorstep.',
+      },
+      {
+        q: 'Who needs an IOSS number?',
+        a: 'Non-EU businesses and EU-based sellers shipping low-value goods from outside the EU directly to EU consumers can register for IOSS (non-EU businesses generally register through an EU-established intermediary unless covered by a mutual-assistance agreement). If you sell exclusively through a marketplace that acts as the deemed supplier (such as eBay or Etsy), the marketplace collects and remits IOSS VAT on eligible orders using its own IOSS number.',
+      },
+      {
+        q: 'What is the IOSS limit of 150 euros?',
+        a: 'Currently, IOSS applies only to consignments with an intrinsic value of €150 or less — meaning the price of the goods themselves excluding separately stated shipping, transport, or insurance charges. VAT is still calculated on both item price and shipping. If a consignment exceeds €150, standard border import VAT and customs duties apply. Under EU reform agreements, the €150 IOSS threshold is scheduled to be removed on 1 July 2028.',
+      },
+    ],
+  },
 };
 
 // Aliases mapping older short paths to canonical toolsRegistry keys
@@ -1706,8 +1939,6 @@ export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'stripe': 'stripe-fee-calculator',
   'temu-calculator': 'temu-seller-calculator',
   'temu': 'temu-seller-calculator',
-  'uk-vat': 'uk-eu-vat-calculator',
-  'uk-vat-calculator': 'uk-eu-vat-calculator',
   'vat': 'uk-eu-vat-calculator',
   'us-customs-duty-estimator': 'us-duty-nexus-estimator',
   'custom-duty': 'us-duty-nexus-estimator',
@@ -1741,6 +1972,15 @@ export const TOOL_SLUG_ALIASES: Record<string, string> = {
   'mercari-calculator': 'mercari-fee-calculator',
   'mercari-fee': 'mercari-fee-calculator',
   mercari: 'mercari-fee-calculator',
+  'uk-vat': 'uk-vat-calculator',
+  'vat-calculator-uk': 'uk-vat-calculator',
+  'add-vat-calculator': 'uk-vat-calculator',
+  'ebay-uk-calculator': 'ebay-uk-fee-calculator',
+  'ebay-seller-fees-uk': 'ebay-uk-fee-calculator',
+  'ebay-profit-calculator-uk': 'ebay-uk-fee-calculator',
+  'ioss-vat-calculator': 'eu-ioss-vat-calculator',
+  'eu-import-vat-calculator': 'eu-ioss-vat-calculator',
+  'ioss-calculator': 'eu-ioss-vat-calculator',
 };
 
 export function resolveToolSlug(slugOrAlias: string): ToolMetadata | undefined {

@@ -8,7 +8,10 @@ export type MarketplaceFeeId =
   | 'tiktok-shop'
   | 'shopify'
   | 'stripe'
-  | 'temu';
+  | 'temu'
+  | 'uk-vat'
+  | 'ebay-uk'
+  | 'eu-ioss-vat';
 
 export interface MarketplaceFeeConfig {
   id: MarketplaceFeeId;
@@ -227,7 +230,128 @@ export const MARKETPLACE_FEES: Record<MarketplaceFeeId, MarketplaceFeeConfig> = 
       typicalHomePercent: 8,
     },
   },
+  'uk-vat': {
+    id: 'uk-vat',
+    name: 'UK HMRC VAT',
+    toolSlug: 'uk-vat-calculator',
+    regionLabel: 'GOV.UK Official VAT Rates',
+    lastVerified: '2026-12-24',
+    officialFeeUrl: 'https://www.gov.uk/vat-rates',
+    officialPolicySummary:
+      'UK VAT rates set by HM Revenue & Customs (HMRC): Standard rate 20% (most goods and services), Reduced rate 5% (some goods and services such as home energy and children’s car seats), and Zero rate 0% (zero-rated goods such as most food and children’s clothes).',
+    checkInterval: 'weekly',
+    watchTokens: ['20%', '5%', '0%', 'Standard rate', 'Reduced rate', 'Zero rate'],
+    rates: {
+      standardPercent: 20,
+      reducedPercent: 5,
+      zeroPercent: 0,
+    },
+  },
+  'ebay-uk': {
+    id: 'ebay-uk',
+    name: 'eBay UK',
+    toolSlug: 'ebay-uk-fee-calculator',
+    regionLabel: 'ebay.co.uk Official Schedule',
+    lastVerified: '2026-12-24',
+    officialFeeUrl:
+      'https://www.ebay.co.uk/help/selling/fees-credits-invoices/fees-business-sellers?id=4809',
+    officialPolicySummary:
+      'UK private sellers pay £0 final value fee on most categories (300 free listings/month; 35p extra; Buyer Protection fee applies in displayed price). Business sellers pay category-based final value fees on total sale (item + postage + tax), a per-order fee (£0.30 up to £10; £0.40 above £10), and a 0.35% regulatory operating fee (excl. VAT).',
+    checkInterval: 'weekly',
+    watchTokens: ['final value fee', 'regulatory operating fee', 'per order', 'business sellers'],
+    rates: {
+      businessDefaultFvfPercent: 12.8,
+      regulatoryOperatingPercent: 0.35,
+      perOrderFeeThresholdGbp: 10,
+      perOrderFeeLowGbp: 0.3,
+      perOrderFeeStandardGbp: 0.4,
+      privateFvfPercent: 0,
+      privateFreeListingsMonthly: 300,
+      privateExtraListingGbp: 0.35,
+      sellerFeeVatPercent: 20,
+    },
+  },
+  'eu-ioss-vat': {
+    id: 'eu-ioss-vat',
+    name: 'EU IOSS & VAT',
+    toolSlug: 'eu-ioss-vat-calculator',
+    regionLabel: 'European Commission Official Portal',
+    lastVerified: '2026-12-24',
+    officialFeeUrl:
+      'https://europa.eu/youreurope/business/taxation/vat/vat-rules-rates/index_en.htm',
+    officialPolicySummary:
+      'EU Import One-Stop Shop (IOSS) covers B2C imports of goods with an intrinsic value of €150 or less (excluding separately stated shipping). VAT is charged at checkout using the destination EU member state’s VAT rate. EU reforms introduce customs changes from July 2026 and are scheduled to remove the €150 IOSS threshold on 1 July 2028.',
+    checkInterval: 'weekly',
+    watchTokens: ['VAT', '15%', 'standard rate', 'reduced'],
+    rates: {
+      iossThresholdEur: 150,
+      plannedThresholdRemovalDate: '2028-07-01',
+    },
+  },
 };
+
+export interface EuVatRateEntry {
+  code: string;
+  country: string;
+  standardRate: number;
+  note?: string;
+}
+
+/**
+ * Standard VAT rates across all 27 EU member states (checked against official
+ * EU / national tax authority announcements). Always confirm product-specific
+ * reduced rates on the official European Commission TEDB database:
+ * https://ec.europa.eu/taxation_customs/tedb/
+ */
+export const EU_VAT_RATES_OFFICIAL: EuVatRateEntry[] = [
+  { code: 'AT', country: 'Austria', standardRate: 20 },
+  { code: 'BE', country: 'Belgium', standardRate: 21 },
+  { code: 'BG', country: 'Bulgaria', standardRate: 20 },
+  { code: 'HR', country: 'Croatia', standardRate: 25 },
+  { code: 'CY', country: 'Cyprus', standardRate: 19 },
+  { code: 'CZ', country: 'Czechia', standardRate: 21 },
+  { code: 'DK', country: 'Denmark', standardRate: 25 },
+  { code: 'EE', country: 'Estonia', standardRate: 24, note: 'Updated from 22% (July 2025)' },
+  { code: 'FI', country: 'Finland', standardRate: 25.5, note: 'Updated from 24% (Sep 2024)' },
+  { code: 'FR', country: 'France', standardRate: 20 },
+  { code: 'DE', country: 'Germany', standardRate: 19 },
+  { code: 'EL', country: 'Greece', standardRate: 24 },
+  { code: 'HU', country: 'Hungary', standardRate: 27 },
+  { code: 'IE', country: 'Ireland', standardRate: 23 },
+  { code: 'IT', country: 'Italy', standardRate: 22 },
+  { code: 'LV', country: 'Latvia', standardRate: 21 },
+  { code: 'LT', country: 'Lithuania', standardRate: 21 },
+  { code: 'LU', country: 'Luxembourg', standardRate: 17 },
+  { code: 'MT', country: 'Malta', standardRate: 18 },
+  { code: 'NL', country: 'Netherlands', standardRate: 21 },
+  { code: 'PL', country: 'Poland', standardRate: 23 },
+  { code: 'PT', country: 'Portugal', standardRate: 23 },
+  { code: 'RO', country: 'Romania', standardRate: 21, note: 'Updated from 19% (Aug 2025)' },
+  { code: 'SK', country: 'Slovakia', standardRate: 23, note: 'Updated from 20% (Jan 2025)' },
+  { code: 'SI', country: 'Slovenia', standardRate: 22 },
+  { code: 'ES', country: 'Spain', standardRate: 21 },
+  { code: 'SE', country: 'Sweden', standardRate: 25 },
+];
+
+export interface EbayUkCategoryPreset {
+  id: string;
+  label: string;
+  fvfPercent: number;
+  note: string;
+}
+
+/**
+ * Editable reference presets for eBay UK business sellers. Because exact
+ * business seller rates depend on category and Shop subscription tier, sellers
+ * can override the percentage directly to match their live Seller Centre table.
+ */
+export const EBAY_UK_CATEGORY_PRESETS: EbayUkCategoryPreset[] = [
+  { id: 'most', label: 'Most Categories (12.8% baseline)', fvfPercent: 12.8, note: 'Verify exact category & Shop rate on ebay.co.uk' },
+  { id: 'custom-9-9', label: 'Select / Discounted Categories (9.9%)', fvfPercent: 9.9, note: 'Common lower-tier business reference' },
+  { id: 'custom-10-9', label: 'Select Electronics / Tech (10.9%)', fvfPercent: 10.9, note: 'Adjust to match your exact eBay Shop rate' },
+  { id: 'custom-11-9', label: 'Select Apparel / Home (11.9%)', fvfPercent: 11.9, note: 'Adjust to match your exact eBay Shop rate' },
+  { id: 'custom-12-9', label: 'Higher-Tier Categories (12.9%)', fvfPercent: 12.9, note: 'Adjust if your category specifies another rate' },
+];
 
 export const ALL_MONITORED_MARKETPLACES: MarketplaceFeeConfig[] =
   Object.values(MARKETPLACE_FEES);

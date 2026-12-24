@@ -74,9 +74,9 @@ const HUBS: Record<'dubai' | 'sialkot', HubInfo> = {
     coordsLabel: '32.5037° N, 74.5239° E',
     badge: 'Sialkot Headquarters',
     description:
-      'Headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot (NTN: 1549706-2). Building custom export ERP software for surgical, sports & leather manufacturers, offline-first Evonix Hisaab Pro POS setups, and fast e-commerce websites for Pakistan, UAE & UK.',
+      'Headquartered at Kotli Behram, Khadim Ali Road, Street No. 3, Sialkot. Registered with Sialkot Chamber of Commerce. Building custom export ERP software for surgical, sports & leather manufacturers, offline-first Evonix Hisaab Pro POS setups, and fast e-commerce websites for Pakistan, UAE & UK.',
     highlights: [
-      'M/s. Evonix Technologies · NTN: 1549706-2',
+      'M/s. Evonix Technologies · Registered with Sialkot Chamber of Commerce',
       'On-site deployment across Sialkot, Daska, Sambrial & Wazirabad',
       'Evonix Hisaab Pro offline POS across 7 editions (45 configurations)',
       '100% source code & local database ownership options',

@@ -250,7 +250,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
                     {COMPANY_INFO.contact.address}
                   </p>
                   <p className="text-xs text-slate-600 mt-1 font-medium">
-                    {COMPANY_INFO.legalName} • NTN: {COMPANY_INFO.ntn}
+                    {COMPANY_INFO.legalName} • {COMPANY_INFO.registration}
                   </p>
                   <div className="mt-2 flex flex-wrap items-center gap-3">
                     <a

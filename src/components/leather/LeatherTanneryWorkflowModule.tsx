@@ -235,7 +235,7 @@ export const LeatherTanneryWorkflowModule: React.FC<LeatherTanneryWorkflowModule
   const handleExportCsv = () => {
     const rows = [
       ['Field', 'Value'],
-      ['Exporter', `${COMPANY_INFO.legalName} (NTN: ${COMPANY_INFO.ntn})`],
+      ['Exporter', `${COMPANY_INFO.legalName} (${COMPANY_INFO.registration})`],
       ['Buyer', buyerName],
       ['Buyer PO', poNumber],
       ['HS Code (Verify in WeBOC)', hsCode],
