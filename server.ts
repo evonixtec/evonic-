@@ -208,6 +208,10 @@ async function startServer(): Promise<void> {
         res.redirect(301, `/product/${storeCleanPath.slice('/products/'.length)}`);
         return;
       }
+      if (storeCleanPath === '/privacy-policy') {
+        res.redirect(301, `https://www.evonixtec.com/privacy-policy${querySuffix}`);
+        return;
+      }
       if (storeCleanPath.startsWith('/category/')) {
         res.redirect(301, `/${storeCleanPath.slice('/category/'.length)}`);
         return;

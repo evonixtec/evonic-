@@ -40,6 +40,7 @@ https://store.evonixtec.com/locations/sialkot/pos-hardware   /store-site/locatio
 https://store.evonixtec.com/laptop-repairing-sialkot         /store-site/laptop-repairing-sialkot/index.html      200
 https://store.evonixtec.com/product/*                        /store-site/product/:splat/index.html                200
 https://store.evonixtec.com/blog/*                           /store-site/blog/:splat/index.html                   200
+https://store.evonixtec.com/privacy-policy                   https://www.evonixtec.com/privacy-policy             301!
 
 # Duplicate Consolidation 301 Redirects
 /sialkot-export-erp                        https://www.evonixtec.com/sialkot-industrial-export-erp         301!

@@ -65,6 +65,9 @@
   RewriteRule ^category/(.+)$ https://store.evonixtec.com/$1 [R=301,L]
 
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
+  RewriteRule ^privacy-policy/?$ https://www.evonixtec.com/privacy-policy [R=301,L]
+
+  RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]
   RewriteRule ^$ /store-site/index.html [L]
 
   RewriteCond %{HTTP_HOST} ^store\.evonixtec\.com$ [NC]

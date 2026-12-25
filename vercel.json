@@ -3071,6 +3071,17 @@
       "permanent": true
     },
     {
+      "source": "/privacy-policy",
+      "has": [
+        {
+          "type": "host",
+          "value": "store.evonixtec.com"
+        }
+      ],
+      "destination": "https://www.evonixtec.com/privacy-policy",
+      "permanent": true
+    },
+    {
       "source": "/tools/:slug+",
       "has": [
         {
