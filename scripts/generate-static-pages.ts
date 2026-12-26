@@ -23,6 +23,16 @@ import {
   formatSiteLastUpdatedDate,
   getSiteCopyrightYear,
 } from '../src/data/siteMeta';
+import {
+  SEO_TITLE_OVERRIDES,
+  SEO_DESCRIPTION_OVERRIDES,
+  CORE_PAGE_FAQS,
+  buildBlogFallbackFaqs,
+  renderFaqSectionHtml,
+  buildFaqJsonLdNode,
+  ensureTitleMax60,
+  ensureDescMax160,
+} from './seo-audit-overrides';
 
 const DIST_DIR = path.resolve(process.cwd(), 'dist');
 const DOMAIN = 'https://www.evonixtec.com';
@@ -3422,29 +3432,26 @@ ALL_BLOGS.forEach((blog) => {
       '@id': blogCanonical
     }
   };
-  const blogSchemaJson =
-    blog.faqs && blog.faqs.length > 0
-      ? {
-          '@context': 'https://schema.org',
-          '@graph': [
-            blogPostingNode,
-            {
-              '@type': 'FAQPage',
-              mainEntity: blog.faqs.map((faq) => ({
-                '@type': 'Question',
-                name: faq.question,
-                acceptedAnswer: {
-                  '@type': 'Answer',
-                  text: faq.answer,
-                },
-              })),
-            },
-          ],
-        }
-      : {
-          '@context': 'https://schema.org',
-          ...blogPostingNode,
-        };
+  const effectiveBlogFaqs =
+    blog.faqs && blog.faqs.length > 0 ? blog.faqs : buildBlogFallbackFaqs(blog);
+  const blogSchemaJson = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      blogPostingNode,
+      {
+        '@type': 'FAQPage',
+        '@id': `${blogCanonical}#faq`,
+        mainEntity: effectiveBlogFaqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.answer,
+          },
+        })),
+      },
+    ],
+  };
 
   const resolveBlogInternalHref = (target: string): string => {
     if (target === 'erp-pos-software') return '/services/erp-pos-software';
@@ -3540,12 +3547,12 @@ ALL_BLOGS.forEach((blog) => {
         }
 
         ${
-          blog.faqs && blog.faqs.length > 0
+          effectiveBlogFaqs.length > 0
             ? `
-          <section class="space-y-4 pt-4 border-t border-slate-800 text-left">
+          <section id="faq" class="space-y-4 pt-4 border-t border-slate-800 text-left">
             <h2 class="text-xl font-bold text-white">Frequently Asked Questions</h2>
             <div class="space-y-3 text-sm text-slate-300">
-              ${blog.faqs
+              ${effectiveBlogFaqs
                 .map(
                   (faq, fIdx) => `
                 <details ${fIdx === 0 ? 'open' : ''} class="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-2">
@@ -3700,16 +3707,22 @@ function generateStaticPages() {
 
     let modifiedHtml = baseHtml;
 
+    const cleanPageRoute = page.route.replace(/^\/+|\/+$/g, '');
+    const resolvedPageTitle = ensureTitleMax60(SEO_TITLE_OVERRIDES[cleanPageRoute] || page.title);
+    const resolvedPageDescription = ensureDescMax160(
+      SEO_DESCRIPTION_OVERRIDES[cleanPageRoute] || page.description
+    );
+
     // Title
     modifiedHtml = modifiedHtml.replace(
       /<title>.*?<\/title>/i,
-      `<title>${escapeHtml(page.title)}</title>`
+      `<title>${escapeHtml(resolvedPageTitle)}</title>`
     );
 
     // Meta Description
     modifiedHtml = modifiedHtml.replace(
       /<meta\s+name="description"\s+content=".*?"\s*\/?>/i,
-      `<meta name="description" content="${page.description.replace(/"/g, '&quot;')}" />`
+      `<meta name="description" content="${resolvedPageDescription.replace(/"/g, '&quot;')}" />`
     );
 
     // Canonical
@@ -3742,10 +3755,10 @@ function generateStaticPages() {
     }
 
     // OpenGraph & Twitter Card
-    const resolvedOgTitle = (page.ogTitle || page.title).replace(/"/g, '&quot;');
-    const resolvedOgDesc = (page.ogDescription || page.description).replace(/"/g, '&quot;');
-    const resolvedTwitterTitle = (page.twitterTitle || page.ogTitle || page.title).replace(/"/g, '&quot;');
-    const resolvedTwitterDesc = (page.twitterDescription || page.ogDescription || page.description).replace(/"/g, '&quot;');
+    const resolvedOgTitle = (SEO_TITLE_OVERRIDES[cleanPageRoute] || page.ogTitle || resolvedPageTitle).replace(/"/g, '&quot;');
+    const resolvedOgDesc = (SEO_DESCRIPTION_OVERRIDES[cleanPageRoute] || page.ogDescription || resolvedPageDescription).replace(/"/g, '&quot;');
+    const resolvedTwitterTitle = (SEO_TITLE_OVERRIDES[cleanPageRoute] || page.twitterTitle || page.ogTitle || resolvedPageTitle).replace(/"/g, '&quot;');
+    const resolvedTwitterDesc = (SEO_DESCRIPTION_OVERRIDES[cleanPageRoute] || page.twitterDescription || page.ogDescription || resolvedPageDescription).replace(/"/g, '&quot;');
 
     if (page.ogSiteName) {
       modifiedHtml = modifiedHtml.replace(
@@ -3885,6 +3898,23 @@ function generateStaticPages() {
       }
     }
 
+    // Automatic visible FAQ section + FAQPage JSON-LD for core pages missing FAQs
+    const coreFaqs = !page.isRedirect ? CORE_PAGE_FAQS[cleanPageRoute] : undefined;
+    const alreadyHasFaqSchema = finalSchema && JSON.stringify(finalSchema).includes('"FAQPage"');
+    let extraFaqHtml = '';
+    if (coreFaqs && coreFaqs.length > 0 && !alreadyHasFaqSchema) {
+      const faqNode = buildFaqJsonLdNode(coreFaqs, page.canonical);
+      if (!finalSchema) {
+        finalSchema = { '@context': 'https://schema.org', ...faqNode };
+      } else if (Array.isArray(finalSchema['@graph'])) {
+        finalSchema = { ...finalSchema, '@graph': [...finalSchema['@graph'], faqNode] };
+      } else {
+        const { '@context': _ctx, ...rest } = finalSchema;
+        finalSchema = { '@context': 'https://schema.org', '@graph': [rest, faqNode] };
+      }
+      extraFaqHtml = renderFaqSectionHtml(coreFaqs);
+    }
+
     if (finalSchema) {
       const schemaScript = `\n  <script type="application/ld+json">\n${JSON.stringify(finalSchema, null, 2)}\n  </script>\n</head>`;
       modifiedHtml = modifiedHtml.replace('</head>', schemaScript);
@@ -3895,7 +3925,7 @@ function generateStaticPages() {
     const breadcrumbHtml = buildBreadcrumbsHtml(page.breadcrumb);
     const footerHtml = buildSeoFooter();
 
-    const normalizedBodyHtml = normalizeOptionALightBody(page.bodyHtml);
+    const normalizedBodyHtml = normalizeOptionALightBody(page.bodyHtml) + extraFaqHtml;
 
     const prerenderHtml = `
       <div id="root">

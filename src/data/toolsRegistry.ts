@@ -47,7 +47,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     slug: 'invoice-generator',
     name: 'Free Online Invoice Generator',
     h1: 'Free Online Invoice Generator',
-    metaTitle: 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools',
+    metaTitle: 'Free Online Invoice Generator (PDF) | Evonix',
     metaDescription: 'Create and download professional PDF invoices in seconds with custom tax, currency, and logo support. 100% free, no login required.',
     category: 'Retail POS',
     targetAudience: 'Pakistani retailers, supermarkets, pharmacies, and distributors.',
@@ -1575,7 +1575,7 @@ export const toolsRegistry: Record<string, ToolMetadata> = {
     metaTitle: 'Mercari Fee Calculator | Seller Profit Calculator',
     ogTitle: 'Mercari Fee Calculator | Seller Profit Calculator',
     metaDescription:
-      'Free Mercari fee calculator updated for Mercari’s official Jan 6, 2025 US fee structure: 10% flat seller fee on item + buyer-paid shipping, $0 seller processing fee, 3.6% buyer fee reference, and net profit.',
+      'Free Mercari fee calculator using official US rates: 10% flat seller fee on item plus buyer-paid shipping, $0 seller processing fee, and profit.',
     category: 'Finance & Tax',
     targetAudience: 'US Mercari resellers, electronics sellers, and side-hustlers.',
     hardwareCta: {

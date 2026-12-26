@@ -10,6 +10,10 @@
   # Exempt all /api/* routes from subdomain redirects and SPA index.html rewrites
   RewriteRule ^api(/.*)?$ - [L]
 
+  # True HTTP 404 for permanently removed travel-spam URLs
+  ErrorDocument 404 /404.html
+  RewriteRule ^(ai-travel-tools|ai-tools-name-for-travel-itinerary|ai-tools-for-travel-itinerary|travel-itinerary-ai)(/.*)?$ - [R=404,L]
+
   # ========================================================
   # SUBDOMAIN SITEMAP HOSTING (200 OK)
   # ========================================================

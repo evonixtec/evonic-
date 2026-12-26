@@ -25,8 +25,8 @@ export const FRESH_HUMAN_BLOGS: BlogPost[] = [
       'Rangpura',
       'Shahabpura'
     ],
-    metaTitle: 'POS Software in Sialkot - Price, Features & Installation 2026 | Evonix Technologies',
-    metaDescription: 'Best POS Software in Sialkot for retail, leather, hardware & wholesale shops. Price PKR 15,000 - 85,000. Offline billing, barcode, inventory. Installation in Kotli Behram, Rangpura, Shahabpura. Call +92 326 324 0002',
+    metaTitle: 'POS Software in Sialkot — Price & Setup | Evonix',
+    metaDescription: 'POS software in Sialkot for retail, leather, and wholesale shops. Offline billing, barcode, and inventory setup in Kotli Behram and Rangpura.',
     targetKeywords: [
       'POS software in Sialkot',
       'billing software Sialkot',

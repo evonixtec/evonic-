@@ -12,6 +12,16 @@ https://tools.evonixtec.com/api/*          /api/:splat           200
 https://store.evonixtec.com/api/*          /api/:splat           200
 /api/*                                     /api/:splat           200
 
+# True HTTP 404 for permanently removed travel-spam URLs
+/ai-travel-tools                           /404.html             404
+/ai-travel-tools/*                         /404.html             404
+/ai-tools-name-for-travel-itinerary        /404.html             404
+/ai-tools-name-for-travel-itinerary/*      /404.html             404
+/ai-tools-for-travel-itinerary             /404.html             404
+/ai-tools-for-travel-itinerary/*           /404.html             404
+/travel-itinerary-ai                       /404.html             404
+/travel-itinerary-ai/*                     /404.html             404
+
 # Store.evonixtec.com tool 301 redirects & deprecated slug 301 redirects
 https://store.evonixtec.com/tools/etsy-trend-finder          https://tools.evonixtec.com/etsy-trend-finder        301!
 https://store.evonixtec.com/tools                            https://www.evonixtec.com/tools                      301!

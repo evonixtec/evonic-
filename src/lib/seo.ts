@@ -779,10 +779,10 @@ export const SIALKOT_PAGE_SEO: Record<NavPageId, PageMetadata> = {
   },
 
   invoice: {
-    title: 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools',
+    title: 'Free Online Invoice Generator (PDF) | Evonix',
     description:
       'Create and download professional PDF invoices in seconds with custom tax, currency, and logo support. 100% free, no login required.',
-    ogTitle: 'Free Online Invoice Generator (PDF Download, No Signup) — Evonix Tools',
+    ogTitle: 'Free Online Invoice Generator (PDF) | Evonix',
     ogDescription:
       'Create and download professional PDF invoices in seconds with custom tax, currency, and logo support. 100% free, no login required.',
     ogType: 'website',
