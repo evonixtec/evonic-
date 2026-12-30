@@ -26,6 +26,8 @@ import {
   Landmark,
 } from 'lucide-react';
 import { ThemeSwitcher } from './ThemeSwitcher';
+import { LanguageSwitcher } from './common/LanguageSwitcher';
+import { useLanguage } from '../contexts/LanguageContext';
 import { isToolPage } from '../lib/toolUtils';
 import { isToolsSubdomain, isStoreSubdomain, getMainAgencyDomainUrl, getToolsDomainUrl, getStoreDomainUrl } from '../lib/domainUtils';
 import { PRODUCT_CATEGORIES, SOFTWARE_PRODUCTS, EXPANDED_SERVICE_PILLARS } from '../data/softwareProducts';
@@ -53,6 +55,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   const isSubTools = isToolsSubdomainProp !== undefined ? isToolsSubdomainProp : isToolsSubdomain();
   const isSubStore = isStoreSubdomainProp !== undefined ? isStoreSubdomainProp : isStoreSubdomain();
   const isSub = isSubTools;
+  const { copy } = useLanguage();
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
@@ -1087,6 +1090,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* Right Action CTAs */}
           <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            {/* English / Urdu / Arabic RTL Switcher */}
+            <div className="hidden md:block shrink-0">
+              <LanguageSwitcher />
+            </div>
+
             {/* Light / Dark Mode Theme Switcher */}
             <div className="shrink-0">
               <ThemeSwitcher variant="icon" />
@@ -1098,7 +1106,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               aria-label="Request a Free Technical Quote"
               className="px-4 py-2 min-h-[38px] sm:min-h-[40px] rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs xl:text-sm transition-colors cursor-pointer flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap"
             >
-              <span>Request Quote</span>
+              <span>{copy.requestQuote}</span>
             </button>
 
             {/* Mobile Hamburger Toggle Button */}
@@ -1133,6 +1141,10 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Mobile Accordion Menu */}
         {mobileMenuOpen && (
           <div className="lg:hidden mt-2 pt-2 pb-4 border-t border-slate-200 max-h-[80vh] overflow-y-auto space-y-1.5 animate-fadeIn">
+            <div className="flex items-center justify-between px-2 pb-2 border-b border-slate-100">
+              <span className="text-xs font-semibold text-slate-500">Language</span>
+              <LanguageSwitcher />
+            </div>
             {/* Tools Subdomain Mobile Return Link */}
             {isSub && (
               <a

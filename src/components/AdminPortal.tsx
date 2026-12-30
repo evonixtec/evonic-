@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect } from 'react';
 import {
   Shield,
   ShieldCheck,
@@ -22,14 +22,8 @@ import {
   MapPin,
   Check,
   Copy,
-  Volume2,
-  VolumeX,
 } from 'lucide-react';
 import { EvonixMark } from './EvonixLogo';
-import {
-  GravityPasswordCanvas,
-  GravityPasswordCanvasHandle,
-} from './common/GravityPasswordCanvas';
 import {
   authenticateAdmin,
   getActiveAdminSession,
@@ -55,11 +49,6 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
   const [quotesLedger, setQuotesLedger] = useState<QuotePayload[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [copiedToken, setCopiedToken] = useState(false);
-  const [soundOn, setSoundOn] = useState(true);
-  const gravityCanvasRef = useRef<GravityPasswordCanvasHandle | null>(null);
-  const adminPwBoxRef = useRef<HTMLDivElement | null>(null);
-  const adminDotLayerRef = useRef<HTMLDivElement | null>(null);
-  const adminPwInputRef = useRef<HTMLInputElement | null>(null);
 
   // Check active session on mount
   useEffect(() => {
@@ -99,30 +88,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
         setPasswordInput('');
         loadDashboardData();
       } else {
-        const dotRects = adminDotLayerRef.current
-          ? Array.from(adminDotLayerRef.current.children).map((el) => el.getBoundingClientRect())
-          : [];
-        gravityCanvasRef.current?.playTone(260, 145, 0.18, 0.09);
-        gravityCanvasRef.current?.dropDots(
-          dotRects,
-          adminPwBoxRef.current?.getBoundingClientRect() ?? null
-        );
-        if (adminPwBoxRef.current && typeof adminPwBoxRef.current.animate === 'function') {
-          adminPwBoxRef.current.animate(
-            [
-              { transform: 'translateX(0)' },
-              { transform: 'translateX(-9px)' },
-              { transform: 'translateX(8px)' },
-              { transform: 'translateX(-6px)' },
-              { transform: 'translateX(3px)' },
-              { transform: 'translateX(0)' },
-            ],
-            { duration: 420, easing: 'cubic-bezier(0.36, 0.07, 0.19, 0.97)' }
-          );
-        }
         setAuthError(res.error || 'Authentication rejected.');
-        setPasswordInput('');
-        adminPwInputRef.current?.focus();
       }
     } catch (err) {
       setAuthError('Authentication service failure. Check console.');
@@ -189,11 +155,6 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
   if (!session) {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4 sm:p-6 relative overflow-hidden">
-        <GravityPasswordCanvas
-          ref={gravityCanvasRef}
-          soundOn={soundOn}
-          dotColorRgb="239, 68, 68"
-        />
         {/* Background Grids */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-30 pointer-events-none" />
         <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-red-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -218,53 +179,19 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             )}
 
             <div className="space-y-1.5">
-              <div className="flex items-center justify-between">
-                <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider">
-                  Admin Passphrase
-                </label>
-                <button
-                  type="button"
-                  onClick={() => setSoundOn((prev) => !prev)}
-                  className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-400 hover:text-slate-200 cursor-pointer"
-                >
-                  {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-                  <span>{soundOn ? 'Sound' : 'Muted'}</span>
-                </button>
-              </div>
-              <div ref={adminPwBoxRef} className="relative">
+              <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider">
+                Admin Passphrase
+              </label>
+              <div className="relative">
                 <input
-                  ref={adminPwInputRef}
                   type={showPassword ? 'text' : 'password'}
                   value={passwordInput}
-                  onChange={(e) => {
-                    if (authError) setAuthError(null);
-                    setPasswordInput(e.target.value);
-                  }}
+                  onChange={(e) => setPasswordInput(e.target.value)}
                   placeholder="Enter administrative credentials"
                   autoComplete="current-password"
                   required
-                  className={`w-full px-4 pr-12 py-3 rounded-xl bg-slate-800/90 border ${
-                    authError ? 'border-red-500 ring-1 ring-red-500' : 'border-slate-700'
-                  } placeholder-slate-500 text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 font-mono tracking-wider ${
-                    showPassword ? 'text-white' : 'text-transparent caret-red-400'
-                  }`}
+                  className="w-full px-4 py-3 rounded-xl bg-slate-800/90 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 font-mono tracking-wider"
                 />
-                {!showPassword && (
-                  <div
-                    ref={adminDotLayerRef}
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-4 right-12 top-0 bottom-0 flex items-center gap-[5px] overflow-hidden"
-                  >
-                    {Array.from({ length: Math.min(passwordInput.length, 28) }).map((_, idx) => (
-                      <span
-                        key={idx}
-                        className={`w-[9px] h-[9px] rounded-full shrink-0 ${
-                          authError ? 'bg-red-500' : 'bg-white'
-                        }`}
-                      />
-                    ))}
-                  </div>
-                )}
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}

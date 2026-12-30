@@ -1,10 +1,11 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { toolsRegistry, ToolMetadata, resolveToolSlug } from '../../data/toolsRegistry';
 import { CheckCircle2, ArrowRight, ShieldCheck, HelpCircle, ArrowLeft, Grid } from 'lucide-react';
 import { NavPageId } from '../../types';
 import { EcommerceHardwareBanner } from '../EcommerceHardwareBanner';
 import { B2BConversionBanner } from '../common/B2BConversionBanner';
 import { MarketplaceFeeStatusBar } from './MarketplaceFeeStatusBar';
+import { ToolResultActionsBar } from './ToolResultActionsBar';
 import type { MarketplaceFeeId } from '../../data/marketplaceFees';
 
 const EXISTING_TOOL_MARKETPLACE_MAP: Record<string, MarketplaceFeeId> = {
@@ -36,6 +37,7 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
   children,
 }) => {
   const tool: ToolMetadata | undefined = resolveToolSlug(toolSlug);
+  const workspaceRef = useRef<HTMLDivElement | null>(null);
   const isEtsyTool = tool?.slug === 'etsy-trend-finder' || tool?.slug === 'etsy-fee-calculator';
   const isToolsSubdomainHost = tool?.slug === 'etsy-trend-finder';
   const canonicalUrl = tool
@@ -350,11 +352,25 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
         </div>
 
         {/* WORKSPACE AREA (Isolated Tool Logic with Reserved Dimensions to eliminate CLS) */}
-        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-hidden min-h-[550px] space-y-5">
+        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-hidden min-h-[550px] space-y-5 print:bg-white print:text-slate-900 print:border-slate-300 print:shadow-none">
+          <div className="hidden print:block border-b border-slate-300 pb-3 mb-4 text-left">
+            <div className="text-lg font-bold text-slate-900">Evonix Technologies — {tool.name}</div>
+            <div className="text-xs text-slate-600">
+              Generated {new Date().toLocaleString()} · {canonicalUrl}
+            </div>
+          </div>
           {EXISTING_TOOL_MARKETPLACE_MAP[tool.slug] && (
             <MarketplaceFeeStatusBar marketplaceId={EXISTING_TOOL_MARKETPLACE_MAP[tool.slug]} />
           )}
-          {children}
+          <ToolResultActionsBar
+            toolSlug={tool.slug}
+            toolName={tool.name}
+            canonicalUrl={canonicalUrl}
+            workspaceRef={workspaceRef}
+          />
+          <div ref={workspaceRef} className="space-y-4">
+            {children}
+          </div>
         </section>
 
         {/* B2B CONVERSION CTA BANNER (Below Main Tool Workspace) */}

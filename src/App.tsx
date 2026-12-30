@@ -33,6 +33,8 @@ const FAQ = lazy(() => import('./components/FAQ'));
 const ToolDynamicPage = lazy(() => import('./components/tools/ToolDynamicPage').then(m => ({ default: m.ToolDynamicPage })));
 const EvonixHisaabProSection = lazy(() => import('./components/EvonixHisaabProSection').then(m => ({ default: m.EvonixHisaabProSection })));
 const SoftwareLoginShowcase = lazy(() => import('./components/common/SoftwareLoginShowcase').then(m => ({ default: m.SoftwareLoginShowcase })));
+const CorePageFaqSection = lazy(() => import('./components/common/CorePageFaqSection').then(m => ({ default: m.CorePageFaqSection })));
+import { RtlLocaleBanner } from './components/common/LanguageSwitcher';
 const NotFoundPage = lazy(() => import('./components/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 const GoogleReviewsSection = lazy(() => import('./components/GoogleReviewsSection').then(m => ({ default: m.GoogleReviewsSection })));
 const WhyChooseUs = lazy(() => import('./components/WhyChooseUs').then(m => ({ default: m.WhyChooseUs })));
@@ -1434,6 +1436,10 @@ export default function App() {
 
       {/* Main Content Area: Renders Dedicated Page View (with mobile dock clearance & Framer Motion entrance) */}
       <main className="flex-1 pb-16 lg:pb-0 overflow-hidden">
+        <RtlLocaleBanner
+          onNavigatePage={(page) => navigateToPage(page)}
+          onOpenQuote={(svc) => handleOpenQuote(svc || 'General Inquiry')}
+        />
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPage}
@@ -1556,7 +1562,7 @@ export default function App() {
                     <HomeToolsStoreSection onNavigatePage={navigateToPage} />
 
                     {/* Section 5B: Interactive Software Login UI Preview */}
-                    <SoftwareLoginShowcase onRequestDemo={handleOpenQuote} />
+                    <SoftwareLoginShowcase />
 
                     {/* Section 6 (#FAFAF9): FAQ & Direct Engineering Desk */}
                     <FAQ
@@ -1621,7 +1627,7 @@ export default function App() {
               />
 
               {/* Interactive Software Login UI Preview */}
-              <SoftwareLoginShowcase onRequestDemo={handleOpenQuote} />
+              <SoftwareLoginShowcase />
 
               {/* Sialkot Export Industry ERP & Custom Software Suite */}
               <SialkotIndustrialSolutions onOpenQuote={handleOpenQuote} />
@@ -1737,6 +1743,8 @@ export default function App() {
                 </div>
               </div>
             </div>
+
+            <CorePageFaqSection pageKey="services" heading="Services — Frequently Asked Questions" />
           </div>
           );
         })()}
@@ -1745,10 +1753,13 @@ export default function App() {
             PAGE 2B: DEDICATED 45-PRODUCT SOFTWARE & ERP CATALOG (/products)
            ======================================================== */}
         {!isStoreMode && currentPage === 'products' && (
-          <ProductsHub
-            initialCategory={productsInitialCategory as any}
-            onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
-          />
+          <div className="space-y-0">
+            <ProductsHub
+              initialCategory={productsInitialCategory as any}
+              onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
+            />
+            <CorePageFaqSection pageKey="products" heading="Products — Frequently Asked Questions" />
+          </div>
         )}
 
         {/* ========================================================
@@ -1783,6 +1794,8 @@ export default function App() {
               onOpenQuote={handleOpenQuote}
               onNavigateSection={(sec) => navigateToPage(sec as NavPageId)}
             />
+
+            <CorePageFaqSection pageKey="portfolio" heading="Portfolio — Frequently Asked Questions" />
           </div>
         )}
 
@@ -1844,6 +1857,8 @@ export default function App() {
 
             {/* Why Choose Us */}
             <WhyChooseUs />
+
+            <CorePageFaqSection pageKey="about" heading="About Evonix — Frequently Asked Questions" />
           </div>
         )}
 
@@ -1918,6 +1933,8 @@ export default function App() {
 
             {/* Full Contact Section with GPS Sensor & Reference Code */}
             <ContactSection onOpenQuote={handleOpenQuote} />
+
+            <CorePageFaqSection pageKey="contact" heading="Contact & Support — Frequently Asked Questions" />
           </div>
         )}
 
@@ -1958,6 +1975,7 @@ export default function App() {
               onLaunchTool={(target) => navigateToPage(target as NavPageId)}
               onNavigateHome={() => navigateToPage('home')}
             />
+            <CorePageFaqSection pageKey="tools" heading="Free Business Tools — Frequently Asked Questions" />
           </div>
         )}
 

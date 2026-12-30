@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Eye, EyeOff, Lock, Volume2, VolumeX, AlertCircle, Check } from 'lucide-react';
 import { EvonixMark } from '../EvonixLogo';
 import {
@@ -9,20 +9,12 @@ import {
 const DEMO_PASSWORD = 'evonix2026';
 const WRONG_DEMO_PW = 'wrongpass1';
 
-interface SoftwareLoginShowcaseProps {
-  onRequestDemo?: (subject: string) => void;
-}
-
 /**
- * Customer-facing interactive preview of the Evonix software login screen.
- * Reuses the exact Gravity Password Login physics (2D gravity, wall/floor bounce,
- * glowing motion trails, synchronized dot layer, shake, Web Audio bounce ticks,
- * eye toggle, loading state, and verified access-granted panel) styled in
- * Evonix Technologies' crimson & slate palette.
+ * Customer-facing interactive UI preview of the Evonix software login screen.
+ * Strictly visual/test-only: contains zero internal or external links, performs
+ * no real authentication, and never redirects to any portal.
  */
-export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
-  onRequestDemo,
-}) => {
+export const SoftwareLoginShowcase: React.FC = () => {
   const canvasRef = useRef<GravityPasswordCanvasHandle | null>(null);
   const pwBoxRef = useRef<HTMLDivElement | null>(null);
   const dotLayerRef = useRef<HTMLDivElement | null>(null);
@@ -35,6 +27,22 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
   const [status, setStatus] = useState<'idle' | 'error' | 'success'>('idle');
   const [errorText, setErrorText] = useState('Incorrect password — try again.');
   const [soundOn, setSoundOn] = useState(true);
+  const timersRef = useRef<number[]>([]);
+
+  const scheduleTimer = (fn: () => void, ms: number) => {
+    const id = window.setTimeout(() => {
+      timersRef.current = timersRef.current.filter((t) => t !== id);
+      fn();
+    }, ms);
+    timersRef.current.push(id);
+  };
+
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((id) => window.clearTimeout(id));
+      timersRef.current = [];
+    };
+  }, []);
 
   const triggerShake = () => {
     const el = pwBoxRef.current;
@@ -61,6 +69,7 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
 
   const runVerification = (candidatePw: string) => {
     if (busy) return;
+    canvasRef.current?.unlockAudio();
     if (!candidatePw) {
       setErrorText('Please enter a password first.');
       setStatus('error');
@@ -73,12 +82,12 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
     setStatus('idle');
     setBusy(true);
 
-    window.setTimeout(() => {
+    scheduleTimer(() => {
       setBusy(false);
       if (candidatePw === DEMO_PASSWORD) {
         setStatus('success');
         canvasRef.current?.playTone(659.25, 659.25, 0.18, 0.06, 'sine');
-        window.setTimeout(
+        scheduleTimer(
           () => canvasRef.current?.playTone(987.77, 987.77, 0.28, 0.07, 'sine'),
           85
         );
@@ -111,17 +120,18 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
     setPassword('');
     setShowPw(false);
     setErrorText('Incorrect password — try again.');
-    window.setTimeout(() => passwordInputRef.current?.focus(), 40);
+    scheduleTimer(() => passwordInputRef.current?.focus(), 40);
   };
 
   const handleTryWrong = () => {
+    canvasRef.current?.unlockAudio();
     if (status === 'success') {
       setStatus('idle');
     }
     setShowPw(false);
     setPassword(WRONG_DEMO_PW);
     // Allow masked dots to paint so exact coordinates can break free & fall
-    window.setTimeout(() => runVerification(WRONG_DEMO_PW), 60);
+    scheduleTimer(() => runVerification(WRONG_DEMO_PW), 60);
   };
 
   const handleFillValid = () => {
@@ -130,7 +140,7 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
     }
     clearError();
     setPassword(DEMO_PASSWORD);
-    window.setTimeout(() => passwordInputRef.current?.focus(), 20);
+    scheduleTimer(() => passwordInputRef.current?.focus(), 20);
   };
 
   const dotCount = Math.min(password.length, 28);
@@ -166,7 +176,10 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
             Gravity Password Login Preview
           </h2>
           <p className="text-sm text-slate-600 leading-relaxed">
-            Experience how our desktop &amp; cloud software login feels. Type a wrong password to watch the dots break free and bounce with real 2D gravity.
+            Preview-only UI demo showing how our software login screen looks and behaves. Test a wrong password to watch the dots drop and bounce, or enter the demo password below.
+          </p>
+          <p className="text-xs font-medium text-slate-500">
+            Visual preview only — does not log in to any real portal or link outside this page.
           </p>
         </div>
 
@@ -344,15 +357,6 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
                 >
                   Sign out &amp; test again
                 </button>
-                {onRequestDemo && (
-                  <button
-                    type="button"
-                    onClick={() => onRequestDemo('Evonix Custom Software Login UI Demo')}
-                    className="h-11 px-5 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-[13.5px] transition-colors cursor-pointer"
-                  >
-                    Book Live Demo
-                  </button>
-                )}
               </div>
             </div>
           )}
@@ -380,7 +384,13 @@ export const SoftwareLoginShowcase: React.FC<SoftwareLoginShowcaseProps> = ({
           </button>
           <button
             type="button"
-            onClick={() => setSoundOn((prev) => !prev)}
+            onClick={() => {
+              setSoundOn((prev) => {
+                const next = !prev;
+                if (next) canvasRef.current?.unlockAudio();
+                return next;
+              });
+            }}
             className="rounded-full text-slate-700 hover:bg-slate-900/5 text-xs font-bold px-3 py-1.5 transition-colors inline-flex items-center gap-1.5 cursor-pointer"
           >
             {soundOn ? (
