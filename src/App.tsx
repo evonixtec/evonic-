@@ -32,6 +32,7 @@ const HomeToolsStoreSection = lazy(() => import('./components/home/HomeToolsStor
 const FAQ = lazy(() => import('./components/FAQ'));
 const ToolDynamicPage = lazy(() => import('./components/tools/ToolDynamicPage').then(m => ({ default: m.ToolDynamicPage })));
 const EvonixHisaabProSection = lazy(() => import('./components/EvonixHisaabProSection').then(m => ({ default: m.EvonixHisaabProSection })));
+const SoftwareLoginShowcase = lazy(() => import('./components/common/SoftwareLoginShowcase').then(m => ({ default: m.SoftwareLoginShowcase })));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 const GoogleReviewsSection = lazy(() => import('./components/GoogleReviewsSection').then(m => ({ default: m.GoogleReviewsSection })));
 const WhyChooseUs = lazy(() => import('./components/WhyChooseUs').then(m => ({ default: m.WhyChooseUs })));
@@ -1554,6 +1555,9 @@ export default function App() {
                     {/* Section 5 (#FFFFFF): Streamlined Tools & Hardware Store with Direct Internal SEO Links */}
                     <HomeToolsStoreSection onNavigatePage={navigateToPage} />
 
+                    {/* Section 5B: Interactive Software Login UI Preview */}
+                    <SoftwareLoginShowcase onRequestDemo={handleOpenQuote} />
+
                     {/* Section 6 (#FAFAF9): FAQ & Direct Engineering Desk */}
                     <FAQ
                       onOpenQuote={handleOpenQuote}
@@ -1615,6 +1619,9 @@ export default function App() {
                 onOpenQuote={handleOpenQuote}
                 onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
               />
+
+              {/* Interactive Software Login UI Preview */}
+              <SoftwareLoginShowcase onRequestDemo={handleOpenQuote} />
 
               {/* Sialkot Export Industry ERP & Custom Software Suite */}
               <SialkotIndustrialSolutions onOpenQuote={handleOpenQuote} />
