@@ -27,6 +27,7 @@ import {
   buildMailtoQuoteUrl,
   QuotePayload
 } from '../lib/quoteService';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface CountryOption {
   code: string;
@@ -78,6 +79,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   initialService = 'Website Development & Enterprise Portals',
   onNavigatePage,
 }) => {
+  const { copy } = useLanguage();
   // Client Region Type: 'international' (Default Global) | 'pakistan' (Local)
   const [clientType, setClientType] = useState<'international' | 'pakistan'>('international');
 
@@ -277,14 +279,14 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-lg sm:text-xl font-black text-slate-900 tracking-tight">
-                  International Quotation & Proposal
+                  {copy.quoteModal.title}
                 </h3>
                 <span className="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                  Global
+                  {copy.quoteModal.badgeGlobal}
                 </span>
               </div>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Evonix Technologies • Kotli Behram, Sialkot • Pakistan, UAE, UK &amp; USA Delivery
+                {copy.quoteModal.subtitle}
               </p>
             </div>
           </div>
@@ -416,7 +418,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                     }}
                     className="px-6 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer"
                   >
-                    Done & Close Window
+                    <span>{copy.quoteModal.doneBtn}</span>
                   </button>
                 </div>
               </div>
@@ -456,7 +458,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   }`}
                 >
                   <Globe className="w-3.5 h-3.5 text-blue-600" />
-                  <span>International & Global Client (UAE, USA, UK, Europe, Worldwide)</span>
+                  <span>{copy.quoteModal.tabInternational}</span>
                 </button>
 
                 <button
@@ -468,7 +470,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                       : 'text-slate-600 hover:text-slate-900'
                   }`}
                 >
-                  <span>🇵🇰 Pakistan & Sialkot Direct</span>
+                  <span>🇵🇰 {copy.quoteModal.tabPakistan}</span>
                 </button>
               </div>
 
@@ -477,7 +479,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 {/* Country Selector */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1 flex items-center justify-between">
-                    <span>Your Country / Region *</span>
+                    <span>{copy.quoteModal.labelCountry}</span>
                     <span className="text-[10px] text-slate-400 font-normal">Dial: {selectedCountry.dialCode}</span>
                   </label>
                   <select
@@ -497,7 +499,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 {/* Service Selection */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Required Service / Architecture *
+                    {copy.quoteModal.labelService}
                   </label>
                   <select
                     aria-label="Required Service or Architecture"
@@ -550,7 +552,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Your Name *
+                    {copy.quoteModal.labelName}
                   </label>
                   <input
                     type="text"
@@ -564,7 +566,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Company / Organization (Optional)
+                    {copy.quoteModal.labelOrg}
                   </label>
                   <input
                     type="text"
@@ -580,7 +582,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Phone / WhatsApp Number *
+                    {copy.quoteModal.labelPhone}
                   </label>
                   <div className="flex rounded-xl shadow-2xs overflow-hidden border border-slate-300 focus-within:border-blue-500">
                     <span className="inline-flex items-center px-3 bg-slate-100 text-slate-700 text-xs font-bold border-r border-slate-300 select-none">
@@ -599,7 +601,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Email Address *
+                    {copy.quoteModal.labelEmail}
                   </label>
                   <input
                     type="email"
@@ -617,7 +619,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      City & Country *
+                      {copy.quoteModal.labelCity}
                     </label>
                     <input
                       type="text"
@@ -631,7 +633,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
                   <div>
                     <label className="block text-xs font-bold text-slate-700 mb-1">
-                      Timezone / Preferred Meeting Time
+                      {copy.quoteModal.labelTimezone}
                     </label>
                     <select
                       value={timeZone}
@@ -678,7 +680,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Currency & Estimated Budget
+                    {copy.quoteModal.labelBudget}
                   </label>
                   <select
                     value={budget}
@@ -707,7 +709,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">
-                    Preferred Consultation Method
+                    {copy.quoteModal.labelMethod}
                   </label>
                   <select
                     value={preferredContact}
@@ -725,7 +727,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               {/* 7. Requirements & Project Notes */}
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Project Scope & Technical Specifications
+                  {copy.quoteModal.labelDetails}
                 </label>
                 <textarea
                   rows={3}
@@ -744,11 +746,11 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
               <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-600">
                 <div className="flex items-center gap-1.5 font-medium">
                   <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-                  <span>Strict NDA Protected & 100% IP Code Ownership</span>
+                  <span>{copy.quoteModal.trustNda}</span>
                 </div>
                 <div className="flex items-center gap-1.5 font-medium">
                   <Clock className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
-                  <span>2-Hour Rapid Technical Response</span>
+                  <span>{copy.quoteModal.trustSpeed}</span>
                 </div>
               </div>
 
@@ -762,12 +764,12 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
                   {isSubmitting ? (
                     <>
                       <span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
-                      <span>Dispatching to info@evonixtec.com...</span>
+                      <span>{copy.quoteModal.submittingBtn}</span>
                     </>
                   ) : (
                     <>
                       <Send className="w-4 h-4" />
-                      <span>Submit International Quote Request</span>
+                      <span>{copy.quoteModal.submitBtn}</span>
                     </>
                   )}
                 </button>

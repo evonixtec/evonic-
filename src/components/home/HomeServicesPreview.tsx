@@ -14,6 +14,7 @@ import {
 
 import { NavPageId } from '../../types';
 import { ServiceVisualShowcase } from '../services/ServiceVisualShowcase';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface HomeServicesPreviewProps {
   onNavigateToServices: () => void;
@@ -73,6 +74,7 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
   onNavigatePage,
   onOpenQuote,
 }) => {
+  const { copy } = useLanguage();
   const handleDedicatedNav = (pageId: NavPageId, subTarget?: string) => {
     if (onNavigatePage) {
       onNavigatePage(pageId, subTarget);
@@ -87,13 +89,13 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 text-left">
           <div className="space-y-2.5 max-w-2xl">
             <p className="text-xs font-semibold text-[#C81E1E]">
-              02 · Core Engineering Capabilities
+              {copy.homeServices.kicker}
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-              Offline-first software &amp; enterprise engineering
+              {copy.homeServices.heading}
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Desktop and local-network systems powered by Evonix Hisaab Pro—running 100% offline with local backups, full data privacy, and zero internet dependency.
+              {copy.homeServices.subheading}
             </p>
           </div>
 
@@ -102,14 +104,14 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
               onClick={() => onOpenQuote('Enterprise Software Consultancy')}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>Request Quote</span>
-              <ArrowRight className="w-4 h-4" />
+              <span>{copy.homeServices.ctaQuote}</span>
+              <ArrowRight className="w-4 h-4 rtl:rotate-180" />
             </button>
             <button
               onClick={onNavigateToServices}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-800 font-semibold text-sm border border-[#E5E7EB] transition-colors cursor-pointer whitespace-nowrap"
             >
-              <span>All Services</span>
+              <span>{copy.homeServices.ctaAll}</span>
             </button>
           </div>
         </div>
@@ -147,7 +149,7 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
 
                 <div className="space-y-2 pt-3 border-t border-[#E5E7EB]">
                   <div className="text-[11px] font-semibold text-slate-500">
-                    Deliverables
+                    {copy.homeServices.deliverables}
                   </div>
                   {service.deliverables.slice(0, 3).map((item, idx) => (
                     <div key={idx} className="flex items-start gap-2 text-xs text-slate-700">
@@ -163,7 +165,7 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
                   onClick={() => onOpenQuote(service.title)}
                   className="text-xs font-semibold text-[#C81E1E] hover:text-[#A6171E] cursor-pointer"
                 >
-                  Request Scope
+                  {copy.homeServices.requestScope}
                 </button>
                 {(() => {
                   const target = SERVICE_DEDICATED_ROUTES[service.id];
@@ -214,10 +216,10 @@ export const HomeServicesPreview: React.FC<HomeServicesPreviewProps> = ({
             Sialkot · Middle East · Europe · North America
           </p>
           <h3 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
-            Why Local &amp; International Businesses Choose Evonix Technologies
+            {copy.homeServices.whyHeading}
           </h3>
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-4xl">
-            From single retail outlets and pharmacies in Sialkot to growing enterprises across the Middle East, Europe, and North America, we bridge the gap between custom engineering and practical business usability. Whether you need an offline-first desktop ERP/POS system tailored to your industry or a high-converting web and e-commerce platform built to rank on Google, our team delivers fast, scalable, and user-friendly technology backed by responsive support.
+            {copy.homeServices.whyBody}
           </p>
         </div>
 

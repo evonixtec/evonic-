@@ -28,6 +28,7 @@ import {
 import { ALL_MONITORED_MARKETPLACES } from '../data/marketplaceFees';
 import { NavPageId } from '../types';
 import { incrementToolUsage } from '../lib/toolUsageTracker';
+import { useLanguage } from '../contexts/LanguageContext';
 import { PAGE_TO_TOOL_SLUG } from '../App';
 
 import SpecialOfferBanner from './common/SpecialOfferBanner';
@@ -796,6 +797,7 @@ export type ToolFilterCategory =
   | 'seo-ai';
 
 export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome }) => {
+  const { copy } = useLanguage();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<ToolFilterCategory>('all');
 
@@ -903,7 +905,7 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
                 onClick={onNavigateHome}
                 className="hover:text-red-600 transition-colors cursor-pointer"
               >
-                Home
+                {copy.toolsHub.homeCrumb}
               </button>
               <span aria-hidden="true">/</span>
               <span className="font-mono font-bold text-blue-700 bg-blue-50 px-2 py-0.5 rounded border border-blue-200">evonixtec.com/tools</span>
@@ -913,31 +915,31 @@ export const ToolsHub: React.FC<ToolsHubProps> = ({ onLaunchTool, onNavigateHome
 
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-blue-50 border border-blue-200 text-xs font-bold text-blue-800">
               <Sparkles className="w-3.5 h-3.5 text-blue-600" />
-              <span>evonixtec.com/tools • Enterprise Tools Hub</span>
+              <span>{copy.toolsHub.hubBadge}</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight leading-tight">
-              Free Business Tools &amp; Calculators
+              {copy.toolsHub.heading}
             </h1>
 
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Our dedicated workstation portal for sellers, exporters, and freelancers. 100% free browser tools with zero signup and complete client-side data privacy.
+              {copy.toolsHub.subtitle}
             </p>
 
             <div className="inline-flex flex-wrap items-center justify-center gap-x-4 gap-y-1 pt-1 text-xs text-slate-500">
               <span className="flex items-center gap-1.5 text-emerald-700 font-medium">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Zero Cloud Latency &amp; Complete Client Privacy</span>
+                <span>{copy.toolsHub.privacyPill}</span>
               </span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span className="flex items-center gap-1.5 text-blue-700 font-medium">
                 <Globe className="w-4 h-4 text-blue-600" />
-                <span>Global Compliance &amp; Tariff Matrices</span>
+                <span>{copy.toolsHub.globalPill}</span>
               </span>
               <span aria-hidden="true" className="hidden sm:inline">·</span>
               <span className="flex items-center gap-1.5 text-purple-700 font-medium">
                 <Sparkles className="w-4 h-4 text-purple-600" />
-                <span>Enterprise Grade &amp; Instant PDF Export</span>
+                <span>{copy.toolsHub.pdfPill}</span>
               </span>
             </div>
           </div>

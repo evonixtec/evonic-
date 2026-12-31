@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { EXPANDED_SERVICE_PILLARS } from '../data/softwareProducts';
 import { ServiceVisualShowcase } from './services/ServiceVisualShowcase';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface CoreServiceItem {
   id: string;
@@ -298,6 +299,7 @@ export const Services: React.FC<ServicesProps> = ({
   onSelectServiceForQuote,
   onNavigatePage,
 }) => {
+  const { copy } = useLanguage();
   const [selectedUaeWave, setSelectedUaeWave] = useState<UaeWaveId>('wave2');
   const [uaeChecks, setUaeChecks] = useState<Record<string, boolean>>({
     trn: true,
@@ -447,13 +449,13 @@ export const Services: React.FC<ServicesProps> = ({
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 text-left">
             <div className="max-w-3xl space-y-2.5">
               <p className="text-xs font-semibold text-[#C81E1E]">
-                01 · Solutions by Business Type
+                {copy.servicesPage.offlineKicker}
               </p>
               <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-                Offline-First Business Software Built for Every Industry
+                {copy.servicesPage.offlineHeading}
               </h2>
               <p className="text-sm sm:text-base text-slate-600 leading-relaxed">
-                Fast, reliable desktop and local-network systems powered by Evonix Hisaab Pro—engineered to run without internet interruptions while keeping 100% of your business data on your own machine.
+                {copy.servicesPage.offlineDesc}
               </p>
             </div>
 
@@ -463,8 +465,8 @@ export const Services: React.FC<ServicesProps> = ({
                 onClick={() => onSelectServiceForQuote('Evonix Hisaab Pro Industry Demo')}
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors cursor-pointer whitespace-nowrap self-start lg:self-auto"
               >
-                <span>Book Free Software Demo</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{copy.servicesPage.bookDemo}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
             )}
           </div>
@@ -474,9 +476,9 @@ export const Services: React.FC<ServicesProps> = ({
             <div className="flex items-start gap-3">
               <WifiOff className="w-5 h-5 text-[#C81E1E] flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">100% Offline Execution</h3>
+                <h3 className="text-sm font-semibold text-slate-900">{copy.servicesPage.pillars[0].title}</h3>
                 <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                  Zero internet dependency for billing, stock updates, and Khata ledgers.
+                  {copy.servicesPage.pillars[0].desc}
                 </p>
               </div>
             </div>
@@ -484,9 +486,9 @@ export const Services: React.FC<ServicesProps> = ({
             <div className="flex items-start gap-3">
               <HardDrive className="w-5 h-5 text-[#C81E1E] flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">On-Premise Machine Speed</h3>
+                <h3 className="text-sm font-semibold text-slate-900">{copy.servicesPage.pillars[1].title}</h3>
                 <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                  Sub-second local Windows &amp; LAN queries with zero cloud loading lag.
+                  {copy.servicesPage.pillars[1].desc}
                 </p>
               </div>
             </div>
@@ -494,9 +496,9 @@ export const Services: React.FC<ServicesProps> = ({
             <div className="flex items-start gap-3">
               <Database className="w-5 h-5 text-[#C81E1E] flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Automated Local Backups</h3>
+                <h3 className="text-sm font-semibold text-slate-900">{copy.servicesPage.pillars[2].title}</h3>
                 <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                  Scheduled encrypted backups to local drives and external USB storage.
+                  {copy.servicesPage.pillars[2].desc}
                 </p>
               </div>
             </div>
@@ -504,9 +506,9 @@ export const Services: React.FC<ServicesProps> = ({
             <div className="flex items-start gap-3">
               <Lock className="w-5 h-5 text-[#C81E1E] flex-shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Full Data Privacy</h3>
+                <h3 className="text-sm font-semibold text-slate-900">{copy.servicesPage.pillars[3].title}</h3>
                 <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">
-                  100% of sales, buyer lists, and accounting stays on your own hardware.
+                  {copy.servicesPage.pillars[3].desc}
                 </p>
               </div>
             </div>

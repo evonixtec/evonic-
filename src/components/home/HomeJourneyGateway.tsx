@@ -10,6 +10,7 @@ import {
   Database,
 } from 'lucide-react';
 import { NavPageId } from '../../types';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface HomeJourneyGatewayProps {
   onNavigatePage: (page: NavPageId, subTarget?: string) => void;
@@ -20,19 +21,20 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
   onNavigatePage,
   onOpenQuote,
 }) => {
+  const { copy } = useLanguage();
   return (
     <section className="py-20 bg-[#FAFAF9] border-b border-[#E5E7EB]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="text-left max-w-2xl mb-12 space-y-2.5">
           <p className="text-xs font-semibold text-[#C81E1E]">
-            01 · Practice Areas
+            {copy.homeGateway.kicker}
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-            Two specialized engineering divisions
+            {copy.homeGateway.heading}
           </h2>
           <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-            Work with our corporate software architecture team or deploy an offline-first ERP built specifically for Sialkot manufacturing plants.
+            {copy.homeGateway.subheading}
           </p>
         </div>
 
@@ -42,7 +44,7 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
           <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 sm:p-8 flex flex-col justify-between hover:border-slate-300 transition-colors text-left">
             <div className="space-y-6">
               <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-[#C81E1E]">Pakistan, UAE &amp; UK Enterprises</span>
+                <span className="font-semibold text-[#C81E1E]">{copy.homeGateway.div1Eyebrow}</span>
                 <span>Evonix Technologies</span>
               </div>
 
@@ -52,10 +54,10 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
                 </div>
                 <div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-slate-900">
-                    Enterprise Software &amp; AI Systems
+                    {copy.homeGateway.div1Title}
                   </h3>
                   <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Custom web platforms, multi-branch cloud POS systems, and private workflow automation for corporate directors and B2B exporters.
+                    {copy.homeGateway.div1Desc}
                   </p>
                 </div>
               </div>
@@ -90,15 +92,15 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
                 onClick={() => onOpenQuote('Enterprise Software Architecture Consultation')}
                 className="w-full sm:flex-1 py-3 px-5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span>Schedule Architecture Review</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{copy.homeGateway.div1CtaPrimary}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
 
               <button
                 onClick={() => onNavigatePage('services')}
                 className="w-full sm:w-auto py-3 px-5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-800 font-semibold text-xs sm:text-sm border border-[#E5E7EB] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>View B2B Services</span>
+                <span>{copy.homeGateway.div1CtaSecondary}</span>
               </button>
             </div>
           </div>
@@ -107,7 +109,7 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
           <div className="rounded-xl border border-[#E5E7EB] bg-white p-6 sm:p-8 flex flex-col justify-between hover:border-slate-300 transition-colors text-left">
             <div className="space-y-6">
               <div className="flex items-center justify-between text-xs text-slate-500">
-                <span className="font-semibold text-slate-900">Sialkot Industrial Belt</span>
+                <span className="font-semibold text-slate-900">{copy.homeGateway.div2Eyebrow}</span>
                 <span>SIE 1 &amp; 2 · Daska Road · Sambrial</span>
               </div>
 
@@ -117,10 +119,10 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
                 </div>
                 <div>
                   <h3 className="text-xl sm:text-2xl font-semibold text-slate-900">
-                    Sialkot Industrial Export ERP
+                    {copy.homeGateway.div2Title}
                   </h3>
                   <p className="text-sm text-slate-600 mt-1.5 leading-relaxed">
-                    Floor-level batch traceability, piece-rate worker payroll, and WeBOC customs packing lists for surgical, sports, and leather exporters.
+                    {copy.homeGateway.div2Desc}
                   </p>
                 </div>
               </div>
@@ -159,15 +161,15 @@ export const HomeJourneyGateway: React.FC<HomeJourneyGatewayProps> = ({
                 }}
                 className="w-full sm:flex-1 py-3 px-5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span>Open Sialkot Industrial Export ERP</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{copy.homeGateway.div2CtaPrimary}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </a>
 
               <button
                 onClick={() => onOpenQuote('Sialkot Industrial Export ERP Demo')}
                 className="w-full sm:w-auto py-3 px-5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-800 font-semibold text-xs sm:text-sm border border-[#E5E7EB] transition-colors cursor-pointer whitespace-nowrap"
               >
-                <span>Request Factory Demo</span>
+                <span>{copy.homeGateway.div2CtaSecondary}</span>
               </button>
             </div>
           </div>

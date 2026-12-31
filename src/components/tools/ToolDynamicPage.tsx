@@ -1,11 +1,15 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { toolsRegistry, ToolMetadata, resolveToolSlug } from '../../data/toolsRegistry';
 import { CheckCircle2, ArrowRight, ShieldCheck, HelpCircle, ArrowLeft, Grid } from 'lucide-react';
 import { NavPageId } from '../../types';
 import { EcommerceHardwareBanner } from '../EcommerceHardwareBanner';
 import { B2BConversionBanner } from '../common/B2BConversionBanner';
 import { MarketplaceFeeStatusBar } from './MarketplaceFeeStatusBar';
-import { ToolResultActionsBar } from './ToolResultActionsBar';
+import {
+  ToolResultActionsBar,
+  BrandedReportMeta,
+  loadSavedReportMeta,
+} from './ToolResultActionsBar';
 import type { MarketplaceFeeId } from '../../data/marketplaceFees';
 
 const EXISTING_TOOL_MARKETPLACE_MAP: Record<string, MarketplaceFeeId> = {
@@ -38,6 +42,8 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
 }) => {
   const tool: ToolMetadata | undefined = resolveToolSlug(toolSlug);
   const workspaceRef = useRef<HTMLDivElement | null>(null);
+  const [reportMeta, setReportMeta] = useState<BrandedReportMeta>(() => loadSavedReportMeta());
+  const [pdfQrDataUrl, setPdfQrDataUrl] = useState<string | null>(null);
   const isEtsyTool = tool?.slug === 'etsy-trend-finder' || tool?.slug === 'etsy-fee-calculator';
   const isToolsSubdomainHost = tool?.slug === 'etsy-trend-finder';
   const canonicalUrl = tool
@@ -335,7 +341,7 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
         </nav>
 
         {/* Header Hero */}
-        <div className="text-center space-y-3">
+        <div className="text-center space-y-3 print:hidden">
           <div className="flex flex-wrap items-center justify-center gap-2 text-[11px] font-mono text-slate-400">
             <span className="text-blue-400 font-semibold uppercase tracking-wider">
               {tool.category} · For {tool.targetAudience}
@@ -352,13 +358,48 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
         </div>
 
         {/* WORKSPACE AREA (Isolated Tool Logic with Reserved Dimensions to eliminate CLS) */}
-        <section className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-hidden min-h-[550px] space-y-5 print:bg-white print:text-slate-900 print:border-slate-300 print:shadow-none">
-          <div className="hidden print:block border-b border-slate-300 pb-3 mb-4 text-left">
-            <div className="text-lg font-bold text-slate-900">Evonix Technologies — {tool.name}</div>
-            <div className="text-xs text-slate-600">
-              Generated {new Date().toLocaleString()} · {canonicalUrl}
+        <section className="tool-pdf-sheet bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-6 md:p-8 shadow-2xl overflow-hidden min-h-[550px] space-y-5 print:bg-white print:text-slate-900 print:border-0 print:shadow-none print:min-h-0">
+          {/* Executive Branded PDF Header (visible in print / Save as PDF) */}
+          <div className="hidden print:block border-b-2 border-[#C81E1E] pb-4 mb-5 text-left">
+            <div className="flex items-start justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {reportMeta.includeBrandHeader && (
+                  <img
+                    src="/logo-192x192.png"
+                    alt="Brand logo"
+                    className="w-11 h-11 rounded-lg border border-slate-200 object-contain"
+                  />
+                )}
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#C81E1E]">
+                    {reportMeta.preparedBy || 'Evonix Technologies'}
+                  </div>
+                  <h2 className="text-xl font-bold text-slate-900 leading-tight">
+                    {tool.name}
+                  </h2>
+                </div>
+              </div>
+              <div className="text-right text-xs text-slate-600 font-mono">
+                {reportMeta.referenceCode && (
+                  <div className="font-bold text-slate-900">Ref: {reportMeta.referenceCode}</div>
+                )}
+                <div>{new Date().toLocaleDateString()}</div>
+              </div>
             </div>
+
+            {reportMeta.clientName.trim() && (
+              <div className="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between text-xs">
+                <div>
+                  <span className="text-slate-500 font-semibold uppercase tracking-wide mr-1.5">
+                    Prepared For:
+                  </span>
+                  <span className="text-slate-900 font-bold">{reportMeta.clientName.trim()}</span>
+                </div>
+                <div className="text-slate-500">{canonicalUrl}</div>
+              </div>
+            )}
           </div>
+
           {EXISTING_TOOL_MARKETPLACE_MAP[tool.slug] && (
             <MarketplaceFeeStatusBar marketplaceId={EXISTING_TOOL_MARKETPLACE_MAP[tool.slug]} />
           )}
@@ -367,13 +408,49 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
             toolName={tool.name}
             canonicalUrl={canonicalUrl}
             workspaceRef={workspaceRef}
+            reportMeta={reportMeta}
+            onReportMetaChange={setReportMeta}
+            onQrDataUrlChange={setPdfQrDataUrl}
           />
           <div ref={workspaceRef} className="space-y-4">
             {children}
           </div>
+
+          {/* Executive Branded PDF Notes & Footer */}
+          <div className="hidden print:block pt-5 mt-6 border-t border-slate-300 space-y-3 text-left">
+            {reportMeta.notes.trim() && (
+              <div className="p-3 rounded-lg bg-slate-50 border border-slate-200">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-slate-700 mb-1">
+                  Notes, Terms &amp; Assumptions
+                </div>
+                <p className="text-xs text-slate-700 whitespace-pre-line leading-relaxed">
+                  {reportMeta.notes.trim()}
+                </p>
+              </div>
+            )}
+            {reportMeta.includeBrandHeader && (
+              <div className="flex items-center justify-between gap-4 text-[10px] text-slate-500">
+                <div className="space-y-0.5">
+                  <div className="font-bold text-slate-700">
+                    {reportMeta.preparedBy || 'Evonix Technologies'} · Kotli Behram, Sialkot, Pakistan
+                  </div>
+                  <div>www.evonixtec.com · info@evonixtec.com · +92 326 3240002</div>
+                  <div className="text-[9px] text-slate-400">Scan QR to open digital report snapshot</div>
+                </div>
+                {pdfQrDataUrl && (
+                  <img
+                    src={pdfQrDataUrl}
+                    alt="Report QR Code"
+                    className="w-16 h-16 border border-slate-200 rounded p-0.5 shrink-0"
+                  />
+                )}
+              </div>
+            )}
+          </div>
         </section>
 
         {/* B2B CONVERSION CTA BANNER (Below Main Tool Workspace) */}
+        <div className="print:hidden space-y-10">
         <B2BConversionBanner
           variant="banner"
           surface="dark"
@@ -686,6 +763,7 @@ export const ToolDynamicPage: React.FC<ToolDynamicPageProps> = ({
             })}
           </div>
         </section>
+        </div>
       </main>
     </div>
   );

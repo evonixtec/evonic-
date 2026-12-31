@@ -19,6 +19,8 @@ import {
   type SoftwareProduct,
 } from '../data/softwareProducts';
 import { COMPANY_INFO } from '../data/content';
+import { useLanguage } from '../contexts/LanguageContext';
+import { saveTrialToFirestore } from '../lib/leadsRepository';
 
 interface ProductsHubProps {
   initialCategory?: ProductCategoryId;
@@ -73,6 +75,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
   initialCategory = 'all',
   onNavigatePage,
 }) => {
+  const { copy } = useLanguage();
   const [selectedCategory, setSelectedCategory] = useState<ProductCategoryId>(initialCategory);
   const [searchQuery, setSearchQuery] = useState('');
   const [drawerProduct, setDrawerProduct] = useState<SoftwareProduct | null>(null);
@@ -135,7 +138,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
     setTrialModalOpen(true);
   };
 
-  const handleTrialSubmit = (e: React.FormEvent) => {
+  const handleTrialSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!fullName.trim() || !whatsappNumber.trim() || !cityCountry.trim()) {
       setFormError('Please fill in your Full Name, WhatsApp Number, and City & Country.');
@@ -149,6 +152,17 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
       businessName,
       cityCountry,
     });
+    try {
+      await saveTrialToFirestore({
+        software: softwareLabel,
+        fullName,
+        whatsappNumber,
+        businessName,
+        cityCountry,
+      });
+    } catch (err) {
+      console.warn('Firestore trial save failed; proceeding with WhatsApp handoff:', err);
+    }
     trackTrialWhatsAppEvent(softwareLabel);
     setSubmittedHref(waHref);
 
@@ -167,13 +181,13 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl text-left space-y-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#C81E1E]">
-              Our Products · 7 Industry Editions · 45 Configurations
+              {copy.productsPage.eyebrow}
             </p>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 tracking-tight leading-[1.12] [text-wrap:balance]">
-              Every Business, One Software Partner
+              {copy.productsPage.heading}
             </h1>
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
-              Evonix Hisaab Pro spans 7 dedicated industry editions configured into 45 ready-to-deploy offline-first ERP, POS, and management systems for retail shops, pharmacies, factories, and exporters.
+              {copy.productsPage.subheading}
             </p>
 
             {/* Flagship Sialkot Export ERP Cross-Link */}
@@ -232,7 +246,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by industry, software, or feature..."
+                placeholder={copy.productsPage.searchPlaceholder}
                 aria-label="Search 45 software configurations across 7 industry editions"
                 className="w-full pl-10 pr-10 py-2.5 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-[#C81E1E] focus:bg-white transition-colors"
               />
@@ -253,8 +267,8 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
               <span className="inline-flex items-center gap-1.5 font-medium">
                 <SlidersHorizontal className="w-3.5 h-3.5 text-slate-400" />
                 <span className="tabular-nums">
-                  Showing <strong className="text-slate-900">{filteredProducts.length}</strong> of{' '}
-                  {SOFTWARE_PRODUCTS.length}
+                  {copy.productsPage.showing} <strong className="text-slate-900">{filteredProducts.length}</strong>{' '}
+                  {copy.productsPage.of} {SOFTWARE_PRODUCTS.length}
                 </span>
               </span>
               {(selectedCategory !== 'all' || searchQuery.trim()) && (
@@ -266,7 +280,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                   }}
                   className="text-xs font-semibold text-[#C81E1E] hover:underline cursor-pointer"
                 >
-                  Reset filters
+                  {copy.productsPage.resetFilters}
                 </button>
               )}
             </div>
@@ -289,7 +303,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                   : 'bg-[#FAFAF9] text-slate-700 border border-[#E5E7EB] hover:bg-slate-100'
               }`}
             >
-              All ({categoryCounts.all})
+              {copy.productsPage.allTab} ({categoryCounts.all})
             </button>
 
             {PRODUCT_CATEGORIES.map((cat) => {
@@ -353,7 +367,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                       onClick={() => openTrialModal(product.name)}
                       className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white text-xs font-semibold transition-colors cursor-pointer"
                     >
-                      <span>Start 15-Day Free Trial</span>
+                      <span>{copy.productsPage.startTrial}</span>
                     </button>
 
                     <button
@@ -361,7 +375,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                       onClick={() => setDrawerProduct(product)}
                       className="px-3.5 py-2.5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-800 border border-[#E5E7EB] text-xs font-semibold transition-colors cursor-pointer shrink-0"
                     >
-                      Details
+                      {copy.productsPage.details}
                     </button>
                   </div>
                 </article>
@@ -408,13 +422,13 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
       <section className="py-14 sm:py-16 bg-[#FAFAF9] border-t border-[#E5E7EB]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
           <p className="text-xs font-semibold text-[#C81E1E] uppercase tracking-wider">
-            Zero-Risk 15-Day Evaluation
+            {copy.productsPage.bottomKicker}
           </p>
           <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight [text-wrap:balance]">
-            Ready to automate your business?
+            {copy.productsPage.bottomHeading}
           </h2>
           <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto leading-relaxed">
-            We configure your 15-day free trial specifically around your business type, tax rules, and billing/invoice format—not a generic one-size-fits-all file. Share your business type and city on WhatsApp so our solutions team can confirm your workflow (or schedule a quick call/visit) and prepare your personalized 15-day trial.
+            {copy.productsPage.bottomBody}
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             <button
@@ -423,14 +437,14 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors cursor-pointer"
             >
               <MessageSquare className="w-4 h-4" />
-              <span>Request Custom 15-Day Trial on WhatsApp</span>
+              <span>{copy.productsPage.bottomWhatsappCta}</span>
             </button>
             <button
               type="button"
               onClick={() => openTrialModal('Custom Software Development')}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-white hover:bg-slate-50 text-slate-900 border border-[#E5E7EB] font-semibold text-sm transition-colors cursor-pointer"
             >
-              <span>Request Custom Workflow</span>
+              <span>{copy.productsPage.bottomCustomCta}</span>
             </button>
             <a
               href="/sialkot-industrial-export-erp"
@@ -579,10 +593,10 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
             <div className="px-6 py-5 border-b border-[#E5E7EB] flex items-start justify-between gap-3 bg-[#ffffff]">
               <div>
                 <p className="text-xs font-semibold text-emerald-700">
-                  Tailored 15-Day Free Trial
+                  {copy.productsPage.modalKicker}
                 </p>
                 <h2 className="text-lg font-bold text-slate-900 mt-0.5">
-                  Request Your Custom-Configured Trial
+                  {copy.productsPage.modalTitle}
                 </h2>
               </div>
               <button
@@ -597,11 +611,11 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
 
             <form onSubmit={handleTrialSubmit} className="p-6 space-y-4 bg-[#ffffff]">
               <div className="p-3.5 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-xs text-slate-600 leading-relaxed">
-                We configure your 15-day free trial specifically around your business type, tax rules, and billing/invoice format—not a generic one-size-fits-all file. Share your details on WhatsApp so our solutions team can confirm your workflow (or schedule a quick call/visit) and prepare your personalized 15-day trial.
+                {copy.productsPage.bottomBody}
               </div>
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Selected Software
+                  {copy.productsPage.labelSoftware}
                 </label>
                 <input
                   type="text"
@@ -613,7 +627,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Full Name <span className="text-[#C81E1E]">*</span>
+                  {copy.productsPage.labelFullName}
                 </label>
                 <input
                   type="text"
@@ -627,7 +641,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  WhatsApp Number <span className="text-[#C81E1E]">*</span>
+                  {copy.productsPage.labelWhatsapp}
                 </label>
                 <input
                   type="tel"
@@ -641,7 +655,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  Business Name
+                  {copy.productsPage.labelBusiness}
                 </label>
                 <input
                   type="text"
@@ -654,7 +668,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
 
               <div>
                 <label className="block text-xs font-semibold text-slate-700 mb-1">
-                  City &amp; Country <span className="text-[#C81E1E]">*</span>
+                  {copy.productsPage.labelCityCountry}
                 </label>
                 <input
                   type="text"
@@ -675,7 +689,7 @@ export const ProductsHub: React.FC<ProductsHubProps> = ({
                 className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
-                <span>Continue on WhatsApp — Request Custom Trial</span>
+                <span>{copy.productsPage.submitTrial}</span>
               </button>
 
               {submittedHref && (

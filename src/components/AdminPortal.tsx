@@ -33,6 +33,7 @@ import {
   SecurityAuditResult,
 } from '../lib/security';
 import { QuotePayload } from '../lib/quoteService';
+import { AdminCloudInbox } from './common/AdminCloudInbox';
 
 interface AdminPortalProps {
   onNavigateHome: () => void;
@@ -234,7 +235,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             </div>
             <div className="flex items-center gap-2">
               <Server className="w-3.5 h-3.5 text-purple-400 flex-shrink-0" />
-              <span>Zero-database client sandbox. Session expires in 30 minutes.</span>
+              <span>Passphrase gate + Google-verified Firestore admin access.</span>
             </div>
           </div>
 
@@ -397,9 +398,17 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
 
         {/* TAB 2: QUOTES & INQUIRY AUDIT LEDGER */}
         {activeTab === 'quotes' && (
-          <div className="space-y-4">
-            {/* Toolbar */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+          <div className="space-y-6">
+            <AdminCloudInbox />
+
+            <div className="pt-2 border-t border-slate-800 space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                  Local Browser Backup Ledger ({quotesLedger.length})
+                </h3>
+              </div>
+              {/* Toolbar */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
               <div className="relative flex-1 max-w-md">
                 <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-3" />
                 <input
@@ -489,6 +498,7 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
                 </table>
               </div>
             )}
+            </div>
           </div>
         )}
 
@@ -498,12 +508,13 @@ export const AdminPortal: React.FC<AdminPortalProps> = ({ onNavigateHome }) => {
             <div className="p-6 rounded-3xl bg-slate-900 border border-slate-800 space-y-4">
               <h3 className="text-base font-bold text-white flex items-center gap-2">
                 <Server className="w-4 h-4 text-red-500" />
-                <span>Zero-Database Environment Hardening</span>
+                <span>Hardened Firebase Firestore &amp; Split-PII Architecture</span>
               </h3>
               <p className="text-xs text-slate-400 leading-relaxed max-w-2xl">
-                This web platform operates without exposed SQL servers or remote cloud storage databases. All
-                sensitive commercial invoices, carton barcode numbers, and calculation state are processed strictly
-                inside the client-side sandbox.
+                Lead quotes, 15-day software trials, and repair tickets persist in Google Cloud Firestore with
+                strict schema validation, write-only public drop-boxes, and split-collection PII isolation
+                (customer contact details are admin-only via verified Google Sign-In). Free calculator snapshots
+                and branding remain stored locally in your browser.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">

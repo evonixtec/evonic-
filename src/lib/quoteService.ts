@@ -4,6 +4,7 @@
  */
 
 import { COMPANY_INFO } from '../data/content';
+import { saveQuoteToFirestore } from './leadsRepository';
 
 export interface QuotePayload {
   referenceId: string;
@@ -27,6 +28,7 @@ export interface QuotePayload {
   emailDispatched?: boolean;
   emailDispatchMessage?: string;
   needsActivation?: boolean;
+  cloudSaved?: boolean;
 }
 
 /**
@@ -41,7 +43,7 @@ export function generateReferenceId(): string {
 const QUOTES_STORAGE_KEY = 'evonix_quotes_ledger';
 
 /**
- * Save quotation to local audit ledger and dispatch notification directly to info@evonixtec.com
+ * Save quotation to Firebase Firestore + local audit ledger and dispatch notification to info@evonixtec.com
  */
 export async function dispatchQuoteNotification(
   payload: Omit<QuotePayload, 'referenceId' | 'submittedAt' | 'recipientEmail'>
@@ -56,6 +58,7 @@ export async function dispatchQuoteNotification(
     recipientEmail,
     emailDispatched: false,
     emailDispatchMessage: 'Dispatching notification...',
+    cloudSaved: false,
   };
 
   // 1. Save to local audit ledger immediately
@@ -66,6 +69,30 @@ export async function dispatchQuoteNotification(
     localStorage.setItem(QUOTES_STORAGE_KEY, JSON.stringify(existing.slice(0, 50)));
   } catch (err) {
     console.warn('Could not save to local storage ledger', err);
+  }
+
+  // 1B. Persist to Firebase Firestore (source of truth for admin inbox)
+  try {
+    await saveQuoteToFirestore({
+      referenceId,
+      fullName: payload.fullName,
+      phone: payload.phone,
+      countryCode: payload.countryCode,
+      country: payload.country,
+      email: payload.email,
+      serviceType: payload.serviceType,
+      locationArea: payload.locationArea,
+      currency: payload.currency,
+      budget: payload.budget,
+      preferredContactMethod: payload.preferredContactMethod,
+      timeZone: payload.timeZone,
+      isHomeService: payload.isHomeService,
+      details: payload.details,
+      sourcePage: typeof window !== 'undefined' ? window.location.pathname : '/',
+    });
+    fullPayload.cloudSaved = true;
+  } catch (err) {
+    console.warn('Firestore quote save failed; continuing with email/WhatsApp fallback:', err);
   }
 
   // 2. Real Transmission to info@evonixtec.com via FormSubmit AJAX Gateway

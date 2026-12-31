@@ -5,6 +5,7 @@ import { sanitizeInput, checkRateLimit, isValidEmail, isValidPhone } from '../li
 import { SialkotLocationPicker } from './common/SialkotLocationPicker';
 import { dispatchQuoteNotification, buildWhatsAppQuoteUrl, buildMailtoQuoteUrl, QuotePayload } from '../lib/quoteService';
 import { QuotationSuccessModal } from './QuotationSuccessModal';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const COUNTRIES = [
   { code: 'AE', name: 'United Arab Emirates', dialCode: '+971', flag: '🇦🇪', placeholder: '50 123 4567' },
@@ -23,6 +24,7 @@ interface ContactSectionProps {
 }
 
 export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) => {
+  const { copy } = useLanguage();
   const [selectedCountryCode, setSelectedCountryCode] = useState('AE');
   const [formName, setFormName] = useState('');
   const [formPhone, setFormPhone] = useState('');
@@ -125,13 +127,13 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
         <div className="text-center max-w-3xl mx-auto mb-16 space-y-3">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-red-50 to-rose-100/70 border border-red-200 text-xs font-bold text-red-700 shadow-2xs">
             <Mail className="w-3.5 h-3.5 text-red-600" />
-            <span>Direct Sialkot Engineering Desk</span>
+            <span>{copy.contactPage.badge}</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight">
-            Contact Us & Sialkot Office
+            {copy.contactPage.heading}
           </h2>
           <p className="text-slate-700 text-base sm:text-lg font-bold">
-            Got a question? Call or WhatsApp our desk during business hours.
+            {copy.contactPage.subtitle}
           </p>
         </div>
 
@@ -146,9 +148,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-bold text-red-700 uppercase tracking-wider">Direct Hotline</h3>
+                    <h3 className="text-xs font-bold text-red-700 uppercase tracking-wider">{copy.contactPage.hotlineTitle}</h3>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-800">
-                      Live Call
+                      {copy.contactPage.liveCall}
                     </span>
                   </div>
                   <a
@@ -170,9 +172,9 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ onOpenQuote }) =
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-xs font-bold text-emerald-800 uppercase tracking-wider">Instant WhatsApp Chat</h3>
+                    <h3 className="text-xs font-bold text-emerald-800 uppercase tracking-wider">{copy.contactPage.whatsappTitle}</h3>
                     <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
-                      5-15 Min Reply
+                      {copy.contactPage.replyWindow}
                     </span>
                   </div>
                   <a

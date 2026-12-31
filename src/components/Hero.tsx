@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { animate, motion, useInView, useMotionValue, useReducedMotion } from 'motion/react';
 import { NavPageId, SectionId } from '../types';
 import { ArrowRight, Search, Check, Server, Calculator, MessageCircle, Mail } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
 
 interface HeroMetric {
   value: string;
@@ -91,6 +92,7 @@ export const Hero: React.FC<HeroProps> = ({
   onNavigate,
   onOpenSearch,
 }) => {
+  const { copy } = useLanguage();
   const [previewMode, setPreviewMode] = useState<'erp' | 'calc'>('erp');
   const [erpVertical, setErpVertical] = useState<'surgical' | 'sports' | 'leather'>('surgical');
   const [salePrice, setSalePrice] = useState<number>(48);
@@ -144,29 +146,29 @@ export const Hero: React.FC<HeroProps> = ({
       value: '7 Editions',
       target: 7,
       suffix: ' Editions',
-      label: 'Evonix Hisaab Pro ERP & POS',
-      note: 'Available in 45 retail, pharmacy, restaurant & export configs',
+      label: copy.hero.metrics[0].label,
+      note: copy.hero.metrics[0].note,
     },
     {
       value: '15 Days',
       target: 15,
       suffix: ' Days',
-      label: 'Free Evaluation Trial',
-      note: 'Test offline POS & Khata on your own Windows PC before buying',
+      label: copy.hero.metrics[1].label,
+      note: copy.hero.metrics[1].note,
     },
     {
       value: '27 Tools',
       target: 27,
       suffix: ' Tools',
-      label: 'Free Browser Calculators',
-      note: 'Invoice, CBM, Etsy, Amazon, eBay & tax utilities with zero signup',
+      label: copy.hero.metrics[2].label,
+      note: copy.hero.metrics[2].note,
     },
     {
       value: '100% Local',
       target: 100,
       suffix: '% Local',
-      label: 'Offline-First Billing Mode',
-      note: 'Keeps running on counter PCs & factory LAN without internet',
+      label: copy.hero.metrics[3].label,
+      note: copy.hero.metrics[3].note,
     },
   ];
 
@@ -182,18 +184,18 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-500">
               <span className="text-[#C81E1E] font-semibold">Evonix Technologies</span>
               <span aria-hidden="true">·</span>
-              <span>Kotli Behram, Sialkot</span>
+              <span>{copy.hero.eyebrowLocation}</span>
               <span aria-hidden="true">·</span>
-              <span>Pakistan, UAE &amp; UK</span>
+              <span>{copy.hero.eyebrowRegions}</span>
             </div>
 
             <h1 className="text-[2.25rem] sm:text-[3rem] lg:text-[3.25rem] font-semibold tracking-[-0.03em] text-slate-900 leading-[1.08] max-w-2xl">
-              Software House in Sialkot:{' '}
-              <span className="text-[#C81E1E]">Custom Software, POS &amp; ERP Systems</span>
+              {copy.hero.h1Start}{' '}
+              <span className="text-[#C81E1E]">{copy.hero.h1Accent}</span>
             </h1>
 
             <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-[1.6] font-normal">
-              We build custom software, Evonix Hisaab Pro ERP/POS (7 industry editions, available in 45 configurations), and high-speed websites for businesses in Sialkot, Pakistan, UAE &amp; UK.
+              {copy.hero.subtitle}
             </p>
 
             {/* Primary CTA: Get Free Demo + WhatsApp + Leather ERP Link */}
@@ -203,8 +205,8 @@ export const Hero: React.FC<HeroProps> = ({
                 onClick={() => onOpenQuote('Free Live Demo — ERP, POS & Custom Software (15-Day Trial)')}
                 className="px-5 py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-sm transition-colors flex items-center gap-2 cursor-pointer whitespace-nowrap"
               >
-                <span>Get Free Demo</span>
-                <ArrowRight className="w-4 h-4" />
+                <span>{copy.hero.ctaDemo}</span>
+                <ArrowRight className="w-4 h-4 rtl:rotate-180" />
               </button>
 
               <a
@@ -214,14 +216,14 @@ export const Hero: React.FC<HeroProps> = ({
                 className="px-5 py-3 rounded-lg bg-[#15803D] hover:bg-[#166534] text-white font-semibold text-sm transition-colors flex items-center gap-2 whitespace-nowrap"
               >
                 <MessageCircle className="w-4 h-4" />
-                <span>WhatsApp Demo</span>
+                <span>{copy.hero.ctaWhatsapp}</span>
               </a>
 
               <a
                 href="/leather-erp-sialkot"
                 className="px-4 py-3 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-900 font-semibold text-sm border border-[#E5E7EB] hover:border-[#C81E1E] transition-colors whitespace-nowrap"
               >
-                Leather ERP
+                {copy.hero.ctaLeatherErp}
               </a>
 
               {onOpenSearch && (
@@ -232,7 +234,7 @@ export const Hero: React.FC<HeroProps> = ({
                   aria-label="Search services, tools, and case studies"
                 >
                   <Search className="w-4 h-4 text-slate-500" />
-                  <span>Search</span>
+                  <span>{copy.hero.ctaSearch}</span>
                 </button>
               )}
             </div>
@@ -241,22 +243,22 @@ export const Hero: React.FC<HeroProps> = ({
             <div className="pt-4 border-t border-[#E5E7EB] flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-600">
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#C81E1E]" />
-                <span>100% Source Code Ownership</span>
+                <span>{copy.hero.commit1}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#C81E1E]" />
-                <span>Fixed Milestone Pricing</span>
+                <span>{copy.hero.commit2}</span>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Check className="w-3.5 h-3.5 text-[#C81E1E]" />
-                <span>Offline-First Factory &amp; POS Sync</span>
+                <span>{copy.hero.commit3}</span>
               </span>
               <a
                 href="mailto:info@evonixtec.com"
                 className="inline-flex items-center gap-1.5 text-slate-800 hover:text-[#C81E1E] font-medium transition-colors"
               >
                 <Mail className="w-3.5 h-3.5 text-[#C81E1E]" />
-                <span>Sales/Info: info@evonixtec.com</span>
+                <span>{copy.hero.emailPrefix}</span>
               </a>
             </div>
           </div>
@@ -278,7 +280,7 @@ export const Hero: React.FC<HeroProps> = ({
                       }`}
                     >
                       <Server className="w-3.5 h-3.5" />
-                      <span>Export ERP</span>
+                      <span>{copy.hero.tabErp}</span>
                     </button>
                     <button
                       type="button"
@@ -290,7 +292,7 @@ export const Hero: React.FC<HeroProps> = ({
                       }`}
                     >
                       <Calculator className="w-3.5 h-3.5" />
-                      <span>Fee Engine</span>
+                      <span>{copy.hero.tabCalc}</span>
                     </button>
                   </div>
 

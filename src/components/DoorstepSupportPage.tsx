@@ -17,6 +17,7 @@ import {
 import { COMPANY_INFO } from '../data/content';
 import { NavPageId } from './Navbar';
 import { sanitizeInput, checkRateLimit } from '../lib/security';
+import { createRepairTicketAtomic } from '../lib/leadsRepository';
 
 interface DoorstepSupportPageProps {
   onNavigatePage: (page: NavPageId, subTarget?: string) => void;
@@ -36,7 +37,7 @@ export const DoorstepSupportPage: React.FC<DoorstepSupportPageProps> = ({
   const [ticketId, setTicketId] = useState<string | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
     if (!name.trim() || !phone.trim()) {
@@ -51,8 +52,20 @@ export const DoorstepSupportPage: React.FC<DoorstepSupportPageProps> = ({
     }
 
     setFormError(null);
-    const code = `EVO-DISPATCH-${Math.floor(1000 + Math.random() * 9000)}`;
-    setTicketId(code);
+    try {
+      const savedTicketId = await createRepairTicketAtomic({
+        customerName: sanitizeInput(name),
+        phone: sanitizeInput(phone),
+        deviceModel: company.trim() ? `${sanitizeInput(company)} (On-Site IT)` : 'On-Site IT / Laptop / Printer',
+        locationArea: area,
+        issueDescription: sanitizeInput(problem || 'IT Hardware issue'),
+      });
+      setTicketId(savedTicketId);
+    } catch (err) {
+      console.warn('Firestore repair ticket creation failed; showing local reference:', err);
+      const code = `EVX-${Math.floor(1000 + Math.random() * 9000)}`;
+      setTicketId(code);
+    }
   };
 
   const handleWhatsApp = () => {

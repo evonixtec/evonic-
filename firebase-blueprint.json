@@ -1,0 +1,98 @@
+{
+  "entities": {
+    "QuoteRequest": {
+      "title": "QuoteRequest",
+      "description": "Customer quote or consultation inquiry submitted from QuoteModal or ContactSection.",
+      "type": "object",
+      "properties": {
+        "referenceId": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "countryCode": { "type": "string", "maxLength": 10 },
+        "country": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 120 },
+        "serviceType": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "locationArea": { "type": "string", "maxLength": 160 },
+        "currency": { "type": "string", "maxLength": 12 },
+        "budget": { "type": "string", "maxLength": 120 },
+        "preferredContactMethod": { "type": "string", "maxLength": 80 },
+        "timeZone": { "type": "string", "maxLength": 80 },
+        "isHomeService": { "type": "boolean" },
+        "details": { "type": "string", "maxLength": 1200 },
+        "sourcePage": { "type": "string", "maxLength": 160 },
+        "status": { "type": "string", "enum": ["new", "contacted", "quoted", "won", "closed"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceId", "fullName", "phone", "serviceType", "isHomeService", "status", "createdAt", "updatedAt"]
+    },
+    "TrialRequest": {
+      "title": "TrialRequest",
+      "description": "15-day custom-configured software trial signup from ProductsHub.",
+      "type": "object",
+      "properties": {
+        "referenceId": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "software": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "whatsappNumber": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "businessName": { "type": "string", "maxLength": 120 },
+        "cityCountry": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["new", "contacted", "trial_sent", "converted", "closed"] },
+        "adminNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["referenceId", "software", "fullName", "whatsappNumber", "cityCountry", "status", "createdAt", "updatedAt"]
+    },
+    "RepairTicket": {
+      "title": "RepairTicket",
+      "description": "Non-PII public repair status record looked up by exact ticket ID in LiveRepairTracker.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "deviceModel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["received", "diagnosing", "repairing", "ready", "delivered"] },
+        "benchCurrent": { "type": "string", "maxLength": 80 },
+        "voltageRails": { "type": "string", "maxLength": 80 },
+        "warranty": { "type": "string", "maxLength": 80 },
+        "technicianNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketId", "deviceModel", "status", "createdAt", "updatedAt"]
+    },
+    "RepairTicketContact": {
+      "title": "RepairTicketContact",
+      "description": "Private PII contact details split out from public RepairTicket status document.",
+      "type": "object",
+      "properties": {
+        "ticketId": { "type": "string", "minLength": 4, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 40 },
+        "locationArea": { "type": "string", "maxLength": 160 },
+        "issueDescription": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketId", "customerName", "phone", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/quote_requests/{quoteId}": {
+      "schema": { "$ref": "#/entities/QuoteRequest" },
+      "description": "Public write-only drop-box for quote requests; admin-only read, list, update, and delete."
+    },
+    "/trial_requests/{trialId}": {
+      "schema": { "$ref": "#/entities/TrialRequest" },
+      "description": "Public write-only drop-box for 15-day software trial requests; admin-only read, list, update, and delete."
+    },
+    "/repair_tickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/RepairTicket" },
+      "description": "Non-PII repair ticket status readable by exact document ID; admin-only list, update, and delete."
+    },
+    "/repair_tickets/{ticketId}/private/contact": {
+      "schema": { "$ref": "#/entities/RepairTicketContact" },
+      "description": "Private customer contact PII for a repair ticket; admin-only read and delete."
+    }
+  }
+}

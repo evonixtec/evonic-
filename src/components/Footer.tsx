@@ -5,6 +5,7 @@ import { STORE_CATEGORIES } from '../data/storeCategories';
 import { HARDWARE_STORE_BLOGS } from '../data/blogs';
 import { SectionId } from '../types';
 import { EvonixLogo } from './EvonixLogo';
+import { useLanguage } from '../contexts/LanguageContext';
 import {
   Globe,
   MapPin,
@@ -36,6 +37,7 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenPolicy }) => {
   const isStoreHost = isStoreSubdomain();
+  const { copy } = useLanguage();
 
   const navigateStoreClean = (e: React.MouseEvent<HTMLAnchorElement>, path: string) => {
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
@@ -99,13 +101,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
         <div className="pb-10 border-b border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
           <div className="lg:col-span-8 space-y-2">
             <p className="text-xs font-medium text-slate-400">
-              Engineering Desk · Kotli Behram, Khadim Ali Road, St. 3, Sialkot · Registered with Sialkot Chamber of Commerce
+              {copy.footer.deskEyebrow}
             </p>
             <h2 className="text-xl sm:text-2xl font-semibold text-white tracking-tight">
               {COMPANY_INFO.tagline1}
             </h2>
             <p className="text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-              Got a question? Call or WhatsApp our Sialkot engineering desk during business hours for ERP, POS, and web consultations.
+              {copy.footer.deskSubtitle}
             </p>
           </div>
 
@@ -114,7 +116,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
               onClick={onOpenQuote}
               className="w-full sm:w-auto px-5 py-3 rounded-lg bg-[#C81E1E] hover:bg-[#A6171E] text-white font-semibold text-xs sm:text-sm transition-colors cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap"
             >
-              <span>Get Free Consultation</span>
+              <span>{copy.footer.ctaConsult}</span>
               <ArrowRight className="w-4 h-4" />
             </button>
 
@@ -136,17 +138,17 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenQuote, onOpenP
           <div className="lg:col-span-4 space-y-4">
             <EvonixLogo size="md" forceTheme="dark" />
             <p className="text-xs text-slate-400 leading-relaxed max-w-sm mt-3">
-              Evonix Technologies builds enterprise software, Evonix Hisaab Pro POS, and industrial export ERP systems from Sialkot, Pakistan to Dubai, UAE and global markets.
+              {copy.footer.brandSummary}
             </p>
 
             <div className="space-y-1.5 pt-1 text-[11px] text-slate-300">
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                <span>Sialkot HQ · Local On-Site &amp; Remote Support</span>
+                <span>{copy.footer.hqLine}</span>
               </div>
               <div className="flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
-                <span>Pakistan &amp; UAE Operations</span>
+                <span>{copy.footer.opsLine}</span>
               </div>
             </div>
 

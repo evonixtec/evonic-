@@ -248,3 +248,82 @@
     display: none;
   }
 }
+
+/* ========================================================
+   URDU & ARABIC RTL TYPOGRAPHY SUPPORT
+   ======================================================== */
+html[dir="rtl"] {
+  font-family: "Noto Sans Arabic", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html[lang="ur"][dir="rtl"] {
+  font-family: "Noto Sans Arabic", "Noto Nastaliq Urdu", "Plus Jakarta Sans", sans-serif;
+}
+
+html[dir="rtl"] body,
+html[dir="rtl"] p,
+html[dir="rtl"] li,
+html[dir="rtl"] blockquote,
+html[dir="rtl"] dd,
+html[dir="rtl"] dt,
+html[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  letter-spacing: 0;
+  line-height: 1.45;
+}
+
+/* ========================================================
+   BRANDED CALCULATOR PDF PRINT LAYOUT
+   ======================================================== */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  header,
+  footer,
+  nav,
+  aside,
+  .fixed {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .tool-pdf-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .tool-pdf-sheet * {
+    color-scheme: light !important;
+  }
+
+  .overflow-x-auto,
+  .overflow-hidden {
+    overflow: visible !important;
+  }
+}
+

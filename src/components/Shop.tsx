@@ -14,8 +14,10 @@ import { isStoreSubdomain } from '../lib/domainUtils';
 import { ShopProduct } from '../types';
 import { OptimizedImage } from './common/OptimizedImage';
 import { ShopHeroVideoBanner } from './shop/ShopHeroVideoBanner';
+import { useHardwareCart } from '../contexts/HardwareCartContext';
 import {
   ShoppingBag,
+  ShoppingCart,
   Laptop,
   Printer,
   HardDrive,
@@ -68,6 +70,7 @@ export const Shop: React.FC<ShopProps> = ({
   const [activeModalProduct, setActiveModalProduct] = useState<ShopProduct | null>(null);
   const [displayCount, setDisplayCount] = useState<number>(24);
   const isStoreHost = isStoreSubdomain();
+  const { addItem: addToCart } = useHardwareCart();
 
   const activeRouteProduct = useMemo(() => {
     if (!initialProductSlug) return null;
@@ -815,13 +818,13 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                           Volume Quote on Request
                         </div>
                         <p className="text-[11px] text-slate-500 leading-tight">
-                          Itemized invoices, NTN billing, and factory doorstep trials.
+                          Itemized invoices, chamber-registered billing, and factory doorstep trials.
                         </p>
                       </div>
                     )}
 
-                    {/* Actions: Secondary Specs Outline + Single Primary Red WhatsApp Button */}
-                    <div className="flex items-center gap-2 pt-1">
+                    {/* Actions: Secondary Specs Outline + Add to Cart + Single Primary Red WhatsApp Button */}
+                    <div className="flex flex-wrap items-center gap-2 pt-1">
                       {/* Secondary Outline Action */}
                       <a
                         href={isStoreHost ? `/product/${product.id}` : `https://store.evonixtec.com/product/${product.id}`}
@@ -834,22 +837,45 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                             setActiveModalProduct(product);
                           }
                         }}
-                        className="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer shrink-0"
+                        className="px-3 py-2.5 rounded-xl border border-slate-200 hover:border-slate-300 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition-colors cursor-pointer shrink-0"
                       >
-                        Full Specs
+                        Specs
                       </a>
+
+                      <button
+                        type="button"
+                        onClick={() =>
+                          addToCart({
+                            id: product.id,
+                            name: product.name,
+                            category: product.category,
+                            unitPrice: shopMode === 'b2c' ? product.discountedPrice : undefined,
+                            priceLabel:
+                              shopMode === 'b2c'
+                                ? product.discountedPrice
+                                  ? `PKR ${product.discountedPrice.toLocaleString()}`
+                                  : product.priceEstimate
+                                : 'B2B Volume Quote',
+                          })
+                        }
+                        title="Add to Multi-Item Quote Cart"
+                        className="px-3 py-2.5 rounded-xl border border-slate-900 bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer shrink-0"
+                      >
+                        <ShoppingCart className="w-3.5 h-3.5" />
+                        <span>+ Cart</span>
+                      </button>
 
                       {/* Single Primary Red Button Rule */}
                       <a
                         href={generateWhatsAppLink(product)}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-md shadow-red-600/20 hover:shadow-red-600/40 cursor-pointer"
+                        className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition-all shadow-md shadow-red-600/20 hover:shadow-red-600/40 cursor-pointer"
                         title={shopMode === 'b2c' ? 'Instant WhatsApp Order' : 'Request B2B RFQ'}
                       >
                         <MessageSquare className="w-3.5 h-3.5 shrink-0" />
                         <span className="truncate">
-                          {shopMode === 'b2c' ? 'WhatsApp Order' : 'Request B2B RFQ'}
+                          {shopMode === 'b2c' ? 'WhatsApp' : 'B2B RFQ'}
                         </span>
                       </a>
                     </div>
@@ -1075,18 +1101,42 @@ Please confirm stock and doorstep delivery time in Sialkot.`;
                   )}
                 </div>
 
-                {/* Single Primary Red WhatsApp Button */}
-                <a
-                  href={generateWhatsAppLink(activeModalProduct)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md shadow-red-600/25 transition-all"
-                >
-                  <MessageSquare className="w-4 h-4" />
-                  <span>
-                    {shopMode === 'b2c' ? 'Order on WhatsApp' : 'Request B2B Quote'}
-                  </span>
-                </a>
+                <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      addToCart({
+                        id: activeModalProduct.id,
+                        name: activeModalProduct.name,
+                        category: activeModalProduct.category,
+                        unitPrice: shopMode === 'b2c' ? activeModalProduct.discountedPrice : undefined,
+                        priceLabel:
+                          shopMode === 'b2c'
+                            ? activeModalProduct.discountedPrice
+                              ? `PKR ${activeModalProduct.discountedPrice.toLocaleString()}`
+                              : activeModalProduct.priceEstimate
+                            : 'B2B Volume Quote',
+                      })
+                    }
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm cursor-pointer"
+                  >
+                    <ShoppingCart className="w-4 h-4" />
+                    <span>Add to Bundle</span>
+                  </button>
+
+                  {/* Single Primary Red WhatsApp Button */}
+                  <a
+                    href={generateWhatsAppLink(activeModalProduct)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-md shadow-red-600/25 transition-all"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>
+                      {shopMode === 'b2c' ? 'Order on WhatsApp' : 'Request B2B Quote'}
+                    </span>
+                  </a>
+                </div>
               </div>
             </div>
           </div>

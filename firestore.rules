@@ -1,0 +1,257 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Global Hardened Helpers
+    // ------------------------------------------------------------------
+    function isValidId(id) {
+      return id is string && id.size() >= 3 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'evonixtec@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    // ------------------------------------------------------------------
+    // Validation Blueprints (verbatim bounds from firebase-blueprint.json)
+    // ------------------------------------------------------------------
+    function isValidQuoteRequest(data, quoteId) {
+      return data.keys().hasAll([
+          'referenceId', 'fullName', 'phone', 'serviceType',
+          'isHomeService', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'referenceId', 'fullName', 'phone', 'countryCode', 'country',
+          'email', 'serviceType', 'locationArea', 'currency', 'budget',
+          'preferredContactMethod', 'timeZone', 'isHomeService', 'details',
+          'sourcePage', 'status', 'adminNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.referenceId is string && data.referenceId == quoteId &&
+        data.referenceId.size() >= 4 && data.referenceId.size() <= 40 &&
+        data.referenceId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 3 && data.phone.size() <= 40 &&
+        isOptionalString(data, 'countryCode', 10) &&
+        isOptionalString(data, 'country', 80) &&
+        isOptionalString(data, 'email', 120) &&
+        data.serviceType is string && data.serviceType.size() >= 1 && data.serviceType.size() <= 160 &&
+        isOptionalString(data, 'locationArea', 160) &&
+        isOptionalString(data, 'currency', 12) &&
+        isOptionalString(data, 'budget', 120) &&
+        isOptionalString(data, 'preferredContactMethod', 80) &&
+        isOptionalString(data, 'timeZone', 80) &&
+        data.isHomeService is bool &&
+        isOptionalString(data, 'details', 1200) &&
+        isOptionalString(data, 'sourcePage', 160) &&
+        data.status is string && data.status in ['new', 'contacted', 'quoted', 'won', 'closed'] &&
+        isOptionalString(data, 'adminNotes', 1000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidQuoteStatus(data, quoteId) {
+      return data.keys().hasAll(['referenceId', 'serviceType', 'status', 'updatedAt']) &&
+        data.keys().hasOnly(['referenceId', 'serviceType', 'status', 'updatedAt']) &&
+        data.referenceId is string && data.referenceId == quoteId &&
+        data.referenceId.size() >= 4 && data.referenceId.size() <= 40 &&
+        data.referenceId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.serviceType is string && data.serviceType.size() >= 1 && data.serviceType.size() <= 160 &&
+        data.status is string && data.status in ['new', 'contacted', 'quoted', 'won', 'closed'] &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidTrialRequest(data, trialId) {
+      return data.keys().hasAll([
+          'referenceId', 'software', 'fullName', 'whatsappNumber',
+          'cityCountry', 'status', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'referenceId', 'software', 'fullName', 'whatsappNumber',
+          'businessName', 'cityCountry', 'status', 'adminNotes',
+          'createdAt', 'updatedAt'
+        ]) &&
+        data.referenceId is string && data.referenceId == trialId &&
+        data.referenceId.size() >= 4 && data.referenceId.size() <= 40 &&
+        data.referenceId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.software is string && data.software.size() >= 1 && data.software.size() <= 160 &&
+        data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120 &&
+        data.whatsappNumber is string && data.whatsappNumber.size() >= 5 && data.whatsappNumber.size() <= 40 &&
+        isOptionalString(data, 'businessName', 120) &&
+        data.cityCountry is string && data.cityCountry.size() >= 2 && data.cityCountry.size() <= 120 &&
+        data.status is string && data.status in ['new', 'contacted', 'trial_sent', 'converted', 'closed'] &&
+        isOptionalString(data, 'adminNotes', 1000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRepairTicket(data, ticketId) {
+      return data.keys().hasAll(['ticketId', 'deviceModel', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly([
+          'ticketId', 'deviceModel', 'status', 'benchCurrent',
+          'voltageRails', 'warranty', 'technicianNotes', 'createdAt', 'updatedAt'
+        ]) &&
+        data.ticketId is string && data.ticketId == ticketId &&
+        data.ticketId.size() >= 4 && data.ticketId.size() <= 40 &&
+        data.ticketId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.deviceModel is string && data.deviceModel.size() >= 2 && data.deviceModel.size() <= 120 &&
+        data.status is string && data.status in ['received', 'diagnosing', 'repairing', 'ready', 'delivered'] &&
+        isOptionalString(data, 'benchCurrent', 80) &&
+        isOptionalString(data, 'voltageRails', 80) &&
+        isOptionalString(data, 'warranty', 80) &&
+        isOptionalString(data, 'technicianNotes', 1000) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidRepairContact(data, ticketId) {
+      return data.keys().hasAll(['ticketId', 'customerName', 'phone', 'createdAt']) &&
+        data.keys().hasOnly([
+          'ticketId', 'customerName', 'phone', 'locationArea', 'issueDescription', 'createdAt'
+        ]) &&
+        data.ticketId is string && data.ticketId == ticketId &&
+        data.ticketId.size() >= 4 && data.ticketId.size() <= 40 &&
+        data.ticketId.matches('^[a-zA-Z0-9_\\-]+$') &&
+        data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 120 &&
+        data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 40 &&
+        isOptionalString(data, 'locationArea', 160) &&
+        isOptionalString(data, 'issueDescription', 1000) &&
+        data.createdAt is timestamp;
+    }
+
+    // ------------------------------------------------------------------
+    // Admins registry (locked: managed solely via Firebase Console / owner)
+    // ------------------------------------------------------------------
+    match /admins/{adminUid} {
+      allow get: if isVerifiedUser() && request.auth.uid == adminUid;
+      allow list, create, update, delete: if false;
+    }
+
+    // ------------------------------------------------------------------
+    // Quote Requests (public write-only drop-box, admin-only CRM access)
+    // ------------------------------------------------------------------
+    match /quote_requests/{quoteId} {
+      allow get: if isValidId(quoteId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(quoteId) &&
+        isValidQuoteRequest(incoming(), quoteId) &&
+        incoming().status == 'new' &&
+        !('adminNotes' in incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(quoteId) &&
+        isValidQuoteRequest(incoming(), quoteId) &&
+        isAdmin() &&
+        incoming().referenceId == existing().referenceId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(quoteId) && isAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // Public Non-PII Quote Status Projection (exact ID get only, no list)
+    // ------------------------------------------------------------------
+    match /quote_status/{quoteId} {
+      allow get: if isValidId(quoteId);
+      allow list: if false;
+      allow create: if isValidId(quoteId) &&
+        isValidQuoteStatus(incoming(), quoteId) &&
+        incoming().status == 'new' &&
+        incoming().updatedAt == request.time &&
+        existsAfter(/databases/$(database)/documents/quote_requests/$(quoteId));
+      allow update: if isValidId(quoteId) &&
+        isValidQuoteStatus(incoming(), quoteId) &&
+        isAdmin() &&
+        incoming().referenceId == existing().referenceId &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(quoteId) && isAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // 15-Day Software Trial Requests (public write-only drop-box, admin CRM)
+    // ------------------------------------------------------------------
+    match /trial_requests/{trialId} {
+      allow get: if isValidId(trialId) && isAdmin();
+      allow list: if isAdmin();
+      allow create: if isValidId(trialId) &&
+        isValidTrialRequest(incoming(), trialId) &&
+        incoming().status == 'new' &&
+        !('adminNotes' in incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(trialId) &&
+        isValidTrialRequest(incoming(), trialId) &&
+        isAdmin() &&
+        incoming().referenceId == existing().referenceId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly(['status', 'adminNotes', 'updatedAt']);
+      allow delete: if isValidId(trialId) && isAdmin();
+    }
+
+    // ------------------------------------------------------------------
+    // Repair Tickets (Split PII: non-PII status public get by exact ID)
+    // ------------------------------------------------------------------
+    match /repair_tickets/{ticketId} {
+      allow get: if isValidId(ticketId);
+      allow list: if isAdmin();
+      allow create: if isValidId(ticketId) &&
+        isValidRepairTicket(incoming(), ticketId) &&
+        incoming().status == 'received' &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(ticketId) &&
+        isValidRepairTicket(incoming(), ticketId) &&
+        isAdmin() &&
+        incoming().ticketId == existing().ticketId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'benchCurrent', 'voltageRails', 'warranty', 'technicianNotes', 'updatedAt'
+        ]);
+      allow delete: if isValidId(ticketId) && isAdmin();
+
+      // Private PII Contact Subcollection (admin-only read, atomic create)
+      match /private/contact {
+        allow get: if isValidId(ticketId) && isAdmin();
+        allow list: if false;
+        allow create: if isValidId(ticketId) &&
+          isValidRepairContact(incoming(), ticketId) &&
+          incoming().createdAt == request.time &&
+          existsAfter(/databases/$(database)/documents/repair_tickets/$(ticketId));
+        allow update: if false;
+        allow delete: if isValidId(ticketId) && isAdmin();
+      }
+    }
+  }
+}

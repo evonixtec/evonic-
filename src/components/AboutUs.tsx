@@ -2,8 +2,10 @@ import React from 'react';
 import { COMPANY_INFO } from '../data/content';
 import { Shield, Award, Target, Compass, Sparkles, MapPin, Globe, CheckCircle2, Building2 } from 'lucide-react';
 import heroDubai from '../assets/images/hero_dubai_tech_1790044690065.jpg';
+import { useLanguage } from '../contexts/LanguageContext';
 
 export const AboutUs: React.FC = () => {
+  const { copy } = useLanguage();
   return (
     <section id="about" className="py-20 md:py-28 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -11,7 +13,7 @@ export const AboutUs: React.FC = () => {
         <div className="max-w-3xl mb-16 space-y-3 text-left">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-red-50 border border-red-200 text-xs font-bold text-red-700">
             <Award className="w-3.5 h-3.5 text-red-600" />
-            <span>20+ Years Proven Excellence</span>
+            <span>{copy.aboutPage.badge}</span>
           </div>
 
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#1E1E1E] tracking-tight text-left">
@@ -19,7 +21,7 @@ export const AboutUs: React.FC = () => {
           </h2>
 
           <p className="text-slate-600 text-sm sm:text-base leading-[1.55] text-left">
-            Headquartered in Kotli Behram, Sialkot — delivering custom software, Evonix Hisaab Pro ERP/POS, and web systems across Pakistan, UAE, and the UK.
+            {copy.aboutPage.subtitle}
           </p>
         </div>
 
@@ -55,7 +57,7 @@ export const AboutUs: React.FC = () => {
 
               <div className="text-left">
                 <h3 className="text-xl sm:text-2xl font-bold text-[#1E1E1E] text-left">
-                  Our Story &amp; International Journey
+                  {copy.aboutPage.storyHeading}
                 </h3>
                 <p className="text-slate-600 text-sm sm:text-base mt-3 leading-[1.55] text-left">
                   {COMPANY_INFO.about.story}
@@ -69,15 +71,15 @@ export const AboutUs: React.FC = () => {
             <div className="mt-8 pt-6 border-t border-slate-200 grid grid-cols-2 sm:grid-cols-3 gap-4 text-left">
               <div>
                 <span className="block text-2xl font-black text-red-600">20+ Yrs</span>
-                <span className="text-xs text-slate-500 font-medium">IT Engineering Experience</span>
+                <span className="text-xs text-slate-500 font-medium">{copy.aboutPage.statExp}</span>
               </div>
               <div>
                 <span className="block text-2xl font-black text-[#1E1E1E]">500+</span>
-                <span className="text-xs text-slate-500 font-medium">Delivered Deployments</span>
+                <span className="text-xs text-slate-500 font-medium">{copy.aboutPage.statDeploy}</span>
               </div>
               <div>
                 <span className="block text-2xl font-black text-emerald-600">SECP</span>
-                <span className="text-xs text-slate-500 font-medium">Registered Sialkot Firm</span>
+                <span className="text-xs text-slate-500 font-medium">{copy.aboutPage.statFirm}</span>
               </div>
             </div>
           </div>
@@ -88,7 +90,7 @@ export const AboutUs: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center mb-4">
                 <Target className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-[#1E1E1E] text-left">Our Mission</h3>
+              <h3 className="text-lg font-bold text-[#1E1E1E] text-left">{copy.aboutPage.missionTitle}</h3>
               <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-[1.55] text-left">
                 {COMPANY_INFO.about.mission}
               </p>
@@ -98,7 +100,7 @@ export const AboutUs: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
                 <Compass className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-[#1E1E1E] text-left">Our Vision</h3>
+              <h3 className="text-lg font-bold text-[#1E1E1E] text-left">{copy.aboutPage.visionTitle}</h3>
               <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-[1.55] text-left">
                 {COMPANY_INFO.about.vision}
               </p>
@@ -108,9 +110,9 @@ export const AboutUs: React.FC = () => {
               <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
                 <Shield className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold text-[#1E1E1E] text-left">Enterprise Integrity</h3>
+              <h3 className="text-lg font-bold text-[#1E1E1E] text-left">{copy.aboutPage.integrityTitle}</h3>
               <p className="text-slate-600 text-xs sm:text-sm mt-2 leading-[1.55] text-left">
-                Written warranties on all hardware repairs, clean non-proprietary codebase delivery for software clients, and zero vendor lock-in.
+                {copy.aboutPage.integrityBody}
               </p>
             </div>
           </div>

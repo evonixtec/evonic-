@@ -35,6 +35,8 @@ const EvonixHisaabProSection = lazy(() => import('./components/EvonixHisaabProSe
 const SoftwareLoginShowcase = lazy(() => import('./components/common/SoftwareLoginShowcase').then(m => ({ default: m.SoftwareLoginShowcase })));
 const CorePageFaqSection = lazy(() => import('./components/common/CorePageFaqSection').then(m => ({ default: m.CorePageFaqSection })));
 import { RtlLocaleBanner } from './components/common/LanguageSwitcher';
+import { useLanguage } from './contexts/LanguageContext';
+const PricingTiersSection = lazy(() => import('./components/common/PricingTiersSection').then(m => ({ default: m.PricingTiersSection })));
 const NotFoundPage = lazy(() => import('./components/NotFoundPage').then(m => ({ default: m.NotFoundPage })));
 const GoogleReviewsSection = lazy(() => import('./components/GoogleReviewsSection').then(m => ({ default: m.GoogleReviewsSection })));
 const WhyChooseUs = lazy(() => import('./components/WhyChooseUs').then(m => ({ default: m.WhyChooseUs })));
@@ -200,6 +202,7 @@ export const PAGE_TO_TOOL_SLUG: Partial<Record<NavPageId, string>> = {
 };
 
 export default function App() {
+  const { copy: langCopy } = useLanguage();
   // Helper to extract city and service cluster from URL path
   const parseLocationFromPath = (): { city: LocalCity['slug']; service: ClusterService['slug'] } => {
     if (typeof window !== 'undefined') {
@@ -1552,6 +1555,9 @@ export default function App() {
 
                   {/* Below-the-fold sections wrapped in local Suspense so Hero never suspends */}
                   <Suspense fallback={<div className="min-h-[320px] bg-[#FAFAF9]" />}>
+                    {/* Section 3B (#FAFAF9): Transparent Pricing & Engagement Tiers */}
+                    <PricingTiersSection onOpenQuote={handleOpenQuote} />
+
                     {/* Section 4 (#FAFAF9): Featured UAE & Sialkot Client Deployments */}
                     <HomePortfolioPreview
                       onNavigateToPortfolio={() => navigateToPage('portfolio')}
@@ -1605,9 +1611,9 @@ export default function App() {
                 transparentBg={false}
                 currentPage="services"
                 breadcrumbCurrent="Software Services"
-                badgeText="Offline-First POS & Enterprise Software"
-                title="Software Development Services"
-                subtitle="Offline-first Windows & LAN business software powered by Evonix Hisaab Pro, alongside twenty years of Sialkot and UAE enterprise web, cloud, and FBR POS deployment."
+                badgeText={langCopy.servicesPage.bannerBadge}
+                title={langCopy.servicesPage.bannerTitle}
+                subtitle={langCopy.servicesPage.bannerSubtitle}
                 onNavigateHome={() => navigateToPage('home')}
                 onOpenQuote={() => handleOpenQuote('Enterprise Software Architecture Inquiry')}
               />
@@ -1617,6 +1623,9 @@ export default function App() {
                 onSelectServiceForQuote={handleOpenQuote}
                 onNavigatePage={(page, subTarget) => navigateToPage(page as NavPageId, subTarget)}
               />
+
+              {/* Transparent Engagement Tiers */}
+              <PricingTiersSection onOpenQuote={handleOpenQuote} />
 
               {/* Complete Offline Retail & Business POS / Evonix Hisaab Pro Landing Section */}
               <EvonixHisaabProSection

@@ -3,6 +3,7 @@ import { PORTFOLIO_DATA } from '../../data/content';
 import { PortfolioCategory } from '../../types';
 import { OptimizedImage } from '../common/OptimizedImage';
 import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface HomePortfolioPreviewProps {
   onNavigateToPortfolio: () => void;
@@ -13,6 +14,7 @@ export const HomePortfolioPreview: React.FC<HomePortfolioPreviewProps> = ({
   onNavigateToPortfolio,
   onOpenQuote,
 }) => {
+  const { copy } = useLanguage();
   const previewProjects: PortfolioCategory[] = [
     ...PORTFOLIO_DATA.websiteClients.slice(0, 2),
     ...PORTFOLIO_DATA.softwareClients.slice(0, 1),
@@ -24,13 +26,13 @@ export const HomePortfolioPreview: React.FC<HomePortfolioPreviewProps> = ({
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="space-y-2.5 max-w-2xl text-left">
             <p className="text-xs font-semibold text-[#C81E1E]">
-              03 · Client Deployments &amp; Proof
+              {copy.homePortfolio.kicker}
             </p>
             <h2 className="text-3xl sm:text-4xl font-semibold text-slate-900 tracking-tight">
-              Proven work in Sialkot and the UAE
+              {copy.homePortfolio.heading}
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">
-              Representative enterprise web portals, export ERPs, and retail POS systems deployed for commercial teams.
+              {copy.homePortfolio.subheading}
             </p>
           </div>
 
@@ -38,8 +40,8 @@ export const HomePortfolioPreview: React.FC<HomePortfolioPreviewProps> = ({
             onClick={onNavigateToPortfolio}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white hover:bg-[#FAFAF9] text-slate-900 font-semibold text-sm border border-[#E5E7EB] transition-colors cursor-pointer flex-shrink-0 whitespace-nowrap"
           >
-            <span>View Full Portfolio</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>{copy.homePortfolio.viewAll}</span>
+            <ArrowRight className="w-4 h-4 rtl:rotate-180" />
           </button>
         </div>
 
@@ -80,14 +82,14 @@ export const HomePortfolioPreview: React.FC<HomePortfolioPreviewProps> = ({
                   onClick={() => onOpenQuote(`Case Study Inquiry: ${item.title}`)}
                   className="text-xs font-semibold text-[#C81E1E] hover:text-[#A6171E] cursor-pointer"
                 >
-                  Request Similar Scope
+                  {copy.homePortfolio.requestSimilar}
                 </button>
                 <button
                   onClick={onNavigateToPortfolio}
                   className="text-xs font-medium text-slate-600 hover:text-slate-900 flex items-center gap-1 cursor-pointer"
                 >
-                  <span>Case Study</span>
-                  <ArrowRight className="w-3 h-3" />
+                  <span>{copy.homePortfolio.caseStudy}</span>
+                  <ArrowRight className="w-3 h-3 rtl:rotate-180" />
                 </button>
               </div>
             </div>
